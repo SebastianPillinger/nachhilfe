@@ -112,7 +112,7 @@ p { margin: 0 0 1rem; max-width: 62ch; }
   margin: 0; background: var(--white);
   border: 2px solid var(--blue-mid); border-radius: 12px; overflow: hidden;
 }
-.board img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--blue-tint); }
+.board img { width: 100%; height: auto; background: var(--white); }
 .board figcaption { padding: .6rem 1rem; font-size: .9rem; color: var(--muted); }
 
 /* Ablauf */
@@ -417,3 +417,82 @@ details p { margin: .75rem 0 0; color: var(--muted); }
 .login-card ol { margin: 0 0 1.5rem; padding-left: 1.2rem; }
 .login-card li { margin-bottom: .5rem; }
 .login-card .btn-full { display: block; }
+
+/* ========================================================= */
+/* Schularbeits-Check, Preise, Empfehlungsbonus               */
+/* ========================================================= */
+.highlight { background: var(--blue-deep); color: var(--white); }
+.highlight h2 { color: var(--white); }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .08em; font-size: .85rem;
+  font-weight: 700; color: #8fb3d6; margin-bottom: .5rem;
+}
+.lead-small { font-size: 1.15rem; color: #dbe7f3; }
+.check-steps {
+  list-style: none; counter-reset: step; padding: 0; margin: 2rem 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.check-steps li {
+  counter-increment: step;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 14px; padding: 1.25rem; color: #dbe7f3;
+}
+.check-steps li::before {
+  content: counter(step);
+  display: grid; place-items: center;
+  width: 2.6rem; height: 2.85rem; margin-bottom: .8rem;
+  background: var(--white); color: var(--blue-deep); font-weight: 800;
+  clip-path: var(--hex);
+}
+.check-steps strong { display: block; font-size: 1.1rem; color: var(--white); margin-bottom: .25rem; }
+.btn-light { background: var(--white); color: var(--blue-deep); }
+.btn-light:hover { background: var(--blue-tint); }
+
+.price-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  margin-top: 2rem; align-items: stretch;
+}
+.price-card {
+  position: relative; display: flex; flex-direction: column;
+  padding: 1.75rem 1.5rem; background: var(--white);
+  border: 1px solid var(--grey-hex); border-radius: 16px;
+}
+.price-card.featured {
+  border: 2px solid var(--blue-deep);
+  box-shadow: 0 10px 25px rgba(0, 82, 143, .15);
+}
+.price-card h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
+.price { font-size: 2rem; font-weight: 800; color: var(--blue-deep); margin: 0; line-height: 1.2; }
+.price-sub { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
+.price-card ul { padding-left: 1.1rem; margin: 0 0 1.5rem; flex: 1; }
+.price-card li { margin-bottom: .4rem; }
+.price-card .btn-full { display: block; }
+.price-badge {
+  position: absolute; top: -.85rem; left: 1.5rem; margin: 0;
+  background: var(--blue-deep); color: var(--white);
+  font-size: .8rem; font-weight: 700; padding: .2rem .8rem; border-radius: 999px;
+}
+
+.referral-card {
+  max-width: 360px; justify-self: center; width: 100%;
+  padding: 2rem; text-align: center; background: var(--white);
+  border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+}
+.referral-big {
+  font-size: 3.5rem; font-weight: 800; color: var(--blue-deep);
+  margin: 0 auto; line-height: 1;
+}
+.referral-text { margin: .5rem auto 1.5rem; color: var(--muted); }
+.referral-card .btn-full { display: block; }
+
+@media (max-width: 800px) {
+  .check-steps, .price-grid { grid-template-columns: 1fr; }
+  .price-card.featured { margin-top: .5rem; }
+}
+.price-card .btn-secondary { border: 2px solid var(--blue-deep); }
+
+/* Über mich: Kennzahlen */
+.facts { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.facts li { background: var(--blue-tint); border-radius: 12px; padding: .8rem 1rem; font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.facts strong { display: block; font-size: 1.25rem; color: var(--blue-deep); margin-bottom: .15rem; }
+@media (max-width: 800px) { .facts { grid-template-columns: 1fr; } }
