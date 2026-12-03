@@ -112,7 +112,7 @@ p { margin: 0 0 1rem; max-width: 62ch; }
   margin: 0; background: var(--white);
   border: 2px solid var(--blue-mid); border-radius: 12px; overflow: hidden;
 }
-.board img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--blue-tint); }
+.board img { width: 100%; height: auto; background: var(--white); }
 .board figcaption { padding: .6rem 1rem; font-size: .9rem; color: var(--muted); }
 
 /* Ablauf */
