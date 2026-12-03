@@ -4,78 +4,132 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mathematik &amp; Physik Nachhilfe – Sebastian Pillinger, MSc</title>
-  <meta name="description" content="Online-Nachhilfe in Mathematik und Physik bis zur Matura. Live per Videochat und Whiteboard. Jetzt gratis Probeeinheit vereinbaren.">
+  <meta name="description" content="Online-Nachhilfe in Mathematik und Physik bis zur Matura. Live per Videochat und Whiteboard, Probeschularbeit vor jeder Schularbeit. Jetzt gratis Probeeinheit vereinbaren.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
 
 <header class="topbar">
-  <a class="brand" href="#top">Sebastian Pillinger, MSc</a>
-  <nav aria-label="Hauptmenü">
-    <a href="#angebot">Angebot</a>
-    <a href="#schularbeits-check">Schularbeits-Check</a>
-    <a href="#preise">Preise</a>
-    <a href="#ueber-mich">Über mich</a>
-    <a href="#faq">Fragen</a>
-    <a class="btn btn-small btn-login" href="#schueler-login">Meine Unterlagen</a>
-    <a class="btn btn-small" href="#kontakt">Kontakt</a>
-  </nav>
-</header>
-
-<main id="top">
-
-<!-- ========================================================= -->
-<!-- 1. HERO-SEKTION (Oben in index.html)                      -->
-<!-- ========================================================= -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Mathematik &amp; Physik Nachhilfe</h1>
-      <p class="lead">Klar erklärt, strukturiert und zielgerichtet bis zur Matura. Online, live und direkt mit dir.</p>
-      
-      <!-- CTA Buttons: WhatsApp + E-Mail Formular -->
-      <div class="hero-buttons">
-        <a class="btn" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener">Per WhatsApp schreiben</a>
-        <a class="btn btn-secondary" href="#kontaktformular">E-Mail schreiben</a>
-      </div>
-      <p class="hint">Gratis Probeeinheit &middot; Probeschularbeit vor jeder Schularbeit &middot; Unverbindlich &amp; schnell</p>
-    </div>
-
-    <!-- Bild NH_GratisProbeeinheit.png oben rechts / im Hero -->
-    <div class="hero-image-wrap">
-      <figure class="hero-qr">
-        <div class="hero-qr-badge">Gratis Probeeinheit</div>
-        <a class="qr-link" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben und gratis Probeeinheit sichern">
-          <img src="bilder/NH_GratisProbeeinheit.png" alt="QR-Code: scannen und gratis Probeeinheit erhalten" class="hero-qr-img">
-        </a>
-        <figcaption>QR-Code scannen oder antippen und per WhatsApp deine gratis Probeeinheit sichern</figcaption>
-      </figure>
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Hauptmenü">
+      <a href="#angebot">Angebot</a>
+      <a href="#schularbeits-check">Schularbeits-Check</a>
+      <a href="#preise">Preise</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#faq">Fragen</a>
+      <a href="#schueler-login">Meine Unterlagen</a>
+    </nav>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/index.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small" href="#kontakt">Kontakt</a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
-</section>
+</header>
 
-  <!-- Angebot -->
-  <section id="angebot" class="section">
-    <div class="wrap">
-      <h2>Dein Weg zum Erfolg</h2>
-      <ul class="features">
-        <li><strong>Moderner Online-Unterricht</strong> Du brauchst nur Handy oder Laptop und eine Internetverbindung.</li>
-        <li><strong>Zielgerichtet bis zur Matura</strong> Wir arbeiten genau an dem, was in Schularbeit und Prüfung kommt.</li>
-        <li><strong>Flexibel &amp; direkt via Videochat</strong> Kein Anfahrtsweg, Termine nach Absprache.</li>
-        <li><strong>Live Whiteboard</strong> Ich rechne und zeichne in Echtzeit mit und teile meinen Bildschirm.</li>
-        <li><strong>Mitschrift als PDF</strong> Nach jeder Einheit bekommst du das Whiteboard zum Nachlesen.</li>
-      </ul>
-      <p class="subjects">Mathematik und Physik &middot; Unterstufe und Oberstufe &middot; Schularbeiten &middot; Matura</p>
+<main id="main">
+<span id="top"></span>
+
+  <!-- Einstieg -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Online-Nachhilfe bis zur Matura</p>
+        <h1>Mathematik &amp; Physik <span>endlich verstehen</span></h1>
+        <p class="lead">Klar erklärt, strukturiert und zielgerichtet. Online, live und direkt mit dir, vom Genügend bis zur Bestnote.</p>
+        <div class="hero-buttons">
+          <a class="btn" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Gratis Probeeinheit sichern</a>
+          <a class="btn btn-secondary" href="#kontaktformular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail schreiben</a>
+        </div>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Über 800 Nachhilfestunden</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ing. &amp; MSc</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Probeschularbeit vor jeder Schularbeit</li>
+        </ul>
+      </div>
+      <div class="hero-image-wrap">
+        <figure class="hero-qr">
+          <div class="hero-qr-badge">Gratis Probeeinheit</div>
+          <a class="qr-link" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben und gratis Probeeinheit sichern">
+            <img class="qr-img" src="bilder/NH_GratisProbeeinheit.png" alt="QR-Code: scannen und gratis Probeeinheit erhalten" width="300" height="300">
+          </a>
+          <figcaption>QR-Code scannen oder antippen und per WhatsApp deine gratis Probeeinheit sichern</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
+  <!-- Angebot -->
+  <section id="angebot" class="section tint">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Angebot</p>
+        <h2>Dein Weg zum Erfolg</h2>
+        <p>Alles, was du brauchst, um entspannt in die nächste Schularbeit zu gehen.</p>
+      </div>
+      <ul class="feature-grid">
+        <li class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9H4Z"/><path d="M2 19h20"/></svg></span>
+          <h3>Moderner Online-Unterricht</h3>
+          <p>Du brauchst nur Handy oder Laptop und eine Internetverbindung.</p>
+        </li>
+        <li class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <h3>Zielgerichtet bis zur Matura</h3>
+          <p>Wir arbeiten genau an dem, was in Schularbeit und Prüfung kommt.</p>
+        </li>
+        <li class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4Z"/></svg></span>
+          <h3>Flexibel per Videochat</h3>
+          <p>Kein Anfahrtsweg, Termine nach Absprache.</p>
+        </li>
+        <li class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+          <h3>Live-Whiteboard</h3>
+          <p>Ich rechne und zeichne in Echtzeit mit und teile meinen Bildschirm.</p>
+        </li>
+        <li class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg></span>
+          <h3>Mitschrift als PDF</h3>
+          <p>Nach jeder Einheit bekommst du das Whiteboard zum Nachlesen.</p>
+        </li>
+        <li class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+          <h3>Schularbeits-Check</h3>
+          <p>Vor jeder Schularbeit eine eigene Probeschularbeit für dich.</p>
+        </li>
+      </ul>
+      <ul class="subjects" aria-label="Fächer und Stufen">
+        <li>Mathematik</li><li>Physik</li><li>Unterstufe</li><li>Oberstufe</li><li>Schularbeiten</li><li>Matura</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- Schularbeits-Check -->
   <section id="schularbeits-check" class="section highlight">
     <div class="wrap">
-      <p class="eyebrow">Mein Extra für dich</p>
-      <h2>Der Schularbeits-Check</h2>
-      <p class="lead-small">Vor jeder Schularbeit bekommst du von mir eine eigene Probeschularbeit zum aktuellen Stoff, mit typischen Schularbeitsaufgaben und eher eine Spur schwieriger. Vor einer Wiederholungsschularbeit baue ich sie nach dem Muster deiner ersten Schularbeit auf, mit neuen Zahlen. Wer die schafft, geht entspannt in die Schularbeit.</p>
+      <div class="section-head">
+        <p class="eyebrow">Mein Extra für dich</p>
+        <h2>Der Schularbeits-Check</h2>
+        <p>Vor jeder Schularbeit bekommst du von mir eine eigene Probeschularbeit zum aktuellen Stoff, mit typischen Schularbeitsaufgaben und eher eine Spur schwieriger. Vor einer Wiederholungsschularbeit baue ich sie nach dem Muster deiner ersten Schularbeit auf, mit neuen Zahlen. Wer die schafft, geht entspannt in die Schularbeit.</p>
+      </div>
       <ol class="check-steps">
         <li><strong>Stoff schicken</strong> Sag mir, wann die Schularbeit ist und welcher Stoff kommt. Ein Foto vom Stoffplan oder von alten Schularbeiten reicht.</li>
         <li><strong>Probeschularbeit schreiben</strong> Ich erstelle eine Probeschularbeit zu genau deinem Stoff. Du schreibst sie zu Hause, mit Zeitlimit wie bei der echten.</li>
@@ -86,29 +140,35 @@
   </section>
 
   <!-- Whiteboard -->
-  <section id="whiteboard" class="section tint">
+  <section id="whiteboard" class="section">
     <div class="wrap split">
       <div>
+        <p class="eyebrow">So läuft es ab</p>
         <h2>So sieht eine Einheit aus</h2>
         <p>Wir sprechen per Videochat, ich teile meinen Bildschirm und entwickle die Lösung Schritt für Schritt am Whiteboard. Du siehst jeden Rechenschritt entstehen und kannst jederzeit nachfragen.</p>
-        <p>Am Ende der Einheit bekommst du die komplette Mitschrift als PDF.</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>50 Minuten konzentriert an deinem Stoff</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Komplette Mitschrift als PDF nach jeder Einheit</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Alles in deinem persönlichen Ordner</span></li>
+        </ul>
       </div>
       <figure class="board">
-        <img src="bilder/Whiteboard-Beispiel.jpg" alt="Beispiel eines Whiteboards aus einer Nachhilfeeinheit">
+        <img src="bilder/whiteboard-1800.jpg" alt="Beispiel eines Whiteboards aus einer Nachhilfeeinheit" width="1800" height="1251" loading="lazy">
         <figcaption>Beispiel aus einer Einheit</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- Über mich -->
-  <section id="ueber-mich" class="section">
-    <div class="wrap split">
-      <div class="hex hex-photo small">
-        <img src="bilder/Portrait-1.jpg" alt="Porträt von Sebastian Pillinger">
+  <section id="ueber-mich" class="section tint">
+    <div class="wrap split about">
+      <div class="hex-photo">
+        <img src="bilder/portrait-800.jpg" alt="Porträt von Sebastian Pillinger" width="785" height="1100" loading="lazy">
       </div>
       <div>
-        <h2>Über mich</h2>
-        <p>Hallo, ich bin Sebastian! Mathe und Physik begleiten mich schon mein ganzes Leben, und ich liebe es, wenn bei jemandem der Knoten aufgeht.</p>
+        <p class="eyebrow">Über mich</p>
+        <h2>Hallo, ich bin Sebastian!</h2>
+        <p>Mathe und Physik begleiten mich schon mein ganzes Leben, und ich liebe es, wenn bei jemandem der Knoten aufgeht.</p>
         <p>Angefangen hat alles an der <strong>HTL für Mechatronik in Wels</strong>. Danach habe ich mein <strong>naturwissenschaftliches Bachelorstudium an der Uni Graz und TU Graz</strong> (NAWI Graz) abgeschlossen und schließlich den Master in <strong>Energietechnik an der FH JOANNEUM in Kapfenberg</strong>, komplett auf Englisch. Heute darf ich mich Ing. und MSc nennen. Viel wichtiger ist aber: Ich weiß aus eigener Erfahrung, wie sich ein schwieriger Stoff anfühlt, und wie man ihn trotzdem schafft.</p>
         <p>Als Nachhilfelehrer bei GoStudent habe ich <strong>über 800 Nachhilfestunden</strong> gegeben, von der Unterstufe bis zur Matura. Dabei habe ich gelernt, dass jeder anders lernt. Deshalb zerlege ich komplizierte Aufgaben in kleine, verständliche Schritte, in deinem Tempo und ohne Druck.</p>
         <ul class="facts">
@@ -121,33 +181,39 @@
   </section>
 
   <!-- Ablauf -->
-  <section class="section tint">
+  <section class="section">
     <div class="wrap">
-      <h2>In drei Schritten zum Ziel</h2>
+      <div class="section-head center">
+        <p class="eyebrow">Ablauf</p>
+        <h2>In drei Schritten zum Ziel</h2>
+      </div>
       <ol class="steps">
-        <li><strong>Schreib mir</strong> Per WhatsApp oder Mail, ganz unverbindlich.</li>
-        <li><strong>Gratis Probeeinheit</strong> 25 Minuten, genau wie eine echte Einheit: Videochat, Live-Whiteboard und Mitschrift als PDF. Wir schauen, wo es hakt und was dein Ziel ist, vom Genügend bis zur Bestnote.</li>
-        <li><strong>Durchstarten</strong> Mit fixem Wochentermin im Fixplatz-Abo oder flexibel mit dem 10er-Paket, abgestimmt auf deine nächsten Prüfungen.</li>
+        <li><strong>Schreib mir</strong> <span>Per WhatsApp oder Mail, ganz unverbindlich.</span></li>
+        <li><strong>Gratis Probeeinheit</strong> <span>25 Minuten, genau wie eine echte Einheit: Videochat, Live-Whiteboard und Mitschrift als PDF. Wir schauen, wo es hakt und was dein Ziel ist.</span></li>
+        <li><strong>Durchstarten</strong> <span>Mit fixem Wochentermin im Fixplatz-Abo oder flexibel mit dem 10er-Paket, abgestimmt auf deine nächsten Prüfungen.</span></li>
       </ol>
     </div>
   </section>
 
-
   <!-- Preise -->
-  <section id="preise" class="section">
+  <section id="preise" class="section tint">
     <div class="wrap">
-      <h2>Preise und Pakete</h2>
-      <p>Jede Einheit dauert 50 Minuten. Die erste Probeeinheit (25 Minuten) ist immer gratis.</p>
+      <div class="section-head center">
+        <p class="eyebrow">Preise</p>
+        <h2>Preise und Pakete</h2>
+        <p>Jede Einheit dauert 50 Minuten. Die erste Probeeinheit (25 Minuten) ist immer gratis.</p>
+      </div>
       <div class="price-grid">
         <article class="price-card">
           <h3>Einzeleinheit</h3>
-          <p class="price">34 €</p>
+          <p class="price">34&nbsp;€</p>
           <p class="price-sub">pro Einheit</p>
           <ul>
-            <li>Ideal für kurzfristige Fragen</li>
-            <li>Mitschrift als PDF</li>
-            <li>Bis 1 Stunde vorher kostenlos stornierbar</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ideal für kurzfristige Fragen</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mitschrift als PDF</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Bis 1 Stunde vorher kostenlos stornierbar</span></li>
           </ul>
+          <a class="btn btn-secondary btn-full" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener">Probeeinheit vereinbaren</a>
         </article>
         <article class="price-card featured">
           <p class="price-badge">Beliebt</p>
@@ -155,22 +221,22 @@
           <p class="price">1 Einheit gratis</p>
           <p class="price-sub">im 10er-Paket geschenkt</p>
           <ul>
-            <li>Termine flexibel nach Absprache</li>
-            <li>Schularbeits-Check vor jeder Schularbeit</li>
-            <li>Mitschrift als PDF</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Termine flexibel nach Absprache</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Schularbeits-Check vor jeder Schularbeit</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mitschrift als PDF</span></li>
           </ul>
           <a class="btn btn-full" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%2010er-Paket." target="_blank" rel="noopener">10er-Paket anfragen</a>
         </article>
         <article class="price-card">
           <h3>Fixplatz-Abo</h3>
-          <p class="price">32 €</p>
+          <p class="price">32&nbsp;€</p>
           <p class="price-sub">pro Einheit, keine Vorauszahlung</p>
           <ul>
-            <li>Fixer Wochentermin, dein Platz ist auch vor Schularbeiten sicher</li>
-            <li>Dranbleiben das ganze Schuljahr, nicht nur vor der Schularbeit</li>
-            <li>Schularbeits-Check inklusive</li>
-            <li>Abrechnung am Monatsende, in den Ferien pausiert</li>
-            <li>Ohne lange Bindung, monatlich kündbar</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fixer Wochentermin, dein Platz ist auch vor Schularbeiten sicher</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Dranbleiben das ganze Schuljahr, nicht nur vor der Schularbeit</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Schularbeits-Check inklusive</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Abrechnung am Monatsende, in den Ferien pausiert</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ohne lange Bindung, monatlich kündbar</span></li>
           </ul>
           <a class="btn btn-secondary btn-full" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Fixplatz-Abo." target="_blank" rel="noopener">Abo anfragen</a>
         </article>
@@ -179,9 +245,10 @@
   </section>
 
   <!-- Empfehlungsbonus -->
-  <section id="empfehlung" class="section tint">
+  <section id="empfehlung" class="section">
     <div class="wrap split">
       <div>
+        <p class="eyebrow">Empfehlungsbonus</p>
         <h2>Freunde werben, gratis lernen</h2>
         <p>Du bist zufrieden? Dann erzähl es weiter! Für jede Schülerin und jeden Schüler, die über dich zu mir kommen, bekommst du <strong>eine Einheit gratis</strong>.</p>
         <p>Der Bonus gilt, sobald die neue Person nach der Probeeinheit drei bezahlte Einheiten gemacht oder ein 10er-Paket bzw. das Fixplatz-Abo gestartet hat. Wer empfohlen wurde, gibt einfach beim Anfragen deinen Namen an.</p>
@@ -195,130 +262,130 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="section">
+  <section id="faq" class="section tint">
     <div class="wrap narrow">
-      <h2>Häufige Fragen</h2>
-      <details>
-        <summary>Was kostet eine Einheit?</summary>
-        <p>34 € pro Einheit. Im 10er-Paket gibt es eine Einheit geschenkt, im Fixplatz-Abo zahlst du 32 € pro Einheit mit fixem Wochentermin. Die erste Probeeinheit ist gratis. Alle Details findest du bei den <a href="#preise">Preisen</a>.</p>
-      </details>
-      <details>
-        <summary>Wie läuft die gratis Probeeinheit ab?</summary>
-        <p>Die Probeeinheit dauert 25 Minuten und läuft genau so ab wie eine echte Einheit: per Videochat, mit Live-Whiteboard und Mitschrift als PDF. So siehst du ganz unverbindlich, ob dir meine Art zu erklären gefällt.</p>
-      </details>
-      <details>
-        <summary>Was ist der Schularbeits-Check?</summary>
-        <p>Vor jeder Schularbeit bekommst du eine Probeschularbeit zum aktuellen Stoff. Vor einer Wiederholungsschularbeit orientiert sie sich an deiner ersten Schularbeit. Du schreibst sie mit Zeitlimit, und danach besprechen wir jeden Fehler. Die Lösungen bekommst du als PDF.</p>
-      </details>
-      <details>
-        <summary>Wie funktioniert das Fixplatz-Abo?</summary>
-        <p>Du bekommst einen fixen Wochentermin, der für dich reserviert ist, auch wenn vor Schularbeiten alle gleichzeitig Nachhilfe wollen. Du zahlst nichts im Voraus: Abgerechnet wird am Monatsende nach den Einheiten, die stattgefunden haben. In den Schulferien pausiert das Abo, und du kannst jederzeit zum Monatsende kündigen.</p>
-      </details>
-      <details>
-        <summary>Wie lange dauert eine Einheit?</summary>
-        <p>50 Minuten</p>
-      </details>
-      <details>
-        <summary>Wo findet die Nachhilfe statt?</summary>
-        <p>Online per Videochat mit Bildschirmteilen. Du brauchst nur WhatsApp und ein Gerät mit Internet.</p>
-      </details>
-      <details>
-        <summary>Wie kurzfristig kann ich absagen?</summary>
-        <p>Da immer etwas dazwischenkommen kann, kannst du bis eine Stunde vorher kostenlos stornieren</p>
-      </details>
+      <div class="section-head center">
+        <p class="eyebrow">FAQ</p>
+        <h2>Häufige Fragen</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Was kostet eine Einheit?</summary>
+          <p>34 € pro Einheit. Im 10er-Paket gibt es eine Einheit geschenkt, im Fixplatz-Abo zahlst du 32 € pro Einheit mit fixem Wochentermin. Die erste Probeeinheit ist gratis. Alle Details findest du bei den <a href="#preise">Preisen</a>.</p>
+        </details>
+        <details>
+          <summary>Wie läuft die gratis Probeeinheit ab?</summary>
+          <p>Die Probeeinheit dauert 25 Minuten und läuft genau so ab wie eine echte Einheit: per Videochat, mit Live-Whiteboard und Mitschrift als PDF. So siehst du ganz unverbindlich, ob dir meine Art zu erklären gefällt.</p>
+        </details>
+        <details>
+          <summary>Was ist der Schularbeits-Check?</summary>
+          <p>Vor jeder Schularbeit bekommst du eine Probeschularbeit zum aktuellen Stoff. Vor einer Wiederholungsschularbeit orientiert sie sich an deiner ersten Schularbeit. Du schreibst sie mit Zeitlimit, und danach besprechen wir jeden Fehler. Die Lösungen bekommst du als PDF.</p>
+        </details>
+        <details>
+          <summary>Wie funktioniert das Fixplatz-Abo?</summary>
+          <p>Du bekommst einen fixen Wochentermin, der für dich reserviert ist, auch wenn vor Schularbeiten alle gleichzeitig Nachhilfe wollen. Du zahlst nichts im Voraus: Abgerechnet wird am Monatsende nach den Einheiten, die stattgefunden haben. In den Schulferien pausiert das Abo, und du kannst jederzeit zum Monatsende kündigen.</p>
+        </details>
+        <details>
+          <summary>Wie lange dauert eine Einheit?</summary>
+          <p>50 Minuten.</p>
+        </details>
+        <details>
+          <summary>Wo findet die Nachhilfe statt?</summary>
+          <p>Online per Videochat mit Bildschirmteilen. Du brauchst nur WhatsApp und ein Gerät mit Internet.</p>
+        </details>
+        <details>
+          <summary>Wie kurzfristig kann ich absagen?</summary>
+          <p>Da immer etwas dazwischenkommen kann, kannst du bis eine Stunde vorher kostenlos stornieren.</p>
+        </details>
+        
+      </div>
     </div>
   </section>
 
-<!-- ========================================================= -->
-<!-- SCHÜLER-LOGIN                                             -->
-<!-- ========================================================= -->
-<section id="schueler-login" class="section tint login-section">
-  <div class="wrap narrow">
-    <h2>Meine Unterlagen</h2>
-    <p>Nach jeder Einheit bekommst du deine Mitschrift als PDF. Alles liegt in deinem persönlichen Ordner auf Google Drive.</p>
-
-    <div class="login-card">
-      <p><strong>So kommst du zu deinen Unterlagen</strong></p>
-      <ol>
-        <li>Nach der ersten Einheit schicke ich dir den Link zu deinem Ordner.</li>
-        <li>Speichere den Link als Lesezeichen oder am Startbildschirm deines Handys.</li>
-        <li>Link verloren? Schreib mir kurz, ich schicke ihn dir nochmal.</li>
-      </ol>
-      <a class="btn btn-full" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20brauche%20den%20Link%20zu%20meinen%20Unterlagen." target="_blank" rel="noopener">Link anfordern</a>
+  <!-- Unterlagen -->
+  <section id="schueler-login" class="section login-section">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow">Für meine Schüler</p>
+        <h2>Meine Unterlagen</h2>
+        <p>Nach jeder Einheit bekommst du deine Mitschrift als PDF. Alles liegt in deinem persönlichen Ordner auf Google Drive.</p>
+      </div>
+      <div class="login-card">
+        <p><strong>So kommst du zu deinen Unterlagen</strong></p>
+        <ol>
+          <li>Nach der ersten Einheit schicke ich dir den Link zu deinem Ordner.</li>
+          <li>Speichere den Link als Lesezeichen oder am Startbildschirm deines Handys.</li>
+          <li>Link verloren? Schreib mir kurz, ich schicke ihn dir nochmal.</li>
+        </ol>
+        <a class="btn btn-full" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20brauche%20den%20Link%20zu%20meinen%20Unterlagen." target="_blank" rel="noopener">Link anfordern</a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ========================================================= -->
-<!-- 2. KONTAKT- / FORMULAR-SEKTION (Ersetzt die alte Kontakt) -->
-<!-- ========================================================= -->
-<section id="kontakt" class="section contact">
-  <div class="wrap contact-grid">
-    <div>
-      <h2>Jetzt gratis Probeeinheit vereinbaren</h2>
-      <p>Scanne den QR-Code mit deinem Smartphone oder schreibe mir direkt über das Formular bzw. per WhatsApp.</p>
-      <a class="btn" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener">
-        Per WhatsApp schreiben
-      </a>
-      <p class="hint">Oder direkt per Mail: <a href="mailto:nachhilfe@sebastian-pillinger.at">nachhilfe@sebastian-pillinger.at</a></p>
+  <!-- Kontakt -->
+  <section id="kontakt" class="section tint">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Kontakt</p>
+        <h2>Jetzt gratis Probeeinheit vereinbaren</h2>
+        <p>Scanne den QR-Code mit deinem Smartphone oder schreib mir direkt per WhatsApp oder über das Formular.</p>
+        <div class="contact-buttons">
+          <a class="btn" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Per WhatsApp schreiben</a>
+        </div>
+        <p class="hint">Oder direkt per Mail: <a href="mailto:nachhilfe@sebastian-pillinger.at">nachhilfe@sebastian-pillinger.at</a></p>
+      </div>
+      <div class="qr-box">
+        <a class="qr-link" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben und gratis Probeeinheit sichern">
+          <img class="qr-img" src="bilder/NH_GratisProbeeinheit.png" alt="QR-Code: scannen und gratis Probeeinheit erhalten" width="260" height="260" loading="lazy">
+        </a>
+      </div>
     </div>
 
-    <!-- Bild / QR-Code Anzeige -->
-    <div class="qr-box">
-      <a class="qr-link" href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben und gratis Probeeinheit sichern">
-        <img class="qr" src="bilder/NH_GratisProbeeinheit.png" alt="QR-Code: scannen und gratis Probeeinheit erhalten" width="280" height="280" loading="lazy">
-      </a>
+    <div id="kontaktformular" class="wrap narrow">
+      <div class="form-container">
+        <h3>Direkt eine Nachricht senden</h3>
+        <form id="contact-form" action="https://formsubmit.co/nachhilfe@sebastian-pillinger.at" method="POST" class="contact-form"
+              data-msg-sending="Wird gesendet …"
+              data-msg-ok="Danke! Deine Nachricht ist angekommen, ich melde mich so schnell wie möglich."
+              data-msg-err="Das hat leider nicht geklappt. Bitte versuche es nochmal oder schreib mir per WhatsApp.">
+          <p id="form-status" class="form-status full" role="status" aria-live="polite" hidden></p>
+          <div class="hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="_subject" value="Neue Nachhilfe-Anfrage über die Website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="form-group">
+            <label for="name">Dein Name / Name des Schülers</label>
+            <input type="text" id="name" name="name" required autocomplete="name" placeholder="z. B. Max Mustermann">
+          </div>
+          <div class="form-group">
+            <label for="email">Deine E-Mail-Adresse</label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@beispiel.at">
+          </div>
+          <div class="form-group">
+            <label for="fach">Klasse / Fach</label>
+            <input type="text" id="fach" name="fach" placeholder="z. B. 7. Klasse AHS – Mathematik">
+          </div>
+          <div class="form-group">
+            <label for="empfohlen">Empfohlen von (optional)</label>
+            <input type="text" id="empfohlen" name="empfohlen_von" placeholder="Name der Person">
+          </div>
+          <div class="form-group full">
+            <label for="message">Deine Nachricht</label>
+            <textarea id="message" name="nachricht" rows="5" required placeholder="Worum geht es oder wann hättest du Zeit für die Probeeinheit?"></textarea>
+          </div>
+          <p class="form-note full">Deine Angaben verwende ich nur, um deine Anfrage zu beantworten. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <button type="submit" class="btn btn-full full">Nachricht absenden</button>
+        </form>
+      </div>
     </div>
-  </div>
-
-  <!-- Integriertes E-Mail Formular -->
-  <div id="kontaktformular" class="wrap narrow form-container">
-    <h3>Direkt eine Nachricht senden</h3>
-    <form id="contact-form" action="https://formsubmit.co/nachhilfe@sebastian-pillinger.at" method="POST" class="contact-form">
-      <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
-      <!-- Spam-Falle: für Menschen unsichtbar -->
-      <div class="hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-      <input type="hidden" name="_subject" value="Neue Nachhilfe-Anfrage über die Website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <div class="form-group">
-        <label for="name">Dein Name / Name des Schülers:</label>
-        <input type="text" id="name" name="name" required placeholder="z. B. Max Mustermann">
-      </div>
-      
-      <div class="form-group">
-        <label for="email">Deine E-Mail-Adresse:</label>
-        <input type="email" id="email" name="email" required placeholder="name@beispiel.at">
-      </div>
-
-      <div class="form-group">
-        <label for="fach">Klasse / Fach:</label>
-        <input type="text" id="fach" name="fach" placeholder="z. B. 7. Klasse AHS – Mathematik">
-      </div>
-
-      <div class="form-group">
-        <label for="empfohlen">Empfohlen von (optional):</label>
-        <input type="text" id="empfohlen" name="empfohlen_von" placeholder="Name der Person, die dich empfohlen hat">
-      </div>
-
-      <div class="form-group">
-        <label for="message">Deine Nachricht:</label>
-        <textarea id="message" name="nachricht" rows="4" required placeholder="Worum geht es oder wann hättest du Zeit für die Probeeinheit?"></textarea>
-      </div>
-
-      <p class="form-note">Deine Angaben verwende ich nur, um deine Anfrage zu beantworten. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-
-      <button type="submit" class="btn btn-full">E-Mail absenden</button>
-    </form>
-  </div>
-</section>
+  </section>
 
 </main>
 
 <footer class="footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">Sebastian Pillinger, MSc</p>
+      <p class="footer-brand"><img src="bilder/favicon-192.png" alt="" width="36" height="36">Sebastian Pillinger, MSc</p>
       <p class="footer-text">Mathematik &amp; Physik Nachhilfe, online und bis zur Matura.</p>
     </div>
     <div>
@@ -331,67 +398,16 @@
     <div>
       <h3>Kontakt</h3>
       <div class="social">
-        <a href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." rel="noopener" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-        </a>
-        <a href="mailto:nachhilfe@sebastian-pillinger.at" aria-label="E-Mail">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        </a>
+        <a href="https://wa.me/4367762026186?text=Hallo%2C%20ich%20m%C3%B6chte%20meine%20gratis%20Probeeinheit%20vereinbaren." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+        <a href="mailto:nachhilfe@sebastian-pillinger.at" aria-label="E-Mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; Hauptstraße 26, 4563 Micheldorf, Ober&ouml;sterreich</p>
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; Hauptstraße 26, 4563 Micheldorf, Oberösterreich</p>
   </div>
 </footer>
 
-<script>
-// Kontaktformular: Versand über FormSubmit ohne Seitenwechsel
-(function () {
-  var form = document.getElementById('contact-form');
-  var status = document.getElementById('form-status');
-  if (!form || !window.fetch) return; // ohne JavaScript: normaler Formular-Versand
-
-  function show(text, ok) {
-    status.textContent = text;
-    status.className = 'form-status ' + (ok ? 'ok' : 'err');
-    status.hidden = false;
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    var oldText = btn.textContent;
-    btn.textContent = 'Wird gesendet …';
-
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (res) {
-        if (res.success === true || res.success === 'true') {
-          form.reset();
-          show('Danke! Deine Nachricht ist angekommen, ich melde mich so schnell wie möglich.', true);
-        } else {
-          throw new Error('fail');
-        }
-      })
-      .catch(function () {
-        show('Das hat leider nicht geklappt. Bitte versuche es nochmal oder schreib mir per WhatsApp.', false);
-      })
-      .then(function () {
-        btn.disabled = false;
-        btn.textContent = oldText;
-      });
-  });
-})();
-</script>
-
+<script src="main.js" defer></script>
 </body>
 </html>
