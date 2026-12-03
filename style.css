@@ -490,3 +490,9 @@ details p { margin: .75rem 0 0; color: var(--muted); }
   .price-card.featured { margin-top: .5rem; }
 }
 .price-card .btn-secondary { border: 2px solid var(--blue-deep); }
+
+/* Über mich: Kennzahlen */
+.facts { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.facts li { background: var(--blue-tint); border-radius: 12px; padding: .8rem 1rem; font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.facts strong { display: block; font-size: 1.25rem; color: var(--blue-deep); margin-bottom: .15rem; }
+@media (max-width: 800px) { .facts { grid-template-columns: 1fr; } }
