@@ -327,7 +327,7 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .checklist svg { width: 1.25rem; height: 1.25rem; color: var(--primary); flex: none; margin-top: .2rem; }
 
 /* Lern-Tools auf der Startseite */
-.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
 .tool-card {
   display: flex; flex-direction: column; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
@@ -340,9 +340,9 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 @media (max-width: 800px) { .tool-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Seite Satz des Pythagoras */
-.pyth { --pa: #2f7fc1; --pb: #e08a1e; --pc: #6a5acd; --red: #d62828; padding: 2.5rem 0 4.5rem; }
-:root[data-theme="dark"] .pyth { --pa: #7db8ec; --pb: #f2b25c; --pc: #b3a6ff; --red: #ff6b6b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pyth { --pa: #7db8ec; --pb: #f2b25c; --pc: #b3a6ff; --red: #ff6b6b; } }
+.pyth { --pa: #2f7fc1; --pb: #e08a1e; --pc: #6a5acd; --ph: #2a9d55; --red: #d62828; padding: 2.5rem 0 4.5rem; }
+:root[data-theme="dark"] .pyth { --pa: #7db8ec; --pb: #f2b25c; --pc: #b3a6ff; --ph: #6fd39a; --red: #ff6b6b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pyth { --pa: #7db8ec; --pb: #f2b25c; --pc: #b3a6ff; --ph: #6fd39a; --red: #ff6b6b; } }
 .pyth .wrap { max-width: 1140px; }
 .pyth h1 { font-size: clamp(2rem, 5vw, 2.8rem); color: var(--primary); margin-bottom: .5rem; }
 .pyth h2 { font-size: 1.45rem; color: var(--primary); margin: 0 0 .6rem; }
@@ -357,7 +357,7 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .formel.big { font-size: clamp(1.7rem, 5vw, 2.4rem); padding: .6rem 1.6rem; }
 .formel-row { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: center; margin: 1rem 0; }
 .formel-box { display: grid; gap: .5rem; justify-items: start; }
-.formel-box span { font-size: .9rem; color: var(--muted); }
+.formel-box > span:not(.formel) { font-size: .9rem; color: var(--muted); }
 .pyth .ca, .pyth .la { color: var(--pa); fill: var(--pa); }
 .pyth .cb, .pyth .lb { color: var(--pb); fill: var(--pb); }
 .pyth .lc { fill: var(--pc); }
@@ -373,7 +373,7 @@ p { margin: 0 0 1rem; max-width: 64ch; }
   background: var(--surface); color: inherit; border-radius: 8px;
 }
 .pyth input[type=range] { width: 100%; height: 36px; margin: 0; }
-#pa-r { accent-color: var(--pa); } #pb-r { accent-color: var(--pb); }
+#pa-r, #kp-r { accent-color: var(--pa); } #pb-r, #kq-r { accent-color: var(--pb); }
 .pyth .checks label { display: flex; gap: .55rem; align-items: center; min-height: 32px; font-size: .97rem; }
 .pyth .checks input { width: 18px; height: 18px; accent-color: var(--primary); }
 .pyth .presets { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -419,6 +419,25 @@ p { margin: 0 0 1rem; max-width: 64ch; }
   .pyth .viz, .pyth .intro, .pyth .proof-wrap { grid-template-columns: minmax(0, 1fr); }
   .pyth .calc { grid-template-columns: minmax(0, 1fr); }
 }
+/* Kathetensatz und Höhensatz */
+.pyth .ch, .pyth .lh { color: var(--ph); fill: var(--ph); }
+.pyth .fh { fill: color-mix(in srgb, var(--ph) 26%, transparent); }
+.pyth .sh { fill: none; stroke: var(--ph); stroke-width: 3; }
+.pyth .tri-line { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; }
+.pyth .alt-h { stroke: var(--ph); stroke-width: 3; stroke-dasharray: 7 5; }
+.pyth .arc { fill: none; stroke: var(--ph); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.pyth .fig .pt, .pyth #anim .pt { font-size: 14px; fill: var(--muted); }
+.pyth .ghost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.pyth .moving { stroke: var(--pa); stroke-width: 2.5; }
+.pyth #anim { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.pyth #anim text { font-family: var(--font); }
+.pyth #anim .lbl { font-weight: 800; font-size: 18px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.pyth h3.sub { font-size: 1.1rem; color: var(--primary); margin: 1.4rem 0 .2rem; }
+.pyth .seg { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--primary); border-radius: 999px; overflow: hidden; }
+.pyth .seg button { font: 700 .92rem var(--font); min-height: 40px; border: 0; background: transparent; color: var(--primary); cursor: pointer; padding: 0 .4rem; }
+.pyth .seg button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.pyth .calc-out .res { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--border); }
+.pyth .derive { max-width: 640px; margin-top: .6rem; }
 @media (prefers-reduced-motion: reduce) { .pyth #proof .mv, .pyth #proof .hole { transition: none; } }
 @media print { .pyth .panel, .pyth .noprint { display: none !important; } .pyth .viz { grid-template-columns: 1fr; } }
 
