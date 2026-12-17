@@ -62,7 +62,7 @@
 
     <section>
       <h2>Sieh selbst: zwei kleine Quadrate = ein großes</h2>
-      <p class="hint">Verschiebe a und b. An jeder Seite hängt ein Quadrat. Mit „Kästchen zeigen“ kannst du die Einheitsquadrate zählen, z. B. 9 + 16 = 25.</p>
+      <p class="hint">Verschiebe a und b. An jeder Seite hängt ein Quadrat. Mit „Kästchen zeigen“ kannst du die Einheitsquadrate zählen, z. B. 9 + 16 = 25. Danach kannst du mit „c² in a² und b² aufteilen“ sehen, wie die zwei kleinen Quadrate genau in das große passen.</p>
       <div class="viz">
         <div class="panel">
           <div>
@@ -75,7 +75,7 @@
           </div>
           <div class="checks">
             <label><input type="checkbox" id="p-grid" checked> Kästchen zeigen</label>
-            <label><input type="checkbox" id="p-split" checked> c² in a² und b² aufteilen</label>
+            <label><input type="checkbox" id="p-split"> c² in a² und b² aufteilen</label>
           </div>
           <div>
             <p class="hint" style="margin:0 0 .4rem">Dreiecke mit ganzen Zahlen:</p>
@@ -86,7 +86,7 @@
               <button type="button" class="chip" data-preset="8,6">8 · 6 · 10</button>
             </div>
           </div>
-          <div class="calc-out" id="p-calc" aria-live="polite"></div>
+          <div class="calc-out" id="p-calc" aria-live="polite" data-reveal></div>
         </div>
         <div>
           <svg class="fig" id="pyth-fig" role="img"></svg>
@@ -134,7 +134,7 @@
         <div><label for="x1" id="l1">a</label><input type="text" inputmode="decimal" id="x1" value="6"></div>
         <div><label for="x2" id="l2">b</label><input type="text" inputmode="decimal" id="x2" value="8"></div>
       </div>
-      <div class="calc-steps calc-out" id="out" aria-live="polite"></div>
+      <div class="calc-steps calc-out" id="out" aria-live="polite" data-reveal></div>
       <p class="hint">Dezimalkomma geht auch (z. B. 2,5). Ergebnis auf 2 Nachkommastellen gerundet.</p>
     </section>
 
@@ -163,6 +163,7 @@
 </footer>
 
 <script src="main.js"></script>
+<script src="reveal.js" defer></script>
 <script src="pythagoras.js"></script>
 </body>
 </html>

@@ -66,27 +66,39 @@
     </div>
 
     <section>
-      <h2>Try out magnitude and unit vector</h2>
-      <p class="hint">Drag the tip of <span class="vec">a</span>. The dashed triangle shows the legs x and y. The short green arrow is the unit vector: same direction, length exactly 1, it always ends on the circle with radius 1.</p>
+      <h2>Try out the magnitude</h2>
+      <p class="hint">Drag the tip of <span class="vec">a</span>. The dashed triangle shows the legs x and y. The arrow is the hypotenuse, its length is the magnitude.</p>
       <div class="viz">
         <div class="panel">
-          <div class="calc-out" id="v-len-out" aria-live="polite"></div>
+          <div class="calc-out" id="v-len-out" aria-live="polite" data-reveal="Work out the magnitude yourself with Pythagoras first, then compare."></div>
           <div class="checks">
             <label><input type="checkbox" id="l-tri" checked> Show the legs</label>
-            <label><input type="checkbox" id="l-unit" checked> Show the unit vector</label>
             <label><input type="checkbox" id="l-snap" checked> Snap to whole numbers</label>
           </div>
           <p class="hint">Nice numbers to try: (3 | 4), (6 | 8), (5 | 12), (−4 | 3).</p>
         </div>
-        <div><svg class="fig vfig" id="v-len" role="img" aria-label="Vector a with legs, unit circle and unit vector"></svg></div>
+        <div><svg class="fig vfig" id="v-len" role="img" aria-label="Vector a with legs x and y"></svg></div>
       </div>
     </section>
 
     <section>
       <h2>Unit vector and normalising</h2>
       <p>A <strong>unit vector</strong> has length 1. You turn any vector (except the zero vector) into a unit vector by dividing by its length. This is called <strong>normalising</strong>.</p>
-      <div class="formel-row"><span class="formel big"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>|<span class="vec">a</span>|</span></span> · <span class="vec">a</span></span></div>
-      <p class="hint">Example: <span class="vec">a</span> = <span class="cv"><span>3</span><span>4</span></span>, |<span class="vec">a</span>| = 5, so <span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>5</span></span> · <span class="cv"><span>3</span><span>4</span></span> = <span class="cv"><span>0.6</span><span>0.8</span></span>. Check: √(0.36 + 0.64) = 1.</p>
+      <div class="formel-row"><span class="formel big"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span><span class="vec">a</span></span><span>|<span class="vec">a</span>|</span></span></span></div>
+      <p>In words: divide every row of <span class="vec">a</span> by the length |<span class="vec">a</span>|. The direction stays the same, only the length becomes 1.</p>
+      <p class="hint">Example: <span class="vec">a</span> = <span class="cv"><span>3</span><span>4</span></span>, |<span class="vec">a</span>| = 5, so <span class="vec">a<sub>0</sub></span> = <span class="fr"><span><span class="cv"><span>3</span><span>4</span></span></span><span>5</span></span> = <span class="cv"><span>0.6</span><span>0.8</span></span>. Check: √(0.36 + 0.64) = 1.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-unit-out" aria-live="polite" data-reveal="Normalise the vector a yourself first: work out the magnitude, then divide every row by it."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="u-circle" checked> Show the circle with radius 1</label>
+            <label><input type="checkbox" id="u-snap" checked> Snap to whole numbers</label>
+          </div>
+          <p class="hint">Nice numbers to try: (3 | 4), (−4 | 3), (5 | 0), (0 | −2).</p>
+        </div>
+        <div><svg class="fig vfig" id="v-unit" role="img" aria-label="Vector a, circle with radius 1 and unit vector"></svg>
+          <p class="hint">Drag the tip of <span class="vec">a</span>. The short green arrow is <span class="vec">a<sub>0</sub></span>: same direction as <span class="vec">a</span>, but always exactly 1 long. That is why it always ends on the circle with radius 1.</p></div>
+      </div>
     </section>
 
     <section>
@@ -103,7 +115,7 @@
             <label><input type="checkbox" id="t-back"> In the opposite direction (minus)</label>
             <label><input type="checkbox" id="t-snap" checked> Snap to whole numbers</label>
           </div>
-          <div class="calc-out" id="v-abtr-out" aria-live="polite"></div>
+          <div class="calc-out" id="v-abtr-out" aria-live="polite" data-reveal></div>
         </div>
         <div><svg class="fig vfig" id="v-abtr" role="img" aria-label="Point A, direction vector a and the measured-off point P"></svg>
           <p class="hint">Drag A and the tip of <span class="vec">a</span>. How long <span class="vec">a</span> itself is does not matter: P is always exactly k away from A.</p></div>
@@ -118,7 +130,7 @@
         <div class="formel-box"><span>Distance from A to B</span><span class="formel light">d(A, B) = |<span class="vec">AB</span>|</span></div>
       </div>
       <div class="formel-row grouped">
-        <div class="formel-box"><span>Unit vector</span><span class="formel"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>|<span class="vec">a</span>|</span></span> · <span class="vec">a</span></span></div>
+        <div class="formel-box"><span>Unit vector</span><span class="formel"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span><span class="vec">a</span></span><span>|<span class="vec">a</span>|</span></span></span></div>
         <div class="formel-box"><span>Check</span><span class="formel light">|<span class="vec">a<sub>0</sub></span>| = 1</span></div>
       </div>
       <div class="formel-row grouped">
@@ -149,7 +161,7 @@
         <div id="lc-row-B"><div class="vc-label">Point B</div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="lc-B0" value="7"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="lc-B1" value="9"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="lc-B2" value="2"></label></div></div>
         <div id="lc-row-k"><div class="vc-label">Length k</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="lc-k" value="10"></label></div></div>
       </div>
-      <div class="calc-steps calc-out" id="lc-out" aria-live="polite"></div>
+      <div class="calc-steps calc-out" id="lc-out" aria-live="polite" data-reveal></div>
       <p class="hint">Enter negative numbers with a minus sign, decimal commas work too. Rounded to 2 decimal places, but the calculation uses the exact values.</p>
     </section>
 
@@ -179,6 +191,7 @@
 </footer>
 
 <script src="../main.js"></script>
+<script src="../reveal.js" defer></script>
 <script src="../vektoren.js"></script>
 <script src="../vektoren-laenge.js"></script>
 </body>

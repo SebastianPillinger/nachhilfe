@@ -64,13 +64,13 @@
 
     <section>
       <h2>One vector, many arrows</h2>
-      <p class="hint">Drag the tip of the thick arrow. All other arrows change with it, because they are the same vector. The triangle is moved by exactly this vector.</p>
+      <p class="hint">Drag the tip of the thick arrow. All other arrows change with it, because they are the same vector. Once that is clear, switch on “Move the triangle” to see how the vector moves a whole shape.</p>
       <div class="viz">
         <div class="panel">
-          <div class="calc-out big-out" id="v-shift-out" aria-live="polite"></div>
+          <div class="calc-out big-out" id="v-shift-out" aria-live="polite" data-reveal="Read off the vector yourself first: how far right (x), how far up (y)?"></div>
           <div class="checks">
             <label><input type="checkbox" id="v-copies" checked> Show more arrows</label>
-            <label><input type="checkbox" id="v-move" checked> Move the triangle</label>
+            <label><input type="checkbox" id="v-move"> Move the triangle</label>
           </div>
           <p class="hint">On a computer you can also click the tip and use the arrow keys.</p>
         </div>
@@ -102,13 +102,13 @@
       <p class="hint">Why? You can get from A to B via O: first back from A to O (that is −<span class="vec">OA</span>), then from O to B (<span class="vec">OB</span>). Together: <span class="vec">AB</span> = <span class="vec">OB</span> − <span class="vec">OA</span> = B − A.</p>
       <div class="viz">
         <div class="panel">
-          <div class="calc-out" id="v-ab-out" aria-live="polite"></div>
+          <div class="calc-out" id="v-ab-out" aria-live="polite" data-reveal="Work out B − A yourself first, row by row. Then compare."></div>
           <div class="checks">
-            <label><input type="checkbox" id="v-ort" checked> Show position vectors</label>
+            <label><input type="checkbox" id="v-ort"> Show position vectors</label>
             <label><input type="checkbox" id="v-ba"> Reversed: show <span class="vec">BA</span></label>
             <label><input type="checkbox" id="v-snap" checked> Snap to whole numbers</label>
           </div>
-          <p class="hint">Drag the points A and B. The grey lines show how far it goes right and up: exactly the numbers in the vector.</p>
+          <p class="hint">Drag the points A and B. The grey lines show how far it goes right and up: exactly the numbers in the vector. With “Show position vectors” you see the route via O from the reasoning above.</p>
         </div>
         <div><svg class="fig vfig" id="v-ab" role="img" aria-label="Coordinate system with points A and B, position vectors and connecting vector"></svg></div>
       </div>
@@ -149,7 +149,7 @@
         <div><div class="vc-label" id="vc-l1"></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="vc-a0" value="2"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="vc-a1" value="1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="vc-a2" value="0"></label></div></div>
         <div><div class="vc-label" id="vc-l2"></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="vc-b0" value="7"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="vc-b1" value="5"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="vc-b2" value="3"></label></div></div>
       </div>
-      <div class="calc-steps calc-out" id="vc-out" aria-live="polite"></div>
+      <div class="calc-steps calc-out" id="vc-out" aria-live="polite" data-reveal></div>
       <p class="hint">Enter negative numbers with a minus sign, decimal commas work too (e.g. −2.5).</p>
     </section>
 
@@ -178,6 +178,7 @@
 </footer>
 
 <script src="../main.js"></script>
+<script src="../reveal.js" defer></script>
 <script src="../vektoren.js"></script>
 </body>
 </html>

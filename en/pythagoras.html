@@ -62,7 +62,7 @@
 
     <section>
       <h2>See for yourself: two small squares = one big square</h2>
-      <p class="hint">Move a and b. Each side carries a square. With “Show unit squares” you can count them, e.g. 9 + 16 = 25.</p>
+      <p class="hint">Move a and b. Each side carries a square. With “Show unit squares” you can count them, e.g. 9 + 16 = 25. Then use “Split c² into a² and b²” to see how the two small squares fit exactly into the big one.</p>
       <div class="viz">
         <div class="panel">
           <div>
@@ -75,7 +75,7 @@
           </div>
           <div class="checks">
             <label><input type="checkbox" id="p-grid" checked> Show unit squares</label>
-            <label><input type="checkbox" id="p-split" checked> Split c² into a² and b²</label>
+            <label><input type="checkbox" id="p-split"> Split c² into a² and b²</label>
           </div>
           <div>
             <p class="hint" style="margin:0 0 .4rem">Triangles with whole numbers:</p>
@@ -86,7 +86,7 @@
               <button type="button" class="chip" data-preset="8,6">8 · 6 · 10</button>
             </div>
           </div>
-          <div class="calc-out" id="p-calc" aria-live="polite"></div>
+          <div class="calc-out" id="p-calc" aria-live="polite" data-reveal></div>
         </div>
         <div>
           <svg class="fig" id="pyth-fig" role="img"></svg>
@@ -134,7 +134,7 @@
         <div><label for="x1" id="l1">a</label><input type="text" inputmode="decimal" id="x1" value="6"></div>
         <div><label for="x2" id="l2">b</label><input type="text" inputmode="decimal" id="x2" value="8"></div>
       </div>
-      <div class="calc-steps calc-out" id="out" aria-live="polite"></div>
+      <div class="calc-steps calc-out" id="out" aria-live="polite" data-reveal></div>
       <p class="hint">Decimal comma works too (e.g. 2,5). Result rounded to 2 decimal places.</p>
     </section>
 
@@ -163,6 +163,7 @@
 </footer>
 
 <script src="../main.js"></script>
+<script src="../reveal.js" defer></script>
 <script src="../pythagoras.js"></script>
 </body>
 </html>

@@ -66,27 +66,39 @@
     </div>
 
     <section>
-      <h2>Betrag und Einheitsvektor ausprobieren</h2>
-      <p class="hint">Zieh die Spitze von <span class="vec">a</span>. Das gestrichelte Dreieck zeigt die Katheten x und y. Der kurze grüne Pfeil ist der Einheitsvektor: gleiche Richtung, Länge genau 1, er endet immer auf dem Kreis mit Radius 1.</p>
+      <h2>Den Betrag ausprobieren</h2>
+      <p class="hint">Zieh die Spitze von <span class="vec">a</span>. Das gestrichelte Dreieck zeigt die Katheten x und y. Der Pfeil ist die Hypotenuse, seine Länge ist der Betrag.</p>
       <div class="viz">
         <div class="panel">
-          <div class="calc-out" id="v-len-out" aria-live="polite"></div>
+          <div class="calc-out" id="v-len-out" aria-live="polite" data-reveal="Rechne den Betrag zuerst selbst mit Pythagoras, dann vergleiche."></div>
           <div class="checks">
             <label><input type="checkbox" id="l-tri" checked> Katheten zeigen</label>
-            <label><input type="checkbox" id="l-unit" checked> Einheitsvektor zeigen</label>
             <label><input type="checkbox" id="l-snap" checked> Auf ganze Zahlen einrasten</label>
           </div>
           <p class="hint">Schöne Zahlen zum Ausprobieren: (3 | 4), (6 | 8), (5 | 12), (−4 | 3).</p>
         </div>
-        <div><svg class="fig vfig" id="v-len" role="img" aria-label="Vektor a mit Katheten, Einheitskreis und Einheitsvektor"></svg></div>
+        <div><svg class="fig vfig" id="v-len" role="img" aria-label="Vektor a mit Katheten x und y"></svg></div>
       </div>
     </section>
 
     <section>
       <h2>Einheitsvektor und Normieren</h2>
       <p>Ein <strong>Einheitsvektor</strong> hat die Länge 1. Aus jedem Vektor (außer dem Nullvektor) machst du einen Einheitsvektor, indem du durch seine Länge dividierst. Das heißt <strong>Normieren</strong>.</p>
-      <div class="formel-row"><span class="formel big"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>|<span class="vec">a</span>|</span></span> · <span class="vec">a</span></span></div>
-      <p class="hint">Beispiel: <span class="vec">a</span> = <span class="cv"><span>3</span><span>4</span></span>, |<span class="vec">a</span>| = 5, also <span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>5</span></span> · <span class="cv"><span>3</span><span>4</span></span> = <span class="cv"><span>0,6</span><span>0,8</span></span>. Kontrolle: √(0,36 + 0,64) = 1.</p>
+      <div class="formel-row"><span class="formel big"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span><span class="vec">a</span></span><span>|<span class="vec">a</span>|</span></span></span></div>
+      <p>In Worten: jede Zeile von <span class="vec">a</span> durch die Länge |<span class="vec">a</span>| dividieren. Die Richtung bleibt gleich, nur die Länge wird 1.</p>
+      <p class="hint">Beispiel: <span class="vec">a</span> = <span class="cv"><span>3</span><span>4</span></span>, |<span class="vec">a</span>| = 5, also <span class="vec">a<sub>0</sub></span> = <span class="fr"><span><span class="cv"><span>3</span><span>4</span></span></span><span>5</span></span> = <span class="cv"><span>0,6</span><span>0,8</span></span>. Kontrolle: √(0,36 + 0,64) = 1.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-unit-out" aria-live="polite" data-reveal="Normiere den Vektor a zuerst selbst: Betrag ausrechnen, dann jede Zeile durch den Betrag dividieren."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="u-circle" checked> Kreis mit Radius 1 zeigen</label>
+            <label><input type="checkbox" id="u-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+          <p class="hint">Schöne Zahlen zum Ausprobieren: (3 | 4), (−4 | 3), (5 | 0), (0 | −2).</p>
+        </div>
+        <div><svg class="fig vfig" id="v-unit" role="img" aria-label="Vektor a, Kreis mit Radius 1 und Einheitsvektor"></svg>
+          <p class="hint">Zieh die Spitze von <span class="vec">a</span>. Der kurze grüne Pfeil ist <span class="vec">a<sub>0</sub></span>: gleiche Richtung wie <span class="vec">a</span>, aber immer genau 1 lang. Darum endet er immer auf dem Kreis mit Radius 1.</p></div>
+      </div>
     </section>
 
     <section>
@@ -103,7 +115,7 @@
             <label><input type="checkbox" id="t-back"> In die Gegenrichtung (minus)</label>
             <label><input type="checkbox" id="t-snap" checked> Auf ganze Zahlen einrasten</label>
           </div>
-          <div class="calc-out" id="v-abtr-out" aria-live="polite"></div>
+          <div class="calc-out" id="v-abtr-out" aria-live="polite" data-reveal></div>
         </div>
         <div><svg class="fig vfig" id="v-abtr" role="img" aria-label="Punkt A, Richtungsvektor a und der abgetragene Punkt P"></svg>
           <p class="hint">Zieh A und die Spitze von <span class="vec">a</span>. Wie lang <span class="vec">a</span> selbst ist, spielt keine Rolle: P liegt immer genau k von A entfernt.</p></div>
@@ -118,7 +130,7 @@
         <div class="formel-box"><span>Abstand von A und B</span><span class="formel light">d(A, B) = |<span class="vec">AB</span>|</span></div>
       </div>
       <div class="formel-row grouped">
-        <div class="formel-box"><span>Einheitsvektor</span><span class="formel"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>|<span class="vec">a</span>|</span></span> · <span class="vec">a</span></span></div>
+        <div class="formel-box"><span>Einheitsvektor</span><span class="formel"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span><span class="vec">a</span></span><span>|<span class="vec">a</span>|</span></span></span></div>
         <div class="formel-box"><span>Kontrolle</span><span class="formel light">|<span class="vec">a<sub>0</sub></span>| = 1</span></div>
       </div>
       <div class="formel-row grouped">
@@ -149,7 +161,7 @@
         <div id="lc-row-B"><div class="vc-label">Punkt B</div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="lc-B0" value="7"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="lc-B1" value="9"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="lc-B2" value="2"></label></div></div>
         <div id="lc-row-k"><div class="vc-label">Länge k</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="lc-k" value="10"></label></div></div>
       </div>
-      <div class="calc-steps calc-out" id="lc-out" aria-live="polite"></div>
+      <div class="calc-steps calc-out" id="lc-out" aria-live="polite" data-reveal></div>
       <p class="hint">Negative Zahlen mit Minus eingeben, Dezimalkomma geht auch. Gerundet auf 2 Nachkommastellen, gerechnet wird mit den genauen Werten.</p>
     </section>
 
@@ -179,6 +191,7 @@
 </footer>
 
 <script src="main.js"></script>
+<script src="reveal.js" defer></script>
 <script src="vektoren.js"></script>
 <script src="vektoren-laenge.js"></script>
 </body>

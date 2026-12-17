@@ -90,7 +90,7 @@
               <button type="button" class="chip" data-preset="1.8,3.2">1,8 · 3,2</button>
             </div>
           </div>
-          <div class="calc-out" id="k-calc" aria-live="polite"></div>
+          <div class="calc-out" id="k-calc" aria-live="polite" data-reveal></div>
         </div>
         <div>
           <svg class="fig" id="ks-fig" role="img"></svg>
@@ -157,7 +157,7 @@
         <div><label for="x1" id="l1">p</label><input type="text" inputmode="decimal" id="x1" value="4"></div>
         <div><label for="x2" id="l2">q</label><input type="text" inputmode="decimal" id="x2" value="9"></div>
       </div>
-      <div class="calc-steps calc-out" id="out" aria-live="polite"></div>
+      <div class="calc-steps calc-out" id="out" aria-live="polite" data-reveal></div>
       <p class="hint">Decimal comma works too (e.g. 2,5). Results are rounded to 2 decimal places, but the calculation uses the exact values.</p>
     </section>
 
@@ -188,6 +188,7 @@
 </footer>
 
 <script src="../main.js"></script>
+<script src="../reveal.js" defer></script>
 <script src="../kathetensatz.js"></script>
 </body>
 </html>
