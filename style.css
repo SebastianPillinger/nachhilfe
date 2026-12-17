@@ -767,3 +767,27 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   font: 600 .88rem var(--font); color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
 }
 .reveal-hide:hover { color: var(--primary); }
+
+/* Lineare Funktionen */
+.lin .gl { stroke: var(--pv); stroke-width: 3.2; stroke-linecap: round; }
+.lin .gl2 { stroke: var(--pb); stroke-width: 3.2; stroke-linecap: round; }
+.lin .dseg { stroke: var(--pb); stroke-width: 5; stroke-linecap: round; opacity: .55; }
+.lin .tri-h { stroke: var(--pa); stroke-width: 3.5; stroke-linecap: round; }
+.lin .tri-v { stroke: var(--ph); stroke-width: 3.5; stroke-linecap: round; }
+.lin .vfig .lab { font-size: 15px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.lin .vfig .lx { fill: var(--pa); } .lin .vfig .lk { fill: var(--ph); } .lin .vfig .ld { fill: var(--pb); }
+.lin .vfig .lf { fill: var(--pv); font-size: 18px; } .lin .vfig .lg { fill: var(--pb); font-size: 18px; } .lin .vfig .lN { fill: var(--red); font-size: 17px; }
+.lin .pt.pd { fill: var(--pb); } .lin .pt.pN { fill: var(--red); } .lin .pt.pt0 { fill: var(--pv); }
+.lin .cd { color: var(--pb); } .lin .ck { color: var(--ph); } .lin .cf { color: var(--pv); } .lin .cg { color: var(--pb); }
+.lin .knob-head label.cd { color: var(--pb); } .lin .knob-head label.ck { color: var(--ph); }
+.lin .calc-out .op { color: var(--muted); font-size: .9em; margin-left: .8em; white-space: nowrap; }
+.lin .small { font-size: .78em; line-height: 1.5; }
+.lin .fx-show { text-align: center; font-weight: 700; font-size: 1.1rem; margin: 0 0 .3rem; }
+.lin .mini-list { margin: .6rem 0 0; padding-left: 1.3rem; line-height: 1.8; }
+.lin .task { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; margin-top: 1rem; max-width: 760px; }
+.lin .task > p { margin-top: 0; }
+.lin .task .vc-rows { margin-bottom: 1rem; }
+.lin .pair { display: grid; gap: .6rem; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.lin .pair-title { font-weight: 800; }
+.lin .vc-in label span { font-size: .85rem; }
+.lin .calc-out b { white-space: nowrap; }
