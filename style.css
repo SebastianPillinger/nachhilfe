@@ -179,7 +179,7 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .brand span { line-height: 1.2; }
 
 .main-nav { display: flex; align-items: center; gap: 1.4rem; }
-.main-nav a { text-decoration: none; color: var(--text); font-size: .95rem; font-weight: 500; }
+.main-nav a { white-space: nowrap; text-decoration: none; color: var(--text); font-size: .95rem; font-weight: 500; }
 .main-nav a:hover { color: var(--primary); }
 
 .top-actions { display: flex; align-items: center; gap: .5rem; }
@@ -313,6 +313,7 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .highlight .btn-light { position: relative; z-index: 1; }
 
 /* Whiteboard */
+.rechner-teaser { border-top: 1px solid var(--border); }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
 .board {
   margin: 0; background: var(--surface);
@@ -486,7 +487,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .legal-back { display: inline-block; margin-bottom: 1.5rem; font-weight: 700; text-decoration: none; }
 
 /* ---------- Tablet & Handy ---------- */
-@media (max-width: 960px) {
+@media (max-width: 1200px) {
   .main-nav { display: none; }
   .menu-toggle { display: inline-grid; }
   .topbar.open .main-nav {
@@ -497,6 +498,9 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   }
   .topbar.open .main-nav a { padding: .85rem 0; border-bottom: 1px solid var(--border); font-size: 1.05rem; }
   .topbar.open .main-nav a:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 960px) {
   .feature-grid { grid-template-columns: 1fr 1fr; }
 }
 
