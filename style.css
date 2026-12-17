@@ -500,6 +500,24 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .vek .viz { grid-template-columns: 330px minmax(0, 1fr); }
 .vek .calc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 860px) { .vek .viz, .vek .calc { grid-template-columns: minmax(0, 1fr); } }
+/* Vektoren Teil 2 */
+.fr { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1.1; margin: 0 .12em; font-size: .92em; }
+.fr > span:first-child { border-bottom: .08em solid currentColor; padding: 0 .15em; }
+.vec sub { font-size: .65em; vertical-align: -.25em; }
+.vek { --pg: #2a9d55; }
+:root[data-theme="dark"] .vek { --pg: #6fd39a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vek { --pg: #6fd39a; } }
+.vek .ucircle { fill: none; stroke: var(--pg); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.vek .leg { stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 6 5; }
+.vek .arrow.unit { color: var(--pg); }
+.vek .arrow.dir, .vek .vlabel.dir { color: var(--pv); }
+.vek .arrow.res { color: color-mix(in srgb, var(--pb) 85%, transparent); }
+.vek .guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 5; }
+.vek .tickdot { fill: var(--pb); }
+.vek .pt.pP { fill: var(--pb); }
+.vek .ptl.pP { fill: var(--pb); }
+.vek .calc-out .sep { border-top: 1px solid var(--border); margin: .5rem 0; }
+.vek .calc-out .cu { color: var(--pg); }
 @media (prefers-reduced-motion: reduce) { .pyth #proof .mv, .pyth #proof .hole { transition: none; } }
 @media print { .pyth .panel, .pyth .noprint { display: none !important; } .pyth .viz { grid-template-columns: 1fr; } }
 

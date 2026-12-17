@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vektoren: Länge, Betrag und Einheitsvektor einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Vektoren Teil 2: Betrag eines Vektors mit Pythagoras (Ebene und Raum), Einheitsvektor, Normieren und Abtragen einer Länge. Interaktiv mit ziehbaren Punkten und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/vektoren-laenge.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/vektoren-laenge.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/vektoren-laenge.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Vektoren: alle Teile">
+      <span class="series-title">Vektoren</span>
+      <a href="vektoren-grundlagen.html">Teil 1: Grundlagen</a>
+      <a aria-current="page" href="vektoren-laenge.html">Teil 2: Länge</a>
+      <span class="soon">Weitere Teile folgen</span>
+    </nav>
+    <h1>Vektoren: Länge</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Die Länge eines Vektors heißt <strong>Betrag</strong> und wird mit Betragsstrichen geschrieben: |<span class="vec">a</span>|. Der Pfeil ist die Hypotenuse eines rechtwinkligen Dreiecks mit den Katheten x und y. Also hilft <strong>Pythagoras</strong>:</p>
+        <div class="formel-row"><span class="formel big">|<span class="vec">a</span>| = √(x² + y²)</span></div>
+        <p>Im Raum kommt einfach z dazu:</p>
+        <div class="formel-row"><span class="formel">|<span class="vec">a</span>| = √(x² + y² + z²)</span></div>
+        <p class="hint">Der Betrag ist nie negativ. Negative Koordinaten werden beim Quadrieren positiv: (−3)² = 9.</p>
+      </div>
+      <svg viewBox="0 0 320 230" role="img" aria-label="Vektor als Hypotenuse eines rechtwinkligen Dreiecks">
+  <polygon points="40,200 250,200 250,40" fill="var(--surface-2)"/>
+  <line x1="40" y1="200" x2="250" y2="200" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="250" y1="200" x2="250" y2="40" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+  <polyline points="232,200 232,182 250,182" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="40" y1="200" x2="236" y2="51" stroke="var(--pv)" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="252,38 226,44 238,60" fill="var(--pv)"/>
+  <text x="145" y="222" font-size="20" font-weight="800" text-anchor="middle">x</text>
+  <text x="268" y="126" font-size="20" font-weight="800">y</text>
+  <text x="120" y="108" font-size="20" font-weight="800" fill="var(--pv)" text-anchor="middle">|a|</text>
+</svg>
+    </div>
+
+    <section>
+      <h2>Betrag und Einheitsvektor ausprobieren</h2>
+      <p class="hint">Zieh die Spitze von <span class="vec">a</span>. Das gestrichelte Dreieck zeigt die Katheten x und y. Der kurze grüne Pfeil ist der Einheitsvektor: gleiche Richtung, Länge genau 1, er endet immer auf dem Kreis mit Radius 1.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-len-out" aria-live="polite"></div>
+          <div class="checks">
+            <label><input type="checkbox" id="l-tri" checked> Katheten zeigen</label>
+            <label><input type="checkbox" id="l-unit" checked> Einheitsvektor zeigen</label>
+            <label><input type="checkbox" id="l-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+          <p class="hint">Schöne Zahlen zum Ausprobieren: (3 | 4), (6 | 8), (5 | 12), (−4 | 3).</p>
+        </div>
+        <div><svg class="fig vfig" id="v-len" role="img" aria-label="Vektor a mit Katheten, Einheitskreis und Einheitsvektor"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Einheitsvektor und Normieren</h2>
+      <p>Ein <strong>Einheitsvektor</strong> hat die Länge 1. Aus jedem Vektor (außer dem Nullvektor) machst du einen Einheitsvektor, indem du durch seine Länge dividierst. Das heißt <strong>Normieren</strong>.</p>
+      <div class="formel-row"><span class="formel big"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>|<span class="vec">a</span>|</span></span> · <span class="vec">a</span></span></div>
+      <p class="hint">Beispiel: <span class="vec">a</span> = <span class="cv"><span>3</span><span>4</span></span>, |<span class="vec">a</span>| = 5, also <span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>5</span></span> · <span class="cv"><span>3</span><span>4</span></span> = <span class="cv"><span>0,6</span><span>0,8</span></span>. Kontrolle: √(0,36 + 0,64) = 1.</p>
+    </section>
+
+    <section>
+      <h2>Eine Länge abtragen</h2>
+      <p>Du willst von A aus genau k Längeneinheiten in Richtung <span class="vec">a</span> gehen? Dann nimmst du den Einheitsvektor k-mal. Jeder Punkt auf der Linie unten ist ein Schritt der Länge 1.</p>
+      <div class="formel-row"><span class="formel big">P = A + k · <span class="vec">a<sub>0</sub></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="t-k">Länge k</label><input type="number" id="t-k" value="8" min="0" max="12" step="any"></div>
+            <input type="range" id="t-kr" min="0" max="12" step="0.5" value="8" aria-label="Länge k verschieben">
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="t-back"> In die Gegenrichtung (minus)</label>
+            <label><input type="checkbox" id="t-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+          <div class="calc-out" id="v-abtr-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig vfig" id="v-abtr" role="img" aria-label="Punkt A, Richtungsvektor a und der abgetragene Punkt P"></svg>
+          <p class="hint">Zieh A und die Spitze von <span class="vec">a</span>. Wie lang <span class="vec">a</span> selbst ist, spielt keine Rolle: P liegt immer genau k von A entfernt.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Betrag (Ebene)</span><span class="formel">|<span class="vec">a</span>| = √(x² + y²)</span></div>
+        <div class="formel-box"><span>Betrag (Raum)</span><span class="formel">|<span class="vec">a</span>| = √(x² + y² + z²)</span></div>
+        <div class="formel-box"><span>Abstand von A und B</span><span class="formel light">d(A, B) = |<span class="vec">AB</span>|</span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Einheitsvektor</span><span class="formel"><span class="vec">a<sub>0</sub></span> = <span class="fr"><span>1</span><span>|<span class="vec">a</span>|</span></span> · <span class="vec">a</span></span></div>
+        <div class="formel-box"><span>Kontrolle</span><span class="formel light">|<span class="vec">a<sub>0</sub></span>| = 1</span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Länge k abtragen</span><span class="formel">P = A + k · <span class="vec">a<sub>0</sub></span></span></div>
+        <div class="formel-box"><span>Gegenrichtung</span><span class="formel light">P = A − k · <span class="vec">a<sub>0</sub></span></span></div>
+      </div>
+    </section>
+
+    <section id="l-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="calc">
+        <div><label for="lc-mode">Was willst du berechnen?</label>
+          <select id="lc-mode">
+            <option value="betrag">Betrag (Länge) von a</option>
+            <option value="einheit">Einheitsvektor von a</option>
+            <option value="abtragen">Länge k von A aus abtragen</option>
+            <option value="abstand">Abstand von A und B</option>
+          </select></div>
+        <div><label for="lc-dim">Ebene oder Raum?</label>
+          <select id="lc-dim">
+            <option value="2">Ebene (x, y)</option>
+            <option value="3">Raum (x, y, z)</option>
+          </select></div>
+      </div>
+      <div class="vc-rows">
+        <div id="lc-row-A"><div class="vc-label">Punkt A</div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="lc-A0" value="1"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="lc-A1" value="1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="lc-A2" value="0"></label></div></div>
+        <div id="lc-row-a"><div class="vc-label">Vektor <span class="vec">a</span></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="lc-a0" value="3"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="lc-a1" value="4"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="lc-a2" value="12"></label></div></div>
+        <div id="lc-row-B"><div class="vc-label">Punkt B</div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="lc-B0" value="7"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="lc-B1" value="9"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="lc-B2" value="2"></label></div></div>
+        <div id="lc-row-k"><div class="vc-label">Länge k</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="lc-k" value="10"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="lc-out" aria-live="polite"></div>
+      <p class="hint">Negative Zahlen mit Minus eingeben, Dezimalkomma geht auch. Gerundet auf 2 Nachkommastellen, gerechnet wird mit den genauen Werten.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Abstand zweier Punkte</strong>Abstand von A und B = |<span class="vec">AB</span>|. Erst den Verbindungsvektor, dann seine Länge.</li><li><strong>Seitenlängen und Umfang</strong>Im Dreieck oder Viereck jede Seite als Vektor schreiben und die Beträge ausrechnen.</li><li><strong>Gleichschenkelig?</strong>Zwei gleich lange Seitenvektoren zeigen: Das Dreieck ist gleichschenkelig.</li><li><strong>Punkt in fester Entfernung</strong>Ein Schiff fährt 12 km in Richtung <span class="cv"><span>3</span><span>4</span></span>: P = A + 12 · Einheitsvektor.</li><li><strong>Raute, Quadrat, Kreis</strong>Gleich lange Seiten abtragen. Alle Punkte mit Abstand r von M liegen auf einem Kreis.</li><li><strong>Physik</strong>Betrag einer Kraft oder Geschwindigkeit aus ihren Komponenten.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Wurzel aus jeder Zahl einzeln ziehen: √(x² + y²) ist <strong>nicht</strong> x + y. Erst quadrieren, dann addieren, dann eine Wurzel.</li>
+        <li>Minus beim Quadrieren: (−3)² = 9, nicht −9. Im Taschenrechner Klammern setzen, sonst rechnet er −3² = −9.</li>
+        <li>Beim Abtragen nicht normiert: A + k · <span class="vec">a</span> geht k mal die Länge von <span class="vec">a</span>, nicht k Einheiten. Immer zuerst den Einheitsvektor bilden.</li>
+        <li>Nur durch eine Koordinate dividiert: Beim Normieren wird jede Zeile durch |<span class="vec">a</span>| dividiert.</li>
+        <li>Gerundet weitergerechnet: Lieber mit √13 als Bruch weiterrechnen und erst am Schluss runden.</li>
+      </ul>
+      <p class="hint">Noch unsicher beim Verbindungsvektor? <a href="vektoren-grundlagen.html">Teil 1: Grundlagen</a> · <a href="pythagoras.html">Satz des Pythagoras</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="vektoren.js"></script>
+<script src="vektoren-laenge.js"></script>
+</body>
+</html>
+
