@@ -455,7 +455,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 
 /* ---------- Fußzeile ---------- */
 .footer { background: var(--footer-bg); color: #c7d7e6; }
-.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2.5rem; padding-top: 3.5rem; padding-bottom: 2.5rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; padding-top: 3.5rem; padding-bottom: 2.5rem; }
 .footer-brand { display: flex; align-items: center; gap: .65rem; font-size: 1.15rem; font-weight: 700; color: #ffffff; margin: 0 0 .7rem; }
 .footer-brand img { width: 2.2rem; height: 2.2rem; background: #ffffff; border-radius: 9px; padding: .22rem; }
 .footer-text { margin: 0; font-size: .93rem; }
