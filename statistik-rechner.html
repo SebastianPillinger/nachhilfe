@@ -56,6 +56,8 @@
     @media(max-width:860px){.viz{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side h2,.side .info,.side .leg{grid-column:1/-1}.ctl{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:520px){.side{grid-template-columns:minmax(0,1fr)}}
     @media print{.ctl,.noprint,.tbtn,.side{display:none!important}.viz{grid-template-columns:minmax(0,1fr)}section{break-inside:avoid}}
+    .adv summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center;color:var(--c-mut)}
+    .adv[open]{display:grid;gap:8px}
     @media print { .topbar, .footer, .legal-back { display: none !important; } }
   </style>
 </head>
@@ -81,7 +83,7 @@
   <div class="wrap">
     <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
     <h1>Statistik-Rechner: Klassen, Dichte und Treppe</h1>
-    <p class="lead">Messwerte eingeben, dann neben den Grafiken Klassenbreite und Startwert verschieben. Histogramm der Dichte und Verteilungsfunktion stehen direkt untereinander auf derselben x-Achse: Jeder Balken oben gehört zu genau einem Sprung unten.</p>
+    <p class="lead">Messwerte eingeben, dann neben den Grafiken die Klassenbreite verschieben. Histogramm der Dichte und Verteilungsfunktion stehen direkt untereinander auf derselben x-Achse: Jeder Balken oben gehört zu genau einem Sprung unten.</p>
 <div class="ctl">
  <div>
   <label for="data">Datenwerte</label>
@@ -103,15 +105,14 @@
    <div class="knob-head"><label for="w">Klassenbreite</label><input type="number" id="w" value="10" step="any" min="0"></div>
    <input type="range" id="ws" min="1" max="50" step="1" value="10" aria-label="Klassenbreite verschieben">
   </div>
-  <div class="knob">
+  <p class="hint">Werte genau auf einer Grenze zählen zur oberen Klasse: [a ; b) heißt a gehört dazu, b nicht mehr.</p>
+  <details class="knob adv" id="adv">
+   <summary>Erweitert: Startwert selbst wählen</summary>
+   <p class="hint">Normal beginnt die erste Klasse automatisch beim größten Vielfachen der Klassenbreite, das nicht über dem kleinsten Wert liegt.</p>
    <div class="knob-head"><label for="start">Startwert</label><input type="number" id="start" value="150" step="any"></div>
    <input type="range" id="ss" min="140" max="160" step="1" value="150" aria-label="Startwert verschieben">
-   <button type="button" class="tbtn" id="auto">Startwert automatisch</button>
-  </div>
-  <div class="knob">
-   <label for="edge">Klassengrenzen</label>
-   <select id="edge"><option value="L">[a ; b) links dabei</option><option value="R">(a ; b] rechts dabei</option></select>
-  </div>
+   <button type="button" class="tbtn" id="auto">Wieder automatisch</button>
+  </details>
   <div class="knob leg">
    <span class="lbl">In F(x) anzeigen</span>
    <label><input type="checkbox" id="sTreppe" checked> Treppe an den Klassengrenzen</label>
@@ -159,7 +160,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const P={l:58,r:58};
 const pct=x=>(x*100).toLocaleString('de-AT',{maximumFractionDigits:1})+' %';
 const unitTxt=()=>{const u=$('u').value.trim();return u?u:'Einheit'};
-let R=null,hi=-1,pinned=false;
+let R=null,hi=-1,pinned=false,manual=false;
 
 function parse(t){
  const toks=t.replace(/,\s+/g,' ').replace(/;/g,' ').split(/\s+/).filter(Boolean);
@@ -171,7 +172,7 @@ function niceStep(span,n){const r=span/n,p=10**Math.floor(Math.log10(r)),m=r/p;r
 
 function compute(){
  const {ok:xs,bad}=parse($('data').value);
- const w=Number($('w').value),s=Number($('start').value),L=$('edge').value==='L';
+ const w=Number($('w').value),s=Number($('start').value),L=true;
  const msg=[];
  if(bad.length)msg.push('Nicht erkannt: '+bad.map(esc).join(', '));
  if(!xs.length){msg.push('Keine Datenwerte.');return{msg}}
@@ -303,9 +304,8 @@ function ranges(){
 }
 function auto(){
  const {ok}=parse($('data').value);const w=Number($('w').value);if(!ok.length||!(w>0))return;
- const mn=Math.min(...ok);let s=Math.floor(mn/w)*w;
- if($('edge').value==='R'&&Math.abs(s-mn)<1e-9)s-=w;
- $('start').value=Number(s.toFixed(8));ranges();draw();
+ const mn=Math.min(...ok),k=Math.max(decs(w),...ok.map(decs)),S=10**k,Wi=Math.round(w*S);
+ $('start').value=Math.floor(Math.round(mn*S)/Wi)*Wi/S;ranges();draw();
 }
 function pick(svg,e){if(!R||!R.h||!svg._inv)return;const rc=svg.getBoundingClientRect(),x=svg._inv((e.clientX-rc.left)*svg._W/rc.width);
  const i=Math.floor((x-R.b[0])/R.w+1e-9);return i>=0&&i<R.m?i:-1}
@@ -314,16 +314,17 @@ function pick(svg,e){if(!R||!R.h||!svg._inv)return;const rc=svg.getBoundingClien
  svg.addEventListener('pointerleave',()=>{if(!pinned&&hi!==-1){hi=-1;paint()}});
  svg.addEventListener('click',e=>{const i=pick(svg,e);if(pinned&&i===hi){pinned=false;hi=-1}else{pinned=i>=0;hi=i}paint()});
 });
-$('data').addEventListener('input',()=>{ranges();draw()});
-['edge','u','sTreppe','sPoly','sRoh'].forEach(i=>$(i).addEventListener('input',draw));
-$('start').addEventListener('input',()=>{$('ss').value=$('start').value;draw()});
-$('ss').addEventListener('input',()=>{$('start').value=$('ss').value;draw()});
-$('w').addEventListener('input',()=>{$('ws').value=$('w').value;ranges();draw()});
-$('ws').addEventListener('input',()=>{$('w').value=$('ws').value;ranges();draw()});
-$('auto').addEventListener('click',auto);
+function autoIf(){if(!manual)auto();else{ranges();draw()}}
+$('data').addEventListener('input',autoIf);
+['u','sTreppe','sPoly','sRoh'].forEach(i=>$(i).addEventListener('input',draw));
+$('start').addEventListener('input',()=>{manual=true;$('ss').value=$('start').value;draw()});
+$('ss').addEventListener('input',()=>{manual=true;$('start').value=$('ss').value;draw()});
+$('w').addEventListener('input',()=>{$('ws').value=$('w').value;autoIf()});
+$('ws').addEventListener('input',()=>{$('w').value=$('ws').value;autoIf()});
+$('auto').addEventListener('click',()=>{manual=false;auto()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(R.md||'');$('copied').textContent='Kopiert.'}catch(e){$('copied').textContent='Kopieren nicht erlaubt, bitte Tabelle markieren.'}});
 const ro=new ResizeObserver(()=>paint());ro.observe($('hist'));
-ranges();draw();
+auto();if(!R)draw();
 }
 </script>
 <script src="main.js" defer></script>
