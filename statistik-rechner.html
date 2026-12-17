@@ -11,39 +11,52 @@
   <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <link rel="stylesheet" href="style.css">
   <style>
-    .tool { padding: 2.5rem 0 4.5rem; }
+    .tool { --c-bg: var(--bg); --c-mut: var(--muted); --c-rule: var(--border); --c-pan: var(--bg-soft); --c-field: var(--surface); --c-bar: var(--accent); --c-step: var(--primary); --c-hi: #d9480f; --c-rad: var(--radius); --c-top: 5.2rem; --c-font: var(--font); padding: 2.5rem 0 4.5rem; }
+    :root[data-theme="dark"] .tool { --c-hi: #ff8a5c; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tool { --c-hi: #ff8a5c; } }
     .tool h1 { font-size: clamp(2rem, 5vw, 2.8rem); color: var(--primary); margin-bottom: .5rem; }
-    .tool h2 { font-size: 1.35rem; margin: 0 0 .3rem; }
-    .tool .lead { color: var(--muted); max-width: 70ch; }
-    .tool .wrap { max-width: 1120px; }
-    .ctl { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 1.2rem; margin: 1.5rem 0; }
-    @media (max-width: 760px) { .ctl { grid-template-columns: minmax(0,1fr); } }
-    .ctl label { font-weight: 700; font-size: .9rem; display: block; margin-bottom: .3rem; }
-    .ctl textarea, .ctl input[type=number], .ctl input[type=text], .ctl select { font: 1rem var(--font); width: 100%; padding: .65rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 10px; }
-    .ctl textarea { min-height: 120px; resize: vertical; }
-    .row { display: flex; gap: .7rem; flex-wrap: wrap; align-items: end; margin-bottom: .8rem; }
-    .row > div { flex: 1 1 130px; min-width: 0; }
-    .ctl input[type=range] { width: 100%; height: 44px; accent-color: var(--primary); }
-    .tool button.tbtn { font: 700 .95rem var(--font); min-height: 44px; padding: 0 1rem; border: 2px solid var(--primary); background: transparent; color: var(--primary); border-radius: 999px; cursor: pointer; }
-    .tool button.tbtn:hover { background: var(--primary); color: var(--on-primary); }
-    .hint { font-size: .85rem; color: var(--muted); margin: .3rem 0 0; }
-    .warn { color: var(--err-text); background: var(--err-bg); padding: .5rem .8rem; border-radius: 8px; font-size: .95rem; font-weight: 600; }
-    .stats { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0 0 1rem; }
-    .stats b { font-size: 1.25rem; }
-    .tool section { border-top: 1px solid var(--border); padding-top: 1.2rem; margin-top: 1.6rem; }
-    .tool .scroll { overflow-x: auto; }
-    .tool svg.chart { display: block; width: 100%; height: auto; overflow: visible; margin-top: .5rem; }
-    .tool svg.chart text { fill: var(--text); font: 12px var(--font); }
-    .tool svg.chart .mut { fill: var(--muted); }
-    .tool table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
-    .tool th, .tool td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
-    .tool th { font-size: .8rem; color: var(--muted); }
-    .tool th:first-child, .tool td:first-child { text-align: left; }
-    .tool tfoot td { font-weight: 700; border-bottom: 0; }
-    .leg { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .95rem; margin: .4rem 0; }
-    .leg label { display: flex; align-items: center; gap: .4rem; min-height: 32px; }
-    .leg input { width: 18px; height: 18px; accent-color: var(--primary); }
-    @media print { .topbar, .footer, .ctl, .noprint, .legal-back { display: none !important; } .tool section { break-inside: avoid; } }
+    .tool h2 { font-size: 1.3rem; color: var(--primary); }
+    .tool .lead { color: var(--muted); max-width: 75ch; }
+    .tool .wrap { max-width: 1240px; }
+    .tool p { max-width: none; }
+    .ctl{background:var(--c-pan);border:1px solid var(--c-rule);border-radius:var(--c-rad);padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin:18px 0 22px}
+    .ctl label,.side label,.side .lbl{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
+    .tool textarea,.tool input[type=number],.tool input[type=text],.tool select{font:16px var(--c-font);width:100%;padding:9px 10px;border:1px solid var(--c-rule);background:var(--c-field);color:inherit;border-radius:8px}
+    .tool textarea{min-height:96px;resize:vertical}
+    .hint{font-size:13px;color:var(--c-mut);margin:4px 0 0;max-width:75ch}
+    .warn{color:var(--c-hi);font-size:14px;font-weight:600;margin:8px 0 0}
+    .stats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:12px}
+    .stats b{font-size:18px}
+    .viz{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start}
+    .side{position:sticky;top:var(--c-top);background:var(--c-pan);border:1px solid var(--c-rule);border-radius:var(--c-rad);padding:16px;display:grid;gap:16px}
+    .side h2{margin:0}
+    .knob-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .knob-head label{margin:0}
+    .knob-head input[type=number]{width:96px;text-align:right}
+    .tool input[type=range]{width:100%;height:40px;accent-color:var(--c-step);margin:2px 0}
+    .tbtn{font:700 15px var(--c-font);min-height:44px;padding:0 14px;border:2px solid var(--c-step);background:transparent;color:var(--c-step);border-radius:999px;cursor:pointer}
+    .tbtn:hover{background:var(--c-step);color:var(--c-bg)}
+    .knob .tbtn{width:100%}
+    .leg label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:32px;margin:0;font-size:15px}
+    .leg input{width:18px;height:18px;accent-color:var(--c-step)}
+    .info{font-size:14px;margin:0;padding:10px 12px;border-left:4px solid var(--c-hi);background:var(--c-field);border-radius:0 8px 8px 0}
+    .charts h2{margin:0 0 2px}
+    .charts .h2b{margin-top:8px}
+    svg.chart{display:block;width:100%;height:auto;overflow:visible;margin:6px 0 0;touch-action:manipulation;cursor:crosshair}
+    svg.chart text{fill:currentColor;font:12px var(--c-font)}
+    svg.chart .mut{fill:var(--c-mut)}
+    .tool section{border-top:1px solid var(--c-rule);padding-top:14px;margin-top:28px}
+    .tool .scroll{overflow-x:auto}
+    .tool table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+    .tool th,.tool td{padding:7px 10px;border-bottom:1px solid var(--c-rule);text-align:right;white-space:nowrap}
+    .tool th{font-size:13px;color:var(--c-mut)}
+    .tool th:first-child,.tool td:first-child{text-align:left}
+    .tool tfoot td{font-weight:700;border-bottom:0}
+    .tool tr.hi td{background:color-mix(in srgb,var(--c-hi) 12%,transparent)}
+    @media(max-width:860px){.viz{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side h2,.side .info,.side .leg{grid-column:1/-1}.ctl{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:520px){.side{grid-template-columns:minmax(0,1fr)}}
+    @media print{.ctl,.noprint,.tbtn,.side{display:none!important}.viz{grid-template-columns:minmax(0,1fr)}section{break-inside:avoid}}
+    @media print { .topbar, .footer, .legal-back { display: none !important; } }
   </style>
 </head>
 <body>
@@ -68,53 +81,62 @@
   <div class="wrap">
     <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
     <h1>Statistik-Rechner: Klassen, Dichte und Treppe</h1>
-    <p class="lead">Messwerte eingeben, Startwert und Klassenbreite wählen. Darunter stehen die Häufigkeitstabelle, das Histogramm der Dichte und die Verteilungsfunktion als Treppe mit Sprüngen an den Klassengrenzen. Alles wird exakt mit Brüchen gerechnet.</p>
-<form class="ctl" id="f" onsubmit="return false">
+    <p class="lead">Messwerte eingeben, dann neben den Grafiken Klassenbreite und Startwert verschieben. Histogramm der Dichte und Verteilungsfunktion stehen direkt untereinander auf derselben x-Achse: Jeder Balken oben gehört zu genau einem Sprung unten.</p>
+<div class="ctl">
  <div>
   <label for="data">Datenwerte</label>
   <textarea id="data">158, 163, 167, 171, 172, 174, 175, 177, 182, 184, 188, 194</textarea>
   <p class="hint">Trennen mit Leerzeichen, Zeilenumbruch, Strichpunkt oder „Beistrich + Leerzeichen“. Dezimalkomma geht (z. B. 1,72). Beispieldaten: Körpergrößen in cm.</p>
  </div>
  <div>
-  <div class="row">
-   <div><label for="start">Startwert (erste Grenze)</label><input type="number" id="start" value="150" step="any"></div>
-   <div style="flex:0 0 auto"><button type="button" class="tbtn" id="auto">Automatisch</button></div>
-  </div>
-  <div class="row">
-   <div><label for="w">Klassenbreite</label><input type="number" id="w" value="10" step="any" min="0"></div>
-   <div><label for="edge">Klassengrenzen</label><select id="edge"><option value="L">[a ; b)</option><option value="R">(a ; b]</option></select></div>
-  </div>
-  <label for="ws">Klassenbreite verschieben</label>
-  <input type="range" id="ws" min="1" max="50" step="1" value="10">
-  <label for="u" id="unit" style="margin-top:.6rem">Einheit (optional)</label>
+  <label for="u">Einheit (optional)</label>
   <input type="text" id="u" value="cm">
+  <div id="msg"></div>
+  <div class="stats" id="stats"></div>
  </div>
-</form>
+</div>
 
-<div id="msg"></div>
-<div class="stats" id="stats"></div>
+<div class="viz">
+ <aside class="side">
+  <h2>Klassen einstellen</h2>
+  <div class="knob">
+   <div class="knob-head"><label for="w">Klassenbreite</label><input type="number" id="w" value="10" step="any" min="0"></div>
+   <input type="range" id="ws" min="1" max="50" step="1" value="10" aria-label="Klassenbreite verschieben">
+  </div>
+  <div class="knob">
+   <div class="knob-head"><label for="start">Startwert</label><input type="number" id="start" value="150" step="any"></div>
+   <input type="range" id="ss" min="140" max="160" step="1" value="150" aria-label="Startwert verschieben">
+   <button type="button" class="tbtn" id="auto">Startwert automatisch</button>
+  </div>
+  <div class="knob">
+   <label for="edge">Klassengrenzen</label>
+   <select id="edge"><option value="L">[a ; b) links dabei</option><option value="R">(a ; b] rechts dabei</option></select>
+  </div>
+  <div class="knob leg">
+   <span class="lbl">In F(x) anzeigen</span>
+   <label><input type="checkbox" id="sTreppe" checked> Treppe an den Klassengrenzen</label>
+   <label><input type="checkbox" id="sPoly"> Summenkurve (Polygon)</label>
+   <label><input type="checkbox" id="sRoh"> Treppe der Rohdaten</label>
+  </div>
+  <p class="info" id="info">Tipp: Fahr mit der Maus über einen Balken oder tippe ihn an. Dann siehst du, welcher Sprung in F(x) dazugehört.</p>
+ </aside>
+ <div class="charts">
+  <h2>Histogramm der Dichte</h2>
+  <p class="hint">Balkenhöhe = Dichte = relative Häufigkeit ÷ Klassenbreite. Die Fläche eines Balkens ist die relative Häufigkeit.</p>
+  <svg class="chart" id="hist"></svg>
+  <h2 class="h2b">Verteilungsfunktion F(x)</h2>
+  <p class="hint">F springt an der oberen Grenze jeder Klasse genau um die Fläche des Balkens darüber. Voller Punkt: Wert gilt an der Stelle, leerer Punkt: gilt dort nicht mehr.</p>
+  <svg class="chart" id="cdf"></svg>
+ </div>
+</div>
 
 <section>
  <h2>Häufigkeitstabelle</h2>
  <div class="scroll"><table id="tab"></table></div>
  <p class="noprint"><button type="button" class="tbtn" id="copy">Tabelle als Markdown kopieren</button> <span class="hint" id="copied"></span></p>
 </section>
-<section>
- <h2>Histogramm der Dichte</h2>
- <p class="hint">Balkenhöhe = Dichte = relative Häufigkeit ÷ Klassenbreite. Die Fläche eines Balkens ist die relative Häufigkeit.</p>
- <svg class="chart" id="hist"></svg>
-</section>
-<section>
- <h2>Verteilungsfunktion F(x)</h2>
- <div class="leg noprint">
-  <label><input type="checkbox" id="sTreppe" checked> Treppe an den Klassengrenzen</label>
-  <label><input type="checkbox" id="sPoly"> Summenkurve (Polygon)</label>
-  <label><input type="checkbox" id="sRoh"> Treppe der Rohdaten</label>
- </div>
- <p class="hint">Voller Punkt: dieser Wert gilt an der Stelle. Leerer Punkt: Wert gilt dort nicht mehr. Gesprungen wird an der oberen Grenze jeder Klasse, um die relative Häufigkeit der Klasse.</p>
- <svg class="chart" id="cdf"></svg>
-</section>
-    <p class="hint" style="margin-top:2rem">Drucken über das Browsermenü: Eingabefelder, Kopf- und Fußzeile werden dabei ausgeblendet.</p>
+
+    <p class="hint" style="margin-top:2rem">Drucken über das Browsermenü: Regler, Kopf- und Fußzeile werden dabei ausgeblendet.</p>
   </div>
 </main>
 
@@ -130,24 +152,24 @@ const $=i=>document.getElementById(i);
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 const dec=x=>x.toLocaleString('de-AT',{maximumFractionDigits:4});
 const num=x=>x.toLocaleString('de-AT',{maximumFractionDigits:6});
-const red=(p,q)=>{const g=gcd(p,q);return[p/g,q/g]};
-const frac=(p,q)=>{if(p===0)return'0';const[a,b]=red(p,q);return b===1?String(a):a+'/'+b};
+const frac=(p,q)=>{if(p===0)return'0';const g=gcd(p,q),a=p/g,b=q/g;return b===1?String(a):a+'/'+b};
 const fracFull=(p,q)=>{if(p===0)return'0';const r=frac(p,q);return p+'/'+q===r?r:p+'/'+q+' = '+r};
 const decs=x=>{const s=String(x);const i=s.indexOf('.');return i<0?0:Math.min(s.length-i-1,8)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let R=null;
+const P={l:58,r:52};
+let R=null,hi=-1,pinned=false;
 
 function parse(t){
  const toks=t.replace(/,\s+/g,' ').replace(/;/g,' ').split(/\s+/).filter(Boolean);
  const ok=[],bad=[];
- for(let s of toks){s=s.replace(/,$/,'');const v=Number(s.replace(',','.'));(s!==''&&isFinite(v)?ok:bad).push(s===''?null:(isFinite(v)?v:s))}
- return{ok:ok.filter(v=>v!==null),bad:bad.filter(v=>v!==null)};
+ for(let s of toks){s=s.replace(/,$/,'');if(!s)continue;const v=Number(s.replace(',','.'));(isFinite(v)?ok:bad).push(isFinite(v)?v:s)}
+ return{ok,bad};
 }
 function niceStep(span,n){const r=span/n,p=10**Math.floor(Math.log10(r)),m=r/p;return(m<1.5?1:m<3?2:m<7?5:10)*p}
 
 function compute(){
  const {ok:xs,bad}=parse($('data').value);
- const w=Number($('w').value), s=Number($('start').value), L=$('edge').value==='L';
+ const w=Number($('w').value),s=Number($('start').value),L=$('edge').value==='L';
  const msg=[];
  if(bad.length)msg.push('Nicht erkannt: '+bad.map(esc).join(', '));
  if(!xs.length){msg.push('Keine Datenwerte.');return{msg}}
@@ -158,7 +180,7 @@ function compute(){
  const W=Math.round(w*S),S0=Math.round(s*S);
  const idx=x=>{const X=Math.round(x*S)-S0;return L?Math.floor(X/W):Math.ceil(X/W)-1};
  const below=xs.filter(x=>idx(x)<0);
- if(below.length)msg.push((below.length===1?'Wert ':'Werte ')+below.map(num).join(', ')+' liegt unter der ersten Klasse. Startwert kleiner wählen.');
+ if(below.length)msg.push((below.length===1?'Der Wert ':'Die Werte ')+below.map(num).join(', ')+' liegt unter der ersten Klasse. Startwert kleiner wählen.');
  const m=Math.max(1,idx(mx)+1);
  if(m>200){msg.push('Mehr als 200 Klassen. Klassenbreite größer wählen.');return{msg}}
  const h=Array(m).fill(0);xs.forEach(x=>{const i=idx(x);if(i>=0)h[i]++});
@@ -166,110 +188,137 @@ function compute(){
  let c=0;const cum=h.map(v=>c+=v);
  return{msg,xs,n,mn,mx,w,s,L,h,b,cum,W,S,m};
 }
+const cls=(r,i)=>r.L?`[${num(r.b[i])} ; ${num(r.b[i+1])})`:`(${num(r.b[i])} ; ${num(r.b[i+1])}]`;
+const dfrac=(r,i)=>frac(r.h[i]*r.S,r.n*r.W);
 
 function table(r){
  const u=$('u').value.trim();
- const cls=i=>r.L?`[${num(r.b[i])} ; ${num(r.b[i+1])})`:`(${num(r.b[i])} ; ${num(r.b[i+1])}]`;
- const dens=i=>{const p=r.h[i]*r.S,q=r.n*r.W;return[frac(p,q),r.h[i]/(r.n*r.w)]};
- const rows=r.h.map((v,i)=>{const[df,dd]=dens(i);return[cls(i),String(v),fracFull(v,r.n),dec(v/r.n),fracFull(r.cum[i],r.n),df,dec(dd)]});
+ const rows=r.h.map((v,i)=>[cls(r,i),String(v),fracFull(v,r.n),dec(v/r.n),fracFull(r.cum[i],r.n),dfrac(r,i),dec(v/(r.n*r.w))]);
  const head=['Klasse'+(u?' in '+u:''),'abs. H','rel. h','h (dez.)','kumuliert F','Dichte','Dichte (dez.)'];
  r.md='| '+head.join(' | ')+' |\n|'+head.map(()=>'---').join('|')+'|\n'+rows.map(x=>'| '+x.join(' | ')+' |').join('\n')+`\n| Summe | ${r.n} | 1 | 1 | | | |`;
- $('tab').innerHTML='<thead><tr>'+head.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(x=>'<tr>'+x.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+`</tbody><tfoot><tr><td>Summe</td><td>${r.n}</td><td>1</td><td>1</td><td></td><td></td><td></td></tr></tfoot>`;
+ $('tab').innerHTML='<thead><tr>'+head.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+rows.map((x,i)=>`<tr${i===hi?' class="hi"':''}>`+x.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+`</tbody><tfoot><tr><td>Summe</td><td>${r.n}</td><td>1</td><td>1</td><td></td><td></td><td></td></tr></tfoot>`;
 }
 
-function axes(svg,W,H,P,x0,x1,y0,y1){
- const X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r),Y=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b);
- return{X,Y};
+function frame(svg,ratio,min,max){
+ const W=Math.max(300,svg.clientWidth||700),H=Math.round(Math.min(max,Math.max(min,W*ratio)));
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const x0=R.b[0]-R.w,x1=R.b[R.m]+R.w;
+ const X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r);
+ svg._inv=px=>x0+(px-P.l)/(W-P.l-P.r)*(x1-x0);svg._W=W;
+ return{W,H,X,x0,x1};
 }
-function xTicks(r,X,H,P,W){
- const u=$('u').value.trim();let out='';const minGap=34;let last=-1e9;
- r.b.forEach(v=>{const x=X(v);out+=`<line x1="${x}" x2="${x}" y1="${H-P.b}" y2="${H-P.b+5}" stroke="currentColor"/>`;if(x-last>=minGap){out+=`<text x="${x}" y="${H-P.b+19}" text-anchor="middle">${esc(num(v))}</text>`;last=x}});
- out+=`<text class="mut" x="${W-P.r}" y="${H-4}" text-anchor="end">x${u?' in '+esc(u):''}</text>`;
+function guides(r,X,top,bot){
+ return r.b.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${top}" y2="${bot}" stroke="var(--c-rule)" stroke-dasharray="4 4"/>`).join('');
+}
+function xTicks(r,X,y,W){
+ const u=$('u').value.trim();let out='',last=-1e9;
+ r.b.forEach(v=>{const x=X(v);out+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${y+5}" stroke="currentColor"/>`;if(x-last>=34){out+=`<text x="${x}" y="${y+19}" text-anchor="middle">${esc(num(v))}</text>`;last=x}});
+ out+=`<text class="mut" x="${W-P.r}" y="${y+34}" text-anchor="end">x${u?' in '+esc(u):''}</text>`;
  return out;
 }
 
 function hist(r){
- const svg=$('hist'),W=Math.max(320,svg.clientWidth||700),H=Math.round(Math.min(380,Math.max(240,W*0.42))),P={l:64,r:16,t:26,b:40};
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const x0=r.b[0]-r.w,x1=r.b[r.m]+r.w;
- const d=r.h.map(v=>v/(r.n*r.w)),dm=Math.max(...d)||1;
- const st=niceStep(dm,4),ym=Math.ceil(dm*1.12/st)*st;
- const{X,Y}=axes(svg,W,H,P,x0,x1,0,ym);
+ const svg=$('hist'),{W,H,X}=frame(svg,.36,200,320),T=24,B=H-40;
+ const d=r.h.map(v=>v/(r.n*r.w)),dm=Math.max(...d)||1,st=niceStep(dm,4),ym=Math.ceil(dm*1.15/st)*st;
+ const Y=y=>B-y/ym*(B-T);
  let g='';
- for(let y=0;y<=ym+1e-12;y+=st){g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--border)"/><text x="${P.l-8}" y="${Y(y)+4}" text-anchor="end">${esc(dec(y))}</text>`}
- d.forEach((v,i)=>{if(!v)return;const xa=X(r.b[i]),xb=X(r.b[i+1]);g+=`<rect x="${xa}" y="${Y(v)}" width="${xb-xa}" height="${Y(0)-Y(v)}" fill="var(--accent)" fill-opacity=".85" stroke="var(--bg)" stroke-width="1"/>`;
-  if(xb-xa>30)g+=`<text x="${(xa+xb)/2}" y="${Y(v)-6}" text-anchor="middle">${esc(frac(r.h[i]*r.S,r.n*r.W))}</text>`});
- g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor"/><line x1="${P.l}" x2="${P.l}" y1="${P.t-10}" y2="${Y(0)}" stroke="currentColor"/>`;
- g+=`<text class="mut" x="${P.l+6}" y="${P.t-12}">Dichte</text>`;
- g+=xTicks(r,X,H,P,W);
+ for(let y=0;y<=ym+1e-12;y+=st)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--c-rule)" stroke-opacity=".6"/><text x="${P.l-8}" y="${Y(y)+4}" text-anchor="end">${esc(dec(y))}</text>`;
+ g+=guides(r,X,T-10,B);
+ d.forEach((v,i)=>{const xa=X(r.b[i]),xb=X(r.b[i+1]);
+  if(i===hi)g+=`<rect x="${xa}" y="${T-10}" width="${xb-xa}" height="${B-T+10}" fill="var(--c-hi)" fill-opacity=".1"/>`;
+  if(!v)return;
+  g+=`<rect x="${xa}" y="${Y(v)}" width="${xb-xa}" height="${B-Y(v)}" fill="${i===hi?'var(--c-hi)':'var(--c-bar)'}" fill-opacity=".85" stroke="var(--c-bg)"/>`;
+  if(xb-xa>30)g+=`<text x="${(xa+xb)/2}" y="${Y(v)-6}" text-anchor="middle">${esc(dfrac(r,i))}</text>`});
+ g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${B}" y2="${B}" stroke="currentColor"/><line x1="${P.l}" x2="${P.l}" y1="${T-12}" y2="${B}" stroke="currentColor"/><text class="mut" x="${P.l+6}" y="${T-12}">Dichte</text>`;
+ g+=xTicks(r,X,B,W);
  svg.innerHTML=g;
 }
 
 function cdf(r){
- const svg=$('cdf'),W=Math.max(320,svg.clientWidth||700),H=Math.round(Math.min(400,Math.max(250,W*0.45))),P={l:64,r:56,t:20,b:40};
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const x0=r.b[0]-r.w,x1=r.b[r.m]+r.w;
- const{X,Y}=axes(svg,W,H,P,x0,x1,0,1.05);
+ const svg=$('cdf'),{W,H,X,x0,x1}=frame(svg,.4,220,340),T=18,B=H-40;
+ const Y=y=>B-y/1.05*(B-T);
  let g='';
- [0,.25,.5,.75,1].forEach(y=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--border)"/><text x="${P.l-8}" y="${Y(y)+4}" text-anchor="end">${esc(dec(y))}</text>`);
- // Niveaus rechts als Bruch
+ [0,.25,.5,.75,1].forEach(y=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--c-rule)" stroke-opacity=".6"/><text x="${P.l-8}" y="${Y(y)+4}" text-anchor="end">${esc(dec(y))}</text>`);
+ g+=guides(r,X,T-6,B);
+ if(hi>=0)g+=`<rect x="${X(r.b[hi])}" y="${T-6}" width="${X(r.b[hi+1])-X(r.b[hi])}" height="${B-T+6}" fill="var(--c-hi)" fill-opacity=".1"/>`;
  let lastY=-1e9;
  [...new Set(r.cum)].sort((a,b)=>b-a).forEach(c=>{const y=Y(c/r.n);if(y-lastY>=14){g+=`<text class="mut" x="${W-P.r+6}" y="${y+4}">${esc(frac(c,r.n))}</text>`;lastY=y}});
  if($('sRoh').checked){
-  const xs=[...r.xs].sort((a,b)=>a-b);let pts=`M${X(x0)},${Y(0)}`;
-  xs.forEach((x,i)=>{pts+=` H${X(x)} V${Y((i+1)/r.n)}`});pts+=` H${X(x1)}`;
-  g+=`<path d="${pts}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  const xs=[...r.xs].sort((a,b)=>a-b);let p=`M${X(x0)},${Y(0)}`;
+  xs.forEach((x,i)=>p+=` H${X(x)} V${Y((i+1)/r.n)}`);p+=` H${X(x1)}`;
+  g+=`<path d="${p}" fill="none" stroke="var(--c-mut)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
  }
  if($('sPoly').checked){
   const pts=[[x0,0],[r.b[0],0],...r.b.slice(1).map((v,j)=>[v,r.cum[j]/r.n]),[x1,1]];
-  g+=`<polyline points="${pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
-  pts.slice(1,-1).forEach(([x,y])=>g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="3" fill="var(--accent)"/>`);
+  g+=`<polyline points="${pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="none" stroke="var(--c-bar)" stroke-width="2"/>`;
+  pts.slice(1,-1).forEach(([x,y])=>g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="3" fill="var(--c-bar)"/>`);
  }
  if($('sTreppe').checked){
-  // Niveau auf [b_j ; b_{j+1}) ist C_j, C_0 = 0
   const lv=[0,...r.cum.map(c=>c/r.n)];
   const seg=[[x0,r.b[0],0],...r.b.map((v,j)=>[v,j<r.m?r.b[j+1]:x1,lv[j]])];
-  // gleiche Niveaus zusammenfassen
   const m=[];seg.forEach(s=>{const l=m[m.length-1];if(l&&l[2]===s[2])l[1]=s[1];else m.push([...s])});
-  m.forEach(([a,b,y])=>g+=`<line x1="${X(a)}" x2="${X(b)}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--primary)" stroke-width="3" stroke-linecap="butt"/>`);
+  m.forEach(([a,b,y])=>g+=`<line x1="${X(a)}" x2="${X(b)}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--c-step)" stroke-width="3"/>`);
   for(let i=1;i<m.length;i++){const x=X(m[i][0]),ya=Y(m[i-1][2]),yb=Y(m[i][2]);
-   g+=`<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="var(--primary)" stroke-width="1" stroke-dasharray="2 3"/>`;
-   g+=`<circle cx="${x}" cy="${ya}" r="4.5" fill="var(--bg)" stroke="var(--primary)" stroke-width="2"/><circle cx="${x}" cy="${yb}" r="4.5" fill="var(--primary)"/>`}
+   g+=`<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="var(--c-step)" stroke-width="1" stroke-dasharray="2 3"/>`;
+   g+=`<circle cx="${x}" cy="${ya}" r="4.5" fill="var(--c-bg)" stroke="var(--c-step)" stroke-width="2"/><circle cx="${x}" cy="${yb}" r="4.5" fill="var(--c-step)"/>`}
  }
- g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor"/><line x1="${P.l}" x2="${P.l}" y1="${P.t-6}" y2="${Y(0)}" stroke="currentColor"/>`;
- g+=`<text class="mut" x="${P.l+6}" y="${P.t-6}">F(x)</text>`;
- g+=xTicks(r,X,H,P,W);
+ if(hi>=0&&r.h[hi]){
+  const x=X(r.b[hi+1]),ya=Y((r.cum[hi]-r.h[hi])/r.n),yb=Y(r.cum[hi]/r.n);
+  g+=`<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="var(--c-hi)" stroke-width="4"/>`;
+  const lbl='+ '+frac(r.h[hi],r.n),right=x+8+lbl.length*7<W-P.r;
+  g+=`<text x="${right?x+8:x-8}" y="${(ya+yb)/2+4}" text-anchor="${right?'start':'end'}" style="fill:var(--c-hi);font-weight:700">${esc(lbl)}</text>`;
+ }
+ g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${B}" y2="${B}" stroke="currentColor"/><line x1="${P.l}" x2="${P.l}" y1="${T-6}" y2="${B}" stroke="currentColor"/><text class="mut" x="${P.l+6}" y="${T-6}">F(x)</text>`;
+ g+=xTicks(r,X,B,W);
  svg.innerHTML=g;
 }
 
-function draw(){
- R=compute();
- $('msg').innerHTML=R.msg.map(m=>`<p class="warn">${m}</p>`).join('');
- if(!R.h){$('stats').innerHTML='';$('tab').innerHTML='';$('hist').innerHTML='';$('cdf').innerHTML='';return}
- const u=$('u').value.trim();
- $('stats').innerHTML=[['n',R.n],['Minimum',num(R.mn)],['Maximum',num(R.mx)],['Spannweite',num(R.mx-R.mn)],['Klassen',R.m],['Faustregel √n',dec(Math.sqrt(R.n))]].map(([a,b])=>`<span>${a} <b>${esc(String(b))}</b></span>`).join('');
- table(R);hist(R);cdf(R);
+function info(){
+ const r=R,el=$('info');if(!r||!r.h)return;
+ if(hi<0||hi>=r.m){el.innerHTML='Tipp: Fahr mit der Maus über einen Balken oder tippe ihn an. Dann siehst du, welcher Sprung in F(x) dazugehört.';return}
+ const i=hi;
+ el.innerHTML=`<strong>Klasse ${esc(cls(r,i))}</strong><br>${r.h[i]} von ${r.n} Werten<br>Dichte ${esc(dfrac(r,i))} · Breite ${esc(num(r.w))}<br>Fläche = ${esc(dfrac(r,i))} · ${esc(num(r.w))} = <strong>${esc(frac(r.h[i],r.n))}</strong><br>F springt bei ${esc(num(r.b[i+1]))} von ${esc(frac(r.cum[i]-r.h[i],r.n))} auf ${esc(frac(r.cum[i],r.n))}.`;
 }
-function sliderRange(){
+function paint(){if(!R||!R.h)return;hist(R);cdf(R);table(R);info()}
+
+function draw(){
+ R=compute();if(R.h&&hi>=R.m)hi=-1;
+ $('msg').innerHTML=R.msg.map(m=>`<p class="warn">${m}</p>`).join('');
+ if(!R.h){['stats','tab','hist','cdf'].forEach(i=>$(i).innerHTML='');return}
+ $('stats').innerHTML=[['n',R.n],['Min',num(R.mn)],['Max',num(R.mx)],['Spannweite',num(R.mx-R.mn)],['Klassen',R.m]].map(([a,b])=>`<span>${a} <b>${esc(String(b))}</b></span>`).join('');
+ paint();
+}
+function ranges(){
  const {ok}=parse($('data').value);if(!ok.length)return;
- const span=Math.max(...ok)-Math.min(...ok)||1;
+ const mn=Math.min(...ok),span=Math.max(...ok)-mn||1;
  const st=span>=20?1:niceStep(span,40),mx=Math.max(st*10,Math.ceil(span/st)*st);
  const ws=$('ws');ws.step=st;ws.min=st;ws.max=mx;ws.value=$('w').value;
+ const w=Number($('w').value)||st,ss=$('ss');
+ ss.step=st;ss.max=Math.floor(mn/st)*st;ss.min=Math.floor((mn-Math.max(w,st*10))/st)*st;ss.value=$('start').value;
 }
 function auto(){
  const {ok}=parse($('data').value);const w=Number($('w').value);if(!ok.length||!(w>0))return;
  const mn=Math.min(...ok);let s=Math.floor(mn/w)*w;
  if($('edge').value==='R'&&Math.abs(s-mn)<1e-9)s-=w;
- $('start').value=Number(s.toFixed(8));draw();
+ $('start').value=Number(s.toFixed(8));ranges();draw();
 }
-$('data').addEventListener('input',()=>{sliderRange();draw()});
-['start','edge','u','sTreppe','sPoly','sRoh'].forEach(i=>$(i).addEventListener('input',draw));
-$('w').addEventListener('input',()=>{$('ws').value=$('w').value;draw()});
-$('ws').addEventListener('input',()=>{$('w').value=$('ws').value;draw()});
+function pick(svg,e){if(!R||!R.h||!svg._inv)return;const rc=svg.getBoundingClientRect(),x=svg._inv((e.clientX-rc.left)*svg._W/rc.width);
+ const i=Math.floor((x-R.b[0])/R.w+1e-9);return i>=0&&i<R.m?i:-1}
+['hist','cdf'].forEach(id=>{const svg=$(id);
+ svg.addEventListener('pointermove',e=>{if(pinned)return;const i=pick(svg,e);if(i!==hi){hi=i;paint()}});
+ svg.addEventListener('pointerleave',()=>{if(!pinned&&hi!==-1){hi=-1;paint()}});
+ svg.addEventListener('click',e=>{const i=pick(svg,e);if(pinned&&i===hi){pinned=false;hi=-1}else{pinned=i>=0;hi=i}paint()});
+});
+$('data').addEventListener('input',()=>{ranges();draw()});
+['edge','u','sTreppe','sPoly','sRoh'].forEach(i=>$(i).addEventListener('input',draw));
+$('start').addEventListener('input',()=>{$('ss').value=$('start').value;draw()});
+$('ss').addEventListener('input',()=>{$('start').value=$('ss').value;draw()});
+$('w').addEventListener('input',()=>{$('ws').value=$('w').value;ranges();draw()});
+$('ws').addEventListener('input',()=>{$('w').value=$('ws').value;ranges();draw()});
 $('auto').addEventListener('click',auto);
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(R.md||'');$('copied').textContent='Kopiert.'}catch(e){$('copied').textContent='Kopieren nicht erlaubt, bitte Tabelle markieren.'}});
-const ro=new ResizeObserver(()=>R&&R.h&&(hist(R),cdf(R)));ro.observe(document.querySelector('.tool'));
-sliderRange();draw();
+const ro=new ResizeObserver(()=>paint());ro.observe($('hist'));
+ranges();draw();
 }
 </script>
 <script src="main.js" defer></script>
