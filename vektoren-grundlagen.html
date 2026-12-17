@@ -64,13 +64,13 @@
 
     <section>
       <h2>Ein Vektor, viele Pfeile</h2>
-      <p class="hint">Zieh an der Spitze des dicken Pfeils. Alle anderen Pfeile ändern sich mit, weil sie derselbe Vektor sind. Das Dreieck wird um genau diesen Vektor verschoben.</p>
+      <p class="hint">Zieh an der Spitze des dicken Pfeils. Alle anderen Pfeile ändern sich mit, weil sie derselbe Vektor sind. Wenn das klar ist, schalte „Dreieck verschieben“ ein: Dann siehst du, wie der Vektor eine ganze Figur verschiebt.</p>
       <div class="viz">
         <div class="panel">
-          <div class="calc-out big-out" id="v-shift-out" aria-live="polite"></div>
+          <div class="calc-out big-out" id="v-shift-out" aria-live="polite" data-reveal="Lies den Vektor zuerst selbst ab: Wie weit nach rechts (x), wie weit nach oben (y)?"></div>
           <div class="checks">
             <label><input type="checkbox" id="v-copies" checked> Weitere Pfeile zeigen</label>
-            <label><input type="checkbox" id="v-move" checked> Dreieck verschieben</label>
+            <label><input type="checkbox" id="v-move"> Dreieck verschieben</label>
           </div>
           <p class="hint">Am Computer geht auch: Spitze anklicken und mit den Pfeiltasten bewegen.</p>
         </div>
@@ -102,13 +102,13 @@
       <p class="hint">Warum? Von A nach B kommst du über O: zuerst zurück von A nach O (also −<span class="vec">OA</span>), dann von O nach B (<span class="vec">OB</span>). Zusammen: <span class="vec">AB</span> = <span class="vec">OB</span> − <span class="vec">OA</span> = B − A.</p>
       <div class="viz">
         <div class="panel">
-          <div class="calc-out" id="v-ab-out" aria-live="polite"></div>
+          <div class="calc-out" id="v-ab-out" aria-live="polite" data-reveal="Rechne zuerst selbst B − A, Zeile für Zeile. Dann vergleiche."></div>
           <div class="checks">
-            <label><input type="checkbox" id="v-ort" checked> Ortsvektoren zeigen</label>
+            <label><input type="checkbox" id="v-ort"> Ortsvektoren zeigen</label>
             <label><input type="checkbox" id="v-ba"> Umgekehrt: <span class="vec">BA</span> zeigen</label>
             <label><input type="checkbox" id="v-snap" checked> Auf ganze Zahlen einrasten</label>
           </div>
-          <p class="hint">Zieh die Punkte A und B. Die grauen Linien zeigen, wie weit es nach rechts und nach oben geht: genau die Zahlen im Vektor.</p>
+          <p class="hint">Zieh die Punkte A und B. Die grauen Linien zeigen, wie weit es nach rechts und nach oben geht: genau die Zahlen im Vektor. Mit „Ortsvektoren zeigen“ siehst du den Weg über O aus der Begründung oben.</p>
         </div>
         <div><svg class="fig vfig" id="v-ab" role="img" aria-label="Koordinatensystem mit Punkten A und B, Ortsvektoren und Verbindungsvektor"></svg></div>
       </div>
@@ -149,7 +149,7 @@
         <div><div class="vc-label" id="vc-l1"></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="vc-a0" value="2"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="vc-a1" value="1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="vc-a2" value="0"></label></div></div>
         <div><div class="vc-label" id="vc-l2"></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="vc-b0" value="7"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="vc-b1" value="5"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="vc-b2" value="3"></label></div></div>
       </div>
-      <div class="calc-steps calc-out" id="vc-out" aria-live="polite"></div>
+      <div class="calc-steps calc-out" id="vc-out" aria-live="polite" data-reveal></div>
       <p class="hint">Negative Zahlen mit Minus eingeben, Dezimalkomma geht auch (z. B. −2,5).</p>
     </section>
 
@@ -178,6 +178,7 @@
 </footer>
 
 <script src="main.js"></script>
+<script src="reveal.js" defer></script>
 <script src="vektoren.js"></script>
 </body>
 </html>

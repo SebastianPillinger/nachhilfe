@@ -17,6 +17,7 @@
     if (d === 1) return fmt(n);
     return (n < 0 ? '−' : '') + '<span class="fr"><span>' + Math.abs(n) + '</span><span>' + d + '</span></span>';
   }
+  function bruch(z, n) { return '<span class="fr"><span>' + z + '</span><span>' + n + '</span></span>'; }
   // Betrag mit Rechenweg: Zeilen als Array
   function normSteps(v, name) {
     var s = v.reduce(function (t, x) { return t + x * x; }, 0), L = Math.sqrt(s);
@@ -30,7 +31,7 @@
   function unitSteps(v, name, L, s) {
     var rootTxt = isInt(L) ? fmt(L) : '√' + fmt(s);
     var fr = v.map(function (x) { return frac(x, L); });
-    var line1 = e0(name) + ' = <span class="fr"><span>1</span><span>' + rootTxt + '</span></span> · ' + col(v.map(fmt));
+    var line1 = e0(name) + ' = ' + bruch(vec(name), '|' + vec(name) + '|') + ' = ' + bruch(col(v.map(fmt)), rootTxt);
     var res = v.map(function (x) { return fmt(Math.round(x / L * 100) / 100); });
     var lines = [line1];
     if (fr.every(function (f) { return f !== null; })) lines.push('= ' + col(fr) + ' = <b>' + col(res) + '</b>');
@@ -42,15 +43,11 @@
   var s1 = $('v-len');
   if (s1) {
     var a = [3, 4];
-    var cbSnap = $('l-snap'), cbUnit = $('l-unit'), cbTri = $('l-tri');
+    var cbSnap = $('l-snap'), cbTri = $('l-tri');
     var b1 = new V.Board(s1, { x0: -5, x1: 6, y0: -4, y1: 6, maxW: 620, snap: function () { return cbSnap.checked; }, onChange: function () { draw1(); } });
     var draw1 = function () {
       b1.render();
       var O = [0, 0];
-      if (cbUnit.checked) {
-        var c = b1.P(O);
-        el('circle', { cx: c[0], cy: c[1], r: b1.u, 'class': 'ucircle' }, b1.layer);
-      }
       if (cbTri.checked && a[0] !== 0 && a[1] !== 0) {
         b1.line(O, [a[0], 0], 'leg', null); b1.line([a[0], 0], a, 'leg', null);
         b1.text([a[0] / 2, 0], fmt(a[0]), 'stepl', null, 0, a[1] >= 0 ? 16 : -16);
@@ -60,20 +57,15 @@
       if (L > 0) {
         b1.arrow(O, a, 'main', null, 4);
         b1.vlabel(O, a, 'a', 'main', 1);
-        if (cbUnit.checked) {
-          var u = [a[0] / L, a[1] / L];
-          b1.arrow(O, u, 'unit', null, 5);
-        }
       }
       b1.point(O, 'O', 'o', -16, -10);
       b1.handle(function () { return a; }, function (v) { a = v; }, 'hmain', EN ? 'Tip of vector a' : 'Spitze von Vektor a');
       if (L === 0) { $('v-len-out').innerHTML = EN ? 'The zero vector has length 0 and no direction.' : 'Der Nullvektor hat die Länge 0 und keine Richtung.'; return; }
       var n = normSteps(a, vec('a'));
       var out = '<div class="vrow">' + vec('a') + ' = ' + col(a.map(fmt)) + '</div>' + n.lines.map(function (l) { return '<div class="vrow">' + l + '</div>'; }).join('');
-      if (cbUnit.checked) out += '<div class="sep"></div>' + unitSteps(a, 'a', n.L, n.s).map(function (l) { return '<div class="vrow cu">' + l + '</div>'; }).join('');
       $('v-len-out').innerHTML = out;
     };
-    [cbSnap, cbUnit, cbTri].forEach(function (c) { c.addEventListener('change', function () {
+    [cbSnap, cbTri].forEach(function (c) { c.addEventListener('change', function () {
       if (c === cbSnap && cbSnap.checked) a = [Math.round(a[0]), Math.round(a[1])];
       draw1();
     }); });
@@ -81,7 +73,40 @@
     window.addEventListener('resize', function () { if (!b1.dragging) draw1(); });
   }
 
-  // ---------- Grafik 2: Länge abtragen ----------
+  // ---------- Grafik 2: Einheitsvektor ----------
+  var su = $('v-unit');
+  if (su) {
+    var w = [4, 3];
+    var cbSnapU = $('u-snap'), cbCirc = $('u-circle');
+    var bu = new V.Board(su, { x0: -5, x1: 6, y0: -4, y1: 6, maxW: 620, snap: function () { return cbSnapU.checked; }, onChange: function () { drawU(); } });
+    var drawU = function () {
+      bu.render();
+      var O = [0, 0], L = Math.hypot(w[0], w[1]);
+      if (cbCirc.checked) {
+        var c = bu.P(O);
+        el('circle', { cx: c[0], cy: c[1], r: bu.u, 'class': 'ucircle' }, bu.layer);
+      }
+      if (L > 0) {
+        bu.arrow(O, w, 'main', null, 4);
+        bu.vlabel(O, w, 'a', 'main', 1);
+        bu.arrow(O, [w[0] / L, w[1] / L], 'unit', null, 5);
+      }
+      bu.point(O, 'O', 'o', -16, -10);
+      bu.handle(function () { return w; }, function (v) { w = v; }, 'hmain', EN ? 'Tip of vector a' : 'Spitze von Vektor a');
+      if (L === 0) { $('v-unit-out').innerHTML = EN ? 'The zero vector has length 0 and no direction, so it cannot be normalised.' : 'Der Nullvektor hat die Länge 0 und keine Richtung. Man kann ihn nicht normieren.'; return; }
+      var n = normSteps(w, vec('a'));
+      $('v-unit-out').innerHTML = '<div class="vrow">' + vec('a') + ' = ' + col(w.map(fmt)) + ', &nbsp;|' + vec('a') + '| = √' + fmt(n.s) + ' <b>' + eq(n.L) + '</b></div><div class="sep"></div>' +
+        unitSteps(w, 'a', n.L, n.s).map(function (l) { return '<div class="vrow cu">' + l + '</div>'; }).join('');
+    };
+    [cbSnapU, cbCirc].forEach(function (c) { c.addEventListener('change', function () {
+      if (c === cbSnapU && cbSnapU.checked) w = [Math.round(w[0]), Math.round(w[1])];
+      drawU();
+    }); });
+    drawU();
+    window.addEventListener('resize', function () { if (!bu.dragging) drawU(); });
+  }
+
+  // ---------- Grafik 3: Länge abtragen ----------
   var s2 = $('v-abtr');
   if (s2) {
     var A = [1, 1], d = [4, 3];
