@@ -122,10 +122,10 @@
  </aside>
  <div class="charts">
   <h2>Histogramm der Dichte</h2>
-  <p class="hint">Balkenhöhe = Dichte = relative Häufigkeit ÷ Klassenbreite. Die Fläche eines Balkens ist die relative Häufigkeit.</p>
+  <p class="hint">Über jedem Balken: Anzahl der Werte und ihr Anteil in %. Die Höhe ist die Dichte (Anteil ÷ Klassenbreite), deshalb ist die <strong>Fläche</strong> eines Balkens genau sein Anteil.</p>
   <svg class="chart" id="hist"></svg>
   <h2 class="h2b">Verteilungsfunktion F(x)</h2>
-  <p class="hint">F springt an der oberen Grenze jeder Klasse genau um die Fläche des Balkens darüber. Voller Punkt: Wert gilt an der Stelle, leerer Punkt: gilt dort nicht mehr.</p>
+  <p class="hint">F(x) = Anteil der Werte bis x, in %. F springt an der oberen Grenze jeder Klasse genau um die Fläche des Balkens darüber (nicht um seine Höhe). Voller Punkt: Wert gilt an der Stelle, leerer Punkt: gilt dort nicht mehr.</p>
   <svg class="chart" id="cdf"></svg>
  </div>
 </div>
@@ -156,7 +156,9 @@ const frac=(p,q)=>{if(p===0)return'0';const g=gcd(p,q),a=p/g,b=q/g;return b===1?
 const fracFull=(p,q)=>{if(p===0)return'0';const r=frac(p,q);return p+'/'+q===r?r:p+'/'+q+' = '+r};
 const decs=x=>{const s=String(x);const i=s.indexOf('.');return i<0?0:Math.min(s.length-i-1,8)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P={l:58,r:52};
+const P={l:58,r:58};
+const pct=x=>(x*100).toLocaleString('de-AT',{maximumFractionDigits:1})+' %';
+const unitTxt=()=>{const u=$('u').value.trim();return u?u:'Einheit'};
 let R=null,hi=-1,pinned=false;
 
 function parse(t){
@@ -193,10 +195,10 @@ const dfrac=(r,i)=>frac(r.h[i]*r.S,r.n*r.W);
 
 function table(r){
  const u=$('u').value.trim();
- const rows=r.h.map((v,i)=>[cls(r,i),String(v),fracFull(v,r.n),dec(v/r.n),fracFull(r.cum[i],r.n),dfrac(r,i),dec(v/(r.n*r.w))]);
- const head=['Klasse'+(u?' in '+u:''),'abs. H','rel. h','h (dez.)','kumuliert F','Dichte','Dichte (dez.)'];
- r.md='| '+head.join(' | ')+' |\n|'+head.map(()=>'---').join('|')+'|\n'+rows.map(x=>'| '+x.join(' | ')+' |').join('\n')+`\n| Summe | ${r.n} | 1 | 1 | | | |`;
- $('tab').innerHTML='<thead><tr>'+head.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+rows.map((x,i)=>`<tr${i===hi?' class="hi"':''}>`+x.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+`</tbody><tfoot><tr><td>Summe</td><td>${r.n}</td><td>1</td><td>1</td><td></td><td></td><td></td></tr></tfoot>`;
+ const rows=r.h.map((v,i)=>[cls(r,i),String(v),`${v}/${r.n} = ${dec(v/r.n)} = ${pct(v/r.n)}`,pct(r.cum[i]/r.n),`${dfrac(r,i)} ≈ ${(100*v/(r.n*r.w)).toLocaleString('de-AT',{maximumFractionDigits:2})} %`]);
+ const head=['Klasse'+(u?' in '+u:''),'abs. H','rel. h','kumuliert F','Dichte pro '+unitTxt()];
+ r.md='| '+head.join(' | ')+' |\n|'+head.map(()=>'---').join('|')+'|\n'+rows.map(x=>'| '+x.join(' | ')+' |').join('\n')+`\n| Summe | ${r.n} | ${r.n}/${r.n} = 1 = 100 % | | |`;
+ $('tab').innerHTML='<thead><tr>'+head.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+rows.map((x,i)=>`<tr${i===hi?' class="hi"':''}>`+x.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+`</tbody><tfoot><tr><td>Summe</td><td>${r.n}</td><td>${r.n}/${r.n} = 1 = 100 %</td><td></td><td></td></tr></tfoot>`;
 }
 
 function frame(svg,ratio,min,max){
@@ -219,7 +221,7 @@ function xTicks(r,X,y,W){
 
 function hist(r){
  const svg=$('hist'),{W,H,X}=frame(svg,.36,200,320),T=24,B=H-40;
- const d=r.h.map(v=>v/(r.n*r.w)),dm=Math.max(...d)||1,st=niceStep(dm,4),ym=Math.ceil(dm*1.15/st)*st;
+ const d=r.h.map(v=>100*v/(r.n*r.w)),dm=Math.max(...d)||1,st=niceStep(dm,4),ym=Math.ceil(dm*1.25/st)*st;
  const Y=y=>B-y/ym*(B-T);
  let g='';
  for(let y=0;y<=ym+1e-12;y+=st)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--c-rule)" stroke-opacity=".6"/><text x="${P.l-8}" y="${Y(y)+4}" text-anchor="end">${esc(dec(y))}</text>`;
@@ -228,8 +230,11 @@ function hist(r){
   if(i===hi)g+=`<rect x="${xa}" y="${T-10}" width="${xb-xa}" height="${B-T+10}" fill="var(--c-hi)" fill-opacity=".1"/>`;
   if(!v)return;
   g+=`<rect x="${xa}" y="${Y(v)}" width="${xb-xa}" height="${B-Y(v)}" fill="${i===hi?'var(--c-hi)':'var(--c-bar)'}" fill-opacity=".85" stroke="var(--c-bg)"/>`;
-  if(xb-xa>30)g+=`<text x="${(xa+xb)/2}" y="${Y(v)-6}" text-anchor="middle">${esc(dfrac(r,i))}</text>`});
- g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${B}" y2="${B}" stroke="currentColor"/><line x1="${P.l}" x2="${P.l}" y1="${T-12}" y2="${B}" stroke="currentColor"/><text class="mut" x="${P.l+6}" y="${T-12}">Dichte</text>`;
+  const cx=(xa+xb)/2,wd=xb-xa;
+  if(wd>=46)g+=`<text x="${cx}" y="${Y(v)-22}" text-anchor="middle" style="font-weight:700">${r.h[i]} ${r.h[i]===1?'Wert':'Werte'}</text><text x="${cx}" y="${Y(v)-7}" text-anchor="middle">${esc(pct(r.h[i]/r.n))}</text>`;
+  else if(wd>=16)g+=`<text x="${cx}" y="${Y(v)-6}" text-anchor="middle" style="font-weight:700">${r.h[i]}</text>`;
+  if(i===hi&&wd>=60&&B-Y(v)>34)g+=`<text x="${cx}" y="${(Y(v)+B)/2+4}" text-anchor="middle" style="fill:#fff;font-weight:700">Fläche ${esc(pct(r.h[i]/r.n))}</text>`});
+ g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${B}" y2="${B}" stroke="currentColor"/><line x1="${P.l}" x2="${P.l}" y1="${T-12}" y2="${B}" stroke="currentColor"/><text class="mut" x="${P.l+6}" y="${T-12}">Dichte in % pro ${esc(unitTxt())}</text>`;
  g+=xTicks(r,X,B,W);
  svg.innerHTML=g;
 }
@@ -238,11 +243,11 @@ function cdf(r){
  const svg=$('cdf'),{W,H,X,x0,x1}=frame(svg,.4,220,340),T=18,B=H-40;
  const Y=y=>B-y/1.05*(B-T);
  let g='';
- [0,.25,.5,.75,1].forEach(y=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--c-rule)" stroke-opacity=".6"/><text x="${P.l-8}" y="${Y(y)+4}" text-anchor="end">${esc(dec(y))}</text>`);
+ [0,.25,.5,.75,1].forEach(y=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--c-rule)" stroke-opacity=".6"/><text x="${P.l-8}" y="${Y(y)+4}" text-anchor="end">${esc(pct(y))}</text>`);
  g+=guides(r,X,T-6,B);
  if(hi>=0)g+=`<rect x="${X(r.b[hi])}" y="${T-6}" width="${X(r.b[hi+1])-X(r.b[hi])}" height="${B-T+6}" fill="var(--c-hi)" fill-opacity=".1"/>`;
  let lastY=-1e9;
- [...new Set(r.cum)].sort((a,b)=>b-a).forEach(c=>{const y=Y(c/r.n);if(y-lastY>=14){g+=`<text class="mut" x="${W-P.r+6}" y="${y+4}">${esc(frac(c,r.n))}</text>`;lastY=y}});
+ [...new Set(r.cum)].sort((a,b)=>b-a).forEach(c=>{const y=Y(c/r.n);if(y-lastY>=14){g+=`<text class="mut" x="${W-P.r+6}" y="${y+4}">${esc(pct(c/r.n))}</text>`;lastY=y}});
  if($('sRoh').checked){
   const xs=[...r.xs].sort((a,b)=>a-b);let p=`M${X(x0)},${Y(0)}`;
   xs.forEach((x,i)=>p+=` H${X(x)} V${Y((i+1)/r.n)}`);p+=` H${X(x1)}`;
@@ -265,7 +270,7 @@ function cdf(r){
  if(hi>=0&&r.h[hi]){
   const x=X(r.b[hi+1]),ya=Y((r.cum[hi]-r.h[hi])/r.n),yb=Y(r.cum[hi]/r.n);
   g+=`<line x1="${x}" x2="${x}" y1="${ya}" y2="${yb}" stroke="var(--c-hi)" stroke-width="4"/>`;
-  const lbl='+ '+frac(r.h[hi],r.n),right=x+8+lbl.length*7<W-P.r;
+  const lbl='+ '+pct(r.h[hi]/r.n)+' = Balkenfläche',right=x+8+lbl.length*7<W-P.r;
   g+=`<text x="${right?x+8:x-8}" y="${(ya+yb)/2+4}" text-anchor="${right?'start':'end'}" style="fill:var(--c-hi);font-weight:700">${esc(lbl)}</text>`;
  }
  g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${B}" y2="${B}" stroke="currentColor"/><line x1="${P.l}" x2="${P.l}" y1="${T-6}" y2="${B}" stroke="currentColor"/><text class="mut" x="${P.l+6}" y="${T-6}">F(x)</text>`;
@@ -277,7 +282,7 @@ function info(){
  const r=R,el=$('info');if(!r||!r.h)return;
  if(hi<0||hi>=r.m){el.innerHTML='Tipp: Fahr mit der Maus über einen Balken oder tippe ihn an. Dann siehst du, welcher Sprung in F(x) dazugehört.';return}
  const i=hi;
- el.innerHTML=`<strong>Klasse ${esc(cls(r,i))}</strong><br>${r.h[i]} von ${r.n} Werten<br>Dichte ${esc(dfrac(r,i))} · Breite ${esc(num(r.w))}<br>Fläche = ${esc(dfrac(r,i))} · ${esc(num(r.w))} = <strong>${esc(frac(r.h[i],r.n))}</strong><br>F springt bei ${esc(num(r.b[i+1]))} von ${esc(frac(r.cum[i]-r.h[i],r.n))} auf ${esc(frac(r.cum[i],r.n))}.`;
+ el.innerHTML=`<strong>Klasse ${esc(cls(r,i))}</strong><br>${r.h[i]} von ${r.n} Werten = ${esc(pct(r.h[i]/r.n))}<br><br>Balkenfläche = Dichte · Breite<br>= ${esc(dfrac(r,i))} · ${esc(num(r.w))} = ${r.h[i]}/${r.n} = <strong>${esc(pct(r.h[i]/r.n))}</strong><br><br>Genau um diese Fläche springt F bei ${esc(num(r.b[i+1]))}: von ${esc(pct((r.cum[i]-r.h[i])/r.n))} auf ${esc(pct(r.cum[i]/r.n))}.`;
 }
 function paint(){if(!R||!R.h)return;hist(R);cdf(R);table(R);info()}
 
