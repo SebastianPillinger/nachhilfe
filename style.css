@@ -355,8 +355,12 @@ p { margin: 0 0 1rem; max-width: 64ch; }
   background: var(--surface); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .formel.big { font-size: clamp(1.7rem, 5vw, 2.4rem); padding: .6rem 1.6rem; }
-.formel-row { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: center; margin: 1rem 0; }
+.formel-row { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: flex-end; margin: 1rem 0; }
 .formel-box { display: grid; gap: .5rem; justify-items: start; }
+/* Umformungen: nur hellgrau umrahmt, damit die Grundformel (rot) heraussticht */
+.formel.light { border: 1.5px solid var(--border); font-weight: 600; font-size: 1.15rem; padding: .35rem .85rem; color: var(--muted); background: transparent; }
+.formel-row.grouped > .formel-box:first-child { padding-right: 1.25rem; margin-right: .25rem; border-right: 1px solid var(--border); }
+@media (max-width: 520px) { .formel-row.grouped > .formel-box:first-child { border-right: 0; padding-right: 0; flex-basis: 100%; } .formel.light { font-size: 1rem; } .formel-row { gap: .75rem 1rem; } }
 .formel-box > span:not(.formel) { font-size: .9rem; color: var(--muted); }
 .pyth .ca, .pyth .la { color: var(--pa); fill: var(--pa); }
 .pyth .cb, .pyth .lb { color: var(--pb); fill: var(--pb); }
