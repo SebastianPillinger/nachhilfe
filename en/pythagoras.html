@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pythagorean theorem: simply explained with an interactive figure – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="The Pythagorean theorem in a nutshell: a² + b² = c², interactive figure with squares, a visual proof, all rearranged formulas and a calculator with worked steps.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/pythagoras.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/pythagoras.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../pythagoras.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <h1>The Pythagorean theorem</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Only works in a <strong>right triangle</strong>. The two sides next to the right angle are the <strong>legs</strong> (a and b). The side opposite the right angle is the <strong>hypotenuse</strong> (c). It is always the longest side.</p>
+        <p>The theorem says: the square on the hypotenuse has exactly the same area as the two squares on the legs together.</p>
+        <div class="formel-row"><span class="formel big"><span class="ca">a²</span> + <span class="cb">b²</span> = c²</span></div>
+        <p class="hint">In short: leg² + leg² = hypotenuse²</p>
+      </div>
+      <svg viewBox="0 0 340 250" role="img" aria-label="Right triangle with legs a and b and hypotenuse c">
+  <polygon points="40,210 300,210 40,40" fill="var(--surface-2)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="62,210 62,188 40,188" fill="none" stroke="currentColor" stroke-width="2"/>
+  <line x1="40" y1="210" x2="40" y2="40" stroke="var(--pa)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="40" y1="210" x2="300" y2="210" stroke="var(--pb)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="300" y1="210" x2="40" y2="40" stroke="var(--pc)" stroke-width="6" stroke-linecap="round"/>
+  <text x="22" y="130" font-size="24" font-weight="800" class="la" text-anchor="middle">a</text>
+  <text x="170" y="240" font-size="24" font-weight="800" class="lb" text-anchor="middle">b</text>
+  <text x="182" y="112" font-size="24" font-weight="800" class="lc" text-anchor="middle">c</text>
+  <text x="76" y="182" font-size="14">90°</text>
+  <text x="232" y="98" font-size="14" class="lc">hypotenuse</text>
+  <text x="34" y="30" font-size="14">B</text><text x="22" y="230" font-size="14">C</text><text x="306" y="230" font-size="14">A</text>
+</svg>
+    </div>
+
+    <section>
+      <h2>See for yourself: two small squares = one big square</h2>
+      <p class="hint">Move a and b. Each side carries a square. With “Show unit squares” you can count them, e.g. 9 + 16 = 25.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="pa" class="ca">Leg a</label><input type="number" id="pa" value="3" min="0.5" max="12" step="any"></div>
+            <input type="range" id="pa-r" min="1" max="10" step="0.5" value="3" aria-label="Move leg a">
+          </div>
+          <div>
+            <div class="knob-head"><label for="pb" class="cb">Leg b</label><input type="number" id="pb" value="4" min="0.5" max="12" step="any"></div>
+            <input type="range" id="pb-r" min="1" max="10" step="0.5" value="4" aria-label="Move leg b">
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="p-grid" checked> Show unit squares</label>
+            <label><input type="checkbox" id="p-split" checked> Split c² into a² and b²</label>
+          </div>
+          <div>
+            <p class="hint" style="margin:0 0 .4rem">Triangles with whole numbers:</p>
+            <div class="presets">
+              <button type="button" class="chip" data-preset="3,4">3 · 4 · 5</button>
+              <button type="button" class="chip" data-preset="6,8">6 · 8 · 10</button>
+              <button type="button" class="chip" data-preset="5,12">5 · 12 · 13</button>
+              <button type="button" class="chip" data-preset="8,6">8 · 6 · 10</button>
+            </div>
+          </div>
+          <div class="calc-out" id="p-calc" aria-live="polite"></div>
+        </div>
+        <div>
+          <svg class="fig" id="pyth-fig" role="img"></svg>
+          <p class="hint">The dashed height onto c splits the big square into two rectangles. The <span class="ca">blue</span> one has exactly the area a², the <span class="cb">orange</span> one exactly b². Together they make c².</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why is it true? The rearrangement proof</h2>
+      <div class="proof-wrap">
+        <svg id="proof" role="img" aria-label="Big square with four identical right triangles"></svg>
+        <div>
+          <p>A big square with side a + b contains four identical triangles. First they sit in the corners and a tilted square c² is left free in the middle.</p>
+          <p>Now the triangles are only moved. Afterwards two squares are left free: a² and b².</p>
+          <p class="proof-state" id="proof-txt" aria-live="polite"></p>
+          <p><button type="button" class="btn" id="proof-btn"></button></p>
+          <p>The big square and the four triangles did not change. So the free area must be the same too:</p>
+          <div class="formel-row"><span class="formel"><span class="ca">a²</span> + <span class="cb">b²</span> = c²</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>All formulas at a glance</h2>
+      <p class="hint">Looking for the hypotenuse: <strong>plus</strong>. Looking for a leg: <strong>minus</strong> (the big number c² first).</p>
+      <div class="formel-row">
+        <div class="formel-box"><span>Pythagorean theorem</span><span class="formel">a² + b² = c²</span></div>
+        <div class="formel-box"><span>Hypotenuse c wanted</span><span class="formel">c = √(a² + b²)</span></div>
+        <div class="formel-box"><span>Leg a wanted</span><span class="formel">a = √(c² − b²)</span></div>
+        <div class="formel-box"><span>Leg b wanted</span><span class="formel">b = √(c² − a²)</span></div>
+      </div>
+      <p class="hint">Careful: √(a² + b²) is <strong>not</strong> a + b. Square first, then add, then take the square root.</p>
+    </section>
+
+    <section>
+      <h2>Calculator with worked steps</h2>
+      <div class="calc">
+        <div><label for="want">What are you looking for?</label>
+          <select id="want">
+            <option value="c">c (hypotenuse)</option>
+            <option value="a">a (leg)</option>
+            <option value="b">b (leg)</option>
+          </select></div>
+        <div><label for="x1" id="l1">a</label><input type="text" inputmode="decimal" id="x1" value="6"></div>
+        <div><label for="x2" id="l2">b</label><input type="text" inputmode="decimal" id="x2" value="8"></div>
+      </div>
+      <div class="calc-steps calc-out" id="out" aria-live="polite"></div>
+      <p class="hint">Decimal comma works too (e.g. 2,5). Result rounded to 2 decimal places.</p>
+    </section>
+
+    <section>
+      <h2>Where do you need Pythagoras?</h2>
+      <p>Wherever a right angle is hidden. Tip: draw a sketch and mark the right angle. The side opposite it is c.</p>
+      <ul class="uses"><li><strong>Diagonal of a rectangle</strong>How long is the diagonal of a phone, a TV or a football pitch?</li><li><strong>Ladder against a wall</strong>How high does a 5 m ladder reach if its foot is 1.5 m from the wall?</li><li><strong>Distance between two points</strong>In a coordinate system the distance is the hypotenuse, the legs are Δx and Δy.</li><li><strong>Height of a triangle</strong>Height of an isosceles or equilateral triangle, e.g. a roof gable.</li><li><strong>Space diagonal</strong>In a cuboid use it twice: first the floor diagonal, then the space diagonal.</li><li><strong>Length of a vector</strong>|v| = √(x² + y²) is just Pythagoras.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typical mistakes</h2>
+      <ul class="mistakes">
+        <li>c is <strong>not</strong> automatically the side called “c”. It is always the side opposite the right angle. If the sides have other names (e.g. x, y, z), find the right angle first.</li>
+        <li>For a leg you <strong>subtract</strong>, you don’t add. If your result is longer than c, something is wrong.</li>
+        <li>Forgetting the root: a² + b² is c², not yet c.</li>
+        <li>No right angle, no Pythagoras. In other triangles you need the sine or cosine rule.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../pythagoras.js"></script>
+</body>
+</html>
+
