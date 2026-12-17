@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kathetensatz und Höhensatz: einfach erklärt mit interaktiver Grafik – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Kathetensatz a² = c · p und Höhensatz h² = p · q kurz erklärt: interaktive Grafik mit flächengleichen Quadraten und Rechtecken, Scherungs-Animation, alle Formeln umgeformt und ein Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/kathetensatz.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/kathetensatz.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/kathetensatz.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <h1>Kathetensatz und Höhensatz</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Beide gelten nur im <strong>rechtwinkligen Dreieck</strong>. Die <strong>Höhe h</strong> auf die Hypotenuse teilt c in zwei Abschnitte: <strong>p</strong> liegt unter der Kathete a, <strong>q</strong> liegt unter der Kathete b. Zusammen gilt c = p + q.</p>
+        <p><strong>Kathetensatz:</strong> Das Quadrat über einer Kathete ist so groß wie das Rechteck aus c und dem Abschnitt darunter.</p>
+        <div class="formel-row"><span class="formel big"><span class="ca">a² = c · p</span></span><span class="formel big"><span class="cb">b² = c · q</span></span></div>
+        <p><strong>Höhensatz:</strong> Das Quadrat über der Höhe ist so groß wie das Rechteck aus den beiden Abschnitten.</p>
+        <div class="formel-row"><span class="formel big"><span class="ch">h² = p · q</span></span></div>
+        <p class="hint">Merkhilfe: Jede Kathete gehört zu „ihrem“ Abschnitt, also dem Stück der Hypotenuse direkt darunter. In manchen Büchern heißen p und q genau umgekehrt. Dann gilt trotzdem: Kathete² = c · eigener Abschnitt.</p>
+      </div>
+      <svg viewBox="0 0 360 250" role="img" aria-label="Rechtwinkliges Dreieck mit Höhe h und Hypotenusenabschnitten p und q">
+  <polygon points="40,200 320,200 140,66" fill="var(--surface-2)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="140" y1="200" x2="140" y2="66" stroke="var(--ph)" stroke-width="4" stroke-dasharray="7 5"/>
+  <polyline points="140,186 154,186 154,200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="140" y1="66" x2="320" y2="200" stroke="var(--pa)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="140" y1="66" x2="40" y2="200" stroke="var(--pb)" stroke-width="6" stroke-linecap="round"/>
+  <text x="90" y="222" font-size="18" font-weight="800" text-anchor="middle">q</text>
+  <text x="230" y="222" font-size="18" font-weight="800" text-anchor="middle">p</text>
+  <text x="180" y="246" font-size="18" font-weight="800" text-anchor="middle">c = p + q</text>
+  <text x="240" y="120" font-size="22" font-weight="800" class="la" text-anchor="middle">a</text>
+  <text x="74" y="124" font-size="22" font-weight="800" class="lb" text-anchor="middle">b</text>
+  <text x="152" y="140" font-size="20" font-weight="800" class="lh">h</text>
+  <text x="140" y="54" font-size="14" text-anchor="middle">C</text><text x="26" y="205" font-size="14">A</text><text x="326" y="205" font-size="14">B</text><text x="128" y="192" font-size="13">H</text>
+</svg>
+    </div>
+
+    <section>
+      <h2>Sieh selbst: Quadrat und Rechteck sind gleich groß</h2>
+      <p class="hint">Verschiebe p und q. Mit „Kästchen zeigen“ kannst du die Flächen zählen, z. B. bei p = 4 und q = 9: h² = 36 und p · q = 4 · 9 = 36.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" role="group" aria-label="Ansicht">
+            <button type="button" data-mode="kat" aria-pressed="true">Kathetensatz</button>
+            <button type="button" data-mode="hoe" aria-pressed="false">Höhensatz</button>
+          </div>
+          <div>
+            <div class="knob-head"><label for="kp" class="ca">Abschnitt p</label><input type="number" id="kp" value="4" min="0.5" max="12" step="any"></div>
+            <input type="range" id="kp-r" min="1" max="10" step="0.5" value="4" aria-label="Abschnitt p verschieben">
+          </div>
+          <div>
+            <div class="knob-head"><label for="kq" class="cb">Abschnitt q</label><input type="number" id="kq" value="9" min="0.5" max="12" step="any"></div>
+            <input type="range" id="kq-r" min="1" max="10" step="0.5" value="9" aria-label="Abschnitt q verschieben">
+          </div>
+          <div class="checks"><label><input type="checkbox" id="k-grid" checked> Kästchen zeigen</label></div>
+          <div>
+            <p class="hint" style="margin:0 0 .4rem">Schöne Zahlen (p · q):</p>
+            <div class="presets">
+              <button type="button" class="chip" data-preset="4,9">4 · 9</button>
+              <button type="button" class="chip" data-preset="1,4">1 · 4</button>
+              <button type="button" class="chip" data-preset="2,8">2 · 8</button>
+              <button type="button" class="chip" data-preset="1.8,3.2">1,8 · 3,2</button>
+            </div>
+          </div>
+          <div class="calc-out" id="k-calc" aria-live="polite"></div>
+        </div>
+        <div>
+          <svg class="fig" id="ks-fig" role="img"></svg>
+          <p class="hint" id="k-note-kat">Das <span class="ca">blaue</span> Quadrat a² und das <span class="ca">blaue</span> Rechteck c · p unter dem Abschnitt p sind gleich groß. Genauso das <span class="cb">orange</span> Quadrat b² und das Rechteck c · q. Zusammen ist das große Quadrat unten c², also steckt hier auch der Pythagoras drin.</p>
+          <p class="hint" id="k-note-h" hidden>Das <span class="ch">grüne</span> Quadrat h² an der Höhe und das <span class="ch">grüne</span> Rechteck p · q sind gleich groß. Für das Rechteck wird q nach unten geklappt (Bogen).</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Warum stimmt der Kathetensatz? Scheren und Drehen</h2>
+      <div class="proof-wrap">
+        <div><svg id="anim" role="img" aria-label="Das Quadrat a² wird durch Scheren und Drehen zum Rechteck c · p"></svg></div>
+        <div>
+          <p>Beim <strong>Scheren</strong> wird eine Figur schief geschoben, wie ein Stapel Karten. Grundlinie und Höhe bleiben gleich, also bleibt auch die Fläche gleich. Beim <strong>Drehen</strong> ändert sich die Fläche sowieso nicht.</p>
+          <p class="proof-state" id="anim-txt" aria-live="polite"></p>
+          <input type="range" id="anim-t" min="0" max="3" step="0.01" value="0" aria-label="Animation von Hand verschieben">
+          <p><button type="button" class="btn" id="anim-play"></button></p>
+          <p>Am Ende liegt genau das Rechteck mit den Seiten c und p da, und die Fläche war die ganze Zeit a²:</p>
+          <div class="formel-row"><span class="formel"><span class="ca">a² = c · p</span></span></div>
+          <p class="hint">Für b² geht es genauso, nur auf der anderen Seite (Drehung um A).</p>
+        </div>
+      </div>
+      <h3 class="sub">Und der Höhensatz?</h3>
+      <p>Der folgt aus Pythagoras und Kathetensatz. Im kleinen rechtwinkligen Dreieck HBC gilt h² + p² = a². Mit a² = c · p:</p>
+      <div class="calc-out derive">h² = a² − p² = c · p − p² = p · (c − p) = <b>p · q</b></div>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <h3 class="sub">Kathetensatz</h3>
+      <div class="formel-row">
+        <div class="formel-box"><span>Satz</span><span class="formel">a² = c · p</span></div>
+        <div class="formel-box"><span>a gesucht</span><span class="formel">a = √(c · p)</span></div>
+        <div class="formel-box"><span>p gesucht</span><span class="formel">p = a² : c</span></div>
+        <div class="formel-box"><span>c gesucht</span><span class="formel">c = a² : p</span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Satz</span><span class="formel">b² = c · q</span></div>
+        <div class="formel-box"><span>b gesucht</span><span class="formel">b = √(c · q)</span></div>
+        <div class="formel-box"><span>q gesucht</span><span class="formel">q = b² : c</span></div>
+        <div class="formel-box"><span>c gesucht</span><span class="formel">c = b² : q</span></div>
+      </div>
+      <h3 class="sub">Höhensatz</h3>
+      <div class="formel-row">
+        <div class="formel-box"><span>Satz</span><span class="formel">h² = p · q</span></div>
+        <div class="formel-box"><span>h gesucht</span><span class="formel">h = √(p · q)</span></div>
+        <div class="formel-box"><span>p gesucht</span><span class="formel">p = h² : q</span></div>
+        <div class="formel-box"><span>q gesucht</span><span class="formel">q = h² : p</span></div>
+      </div>
+      <h3 class="sub">Dazu passend</h3>
+      <div class="formel-row">
+        <div class="formel-box"><span>Hypotenuse</span><span class="formel">c = p + q</span></div>
+        <div class="formel-box"><span>Höhe aus den Seiten</span><span class="formel">h = a · b : c</span></div>
+        <div class="formel-box"><span>Pythagoras</span><span class="formel">a² + b² = c²</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rechner mit Rechenweg</h2>
+      <p class="hint">Wähle, welche zwei Größen du kennst. Der Rechner bestimmt alle anderen: a, b, c, h, p und q.</p>
+      <div class="calc">
+        <div><label for="giv">Was ist gegeben?</label><select id="giv"><option value="p,q">p und q</option><option value="c,p">c und p</option><option value="a,c">a und c</option><option value="a,p">a und p</option><option value="h,p">h und p</option><option value="a,b">a und b</option></select></div>
+        <div><label for="x1" id="l1">p</label><input type="text" inputmode="decimal" id="x1" value="4"></div>
+        <div><label for="x2" id="l2">q</label><input type="text" inputmode="decimal" id="x2" value="9"></div>
+      </div>
+      <div class="calc-steps calc-out" id="out" aria-live="polite"></div>
+      <p class="hint">Dezimalkomma geht auch (z. B. 2,5). Ergebnisse auf 2 Nachkommastellen gerundet, gerechnet wird aber mit den genauen Werten.</p>
+    </section>
+
+    <section>
+      <h2>Wo brauchst du die beiden Sätze?</h2>
+      <p>Immer dann, wenn in einem rechtwinkligen Dreieck die Höhe auf die Hypotenuse vorkommt.</p>
+      <ul class="uses"><li><strong>Höhe im rechtwinkligen Dreieck</strong>Sind p und q bekannt, ist h = √(p · q) mit einem Schritt ausgerechnet.</li><li><strong>Hypotenusenabschnitte</strong>Wo trifft die Höhe die Hypotenuse? p = a² : c und q = b² : c.</li><li><strong>Fehlende Seiten</strong>Aus c und p bekommst du sofort a, aus c und q sofort b.</li><li><strong>Rechteck → Quadrat</strong>Ein Rechteck p × q in ein gleich großes Quadrat verwandeln: Seite h = √(p · q).</li><li><strong>Wurzeln konstruieren</strong>Mit Thaleskreis und Höhensatz lässt sich z. B. √7 genau zeichnen (p = 1, q = 7).</li><li><strong>Kontrolle</strong>Kathetensatz und Pythagoras müssen zusammenpassen: c·p + c·q = c·c = c².</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Abschnitte vertauscht: a gehört zu p (direkt unter a), b gehört zu q. a² = c · q ist falsch.</li>
+        <li>Höhensatz mit plus: h² = p · q, nicht p + q. Plus gibt es nur bei c = p + q.</li>
+        <li>Wurzel vergessen: c · p ist a², noch nicht a.</li>
+        <li>Mit der falschen Höhe gerechnet: h ist die Höhe auf die Hypotenuse c, nicht eine der Katheten.</li>
+        <li>Kein rechter Winkel, keine Sätze. Beide gelten nur im rechtwinkligen Dreieck.</li>
+      </ul>
+      <p class="hint">Mehr zum Satz des Pythagoras: <a href="pythagoras.html">Satz des Pythagoras</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="kathetensatz.js"></script>
+</body>
+</html>
+
