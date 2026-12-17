@@ -327,7 +327,7 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .checklist svg { width: 1.25rem; height: 1.25rem; color: var(--primary); flex: none; margin-top: .2rem; }
 
 /* Lern-Tools auf der Startseite */
-.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 1.75rem; }
 .tool-card {
   display: flex; flex-direction: column; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
@@ -442,6 +442,64 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .pyth .seg button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
 .pyth .calc-out .res { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--border); }
 .pyth .derive { max-width: 640px; margin-top: .6rem; }
+/* Vektoren */
+.vec { position: relative; display: inline-block; padding-top: .28em; line-height: 1; }
+.vec::before { content: ""; position: absolute; left: .02em; right: .22em; top: .1em; border-top: .085em solid currentColor; }
+.vec::after { content: ""; position: absolute; right: 0; top: -.03em; border-left: .3em solid currentColor; border-top: .17em solid transparent; border-bottom: .17em solid transparent; }
+.cv { display: inline-grid; position: relative; vertical-align: middle; text-align: center; line-height: 1.15; padding: .12em .5em; margin: 0 .1em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cv::before, .cv::after { content: ""; position: absolute; top: 0; bottom: 0; width: .32em; border: .09em solid currentColor; }
+.cv::before { left: 0; border-right: 0; border-radius: .5em 0 0 .5em; }
+.cv::after { right: 0; border-left: 0; border-radius: 0 .5em .5em 0; }
+.vek { --pv: #7048e8; }
+:root[data-theme="dark"] .vek { --pv: #b197fc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vek { --pv: #b197fc; } }
+.vek .series { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: .2rem 0 1rem; font-size: .92rem; }
+.vek .series-title { font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+.vek .series a, .vek .series .soon { padding: .3rem .8rem; border-radius: 999px; border: 1.5px solid var(--border); text-decoration: none; }
+.vek .series a[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 700; }
+.vek .series .soon { color: var(--muted); border-style: dashed; }
+.vek .vfig { max-width: 680px; user-select: none; -webkit-user-select: none; }
+.vek .vfig .grid line { stroke: var(--border); stroke-width: 1; }
+.vek .vfig .grid line.axis { stroke: var(--muted); stroke-width: 1.6; }
+.vek .vfig text { font-family: var(--font); fill: currentColor; }
+.vek .vfig .tick { font-size: 12px; fill: var(--muted); }
+.vek .vfig .axl { font-size: 15px; font-weight: 700; fill: var(--muted); font-style: italic; }
+.vek .arrow line { stroke: currentColor; stroke-linecap: round; }
+.vek .arrow polygon { fill: currentColor; }
+.vek .arrow.main, .vek .vlabel.main, .vek .arrow.ab, .vek .vlabel.ab, .vek .arrow.ba, .vek .vlabel.ba { color: var(--pv); }
+.vek .arrow.copy { color: color-mix(in srgb, var(--pv) 55%, transparent); }
+.vek .arrow.ortA, .vek .vlabel.ortA { color: color-mix(in srgb, var(--pa) 70%, transparent); }
+.vek .arrow.ortB, .vek .vlabel.ortB { color: color-mix(in srgb, var(--pb) 75%, transparent); }
+.vek .vlabel text { font-weight: 800; font-size: 16px; fill: currentColor; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.vek .vlabel line { stroke: currentColor; stroke-width: 1.6; }
+.vek .vlabel polygon { fill: currentColor; }
+.vek .shape { fill: color-mix(in srgb, var(--muted) 18%, transparent); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.vek .shape.moved { fill: color-mix(in srgb, var(--pv) 18%, transparent); stroke: var(--pv); stroke-dasharray: none; }
+.vek .step { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.vek .stepl { font-size: 14px; font-weight: 700; fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.vek .handle { fill: color-mix(in srgb, currentColor 12%, transparent); stroke: currentColor; stroke-width: 2; cursor: grab; color: var(--pv); }
+.vek .handle:focus { outline: none; stroke-width: 3.5; }
+.vek .handle.hA, .vek .hdot.hA { color: var(--pa); }
+.vek .handle.hB, .vek .hdot.hB { color: var(--pb); }
+.vek .hdot { fill: currentColor; color: var(--pv); }
+.vek .pt { fill: var(--text); }
+.vek .ptl { font-weight: 800; font-size: 17px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.vek .ptl.pA { fill: var(--pa); } .vek .ptl.pB { fill: var(--pb); }
+.vek .calc-out .vrow { margin: .35rem 0; line-height: 2.4; }
+.vek .big-out { font-size: 1.35rem; }
+.vek table.cmp { border-collapse: collapse; width: 100%; max-width: 760px; margin: .6rem 0 1rem; }
+.vek table.cmp th, .vek table.cmp td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.vek table.cmp th { color: var(--primary); }
+.vek table.cmp td:first-child { color: var(--muted); font-size: .92rem; }
+.vek .vc-rows { display: grid; gap: .8rem; margin-top: 1rem; max-width: 760px; }
+.vek .vc-label { font-weight: 700; margin-bottom: .3rem; }
+.vek .vc-in { display: flex; gap: .6rem; flex-wrap: wrap; }
+.vek .vc-in label { display: flex; align-items: center; gap: .35rem; font-weight: 600; color: var(--muted); }
+.vek .vc-in input { width: 90px; }
+.vek .vc-in label[hidden] { display: none; }
+.vek .viz { grid-template-columns: 330px minmax(0, 1fr); }
+.vek .calc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) { .vek .viz, .vek .calc { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .pyth #proof .mv, .pyth #proof .hole { transition: none; } }
 @media print { .pyth .panel, .pyth .noprint { display: none !important; } .pyth .viz { grid-template-columns: 1fr; } }
 

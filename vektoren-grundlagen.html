@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vektoren Grundlagen: Ortsvektor und Verbindungsvektor einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Vektoren Teil 1: Was ist ein Vektor, Verschiebung, Punkt oder Vektor, Ortsvektor und Verbindungsvektor (Spitze minus Schaft). Interaktiv mit ziehbaren Punkten und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/vektoren-grundlagen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/vektoren-grundlagen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/vektoren-grundlagen.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Vektoren: alle Teile">
+      <span class="series-title">Vektoren</span>
+      <a aria-current="page" href="vektoren-grundlagen.html">Teil 1: Grundlagen</a>
+      <span class="soon">Weitere Teile folgen</span>
+    </nav>
+    <h1>Vektoren: Grundlagen</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Ein <strong>Vektor</strong> sagt, <strong>wie weit</strong> und <strong>in welche Richtung</strong> es geht. Man zeichnet ihn als Pfeil. Wo der Pfeil anfängt, ist egal: Alle Pfeile mit gleicher Länge und gleicher Richtung sind <strong>derselbe Vektor</strong>.</p>
+        <p>Darum kann man sich einen Vektor als <strong>Verschiebung</strong> vorstellen: „3 nach rechts, 2 nach oben“. Geschrieben wird er als Spalte:</p>
+        <div class="formel-row"><span class="formel big"><span class="vec">a</span> = <span class="cv"><span>3</span><span>2</span></span></span></div>
+        <p class="hint">Oben steht die x-Richtung (rechts +, links −), unten die y-Richtung (oben +, unten −). Im Raum kommt eine dritte Zeile für z dazu.</p>
+      </div>
+      <svg viewBox="0 0 340 220" role="img" aria-label="Pfeil mit Schaft und Spitze">
+  <line x1="50" y1="170" x2="262" y2="64" stroke="var(--pc)" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="290,50 256,56 266,76" fill="var(--pc)"/>
+  <circle cx="50" cy="170" r="6" fill="var(--pa)"/>
+  <text x="40" y="198" font-size="16" font-weight="700" class="la">Schaft (Anfang)</text>
+  <text x="300" y="40" font-size="16" font-weight="700" class="lb" text-anchor="end">Spitze (Ende)</text>
+  <text x="150" y="98" font-size="15" font-weight="600" transform="rotate(-26.6 150 98)">Länge</text>
+  <text x="196" y="150" font-size="15" font-weight="600">Richtung →</text>
+</svg>
+    </div>
+
+    <section>
+      <h2>Ein Vektor, viele Pfeile</h2>
+      <p class="hint">Zieh an der Spitze des dicken Pfeils. Alle anderen Pfeile ändern sich mit, weil sie derselbe Vektor sind. Das Dreieck wird um genau diesen Vektor verschoben.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out big-out" id="v-shift-out" aria-live="polite"></div>
+          <div class="checks">
+            <label><input type="checkbox" id="v-copies" checked> Weitere Pfeile zeigen</label>
+            <label><input type="checkbox" id="v-move" checked> Dreieck verschieben</label>
+          </div>
+          <p class="hint">Am Computer geht auch: Spitze anklicken und mit den Pfeiltasten bewegen.</p>
+        </div>
+        <div><svg class="fig vfig" id="v-shift" role="img" aria-label="Koordinatensystem mit gleichen Pfeilen und verschobenem Dreieck"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Punkt oder Vektor?</h2>
+      <p>Beide bestehen aus Zahlen, sie bedeuten aber etwas anderes. Deshalb schreibt man sie auch verschieden.</p>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th></th><th>Punkt</th><th>Vektor</th></tr></thead>
+        <tbody>
+          <tr><td>Was ist es?</td><td>Ein fester Ort</td><td>Eine Verschiebung (Länge und Richtung)</td></tr>
+          <tr><td>Schreibweise</td><td>A = (2 | 1)</td><td><span class="vec">a</span> = <span class="cv"><span>5</span><span>4</span></span></td></tr>
+          <tr><td>Zeichnung</td><td>Punkt oder Kreuz</td><td>Pfeil, darf überall anfangen</td></tr>
+          <tr><td>Name</td><td>Großbuchstabe: A, B, P</td><td>mit Pfeil darüber: <span class="vec">a</span>, <span class="vec">AB</span></td></tr>
+        </tbody>
+      </table></div>
+      <h3 class="sub">Der Ortsvektor: die Brücke zwischen Punkt und Vektor</h3>
+      <p>Der <strong>Ortsvektor</strong> eines Punktes ist der Pfeil vom Ursprung O zum Punkt. Er hat genau dieselben Zahlen wie der Punkt, nur als Spalte geschrieben.</p>
+      <div class="formel-row"><span class="formel">P = (x | y) &nbsp;⇒&nbsp; <span class="vec">OP</span> = <span class="cv"><span>x</span><span>y</span></span></span></div>
+    </section>
+
+    <section>
+      <h2>Der Verbindungsvektor: Spitze minus Schaft</h2>
+      <p>Der Vektor von A nach B heißt <span class="vec">AB</span>. Du bekommst ihn, indem du den <strong>Endpunkt</strong> (Spitze) <strong>minus</strong> den <strong>Anfangspunkt</strong> (Schaft) rechnest, Zeile für Zeile.</p>
+      <div class="formel-row"><span class="formel big"><span class="vec">AB</span> = B − A</span></div>
+      <p class="hint">Warum? Von A nach B kommst du über O: zuerst zurück von A nach O (also −<span class="vec">OA</span>), dann von O nach B (<span class="vec">OB</span>). Zusammen: <span class="vec">AB</span> = <span class="vec">OB</span> − <span class="vec">OA</span> = B − A.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-ab-out" aria-live="polite"></div>
+          <div class="checks">
+            <label><input type="checkbox" id="v-ort" checked> Ortsvektoren zeigen</label>
+            <label><input type="checkbox" id="v-ba"> Umgekehrt: <span class="vec">BA</span> zeigen</label>
+            <label><input type="checkbox" id="v-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+          <p class="hint">Zieh die Punkte A und B. Die grauen Linien zeigen, wie weit es nach rechts und nach oben geht: genau die Zahlen im Vektor.</p>
+        </div>
+        <div><svg class="fig vfig" id="v-ab" role="img" aria-label="Koordinatensystem mit Punkten A und B, Ortsvektoren und Verbindungsvektor"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Verbindungsvektor</span><span class="formel"><span class="vec">AB</span> = B − A</span></div>
+        <div class="formel-box"><span>Endpunkt gesucht</span><span class="formel light">B = A + <span class="vec">AB</span></span></div>
+        <div class="formel-box"><span>Anfangspunkt gesucht</span><span class="formel light">A = B − <span class="vec">AB</span></span></div>
+        <div class="formel-box"><span>Umgekehrte Richtung</span><span class="formel light"><span class="vec">BA</span> = −<span class="vec">AB</span></span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Ortsvektor</span><span class="formel"><span class="vec">OP</span> = <span class="cv"><span>x</span><span>y</span></span></span></div>
+      </div>
+      <h3 class="sub">Rechnen mit Spalten: immer Zeile für Zeile</h3>
+      <div class="formel-row">
+        <span class="formel light"><span class="cv"><span>7</span><span>5</span></span> − <span class="cv"><span>2</span><span>1</span></span> = <span class="cv"><span>7 − 2</span><span>5 − 1</span></span> = <span class="cv"><span>5</span><span>4</span></span></span>
+      </div>
+    </section>
+
+    <section id="v-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="calc">
+        <div><label for="vc-mode">Was willst du berechnen?</label>
+          <select id="vc-mode">
+            <option value="ab">Verbindungsvektor AB aus A und B</option>
+            <option value="b">Endpunkt B aus A und Vektor AB</option>
+          </select></div>
+        <div><label for="vc-dim">Ebene oder Raum?</label>
+          <select id="vc-dim">
+            <option value="2">Ebene (x, y)</option>
+            <option value="3">Raum (x, y, z)</option>
+          </select></div>
+      </div>
+      <div class="vc-rows">
+        <div><div class="vc-label" id="vc-l1"></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="vc-a0" value="2"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="vc-a1" value="1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="vc-a2" value="0"></label></div></div>
+        <div><div class="vc-label" id="vc-l2"></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="vc-b0" value="7"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="vc-b1" value="5"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="vc-b2" value="3"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="vc-out" aria-live="polite"></div>
+      <p class="hint">Negative Zahlen mit Minus eingeben, Dezimalkomma geht auch (z. B. −2,5).</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Verschiebungen</strong>Eine Figur um einen Vektor verschieben: zu jedem Eckpunkt den Vektor dazuzählen.</li><li><strong>Parallelogramm ergänzen</strong>Vierter Eckpunkt: D = A + <span class="vec">BC</span>. Gegenüberliegende Seiten sind derselbe Vektor.</li><li><strong>Mittelpunkt einer Strecke</strong>M = A + ½ · <span class="vec">AB</span>. Kommt in Teil 2 genauer.</li><li><strong>Länge einer Strecke</strong>Die Länge von <span class="vec">AB</span> ist der Abstand von A und B (Betrag, Teil 2).</li><li><strong>Geraden</strong>Eine Gerade ist ein Punkt plus Vielfache eines Richtungsvektors. Der Richtungsvektor ist oft ein Verbindungsvektor.</li><li><strong>Physik</strong>Kräfte, Geschwindigkeiten und Wege sind Vektoren: Betrag und Richtung zählen.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li><strong>A − B statt B − A</strong> gerechnet. Dann zeigt der Pfeil genau falsch herum. Merksatz: Spitze minus Schaft, also Ende minus Anfang.</li>
+        <li>Minus mal Minus vergessen: 3 − (−2) = 5, nicht 1. Negative Zahlen in Klammern setzen hilft.</li>
+        <li>Punkt und Vektor verwechselt: Ein Punkt wird mit senkrechtem Strich in einer Zeile geschrieben, ein Vektor als Spalte.</li>
+        <li>Gedacht, ein Vektor gehört zu einem festen Ort. Nein: Ein Vektor ist nur „wie weit und wohin“, er kann überall angesetzt werden.</li>
+        <li>Zeilen vermischt: Immer x mit x und y mit y rechnen, nie über Kreuz.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="vektoren.js"></script>
+</body>
+</html>
+

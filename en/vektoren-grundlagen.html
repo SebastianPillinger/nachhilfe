@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector basics: position vector and connecting vector simply explained – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Vectors part 1: what a vector is, translation, point vs. vector, position vector and connecting vector (tip minus tail). Interactive with draggable points and a calculator with worked steps.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/vektoren-grundlagen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/vektoren-grundlagen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../vektoren-grundlagen.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Vectors: all parts">
+      <span class="series-title">Vectors</span>
+      <a aria-current="page" href="vektoren-grundlagen.html">Part 1: Basics</a>
+      <span class="soon">More parts coming</span>
+    </nav>
+    <h1>Vectors: the basics</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">A <strong>vector</strong> tells you <strong>how far</strong> and <strong>in which direction</strong> to go. You draw it as an arrow. Where the arrow starts does not matter: all arrows with the same length and the same direction are <strong>the same vector</strong>.</p>
+        <p>That is why you can think of a vector as a <strong>translation</strong>: “3 to the right, 2 up”. It is written as a column:</p>
+        <div class="formel-row"><span class="formel big"><span class="vec">a</span> = <span class="cv"><span>3</span><span>2</span></span></span></div>
+        <p class="hint">The top number is the x direction (right +, left −), the bottom one the y direction (up +, down −). In space a third row for z is added.</p>
+      </div>
+      <svg viewBox="0 0 340 220" role="img" aria-label="Arrow with tail and tip">
+  <line x1="50" y1="170" x2="262" y2="64" stroke="var(--pc)" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="290,50 256,56 266,76" fill="var(--pc)"/>
+  <circle cx="50" cy="170" r="6" fill="var(--pa)"/>
+  <text x="40" y="198" font-size="16" font-weight="700" class="la">Tail (start)</text>
+  <text x="300" y="40" font-size="16" font-weight="700" class="lb" text-anchor="end">Tip (end)</text>
+  <text x="150" y="98" font-size="15" font-weight="600" transform="rotate(-26.6 150 98)">length</text>
+  <text x="196" y="150" font-size="15" font-weight="600">direction →</text>
+</svg>
+    </div>
+
+    <section>
+      <h2>One vector, many arrows</h2>
+      <p class="hint">Drag the tip of the thick arrow. All other arrows change with it, because they are the same vector. The triangle is moved by exactly this vector.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out big-out" id="v-shift-out" aria-live="polite"></div>
+          <div class="checks">
+            <label><input type="checkbox" id="v-copies" checked> Show more arrows</label>
+            <label><input type="checkbox" id="v-move" checked> Move the triangle</label>
+          </div>
+          <p class="hint">On a computer you can also click the tip and use the arrow keys.</p>
+        </div>
+        <div><svg class="fig vfig" id="v-shift" role="img" aria-label="Coordinate system with equal arrows and a translated triangle"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Point or vector?</h2>
+      <p>Both are made of numbers, but they mean different things. That is why they are written differently.</p>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th></th><th>Point</th><th>Vector</th></tr></thead>
+        <tbody>
+          <tr><td>What is it?</td><td>A fixed place</td><td>A translation (length and direction)</td></tr>
+          <tr><td>Notation</td><td>A = (2 | 1)</td><td><span class="vec">a</span> = <span class="cv"><span>5</span><span>4</span></span></td></tr>
+          <tr><td>Drawing</td><td>Dot or cross</td><td>Arrow, may start anywhere</td></tr>
+          <tr><td>Name</td><td>Capital letter: A, B, P</td><td>with an arrow on top: <span class="vec">a</span>, <span class="vec">AB</span></td></tr>
+        </tbody>
+      </table></div>
+      <h3 class="sub">The position vector: the bridge between point and vector</h3>
+      <p>The <strong>position vector</strong> of a point is the arrow from the origin O to the point. It has exactly the same numbers as the point, just written as a column.</p>
+      <div class="formel-row"><span class="formel">P = (x | y) &nbsp;⇒&nbsp; <span class="vec">OP</span> = <span class="cv"><span>x</span><span>y</span></span></span></div>
+    </section>
+
+    <section>
+      <h2>The connecting vector: tip minus tail</h2>
+      <p>The vector from A to B is called <span class="vec">AB</span>. You get it by taking the <strong>end point</strong> (tip) <strong>minus</strong> the <strong>start point</strong> (tail), row by row.</p>
+      <div class="formel-row"><span class="formel big"><span class="vec">AB</span> = B − A</span></div>
+      <p class="hint">Why? You can get from A to B via O: first back from A to O (that is −<span class="vec">OA</span>), then from O to B (<span class="vec">OB</span>). Together: <span class="vec">AB</span> = <span class="vec">OB</span> − <span class="vec">OA</span> = B − A.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-ab-out" aria-live="polite"></div>
+          <div class="checks">
+            <label><input type="checkbox" id="v-ort" checked> Show position vectors</label>
+            <label><input type="checkbox" id="v-ba"> Reversed: show <span class="vec">BA</span></label>
+            <label><input type="checkbox" id="v-snap" checked> Snap to whole numbers</label>
+          </div>
+          <p class="hint">Drag the points A and B. The grey lines show how far it goes right and up: exactly the numbers in the vector.</p>
+        </div>
+        <div><svg class="fig vfig" id="v-ab" role="img" aria-label="Coordinate system with points A and B, position vectors and connecting vector"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>All formulas at a glance</h2>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Connecting vector</span><span class="formel"><span class="vec">AB</span> = B − A</span></div>
+        <div class="formel-box"><span>End point wanted</span><span class="formel light">B = A + <span class="vec">AB</span></span></div>
+        <div class="formel-box"><span>Start point wanted</span><span class="formel light">A = B − <span class="vec">AB</span></span></div>
+        <div class="formel-box"><span>Opposite direction</span><span class="formel light"><span class="vec">BA</span> = −<span class="vec">AB</span></span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Position vector</span><span class="formel"><span class="vec">OP</span> = <span class="cv"><span>x</span><span>y</span></span></span></div>
+      </div>
+      <h3 class="sub">Calculating with columns: always row by row</h3>
+      <div class="formel-row">
+        <span class="formel light"><span class="cv"><span>7</span><span>5</span></span> − <span class="cv"><span>2</span><span>1</span></span> = <span class="cv"><span>7 − 2</span><span>5 − 1</span></span> = <span class="cv"><span>5</span><span>4</span></span></span>
+      </div>
+    </section>
+
+    <section id="v-calc">
+      <h2>Calculator with worked steps</h2>
+      <div class="calc">
+        <div><label for="vc-mode">What do you want to calculate?</label>
+          <select id="vc-mode">
+            <option value="ab">Connecting vector AB from A and B</option>
+            <option value="b">End point B from A and vector AB</option>
+          </select></div>
+        <div><label for="vc-dim">Plane or space?</label>
+          <select id="vc-dim">
+            <option value="2">Plane (x, y)</option>
+            <option value="3">Space (x, y, z)</option>
+          </select></div>
+      </div>
+      <div class="vc-rows">
+        <div><div class="vc-label" id="vc-l1"></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="vc-a0" value="2"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="vc-a1" value="1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="vc-a2" value="0"></label></div></div>
+        <div><div class="vc-label" id="vc-l2"></div><div class="vc-in"><label class=""><span>x</span><input type="text" inputmode="decimal" id="vc-b0" value="7"></label><label class=""><span>y</span><input type="text" inputmode="decimal" id="vc-b1" value="5"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="vc-b2" value="3"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="vc-out" aria-live="polite"></div>
+      <p class="hint">Enter negative numbers with a minus sign, decimal commas work too (e.g. −2.5).</p>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>Translations</strong>Move a shape by a vector: add the vector to every corner.</li><li><strong>Completing a parallelogram</strong>Fourth corner: D = A + <span class="vec">BC</span>. Opposite sides are the same vector.</li><li><strong>Midpoint of a segment</strong>M = A + ½ · <span class="vec">AB</span>. More in part 2.</li><li><strong>Length of a segment</strong>The length of <span class="vec">AB</span> is the distance from A to B (magnitude, part 2).</li><li><strong>Lines</strong>A line is a point plus multiples of a direction vector. The direction vector is often a connecting vector.</li><li><strong>Physics</strong>Forces, velocities and displacements are vectors: size and direction both matter.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typical mistakes</h2>
+      <ul class="mistakes">
+        <li>Calculated <strong>A − B instead of B − A</strong>. Then the arrow points exactly the wrong way. Remember: tip minus tail, end minus start.</li>
+        <li>Forgetting minus minus: 3 − (−2) = 5, not 1. Putting negative numbers in brackets helps.</li>
+        <li>Mixing up point and vector: a point is written in one row with a vertical bar, a vector as a column.</li>
+        <li>Thinking a vector belongs to a fixed place. No: a vector is only “how far and where to”, it can be placed anywhere.</li>
+        <li>Mixing rows: always calculate x with x and y with y, never crosswise.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../vektoren.js"></script>
+</body>
+</html>
+
