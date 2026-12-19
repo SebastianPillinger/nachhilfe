@@ -793,3 +793,25 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .lin .pair-title { font-weight: 800; }
 .lin .vc-in label span { font-size: .85rem; }
 .lin .calc-out b { white-space: nowrap; }
+
+/* Quadratische Funktionen (nutzt .lin) */
+.quad .ref { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 6; opacity: .8; }
+.quad .trace { stroke: var(--pa); stroke-width: 2.2; stroke-dasharray: 3 6; stroke-linecap: round; opacity: .85; }
+.quad .sym { stroke: var(--pa); stroke-width: 2; stroke-dasharray: 5 5; }
+.quad .arrow.shift { color: var(--pb); }
+.quad .pt.pS { fill: var(--pa); }
+.quad .handle.hS, .quad .hdot.hS { color: var(--pa); }
+.quad .handle.hN1, .quad .hdot.hN1, .quad .handle.hN2, .quad .hdot.hN2 { color: var(--red); }
+.quad .vfig .lS { fill: var(--pa); } .quad .vfig .lc { fill: var(--pb); }
+.quad .ca { color: var(--ph); } .quad .cc { color: var(--pb); } .quad .cs, .quad .cx { color: var(--pa); } .quad .cy { color: var(--pb); } .quad .cn { color: var(--red); }
+.quad .knob-head label.ca { color: var(--ph); } .quad .knob-head label.cc { color: var(--pb); } .quad .knob-head label.cx { color: var(--pa); } .quad .knob-head label.cy { color: var(--pb); }
+.quad .wt { border-collapse: collapse; margin: .8rem 0; font-variant-numeric: tabular-nums; }
+.quad .wt th, .quad .wt td { border: 1px solid var(--border); padding: .3rem .7rem; text-align: center; }
+.quad .wt th { background: var(--bg-soft); }
+.quad .forms { width: 100%; max-width: 760px; border-collapse: collapse; margin: .8rem 0; }
+.quad .forms th, .quad .forms td { border: 1px solid var(--border); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+.quad .forms th { background: var(--bg-soft); }
+.quad details.extra { max-width: 760px; margin-top: 1.2rem; }
+.quad details.extra summary { color: var(--primary); }
+.quad details.extra p { color: var(--text); }
+.quad .vrow.hint { color: var(--muted); font-size: .92em; }
