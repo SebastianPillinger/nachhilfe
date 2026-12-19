@@ -670,6 +670,8 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .social a:hover { background: rgba(255, 255, 255, .22); text-decoration: none; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); padding: 1.2rem 1.5rem; text-align: center; font-size: .85rem; }
 .footer-bottom p { margin: 0 auto; max-width: none; }
+.footer-bottom .footer-ki { margin-top: .45rem; max-width: 62ch; font-size: .78rem; opacity: .75; }
+.footer-bottom .footer-ki a { font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Rechtsseiten ---------- */
 .legal { padding: 3rem 0 4.5rem; }
