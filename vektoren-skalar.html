@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vektor mal Zahl (Skalarmultiplikation) einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Vektoren Teil 3: Vektor mal Zahl (Skalarmultiplikation), Gegenvektor, parallele Vektoren prüfen, Mittelpunkt und Teilungspunkt. Interaktiv mit ziehbaren Pfeilen und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/vektoren-skalar.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/vektoren-skalar.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/vektoren-skalar.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Vektoren: alle Teile">
+      <span class="series-title">Vektoren</span>
+      <a href="vektoren-grundlagen.html">Teil 1: Grundlagen</a>
+      <a href="vektoren-laenge.html">Teil 2: Länge</a>
+      <a aria-current="page" href="vektoren-skalar.html">Teil 3: Vektor mal Zahl</a>
+      <span class="soon">Weitere Teile folgen</span>
+    </nav>
+    <h1>Vektoren: Vektor mal Zahl</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Du kannst einen Vektor mit einer Zahl k multiplizieren. Die Zahl heißt <strong>Skalar</strong>, darum heißt das Ganze <strong>Skalarmultiplikation</strong>. Gerechnet wird ganz einfach: <strong>jede Zeile mal k</strong>.</p>
+        <div class="formel-row"><span class="formel big">k · <span class="cv"><span>x</span><span>y</span></span> = <span class="cv"><span>k · x</span><span>k · y</span></span></span></div>
+        <p class="hint">Beispiel: 2 · <span class="cv"><span>3</span><span>−1</span></span> = <span class="cv"><span>2 · 3</span><span>2 · (−1)</span></span> = <span class="cv"><span>6</span><span>−2</span></span>. Im Raum genauso, nur mit drei Zeilen.</p>
+      </div>
+      <svg viewBox="0 0 320 230" role="img" aria-label="Vektor a und die Vielfachen 2·a, ½·a und −a"><line x1="30" y1="120" x2="84.6" y2="92.7" stroke="var(--pv)" stroke-width="4" stroke-linecap="round"/><polygon points="98,86 87.7,101.2 79.7,85.1" fill="var(--pv)"/><text x="55" y="90" font-size="19" font-weight="800" fill="var(--pv)" text-anchor="middle">a</text><line x1="49" y1="73" x2="59" y2="73" stroke="var(--pv)" stroke-width="1.6"/><polygon points="64,73 58,69.5 58,76.5" fill="var(--pv)"/><line x1="120" y1="150" x2="242.6" y2="88.7" stroke="var(--pb)" stroke-width="5" stroke-linecap="round"/><polygon points="256,82 245.7,97.2 237.7,81.1" fill="var(--pb)"/><text x="178" y="96" font-size="19" font-weight="800" fill="var(--pb)" text-anchor="end">2 ·</text><text x="187" y="96" font-size="19" font-weight="800" fill="var(--pb)" text-anchor="middle">a</text><line x1="181" y1="79" x2="191" y2="79" stroke="var(--pb)" stroke-width="1.6"/><polygon points="196,79 190,75.5 190,82.5" fill="var(--pb)"/><line x1="110" y1="205" x2="130.6" y2="194.7" stroke="var(--pb)" stroke-width="5" stroke-linecap="round"/><polygon points="144,188.0 133.7,203.2 125.7,187.1" fill="var(--pb)"/><text x="118" y="186" font-size="19" font-weight="800" fill="var(--pb)" text-anchor="end">½ ·</text><text x="127" y="186" font-size="19" font-weight="800" fill="var(--pb)" text-anchor="middle">a</text><line x1="121" y1="169" x2="131" y2="169" stroke="var(--pb)" stroke-width="1.6"/><polygon points="136,169 130,165.5 130,172.5" fill="var(--pb)"/><line x1="300" y1="180" x2="245.4" y2="207.3" stroke="var(--pb)" stroke-width="5" stroke-linecap="round"/><polygon points="232,214 242.3,198.8 250.3,214.9" fill="var(--pb)"/><text x="272" y="176" font-size="19" font-weight="800" fill="var(--pb)" text-anchor="end">−</text><text x="281" y="176" font-size="19" font-weight="800" fill="var(--pb)" text-anchor="middle">a</text><line x1="275" y1="159" x2="285" y2="159" stroke="var(--pb)" stroke-width="1.6"/><polygon points="290,159 284,155.5 284,162.5" fill="var(--pb)"/></svg>
+    </div>
+
+    <section>
+      <h2>Strecken, stauchen, umdrehen</h2>
+      <p class="hint">Stell k mit dem Regler ein und zieh die Spitze von <span class="vec">a</span>. Der violette Pfeil ist <span class="vec">a</span>, der orange Pfeil ist k · <span class="vec">a</span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="m-k">Zahl k</label><input type="text" inputmode="decimal" id="m-k" value="2"></div>
+            <input type="range" id="m-kr" min="-3" max="3" step="0.5" value="2" aria-label="Zahl k verschieben">
+          </div>
+          <div class="calc-out" id="v-mul-out" aria-live="polite" data-reveal="Rechne k mal a zuerst selbst: jede Zeile mal k. Überleg auch, wie lang der neue Pfeil ist und wohin er zeigt."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="m-chain"> Als Kette von <span class="vec">a</span> zeigen</label>
+            <label><input type="checkbox" id="m-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+          <p class="hint">Probier k = 2, k = 0,5, k = −1 und k = 0.</p>
+        </div>
+        <div><svg class="fig vfig" id="v-mul" role="img" aria-label="Vektor a und k mal a"></svg></div>
+      </div>
+      <h3 class="sub">Was k mit dem Pfeil macht</h3>
+      <div class="scroll"><table class="cmp">
+        <thead><tr><th>k</th><th>Länge</th><th>Richtung</th></tr></thead>
+        <tbody>
+          <tr><td>k &gt; 1, z. B. 2</td><td>länger (doppelt so lang)</td><td>gleich</td></tr>
+          <tr><td>0 &lt; k &lt; 1, z. B. ½</td><td>kürzer (halb so lang)</td><td>gleich</td></tr>
+          <tr><td>k = 1</td><td>gleich</td><td>gleich</td></tr>
+          <tr><td>k = 0</td><td>0, das ist der Nullvektor</td><td>keine</td></tr>
+          <tr><td>k = −1</td><td>gleich</td><td>umgekehrt (Gegenvektor −<span class="vec">a</span>)</td></tr>
+          <tr><td>k &lt; 0, z. B. −2</td><td>|k|-mal so lang</td><td>umgekehrt</td></tr>
+        </tbody>
+      </table></div>
+      <p class="hint">Kurz gesagt: Der Betrag von k sagt, wie oft so lang. Das Vorzeichen von k sagt, ob die Richtung bleibt oder sich umdreht.</p>
+    </section>
+
+    <section>
+      <h2>Sind zwei Vektoren parallel?</h2>
+      <p>Zwei Vektoren sind <strong>parallel</strong> (man sagt auch <strong>kollinear</strong>), wenn der eine ein Vielfaches des anderen ist:</p>
+      <div class="formel-row"><span class="formel big"><span class="vec">b</span> = k · <span class="vec">a</span></span></div>
+      <p>So prüfst du das: Rechne in jeder Zeile <strong>b durch a</strong>. Kommt überall dieselbe Zahl k heraus, sind sie parallel. Ist k negativ, zeigen sie in entgegengesetzte Richtungen, parallel sind sie trotzdem.</p>
+      <p class="hint">Beispiel: <span class="cv"><span>6</span><span>9</span></span> und <span class="cv"><span>2</span><span>3</span></span>: 6 : 2 = 3 und 9 : 3 = 3. Überall 3, also parallel.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-par-out" aria-live="polite" data-reveal="Prüf zuerst selbst: in jeder Zeile b durch a rechnen. Kommt überall dieselbe Zahl heraus?"></div>
+          <div class="checks">
+            <label><input type="checkbox" id="p-line"> Gerade durch <span class="vec">a</span> zeigen</label>
+            <label><input type="checkbox" id="p-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+          <p class="hint">Versuch, <span class="vec">b</span> so zu ziehen, dass er parallel zu <span class="vec">a</span> ist. Wie viele Möglichkeiten findest du?</p>
+        </div>
+        <div><svg class="fig vfig" id="v-par" role="img" aria-label="Vektoren a und b vom Ursprung aus"></svg>
+          <p class="hint">Zieh die Spitzen von <span class="vec">a</span> und <span class="vec">b</span>. Beide starten im Ursprung. Parallele Vektoren liegen dann auf derselben Geraden.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mittelpunkt und Teilungspunkt</h2>
+      <p>Den <strong>Mittelpunkt</strong> M einer Strecke AB erreichst du so: Starte in A und geh den halben Verbindungsvektor.</p>
+      <div class="formel-row"><span class="formel big">M = A + ½ · <span class="vec">AB</span></span></div>
+      <p>Statt ½ geht jede andere Zahl t zwischen 0 und 1. So findest du einen <strong>Teilungspunkt</strong> T, zum Beispiel nach einem Drittel der Strecke mit t = ⅓.</p>
+      <div class="formel-row"><span class="formel">T = A + t · <span class="vec">AB</span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="d-t">Anteil t</label><input type="text" inputmode="decimal" id="d-t" value="0,5"></div>
+            <input type="range" id="d-tr" min="0" max="1" step="0.05" value="0.5" aria-label="Anteil t verschieben">
+          </div>
+          <div class="calc-out" id="v-mid-out" aria-live="polite" data-reveal="Rechne zuerst selbst: Verbindungsvektor AB, dann mal t, dann zu A addieren."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="d-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+          <p class="hint">Brüche wie 1/3 kannst du direkt eintippen.</p>
+        </div>
+        <div><svg class="fig vfig" id="v-mid" role="img" aria-label="Strecke AB mit Mittelpunkt oder Teilungspunkt"></svg>
+          <p class="hint">Zieh A und B. Der dicke Pfeil ist t · <span class="vec">AB</span>, er endet genau im gesuchten Punkt.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Vektor mal Zahl</span><span class="formel">k · <span class="cv"><span>x</span><span>y</span></span> = <span class="cv"><span>k · x</span><span>k · y</span></span></span></div>
+        <div class="formel-box"><span>Gegenvektor</span><span class="formel light">−<span class="vec">a</span> = (−1) · <span class="vec">a</span></span></div>
+        <div class="formel-box"><span>Länge</span><span class="formel light">|k · <span class="vec">a</span>| = |k| · |<span class="vec">a</span>|</span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Parallel</span><span class="formel"><span class="vec">b</span> = k · <span class="vec">a</span></span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Mittelpunkt</span><span class="formel">M = A + ½ · <span class="vec">AB</span></span></div>
+        <div class="formel-box"><span>Kurzweg</span><span class="formel light">M = ½ · (A + B)</span></div>
+        <div class="formel-box"><span>Teilungspunkt</span><span class="formel">T = A + t · <span class="vec">AB</span></span></div>
+      </div>
+    </section>
+
+    <section id="s-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="calc">
+        <div><label for="sc-mode">Was willst du berechnen?</label>
+          <select id="sc-mode">
+            <option value="mal">Vektor mal Zahl: k · a</option>
+            <option value="par">Sind a und b parallel?</option>
+            <option value="mitte">Mittelpunkt von A und B</option>
+            <option value="teil">Teilungspunkt T = A + t · AB</option>
+          </select></div>
+        <div><label for="sc-dim">Ebene oder Raum?</label>
+          <select id="sc-dim">
+            <option value="2">Ebene (x, y)</option>
+            <option value="3">Raum (x, y, z)</option>
+          </select></div>
+      </div>
+      <div class="vc-rows">
+        <div id="sc-row-k"><div class="vc-label">Zahl k</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="sc-k" value="3"></label></div></div>
+        <div id="sc-row-a"><div class="vc-label">Vektor <span class="vec">a</span></div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="sc-a0" value="2"></label><label><span>y</span><input type="text" inputmode="decimal" id="sc-a1" value="−1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="sc-a2" value="4"></label></div></div>
+        <div id="sc-row-b"><div class="vc-label">Vektor <span class="vec">b</span></div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="sc-b0" value="−6"></label><label><span>y</span><input type="text" inputmode="decimal" id="sc-b1" value="3"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="sc-b2" value="−12"></label></div></div>
+        <div id="sc-row-A"><div class="vc-label">Punkt A</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="sc-A0" value="1"></label><label><span>y</span><input type="text" inputmode="decimal" id="sc-A1" value="−2"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="sc-A2" value="3"></label></div></div>
+        <div id="sc-row-B"><div class="vc-label">Punkt B</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="sc-B0" value="7"></label><label><span>y</span><input type="text" inputmode="decimal" id="sc-B1" value="4"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="sc-B2" value="−3"></label></div></div>
+        <div id="sc-row-t"><div class="vc-label">Anteil t</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="sc-t" value="1/3"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="sc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Negative Zahlen mit Minus eingeben, Dezimalkomma und Brüche wie 1/3 gehen auch.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Parallele Seiten</strong>Ist ein Viereck ein Trapez oder Parallelogramm? Prüfe, ob gegenüberliegende Seitenvektoren Vielfache voneinander sind.</li><li><strong>Liegen drei Punkte auf einer Geraden?</strong>Wenn <span class="vec">AC</span> = k · <span class="vec">AB</span> ist, liegen A, B und C auf einer Geraden.</li><li><strong>Mittelpunkt</strong>Mitte einer Seite, Mittelpunkt einer Diagonale oder eines Kreises mit gegebenem Durchmesser.</li><li><strong>Teilungspunkte und Schwerpunkt</strong>Eine Strecke im Verhältnis 1&nbsp;:&nbsp;2 teilen heißt t = ⅓. Der Schwerpunkt teilt jede Schwerlinie im Verhältnis 2&nbsp;:&nbsp;1.</li><li><strong>Gegenvektor</strong>−<span class="vec">a</span> braucht man für die Gegenrichtung, zum Beispiel <span class="vec">BA</span> = −<span class="vec">AB</span>.</li><li><strong>Physik</strong>Doppelte Kraft oder doppelte Geschwindigkeit in dieselbe Richtung: einfach mal 2.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Nur eine Zeile mal k gerechnet: k multipliziert <strong>jede</strong> Zeile, auch z im Raum.</li>
+        <li>Minus vergessen: (−2) · (−3) = 6, nicht −6. Bei negativem k ändert jede Zeile ihr Vorzeichen.</li>
+        <li>Parallel nur an einer Zeile geprüft: Der Faktor muss in <strong>allen</strong> Zeilen gleich sein. 6 : 2 = 3, aber 8 : 3 ist nicht 3, also nicht parallel.</li>
+        <li>Negatives k für „nicht parallel“ gehalten: <span class="cv"><span>−4</span><span>−2</span></span> ist parallel zu <span class="cv"><span>2</span><span>1</span></span>, nur entgegengesetzt.</li>
+        <li>Mittelpunkt als ½ · <span class="vec">AB</span> angegeben: Das ist nur der halbe Weg. Du musst noch bei A starten: M = A + ½ · <span class="vec">AB</span>.</li>
+        <li>Teilungsverhältnis mit Anteil verwechselt: Verhältnis 1&nbsp;:&nbsp;2 heißt t = ⅓, nicht t = ½.</li>
+      </ul>
+      <p class="hint">Noch unsicher beim Verbindungsvektor oder der Länge? <a href="vektoren-grundlagen.html">Teil 1: Grundlagen</a> · <a href="vektoren-laenge.html">Teil 2: Länge</a></p>
+    </section>
+  </div>
+</main>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js" defer></script>
+<script src="vektoren.js"></script>
+<script src="vektoren-skalar.js"></script>
+</body>
+</html>
+

@@ -1019,3 +1019,10 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .hex .hx-color .calc-out { margin-top: .6rem; }
 .hex .hx-color input { width: 110px; }
 .hex .seg + .vc-rows, .bin .seg + .vc-rows { margin-top: .9rem; }
+
+/* Vektoren Teil 3: Vektor mal Zahl */
+.vek .vlabel.copy { color: color-mix(in srgb, var(--pv) 65%, transparent); }
+.vek .vlabel.res { color: var(--pb); }
+.vek .pt.pT { fill: var(--pg); }
+.vek .ptl.pT { fill: var(--pg); }
+.vek .knob-head input[type=text] { width: 90px; text-align: right; }
