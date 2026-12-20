@@ -1034,3 +1034,11 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .vek .rdot { fill: var(--pg); }
 .vek .warc { fill: color-mix(in srgb, var(--pg) 22%, transparent); stroke: var(--pg); stroke-width: 1.6; }
 .vek .phil { font-size: 17px; font-weight: 800; fill: var(--pg); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+
+/* Vektoren: Addition und Subtraktion (a violett, b orange, Summe/Differenz grün) */
+.vek .cv.cva { color: var(--pv); } .vek .cv.cvb { color: var(--pb); }
+.vek .arrow.sum, .vek .vlabel.sum { color: var(--pg); }
+.vek .arrow.acopy { color: color-mix(in srgb, var(--pv) 45%, transparent); }
+.vek .arrow.bcopy { color: color-mix(in srgb, var(--pb) 50%, transparent); }
+.vek .arrow.neg, .vek .vlabel.neg { color: color-mix(in srgb, var(--pb) 60%, transparent); }
+.vek .vlabel.res { color: var(--pb); }

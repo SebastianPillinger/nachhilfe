@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vektoren addieren und subtrahieren einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Vektoren Teil 2: Vektoren addieren (Spitze an Schaft, Parallelogramm) und subtrahieren, rechnerisch und grafisch. Interaktiv mit ziehbaren Pfeilen und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/vektoren-addition.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/vektoren-addition.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/vektoren-addition.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Vektoren: alle Teile">
+      <span class="series-title">Vektoren</span>
+      <a href="vektoren-grundlagen.html">Teil 1: Grundlagen</a>
+      <a aria-current="page" href="vektoren-addition.html">Teil 2: Addition und Subtraktion</a>
+      <a href="vektoren-laenge.html">Teil 3: Länge</a>
+      <a href="vektoren-skalar.html">Teil 4: Vektor mal Zahl</a>
+      <a href="vektoren-skalarprodukt.html">Teil 5: Skalarprodukt</a>
+      <span class="soon">Weitere Teile folgen</span>
+    </nav>
+    <h1>Vektoren: Addition und Subtraktion</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Zwei Vektoren addierst du <strong>Zeile für Zeile</strong>: x plus x, y plus y. Beim Subtrahieren genauso mit Minus.</p>
+        <div class="formel-row"><span class="formel big"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> + <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> + x<sub>2</sub></span><span>y<sub>1</sub> + y<sub>2</sub></span></span></span></div>
+        <p class="hint">Beispiel: <span class="cv cva"><span>4</span><span>1</span></span> + <span class="cv cvb"><span>1</span><span>3</span></span> = <span class="cv"><span>4 + 1</span><span>1 + 3</span></span> = <span class="cv"><span>5</span><span>4</span></span>. Im Raum genauso, nur mit drei Zeilen.</p>
+        <p class="hint">In <a href="vektoren-grundlagen.html">Teil 1</a> hast du schon <strong>Punkt plus Vektor</strong> gerechnet (B = A + <span class="vec">AB</span>). Hier geht es um <strong>Vektor plus Vektor</strong>: Das Ergebnis ist wieder ein Vektor.</p>
+      </div>
+      <svg viewBox="0 0 320 230" role="img" aria-label="Vektor a, daran angehängt Vektor b, und die Summe a plus b"><line x1="40" y1="190" x2="245.4" y2="138.6" stroke="var(--pv)" stroke-width="5" stroke-linecap="round"/><polygon points="260,135 246.7,147.6 242.3,130.1" fill="var(--pv)"/><line x1="260" y1="135" x2="290.3" y2="44.2" stroke="var(--pb)" stroke-width="5" stroke-linecap="round"/><polygon points="295,30 298.5,48.0 281.4,42.3" fill="var(--pb)"/><line x1="40" y1="190" x2="282.3" y2="38.0" stroke="var(--pg)" stroke-width="5" stroke-linecap="round"/><polygon points="295,30 286.2,46.1 276.7,30.9" fill="var(--pg)"/><text x="160" y="186" font-size="20" font-weight="800" fill="var(--pv)" text-anchor="middle">a</text><line x1="154" y1="168" x2="165" y2="168" stroke="var(--pv)" stroke-width="1.6"/><polygon points="170,168 164,164.5 164,171.5" fill="var(--pv)"/><text x="298" y="95" font-size="20" font-weight="800" fill="var(--pb)" text-anchor="middle">b</text><line x1="292" y1="77" x2="303" y2="77" stroke="var(--pb)" stroke-width="1.6"/><polygon points="308,77 302,73.5 302,80.5" fill="var(--pb)"/><text x="130" y="100" font-size="20" font-weight="800" fill="var(--pg)" text-anchor="middle">a</text><line x1="124" y1="82" x2="135" y2="82" stroke="var(--pg)" stroke-width="1.6"/><polygon points="140,82 134,78.5 134,85.5" fill="var(--pg)"/><text x="148" y="100" font-size="20" font-weight="800" fill="var(--pg)" text-anchor="middle">+</text><text x="166" y="100" font-size="20" font-weight="800" fill="var(--pg)" text-anchor="middle">b</text><line x1="160" y1="82" x2="171" y2="82" stroke="var(--pg)" stroke-width="1.6"/><polygon points="176,82 170,78.5 170,85.5" fill="var(--pg)"/><circle cx="40" cy="190" r="5" fill="var(--text)"/></svg>
+    </div>
+
+    <section>
+      <h2>Addieren: Spitze an Schaft</h2>
+      <p>Grafisch hängst du <span class="vec">b</span> an die Spitze von <span class="vec">a</span>. Die Summe <span class="vec">a</span> + <span class="vec">b</span> ist der Pfeil vom Anfang von <span class="vec">a</span> bis zur Spitze von <span class="vec">b</span>. Zwei Verschiebungen hintereinander ergeben eine einzige Verschiebung.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-add-out" aria-live="polite" data-reveal="Rechne a + b zuerst selbst: x plus x, y plus y. Lies das Ergebnis dann am grünen Pfeil ab."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="a-par"> Parallelogramm zeigen</label>
+            <label><input type="checkbox" id="a-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+        </div>
+        <div><svg class="fig vfig" id="v-add" role="img" aria-label="Vektor a, daran Vektor b und die Summe a plus b"></svg>
+          <p class="hint">Zieh die Spitzen von <span class="vec">a</span> und <span class="vec">b</span>. Mit dem Parallelogramm siehst du: Erst <span class="vec">b</span>, dann <span class="vec">a</span> landet am selben Punkt. Die Reihenfolge ist egal: <span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">b</span> + <span class="vec">a</span>.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Subtrahieren: von der Spitze von b zur Spitze von a</h2>
+      <p>Rechnerisch ziehst du Zeile für Zeile ab:</p>
+      <div class="formel-row"><span class="formel big"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> − <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> − x<sub>2</sub></span><span>y<sub>1</sub> − y<sub>2</sub></span></span></span></div>
+      <p>Grafisch: Zeichne <span class="vec">a</span> und <span class="vec">b</span> vom selben Punkt aus. Dann ist <span class="vec">a</span> − <span class="vec">b</span> der Pfeil <strong>von der Spitze von <span class="vec">b</span> zur Spitze von <span class="vec">a</span></strong>. Das kennst du schon: Spitze minus Schaft.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-sub-out" aria-live="polite" data-reveal="Rechne a − b zuerst selbst. Achtung bei Minus mal Minus: 2 − (−3) = 5."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="s-neg"> Als <span class="vec">a</span> + (−<span class="vec">b</span>) zeigen</label>
+            <label><input type="checkbox" id="s-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+        </div>
+        <div><svg class="fig vfig" id="v-sub" role="img" aria-label="Vektoren a und b vom Ursprung und die Differenz a minus b"></svg>
+          <p class="hint">Zieh die Spitzen von <span class="vec">a</span> und <span class="vec">b</span>. Der grüne Pfeil zeigt immer zur Spitze von <span class="vec">a</span>, also zu dem Vektor, der vorne steht.</p></div>
+      </div>
+      <p class="hint">Andersherum gerechnet, also <span class="vec">b</span> − <span class="vec">a</span>, zeigt der Pfeil genau in die Gegenrichtung.</p>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Addition</span><span class="formel"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> + <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> + x<sub>2</sub></span><span>y<sub>1</sub> + y<sub>2</sub></span></span></span></div>
+        <div class="formel-box"><span>Reihenfolge egal</span><span class="formel light"><span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">b</span> + <span class="vec">a</span></span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Subtraktion</span><span class="formel"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> − <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> − x<sub>2</sub></span><span>y<sub>1</sub> − y<sub>2</sub></span></span></span></div>
+        <div class="formel-box"><span>Umgekehrt</span><span class="formel light"><span class="vec">b</span> − <span class="vec">a</span> = −(<span class="vec">a</span> − <span class="vec">b</span>)</span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Vektorkette</span><span class="formel light"><span class="vec">AB</span> + <span class="vec">BC</span> = <span class="vec">AC</span></span></div>
+      </div>
+    </section>
+
+    <section id="a-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="calc">
+        <div><label for="ac-mode">Was willst du berechnen?</label>
+          <select id="ac-mode">
+            <option value="add">a + b</option>
+            <option value="sub">a − b</option>
+            <option value="bsa">b − a</option>
+            <option value="abc">a + b + c</option>
+          </select></div>
+        <div><label for="ac-dim">Ebene oder Raum?</label>
+          <select id="ac-dim">
+            <option value="2">Ebene (x, y)</option>
+            <option value="3">Raum (x, y, z)</option>
+          </select></div>
+      </div>
+      <div class="vc-rows">
+        <div id="ac-row-a"><div class="vc-label">Vektor <span class="vec">a</span></div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="ac-a0" value="3"></label><label><span>y</span><input type="text" inputmode="decimal" id="ac-a1" value="−2"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="ac-a2" value="5"></label></div></div>
+        <div id="ac-row-b"><div class="vc-label">Vektor <span class="vec">b</span></div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="ac-b0" value="−1"></label><label><span>y</span><input type="text" inputmode="decimal" id="ac-b1" value="4"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="ac-b2" value="−2"></label></div></div>
+        <div id="ac-row-c"><div class="vc-label">Vektor <span class="vec">c</span></div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="ac-c0" value="2"></label><label><span>y</span><input type="text" inputmode="decimal" id="ac-c1" value="1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="ac-c2" value="0"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="ac-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Negative Zahlen mit Minus eingeben, Dezimalkomma geht auch.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Vektorkette</strong>Von A über B nach C: <span class="vec">AB</span> + <span class="vec">BC</span> = <span class="vec">AC</span>. Umwege dürfen beliebig lang sein.</li><li><strong>Parallelogramm</strong>Die Diagonalen sind <span class="vec">a</span> + <span class="vec">b</span> und <span class="vec">a</span> − <span class="vec">b</span>. Den vierten Eckpunkt findest du mit D = A + <span class="vec">BC</span>.</li><li><strong>Verbindungsvektor</strong><span class="vec">AB</span> = B − A ist eine Subtraktion von Ortsvektoren: <span class="vec">OB</span> − <span class="vec">OA</span>.</li><li><strong>Kräfte</strong>Zwei Kräfte an einem Punkt wirken wie eine einzige: die Summe (Kräfteparallelogramm).</li><li><strong>Geschwindigkeiten</strong>Boot gegen die Strömung, Flugzeug mit Seitenwind: Eigengeschwindigkeit plus Strömung oder Wind.</li><li><strong>Navigation</strong>Mehrere Wegstücke hintereinander: Die Summe zeigt direkt vom Start zum Ziel.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Minus vor Klammer vergessen: <span class="cv"><span>2</span><span>1</span></span> − <span class="cv"><span>−3</span><span>4</span></span> = <span class="cv"><span>2 − (−3)</span><span>1 − 4</span></span> = <span class="cv"><span>5</span><span>−3</span></span>, nicht <span class="cv"><span>−1</span><span>−3</span></span>.</li>
+        <li>Pfeile beim Addieren Schaft an Schaft gezeichnet: Für die Summe muss <span class="vec">b</span> an der <strong>Spitze</strong> von <span class="vec">a</span> anfangen.</li>
+        <li>Richtung bei a − b verkehrt: Der Pfeil zeigt zur Spitze von <span class="vec">a</span>, nicht zu <span class="vec">b</span>. Sonst hast du <span class="vec">b</span> − <span class="vec">a</span>.</li>
+        <li>Punkte addiert: A + B ergibt keinen sinnvollen Punkt. Du addierst einen Vektor zu einem Punkt oder Vektoren zueinander.</li>
+        <li>Längen addiert: |<span class="vec">a</span> + <span class="vec">b</span>| ist meistens <strong>kleiner</strong> als |<span class="vec">a</span>| + |<span class="vec">b</span>|. Gleich ist es nur, wenn beide in dieselbe Richtung zeigen.</li>
+      </ul>
+      <p class="hint">Noch unsicher bei Punkt und Vektor? <a href="vektoren-grundlagen.html">Teil 1: Grundlagen</a></p>
+    </section>
+  </div>
+</main>
+
+</main>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js" defer></script>
+<script src="vektoren.js"></script>
+<script src="vektoren-addition.js"></script>
+</body>
+</html>
+
