@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trigonometry: sin, cos and tan simply explained – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Trigonometry part 1: sine, cosine and tangent in a right triangle. Opposite, adjacent and hypotenuse, finding sides and angles. Interactive, with exercises to reveal and a calculator with worked steps.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/winkelfunktionen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/winkelfunktionen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../winkelfunktionen.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin trig">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Trigonometry: all parts">
+      <span class="series-title">Trigonometry</span>
+      <a aria-current="page" href="winkelfunktionen.html">Part 1: sin, cos and tan</a>
+      <span class="soon">Part 2: unit circle coming</span>
+      <span class="soon">Part 3: sine function coming</span>
+    </nav>
+    <h1>Trigonometry: sin, cos and tan</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">With <strong>sine</strong>, <strong>cosine</strong> and <strong>tangent</strong> you work with angles and sides of a <strong>right triangle</strong> at the same time.</p>
+        <p>For example, you know an angle and one side and want another side. Or you know two sides and are looking for the angle. We build this up step by step.</p>
+        <p class="hint">Important: everything on this page only works in a right triangle.</p>
+      </div>
+      <svg class="fig" id="wf-intro" role="img" aria-label="Right triangle with angle α"></svg>
+    </div>
+
+    <section>
+      <h2>Step 1: Naming the sides</h2>
+      <p>The longest side, opposite the right angle, is the <strong>hypotenuse</strong>. The other two sides only get their names once you pick an angle: the <strong class="cgk">opposite</strong> side lies <strong>across from</strong> the angle. The <strong class="cak">adjacent</strong> side <strong>touches</strong> the angle.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" role="group" aria-label="Which angle?">
+            <button type="button" id="wf-at-a" aria-pressed="true">Angle α</button>
+            <button type="button" id="wf-at-b" aria-pressed="false">Angle β</button>
+          </div>
+          <div class="calc-out" id="wf-names-out" aria-live="polite"></div>
+          <p class="hint">Switch between α and β. The hypotenuse stays the same, opposite and adjacent swap.</p>
+        </div>
+        <div><svg class="fig" id="wf-names" role="img" aria-label="Triangle with opposite, adjacent and hypotenuse"></svg></div>
+      </div>
+      <p class="hint">Short forms: opp = opposite, adj = adjacent, hyp = hypotenuse. In many textbooks the sides are called a, b and c. Then, seen from α, a is usually the opposite, b the adjacent and c the hypotenuse.</p>
+    </section>
+
+    <section>
+      <h2>Step 2: The ratio stays the same</h2>
+      <p>Make the triangle bigger or smaller, but keep the angle. The sides change, but the <strong>ratio</strong> opp : hyp stays exactly the same. Only when you change the angle does the ratio change too.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="wf-r-h">Size (hyp in cm)</label><input type="number" id="wf-r-h" value="6" min="1" max="10" step="any"></div>
+            <input type="range" id="wf-r-h-r" min="1" max="10" step="0.5" value="6" aria-label="Size">
+          </div>
+          <div>
+            <div class="knob-head"><label for="wf-r-a">Angle α in °</label><input type="number" id="wf-r-a" value="35" min="5" max="85" step="any"></div>
+            <input type="range" id="wf-r-a-r" min="5" max="85" step="1" value="35" aria-label="Angle α">
+          </div>
+          <div class="calc-out" id="wf-ratio-out" aria-live="polite"></div>
+          <p class="hint">First change only the size. Then the angle.</p>
+        </div>
+        <div><svg class="fig" id="wf-ratio" role="img" aria-label="Similar triangles with the same angle"></svg></div>
+      </div>
+      <p>So the ratio depends <strong>only on the angle</strong>. That is why it has its own name, the <strong>sine</strong>:</p>
+      <div class="formel-row"><span class="formel big">sin α = <span class="fr"><span class="cgk">opp</span><span>hyp</span></span></span></div>
+    </section>
+
+    <section>
+      <h2>Step 3: Cosine and tangent</h2>
+      <p>The other ratios get a name in the same way. Each of the three formulas links the angle with <strong>two</strong> sides.</p>
+      <div class="formel-row">
+        <span class="formel">sin α = <span class="fr"><span class="cgk">opp</span><span>hyp</span></span></span>
+        <span class="formel">cos α = <span class="fr"><span class="cak">adj</span><span>hyp</span></span></span>
+        <span class="formel">tan α = <span class="fr"><span class="cgk">opp</span><span class="cak">adj</span></span></span>
+      </div>
+      <p class="hint">Memory aid: SOH CAH TOA (Sine = Opposite over Hypotenuse, Cosine = Adjacent over Hypotenuse, Tangent = Opposite over Adjacent).</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="wf-t-a">Angle α in °</label><input type="number" id="wf-t-a" value="35" min="5" max="85" step="any"></div>
+            <input type="range" id="wf-t-a-r" min="5" max="85" step="1" value="35" aria-label="Angle α">
+          </div>
+          <div class="calc-out" id="wf-three-out" aria-live="polite"></div>
+          <p class="hint">Try 45°: then opposite and adjacent are equally long and tan 45° = 1.</p>
+        </div>
+        <div><svg class="fig" id="wf-three" role="img" aria-label="Triangle with all three side lengths"></svg></div>
+      </div>
+      <p class="hint">Check your calculator: type sin 35, you should get 0.57. If you get something else, the calculator is not set to degrees (DEG).</p>
+    </section>
+
+    <section>
+      <h2>Step 4: Finding a side</h2>
+      <p>You know an angle and one side. This is how you find the right formula:</p>
+      <ol class="mini-list">
+        <li>Mark the angle you are working with.</li>
+        <li>Name the given side and the side you are looking for: opp, adj or hyp?</li>
+        <li>Take the formula that contains <strong>exactly these two</strong> sides.</li>
+        <li>Substitute and solve for x.</li>
+      </ol>
+      <div class="wf-tasks">
+        <div class="task">
+          <p><strong>Exercise 1:</strong> α = 35°, hyp = 8 cm. Find the opposite side x.</p>
+          <svg class="fig" id="wf-task1" role="img" aria-label="Triangle with α = 35°, hyp = 8 cm, opp = x"></svg>
+          <div class="calc-out" data-reveal="Opposite and hypotenuse appear. Which formula fits?">
+            <div class="vrow">opp and hyp → sin α = <span class="fr"><span>opp</span><span>hyp</span></span></div>
+            <div class="vrow">sin 35° = <span class="fr"><span>x</span><span>8</span></span> <span class="op">| · 8</span></div>
+            <div class="vrow">x = 8 · sin 35°</div>
+            <div class="vrow"><b>x ≈ 4.59 cm</b></div>
+          </div>
+        </div>
+        <div class="task">
+          <p><strong>Exercise 2:</strong> α = 40°, opp = 5 cm. Find the hypotenuse x.</p>
+          <svg class="fig" id="wf-task2" role="img" aria-label="Triangle with α = 40°, opp = 5 cm, hyp = x"></svg>
+          <div class="calc-out" data-reveal="Here x is in the denominator. Be careful when solving.">
+            <div class="vrow">opp and hyp → sin α = <span class="fr"><span>opp</span><span>hyp</span></span></div>
+            <div class="vrow">sin 40° = <span class="fr"><span>5</span><span>x</span></span> <span class="op">| · x</span></div>
+            <div class="vrow">x · sin 40° = 5 <span class="op">| : sin 40°</span></div>
+            <div class="vrow">x = <span class="fr"><span>5</span><span>sin 40°</span></span></div>
+            <div class="vrow"><b>x ≈ 7.78 cm</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 5: Finding an angle</h2>
+      <p>Now you know two sides and want the angle. To do this you work <strong>backwards</strong>: tan α = 0.75 becomes α = tan<sup>−1</sup>(0.75). On most calculators that is <strong>SHIFT</strong> and then <strong>tan</strong>.</p>
+      <div class="formel-row"><span class="formel light">α = tan<sup>−1</sup>(opp : adj)</span><span class="formel light">α = sin<sup>−1</sup>(opp : hyp)</span><span class="formel light">α = cos<sup>−1</sup>(adj : hyp)</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="wf-a-g" class="cgk">opp in cm</label><input type="number" id="wf-a-g" value="3" min="0.5" max="10" step="any"></div>
+            <input type="range" id="wf-a-g-r" min="0.5" max="10" step="0.5" value="3" aria-label="Opposite side">
+          </div>
+          <div>
+            <div class="knob-head"><label for="wf-a-k" class="cak">adj in cm</label><input type="number" id="wf-a-k" value="4" min="0.5" max="10" step="any"></div>
+            <input type="range" id="wf-a-k-r" min="0.5" max="10" step="0.5" value="4" aria-label="Adjacent side">
+          </div>
+          <div class="calc-out" id="wf-angle-out" aria-live="polite" data-reveal="Opposite and adjacent are given. Which formula fits? Work out α."></div>
+        </div>
+        <div><svg class="fig" id="wf-angle" role="img" aria-label="Triangle with given opposite and adjacent side, angle unknown"></svg></div>
+      </div>
+      <p class="hint">sin<sup>−1</sup> does not mean 1 : sin. It is the inverse: you put in the ratio and get the angle.</p>
+    </section>
+
+    <section>
+      <h2>All formulas at a glance</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Sine</span><span class="formel">sin α = <span class="fr"><span class="cgk">opp</span><span>hyp</span></span></span></div>
+        <div class="formel-box"><span>Cosine</span><span class="formel">cos α = <span class="fr"><span class="cak">adj</span><span>hyp</span></span></span></div>
+        <div class="formel-box"><span>Tangent</span><span class="formel">tan α = <span class="fr"><span class="cgk">opp</span><span class="cak">adj</span></span></span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>opp from hyp</span><span class="formel light">opp = hyp · sin α</span></div>
+        <div class="formel-box"><span>adj from hyp</span><span class="formel light">adj = hyp · cos α</span></div>
+        <div class="formel-box"><span>opp from adj</span><span class="formel light">opp = adj · tan α</span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Angle unknown</span><span class="formel light">α = sin<sup>−1</sup>(opp : hyp)</span></div>
+        <div class="formel-box"><span>Second angle</span><span class="formel light">β = 90° − α</span></div>
+      </div>
+    </section>
+
+    <section id="wf-calc">
+      <h2>Calculator with worked steps</h2>
+      <p>Fill in <strong>exactly two</strong> boxes, at least one of them a side. The calculator finds the rest. Leave the other boxes empty.</p>
+      <div class="vc-rows">
+        <div><div class="vc-in">
+          <label><span>α in °</span><input type="text" inputmode="decimal" id="wc-a" value="35"></label>
+          <label><span class="cgk">opp</span><input type="text" inputmode="decimal" id="wc-gk" value=""></label>
+          <label><span class="cak">adj</span><input type="text" inputmode="decimal" id="wc-ak" value=""></label>
+          <label><span>hyp</span><input type="text" inputmode="decimal" id="wc-h" value="8"></label>
+        </div></div>
+      </div>
+      <div class="calc-steps calc-out" id="wc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Rounded to 2 decimal places. All lengths use the same unit.</p>
+    </section>
+
+    <section>
+      <h2>What do you need this for?</h2>
+      <ul class="uses"><li><strong>Ladder against a wall</strong>How high does a 5 m ladder reach if it stands at 70° to the ground? opp = 5 · sin 70°.</li><li><strong>Measuring heights</strong>Tower or tree: measure the distance and the angle of elevation, then find the height with tan.</li><li><strong>Road gradients</strong>A “10 %” sign means tan α = 0.10. So the road rises at α ≈ 5.7°.</li><li><strong>Ramps and roofs</strong>Roof pitch, wheelchair ramp, ski jump: always angles and lengths.</li><li><strong>Physics</strong>Splitting forces, for example on an inclined plane: F · sin α and F · cos α.</li><li><strong>Surveying and navigation</strong>Finding distances that you cannot measure directly.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Calculator in RAD instead of DEG: sin 30 then gives −0.99 instead of 0.5.</li>
+        <li>Opposite and adjacent named from the wrong angle. Always mark the angle you are working with first.</li>
+        <li>The hypotenuse is opposite the right angle, not opposite α.</li>
+        <li>x in the denominator: sin 40° = 5 : x means x = 5 : sin 40°, not 5 · sin 40°.</li>
+        <li>Mixing up sin<sup>−1</sup> with 1 : sin. For the angle you need SHIFT sin.</li>
+        <li>These formulas do not work in a triangle without a right angle.</li>
+      </ul>
+      <p class="hint">Part 2 (unit circle) is coming soon.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js"></script>
+<script src="../winkelfunktionen.js"></script>
+</body>
+</html>

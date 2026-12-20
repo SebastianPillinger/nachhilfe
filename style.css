@@ -815,3 +815,24 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .quad details.extra summary { color: var(--primary); }
 .quad details.extra p { color: var(--text); }
 .quad .vrow.hint { color: var(--muted); font-size: .92em; }
+
+/* Winkelfunktionen (nutzt .pyth/.vek/.lin): sin/GK blau, cos/AK grün, tan orange */
+.trig .cgk { color: var(--pa); } .trig .cak { color: var(--ph); } .trig .ctan { color: var(--pb); } .trig .chh { color: var(--text); }
+.trig .fig .tri { fill: var(--surface-2); stroke: none; }
+.trig .ghost-tri { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.trig .edge { stroke-width: 5; stroke-linecap: round; }
+.trig .sgk { stroke: var(--pa); } .trig .sak { stroke: var(--ph); } .trig .shh { stroke: var(--text); }
+.trig .ra { fill: none; stroke: var(--text); stroke-width: 1.8; }
+.trig .radot { fill: var(--text); }
+.trig .angle-fill { fill: color-mix(in srgb, var(--pb) 22%, transparent); stroke: none; }
+.trig .angle-arc { fill: none; stroke: var(--pb); stroke-width: 2.5; }
+.trig .fig .alab { font-weight: 800; font-size: 17px; fill: var(--pb); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.trig .fig .slab { font-weight: 800; font-size: 16px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.trig .fig .lgk { fill: var(--pa); } .trig .fig .lak { fill: var(--ph); } .trig .fig .lhh { fill: var(--text); }
+.trig .wf-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 980px; }
+.trig .wf-tasks .task { max-width: none; margin-top: 0; }
+.trig .wf-tasks .fig { max-width: 340px; margin: .2rem auto .6rem; }
+.trig .knob-head label.cgk { color: var(--pa); } .trig .knob-head label.cak { color: var(--ph); }
+.trig .vc-in input { width: 110px; }
+@media (max-width: 860px) { .trig .wf-tasks { grid-template-columns: minmax(0, 1fr); } }
+.trig #wf-names-out .vrow { line-height: 1.5; margin: .5rem 0; }
