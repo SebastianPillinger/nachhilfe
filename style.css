@@ -934,3 +934,34 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .bin .bs-pv-tab .on { color: var(--p1); background: color-mix(in srgb, var(--lamp) 14%, transparent); }
 .bin .bs-seg { max-width: 420px; }
 @media (max-width: 520px) { .bin .bs-bits { gap: .2rem; } .bin .bs-lamp { width: 22px; height: 22px; } .bin .bs-pv { font-size: .78rem; } .bin .bs-d { font-size: 1.2rem; } }
+
+/* Hexadezimalsystem (nutzt .dez und .bin) */
+.hex .hl { color: var(--p2); font-weight: 800; }
+.hex .fig .tile.let { stroke: var(--p2); stroke-width: 2.5; fill: color-mix(in srgb, var(--p2) 10%, var(--surface)); }
+.hex .fig .tile-d { font-size: 26px; }
+.hex .fig .tile-d.let { fill: var(--p2); }
+.hex .fig .big-d { font-size: 60px; }
+.hex .fig .cap { font-size: 14px; }
+.hex #hx-intro { max-width: 380px; }
+.hex .hx-count { max-width: 360px; }
+.hex .hx-tab .val { font-size: 1rem; color: var(--muted); font-weight: 600; }
+.hex .hx-tab td.on { color: var(--text); background: transparent; }
+.hex .hx-letters th { text-align: left; }
+.hex table.hx-nib, .hex table.hx-all { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hex .hx-nib th, .hex .hx-nib td, .hex .hx-all th, .hex .hx-all td { border: 1px solid var(--border); padding: .3rem .6rem; text-align: center; }
+.hex .hx-nib th { font-size: 1.3rem; font-weight: 800; background: var(--bg-soft); }
+.hex .hx-nib td { font-size: 1.1rem; font-weight: 700; letter-spacing: .06em; color: var(--p1); }
+.hex .hx-nib.bin-first th { font-size: 1.1rem; letter-spacing: .06em; color: var(--p1); }
+.hex .hx-nib.bin-first td { font-size: 1.3rem; color: var(--text); letter-spacing: 0; }
+.hex .padz { color: var(--muted); opacity: .6; }
+.hex .hx-all th { background: var(--bg-soft); font-size: .85rem; text-align: left; }
+.hex .hx-all td { font-size: .95rem; font-weight: 700; }
+.hex .hx-all tr:last-child td { color: var(--p1); font-size: .85rem; letter-spacing: .04em; }
+.hex .hx-seg3 { grid-template-columns: repeat(3, 1fr); max-width: 460px; }
+.hex .hc-h { font-size: 1rem; color: var(--primary); margin: 1rem 0 .3rem; }
+.hex .hc-h:first-child { margin-top: 0; }
+.hex .hx-color { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: .8rem 0 1.2rem; }
+.hex .hx-sw { width: 110px; height: 110px; border-radius: 16px; border: 1px solid var(--border); flex: none; }
+.hex .hx-color .calc-out { margin-top: .6rem; }
+.hex .hx-color input { width: 110px; }
+.hex .seg + .vc-rows, .bin .seg + .vc-rows { margin-top: .9rem; }
