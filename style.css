@@ -1026,3 +1026,11 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .vek .pt.pT { fill: var(--pg); }
 .vek .ptl.pT { fill: var(--pg); }
 .vek .knob-head input[type=text] { width: 90px; text-align: right; }
+
+/* Vektoren Teil 4: Skalarprodukt */
+.vek .arrow.unit2, .vek .vlabel.unit2 { color: color-mix(in srgb, var(--pg) 55%, transparent); }
+.vek .vlabel.unit { color: var(--pg); }
+.vek .rangle { fill: none; stroke: var(--pg); stroke-width: 2; }
+.vek .rdot { fill: var(--pg); }
+.vek .warc { fill: color-mix(in srgb, var(--pg) 22%, transparent); stroke: var(--pg); stroke-width: 1.6; }
+.vek .phil { font-size: 17px; font-weight: 800; fill: var(--pg); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
