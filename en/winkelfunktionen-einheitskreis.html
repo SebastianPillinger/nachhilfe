@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The unit circle simply explained: sin, cos and tan beyond 90° – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Trigonometry part 2: the unit circle. P = (cos α | sin α), signs in the quadrants, two solutions for sin α = 0.5, tangent and sin² + cos² = 1. Interactive, with exercises and a calculator.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/winkelfunktionen-einheitskreis.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/winkelfunktionen-einheitskreis.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../winkelfunktionen-einheitskreis.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin trig">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Trigonometry: all parts">
+      <span class="series-title">Trigonometry</span>
+      <a href="winkelfunktionen.html">Part 1: sin, cos and tan</a><a aria-current="page" href="winkelfunktionen-einheitskreis.html">Part 2: unit circle</a>
+      <span class="soon">Part 3: sine function coming</span>
+    </nav>
+    <h1>Trigonometry: the unit circle</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">In a right triangle an angle can be at most just under 90°. So what is sin 150° or cos 250°? The answer comes from the <strong>unit circle</strong>.</p>
+        <p>It is a circle around the origin with radius <strong>1</strong>. With it, sin, cos and tan work for every angle from 0° to 360°.</p>
+        <p class="hint">This builds on part 1: <a href="winkelfunktionen.html">sin, cos and tan in a right triangle</a>.</p>
+      </div>
+      <svg viewBox="0 0 300 300" role="img" aria-label="Unit circle with radius 1">
+        <line x1="20" y1="150" x2="280" y2="150" stroke="var(--muted)" stroke-width="1.6"/>
+        <line x1="150" y1="280" x2="150" y2="20" stroke="var(--muted)" stroke-width="1.6"/>
+        <circle cx="150" cy="150" r="105" fill="none" stroke="var(--text)" stroke-width="2.5"/>
+        <line x1="150" y1="150" x2="236" y2="90" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="236" cy="90" r="6" fill="var(--pv)"/>
+        <text x="186" y="110" font-size="18" font-weight="800">1</text>
+        <text x="246" y="84" font-size="18" font-weight="800" fill="var(--pv)">P</text>
+        <text x="258" y="168" font-size="14" fill="var(--muted)">1</text>
+      </svg>
+    </div>
+
+    <section>
+      <h2>Step 1: From triangle to circle</h2>
+      <p>Point P lies on the circle. From P you get a right triangle with hypotenuse <strong>1</strong>. Because you divide by 1, <span class="cak">cos α</span> is exactly the <strong>x-coordinate</strong> of P and <span class="cgk">sin α</span> is exactly the <strong>y-coordinate</strong>.</p>
+      <div class="formel-row"><span class="formel big">P = (<span class="cak">cos α</span> | <span class="cgk">sin α</span>)</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="uc1-a">Angle α in °</label><input type="number" id="uc1-a" value="35" min="0" max="90" step="1"></div>
+            <input type="range" id="uc1-a-r" min="0" max="90" step="1" value="35" aria-label="Angle α">
+          </div>
+          <div class="calc-out" id="uc1-out" aria-live="polite"></div>
+          <p class="hint">Drag point P or move the slider. Try 0° and 90°.</p>
+        </div>
+        <div><svg class="fig ucfig" id="uc1" role="img" aria-label="Unit circle with point P in the first quadrant"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 2: Beyond 90°</h2>
+      <p>Now P may go all the way round the circle. The rule stays the same: <span class="cak">cos α</span> is the x-coordinate, <span class="cgk">sin α</span> the y-coordinate. Left of the origin x is negative, below it y is negative. That is how sin and cos get a <strong>sign</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="uc2-a">Angle α in °</label><input type="number" id="uc2-a" value="145" min="0" max="359" step="1"></div>
+            <input type="range" id="uc2-a-r" min="0" max="359" step="1" value="145" aria-label="Angle α">
+          </div>
+          <div class="calc-out" id="uc2-out" aria-live="polite"></div>
+          <table class="signs" id="uc2-signs">
+            <tr><th>Quadrant</th><th>Angle</th><th class="cak">cos</th><th class="cgk">sin</th></tr>
+            <tr data-q="1"><td>I</td><td>0°–90°</td><td>+</td><td>+</td></tr>
+            <tr data-q="2"><td>II</td><td>90°–180°</td><td>−</td><td>+</td></tr>
+            <tr data-q="3"><td>III</td><td>180°–270°</td><td>−</td><td>−</td></tr>
+            <tr data-q="4"><td>IV</td><td>270°–360°</td><td>+</td><td>−</td></tr>
+          </table>
+        </div>
+        <div><svg class="fig ucfig" id="uc2" role="img" aria-label="Unit circle with four quadrants"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: Two angles, same value</h2>
+      <p>If you reflect P in the y-axis, the y-coordinate stays the same. So two angles have the same <span class="cgk">sine</span>. If you reflect in the x-axis, the <span class="cak">cosine</span> stays the same. That is why there are almost always <strong>two solutions</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" role="group" aria-label="What stays the same?">
+            <button type="button" id="uc3-sin" aria-pressed="true">Same sine</button>
+            <button type="button" id="uc3-cos" aria-pressed="false">Same cosine</button>
+          </div>
+          <div>
+            <div class="knob-head"><label for="uc3-a">Angle α in °</label><input type="number" id="uc3-a" value="30" min="0" max="359" step="1"></div>
+            <input type="range" id="uc3-a-r" min="0" max="359" step="1" value="30" aria-label="Angle α">
+          </div>
+          <div class="calc-out" id="uc3-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig ucfig" id="uc3" role="img" aria-label="Point P and reflected point Q"></svg></div>
+      </div>
+      <div class="formel-row" id="uc3-rule-sin"><span class="formel light">sin(180° − α) = sin α</span></div>
+      <div class="formel-row" id="uc3-rule-cos" hidden><span class="formel light">cos(360° − α) = cos α</span></div>
+      <div class="wf-tasks">
+        <div class="task">
+          <p><strong>Exercise 1:</strong> sin α = 0.5. Find both angles between 0° and 360°.</p>
+          <div class="calc-out" data-reveal="First the calculator, then reflect.">
+            <div class="vrow">α<sub>1</sub> = sin<sup>−1</sup>(0.5) = 30°</div>
+            <div class="vrow">α<sub>2</sub> = 180° − 30° = 150°</div>
+            <div class="vrow"><b>α = 30° and α = 150°</b></div>
+          </div>
+        </div>
+        <div class="task">
+          <p><strong>Exercise 2:</strong> cos α = −0.6. Find both angles between 0° and 360°.</p>
+          <div class="calc-out" data-reveal="For cosine you reflect in the x-axis.">
+            <div class="vrow">α<sub>1</sub> = cos<sup>−1</sup>(−0.6) ≈ 126.87°</div>
+            <div class="vrow">α<sub>2</sub> = 360° − 126.87° ≈ 233.13°</div>
+            <div class="vrow"><b>α ≈ 126.87° and α ≈ 233.13°</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">The calculator only ever shows one solution. You have to find the second one yourself.</p>
+    </section>
+
+    <section>
+      <h2>Step 4: The tangent</h2>
+      <p>From part 1 you know tan α = opp : adj. In the unit circle opp = sin α and adj = cos α. So:</p>
+      <div class="formel-row"><span class="formel big"><span class="ctan">tan α</span> = <span class="fr"><span class="cgk">sin α</span><span class="cak">cos α</span></span></span></div>
+      <p>You can also see the tangent as a length: extend the radius to the vertical line at x = 1. The height there is <span class="ctan">tan α</span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="uc4-a">Angle α in °</label><input type="number" id="uc4-a" value="35" min="0" max="359" step="1"></div>
+            <input type="range" id="uc4-a-r" min="0" max="359" step="1" value="35" aria-label="Angle α">
+          </div>
+          <div class="calc-out" id="uc4-out" aria-live="polite"></div>
+          <p class="hint">Try 90°: the radius becomes parallel to the line and never meets it. tan 90° does not exist.</p>
+        </div>
+        <div><svg class="fig ucfig" id="uc4" role="img" aria-label="Unit circle with tangent as a length at x = 1"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 5: sin² + cos² = 1</h2>
+      <p>The triangle in the unit circle has the legs <span class="cak">cos α</span> and <span class="cgk">sin α</span> and the hypotenuse 1. The <a href="pythagoras.html">Pythagorean theorem</a> gives:</p>
+      <div class="formel-row"><span class="formel big"><span class="cgk">sin²α</span> + <span class="cak">cos²α</span> = 1</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="uc5-a">Angle α in °</label><input type="number" id="uc5-a" value="35" min="0" max="359" step="1"></div>
+            <input type="range" id="uc5-a-r" min="0" max="359" step="1" value="35" aria-label="Angle α">
+          </div>
+          <div class="calc-out" id="uc5-out" aria-live="polite"></div>
+          <p class="hint">Whatever the angle: the result is always 1.</p>
+        </div>
+        <div><svg class="fig ucfig" id="uc5" role="img" aria-label="Right triangle in the unit circle"></svg></div>
+      </div>
+      <div class="task">
+        <p><strong>Exercise:</strong> sin α = 0.6 and α lies in the 2nd quadrant. Find cos α without working out α.</p>
+        <div class="calc-out" data-reveal="Rearrange the formula. What sign does cos have in the 2nd quadrant?">
+          <div class="vrow">cos²α = 1 − sin²α = 1 − 0.6² = 0.64</div>
+          <div class="vrow">cos α = ±√0.64 = ±0.8</div>
+          <div class="vrow">2nd quadrant: cos is negative</div>
+          <div class="vrow"><b>cos α = −0.8</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>All formulas at a glance</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Point on the unit circle</span><span class="formel">P = (cos α | sin α)</span></div>
+        <div class="formel-box"><span>Tangent</span><span class="formel">tan α = <span class="fr"><span>sin α</span><span>cos α</span></span></span></div>
+        <div class="formel-box"><span>Pythagoras</span><span class="formel">sin²α + cos²α = 1</span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Same sine</span><span class="formel light">sin(180° − α) = sin α</span></div>
+        <div class="formel-box"><span>Same cosine</span><span class="formel light">cos(360° − α) = cos α</span></div>
+        <div class="formel-box"><span>Same tangent</span><span class="formel light">tan(α + 180°) = tan α</span></div>
+      </div>
+    </section>
+
+    <section id="uc-calc">
+      <h2>Calculator with worked steps</h2>
+      <div class="calc">
+        <div><label for="ucc-mode">What do you know?</label>
+          <select id="ucc-mode">
+            <option value="a">The angle α</option>
+            <option value="sin" selected>The value of sin α</option>
+            <option value="cos">The value of cos α</option>
+            <option value="tan">The value of tan α</option>
+          </select></div>
+        <div><label for="ucc-v" id="ucc-l">sin α =</label><input type="text" inputmode="decimal" id="ucc-v" value="-0.5"></div>
+      </div>
+      <div class="calc-steps calc-out" id="ucc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Enter negative numbers with a minus sign. Rounded to 2 decimal places.</p>
+    </section>
+
+    <section>
+      <h2>What do you need this for?</h2>
+      <ul class="uses"><li><strong>Solving equations</strong>sin α = 0.5 has two solutions. Without the unit circle you only find one.</li><li><strong>Obtuse angles</strong>In general triangles (sine rule, cosine rule) you need sin and cos of angles over 90°.</li><li><strong>Rotations and circles</strong>A point on a circle with radius r: (r · cos α | r · sin α). Ferris wheel, clock hands, robot arm.</li><li><strong>Oscillations</strong>The unit circle is the start of the sine function: pendulum, spring, alternating current.</li><li><strong>Vectors</strong>A vector of length 1 at angle α has the coordinates cos α and sin α.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Writing down only the calculator's answer. There is almost always a second one.</li>
+        <li>Swapping sin and cos: cos is the x-coordinate (horizontal), sin the y-coordinate (vertical).</li>
+        <li>Wrong sign: in the 2nd quadrant cos is negative, in the 3rd both, in the 4th sin.</li>
+        <li>Reflecting in the wrong axis for sine: same sine means 180° − α, not 360° − α.</li>
+        <li>Not converting a negative angle from the calculator: sin<sup>−1</sup>(−0.5) = −30°, which is 330°.</li>
+        <li>tan 90° and tan 270° do not exist, because cos is 0 there.</li>
+      </ul>
+      <p class="hint">Part 3 (sine function) is coming soon.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js"></script>
+<script src="../winkelfunktionen-einheitskreis.js"></script>
+</body>
+</html>
