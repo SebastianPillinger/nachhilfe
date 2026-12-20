@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerade in Parameterform einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Vektoren Teil 5: Gerade in Parameterform X = P + t · a, Gerade durch zwei Punkte, Punktprobe und Umrechnung in y = k · x + d. Interaktiv mit ziehbaren Punkten und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/vektoren-gerade.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/vektoren-gerade.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/vektoren-gerade.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Vektoren: alle Teile">
+      <span class="series-title">Vektoren</span>
+      <a href="vektoren-grundlagen.html">Teil 1: Grundlagen</a>
+      <a href="vektoren-addition.html">Teil 2: Addition und Subtraktion</a>
+      <a href="vektoren-laenge.html">Teil 3: Länge</a>
+      <a href="vektoren-skalar.html">Teil 4: Vektor mal Zahl</a>
+      <a aria-current="page" href="vektoren-gerade.html">Teil 5: Gerade in Parameterform</a>
+      <a href="vektoren-skalarprodukt.html">Teil 6: Skalarprodukt</a>
+      <span class="soon">Weitere Teile folgen</span>
+    </nav>
+    <h1>Vektoren: Gerade in Parameterform</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Eine Gerade ist festgelegt durch <strong>einen Punkt P</strong> und <strong>eine Richtung</strong> <span class="vec">a</span>. Jeden Punkt X der Geraden erreichst du, wenn du von P aus ein Vielfaches von <span class="vec">a</span> gehst:</p>
+        <div class="formel-row"><span class="formel big">X = P + t · <span class="vec">a</span></span></div>
+        <p>P heißt <strong>Aufpunkt</strong> (Startpunkt), <span class="vec">a</span> <strong>Richtungsvektor</strong> und t <strong>Parameter</strong>. Jede Zahl t gibt genau einen Punkt der Geraden: t = 0 ist P selbst, t = 1 ist P + <span class="vec">a</span>, negative t liegen auf der anderen Seite.</p>
+        <p class="hint">Du brauchst dafür <a href="vektoren-addition.html">Punkt plus Vektor</a> und <a href="vektoren-skalar.html">Vektor mal Zahl</a>. Mehr ist es nicht.</p>
+      </div>
+      <svg viewBox="0 0 320 230" role="img" aria-label="Gerade g mit Punkt P, Richtungsvektor a und Punkt X"><line x1="10" y1="200" x2="320" y2="45" stroke="var(--pv)" stroke-width="2.2" opacity=".75"/><circle cx="10" cy="200" r="3.5" fill="var(--pv)"/><circle cx="70" cy="170" r="3.5" fill="var(--pv)"/><circle cx="130" cy="140" r="3.5" fill="var(--pv)"/><circle cx="190" cy="110" r="3.5" fill="var(--pv)"/><circle cx="250" cy="80" r="3.5" fill="var(--pv)"/><circle cx="310" cy="50" r="3.5" fill="var(--pv)"/><line x1="70" y1="170" x2="206.6" y2="101.7" stroke="var(--pg)" stroke-width="5" stroke-linecap="round"/><polygon points="220.0,95.0 209.7,110.2 201.7,94.1" fill="var(--pg)"/><line x1="70" y1="170" x2="116.6" y2="146.7" stroke="var(--pb)" stroke-width="4.5" stroke-linecap="round"/><polygon points="130,140 119.7,155.2 111.7,139.1" fill="var(--pb)"/><text x="98" y="178" font-size="20" font-weight="800" fill="var(--pb)" text-anchor="middle">a</text><line x1="92" y1="160" x2="103" y2="160" stroke="var(--pb)" stroke-width="1.6"/><polygon points="108,160 102,156.5 102,163.5" fill="var(--pb)"/><circle cx="70" cy="170" r="6" fill="var(--pa)"/><text x="64" y="198" font-size="20" font-weight="800" fill="var(--pa)">P</text><circle cx="220.0" cy="95.0" r="6" fill="var(--pg)"/><text x="224.0" y="123.0" font-size="20" font-weight="800" fill="var(--pg)">X</text><text x="290" y="40" font-size="20" font-weight="800" fill="var(--pv)" text-anchor="end">g</text></svg>
+    </div>
+
+    <section>
+      <h2>Punkte auf der Geraden: t einsetzen</h2>
+      <p class="hint">Stell t mit dem Regler ein. Der grüne Pfeil ist t · a, er führt von P zum Punkt X. Du kannst auch P und die Spitze von a ziehen.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="g-t">Parameter t</label><input type="text" inputmode="decimal" id="g-t" value="1,5"></div>
+            <input type="range" id="g-tr" min="-3" max="3" step="0.5" value="1.5" aria-label="Parameter t verschieben">
+          </div>
+          <div class="calc-out" id="v-gp-out" aria-live="polite" data-reveal="Setz t zuerst selbst ein: t mal Richtungsvektor, dann zu P addieren."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="g-line"> Ganze Gerade und t-Werte zeigen</label>
+            <label><input type="checkbox" id="g-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+          <p class="hint">Probier t = 0, t = 1, t = −1 und t = 0,5.</p>
+        </div>
+        <div><svg class="fig vfig" id="v-gp" role="img" aria-label="Gerade g mit Punkt P, Richtungsvektor a und Punkt X"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Gerade durch zwei Punkte</h2>
+      <p>Sind zwei Punkte A und B gegeben, nimmst du A als Aufpunkt und den Verbindungsvektor als Richtung:</p>
+      <div class="formel-row"><span class="formel big">X = A + t · <span class="vec">AB</span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-g2-out" aria-live="polite" data-reveal="Stell die Gleichung zuerst selbst auf: Verbindungsvektor AB = B − A, dann A als Aufpunkt."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="g2-snap" checked> Auf ganze Zahlen einrasten</label>
+          </div>
+        </div>
+        <div><svg class="fig vfig" id="v-g2" role="img" aria-label="Gerade durch zwei Punkte"></svg>
+          <p class="hint">Zieh A und B. Statt A kannst du auch B als Aufpunkt nehmen, und statt AB jedes Vielfache davon. Es gibt also viele richtige Gleichungen für dieselbe Gerade.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Liegt ein Punkt auf der Geraden? (Punktprobe)</h2>
+      <p>Setz den Punkt Q für X ein und rechne in jeder Zeile t aus. Kommt überall <strong>dasselbe t</strong> heraus, liegt Q auf der Geraden.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-gq-out" aria-live="polite" data-reveal="Mach die Punktprobe zuerst selbst: Q einsetzen und jede Zeile nach t auflösen."></div>
+        </div>
+        <div><svg class="fig vfig" id="v-gq" role="img" aria-label="Liegt ein Punkt auf der Geraden? (Punktprobe)"></svg>
+          <p class="hint">Zieh den roten Punkt Q. Liegt er genau auf der Geraden, stimmen alle t überein.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Und was hat das mit y = k · x + d zu tun?</h2>
+      <p>Es ist dieselbe Gerade, nur anders aufgeschrieben. Bei der Funktion gehst du vom Punkt (0 | d) aus, und für 1 nach rechts geht es k nach oben. Genau das ist ein Richtungsvektor:</p>
+      <div class="formel-row"><span class="formel light">y = k · x + d &nbsp;⇔&nbsp; X = <span class="cv ca"><span>0</span><span>d</span></span> + t · <span class="cv cb"><span>1</span><span>k</span></span></span></div>
+      <p class="hint">Beispiel: y = 2 · x − 1 ⇒ X = <span class="cv"><span>0</span><span>−1</span></span> + t · <span class="cv"><span>1</span><span>2</span></span>. Umgekehrt: Richtungsvektor <span class="cv"><span>4</span><span>2</span></span> ⇒ k = 2 : 4 = 0,5.</p>
+      <p>Warum dann überhaupt die Parameterform? Sie kann zwei Dinge, die y = k · x + d nicht kann: <strong>senkrechte Geraden</strong> (Richtungsvektor mit x = 0) und <strong>Geraden im Raum</strong>. Dort gibt es gar keine Funktionsgleichung.</p>
+      <p class="hint">Zur Wiederholung: <a href="lineare-funktionen.html">Lineare Funktionen: k und d</a></p>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Parameterform</span><span class="formel">X = P + t · <span class="vec">a</span></span></div>
+        <div class="formel-box"><span>Durch A und B</span><span class="formel">X = A + t · <span class="vec">AB</span></span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Von y = k · x + d</span><span class="formel light">P = (0 | d), &nbsp;<span class="vec">a</span> = <span class="cv"><span>1</span><span>k</span></span></span></div>
+        <div class="formel-box"><span>Zurück zu k</span><span class="formel light">k = y : x von <span class="vec">a</span></span></div>
+      </div>
+    </section>
+
+    <section id="g-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="calc">
+        <div><label for="gc-mode">Was willst du berechnen?</label>
+          <select id="gc-mode">
+            <option value="punkt">Punkt für ein bestimmtes t</option>
+            <option value="zwei">Gerade durch A und B</option>
+            <option value="probe">Liegt Q auf der Geraden?</option>
+            <option value="tofunc">Parameterform → y = k · x + d</option>
+            <option value="fromfunc">y = k · x + d → Parameterform</option>
+          </select></div>
+        <div><label for="gc-dim">Ebene oder Raum?</label>
+          <select id="gc-dim">
+            <option value="2">Ebene (x, y)</option>
+            <option value="3">Raum (x, y, z)</option>
+          </select></div>
+      </div>
+      <div class="vc-rows">
+        <div id="gc-row-P"><div class="vc-label">Aufpunkt P</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-P0" value="1"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-P1" value="2"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-P2" value="0"></label></div></div>
+        <div id="gc-row-a"><div class="vc-label">Richtungsvektor <span class="vec">a</span></div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-a0" value="3"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-a1" value="−1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-a2" value="2"></label></div></div>
+        <div id="gc-row-A"><div class="vc-label">Punkt A</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-A0" value="−2"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-A1" value="1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-A2" value="0"></label></div></div>
+        <div id="gc-row-B"><div class="vc-label">Punkt B</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-B0" value="4"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-B1" value="4"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-B2" value="3"></label></div></div>
+        <div id="gc-row-Q"><div class="vc-label">Punkt Q</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-Q0" value="7"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-Q1" value="0"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-Q2" value="4"></label></div></div>
+        <div id="gc-row-t"><div class="vc-label">Parameter t</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="gc-t" value="2"></label></div></div>
+        <div id="gc-row-kd"><div class="vc-label">Funktion y = k · x + d</div><div class="vc-in"><label><span>k</span><input type="text" inputmode="decimal" id="gc-k" value="1/2"></label><label><span>d</span><input type="text" inputmode="decimal" id="gc-d" value="3"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="gc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Negative Zahlen mit Minus eingeben, Dezimalkomma und Brüche wie 1/2 gehen auch.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Bewegung</strong>t als Zeit: Ein Schiff startet in P und fährt pro Stunde um <span class="vec">a</span>. Wo ist es nach 3 Stunden? X = P + 3 · <span class="vec">a</span>.</li><li><strong>Liegen drei Punkte auf einer Geraden?</strong>Gerade durch zwei Punkte aufstellen, dann Punktprobe mit dem dritten.</li><li><strong>Schnittpunkt zweier Geraden</strong>Beide Gleichungen gleichsetzen, mit zwei Parametern s und t. Das ist ein Gleichungssystem.</li><li><strong>Geraden im Raum</strong>Flugbahnen, Seile, Kanten von Körpern: Im Raum geht nur die Parameterform.</li><li><strong>Senkrechte Geraden</strong>x = 3 ist keine Funktion, aber X = (3 | 0) + t · (0 | 1) geht problemlos.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Punkt und Richtung vertauscht: Vorne steht ein Punkt (Aufpunkt), nach dem t ein Vektor (Richtung). A + t · B ist falsch, richtig ist A + t · <span class="vec">AB</span>.</li>
+        <li>t vergessen: X = P + <span class="vec">a</span> ist nur ein einziger Punkt, keine Gerade.</li>
+        <li>Punktprobe nur in einer Zeile gerechnet: t muss in <strong>allen</strong> Zeilen gleich sein.</li>
+        <li>Gedacht, die Gleichung sei eindeutig: Anderer Aufpunkt auf der Geraden oder ein Vielfaches des Richtungsvektors gibt dieselbe Gerade.</li>
+        <li>Beim Umrechnen k = x : y gerechnet: Richtig ist k = y : x (Höhe durch Breite).</li>
+      </ul>
+      <p class="hint">Noch unsicher bei den Grundlagen? <a href="vektoren-addition.html">Teil 2: Addition und Subtraktion</a> · <a href="vektoren-skalar.html">Teil 4: Vektor mal Zahl</a> · <a href="lineare-funktionen.html">Lineare Funktionen</a></p>
+    </section>
+  </div>
+</main>
+
+</main>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js" defer></script>
+<script src="vektoren.js"></script>
+<script src="vektoren-gerade.js"></script>
+</body>
+</html>
+
