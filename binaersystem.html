@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Das Binärsystem einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Das Binärsystem (Dualsystem) einfach erklärt: nur 0 und 1, Stellenwerte 1, 2, 4, 8, Umrechnen von Binär in Dezimal und von Dezimal in Binär. Interaktiv, mit Übungen zum Aufdecken und Rechner.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/binaersystem.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/binaersystem.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/binaersystem.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin dez bin">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Zahlensysteme: alle Teile">
+      <span class="series-title">Zahlensysteme</span>
+      <a href="dezimalsystem.html">Teil 1: Dezimalsystem</a>
+      <a aria-current="page" href="binaersystem.html">Teil 2: Binärsystem</a>
+      <a href="hexadezimalsystem.html">Teil 3: Hexadezimalsystem</a>
+    </nav>
+    <h1>Das Binärsystem</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Das Binärsystem (auch <strong>Dualsystem</strong>) kommt mit nur <strong>zwei Ziffern</strong> aus: <strong>0</strong> und <strong>1</strong>.</p>
+        <p>Warum? Ein Computer kennt im Inneren nur zwei Zustände: Strom <strong>an</strong> oder <strong>aus</strong>. Daraus macht er 1 und 0. Mit genug Stellen kann er damit jede Zahl, jeden Buchstaben und jedes Bild speichern.</p>
+        <p class="hint">Es funktioniert genau wie das <a href="dezimalsystem.html">Dezimalsystem</a>, nur wird immer bei <strong>2</strong> gebündelt statt bei 10.</p>
+      </div>
+      <svg class="fig" id="bs-intro" role="img" aria-label="Vier Lampen: an, aus, an, an. Das ist 1011"></svg>
+    </div>
+
+    <section>
+      <h2>Schritt 1: Zählen mit 0 und 1</h2>
+      <p>Nach 0 und 1 sind die Ziffern schon aufgebraucht. Also bündelst du: <strong>zwei Einser</strong> werden zu <strong>einem Zweier</strong>, zwei Zweier zu einem Vierer, und so weiter. Deshalb ist 2 im Binärsystem 10.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="dz-btns" role="group" aria-label="Zählen">
+            <button type="button" class="chip" data-bs="1">+ 1</button>
+            <button type="button" class="chip" data-bs="-1">− 1</button>
+            <button type="button" class="chip" data-bs="0">auf 0</button>
+          </div>
+          <div class="calc-out" id="bs-count-out" aria-live="polite"></div>
+          <p class="hint">Zähle von 0 bis 8 und schau, wann eine neue Stelle dazukommt.</p>
+        </div>
+        <div><svg class="fig bs-lamps" id="bs-count" role="img" aria-label="Vier Lampen mit den Stellenwerten 8, 4, 2 und 1"></svg></div>
+      </div>
+      <div class="formel-row"><span class="formel big">1 + 1 = 10<sub>2</sub></span></div>
+      <p class="hint">Die kleine 2 zeigt: Das ist eine Binärzahl. 10<sub>2</sub> liest man „eins null“ und meint die Zahl zwei.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Binär in Dezimal</h2>
+      <p>Im Dezimalsystem ist jede Stelle 10-mal so viel wert wie die rechts daneben. Im Binärsystem ist sie <strong>doppelt</strong> so viel wert. Von rechts: 1, 2, 4, 8, 16, 32, 64, 128.</p>
+      <div class="formel-row"><span class="formel light">… 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</span></div>
+      <p>Zum Umrechnen schreibst du die Stellenwerte über die Ziffern und <strong>addierst die Stellenwerte, über denen eine 1 steht</strong>. Bei einer 0 zählt die Stelle nicht.</p>
+      <div class="bs-bits" id="bs-bits" role="group" aria-label="8 Stellen zum Ein- und Ausschalten"></div>
+      <div class="calc-out bs-sum" id="bs-bits-out" aria-live="polite"></div>
+      <p class="hint">Tippe auf die Lampen. Probiere: Welche Zahl ist 11111111<sub>2</sub>?</p>
+      <div class="dz-tasks">
+        <div class="task">
+          <p><strong>Aufgabe 1:</strong> Rechne 11010<sub>2</sub> ins Dezimalsystem um.</p>
+          <div class="calc-out" data-reveal="Schreib 16, 8, 4, 2, 1 über die Ziffern.">
+            <table class="bs-pv-tab"><tr><th class="on">16</th><th class="on">8</th><th>4</th><th class="on">2</th><th>1</th></tr><tr><td class="on">1</td><td class="on">1</td><td>0</td><td class="on">1</td><td>0</td></tr></table>
+            <div class="vrow">16 + 8 + 2 = <b>26</b></div>
+          </div>
+        </div>
+        <div class="task">
+          <p><strong>Aufgabe 2:</strong> Rechne 1000001<sub>2</sub> ins Dezimalsystem um.</p>
+          <div class="calc-out" data-reveal="7 Stellen: Die erste 1 steht bei 64.">
+            <div class="vrow">64 + 1 = <b>65</b></div>
+            <div class="vrow hint">So speichert der Computer übrigens den Buchstaben „A“.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Dezimal in Binär</h2>
+      <p>Jetzt umgekehrt. Am sichersten geht es mit der <strong>Division durch 2</strong>:</p>
+      <ol class="mini-list">
+        <li>Teile die Zahl durch 2 und schreib den <strong>Rest</strong> (0 oder 1) auf.</li>
+        <li>Teile das Ergebnis wieder durch 2. So lange, bis 0 herauskommt.</li>
+        <li>Lies die Reste <strong>von unten nach oben</strong>. Das ist die Binärzahl.</li>
+      </ol>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bs-div">Dezimalzahl</label><input type="number" id="bs-div" value="13" min="0" max="255" step="1"></div>
+            <input type="range" id="bs-div-r" min="0" max="255" step="1" value="13" aria-label="Dezimalzahl">
+          </div>
+          <p class="hint">Mach zuerst die Probe mit einer kleinen Zahl, zum Beispiel 6.</p>
+        </div>
+        <div class="calc-out" id="bs-div-out" aria-live="polite" data-reveal="Teile selbst immer wieder durch 2 und schreib die Reste auf."></div>
+      </div>
+      <p class="hint">Andere Methode für kleine Zahlen: Zieh die größte Zweierpotenz ab, die hineinpasst, und setz dort eine 1. Beispiel 13 = 8 + 4 + 1, also 1101<sub>2</sub>.</p>
+    </section>
+
+    <section id="bs-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="seg bs-seg" role="group" aria-label="Richtung">
+        <button type="button" id="bc-d2b" aria-pressed="true">Dezimal → Binär</button>
+        <button type="button" id="bc-b2d" aria-pressed="false">Binär → Dezimal</button>
+      </div>
+      <div class="vc-rows">
+        <div><div class="vc-in"><label><span id="bc-lab">Dezimal</span><input type="text" inputmode="numeric" id="bc-in" value="45"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="bc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Dezimal bis 1 000 000, binär bis 24 Stellen.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Computer und Handy</strong>Alles im Speicher sind Nullen und Einsen: Zahlen, Texte, Fotos, Musik.</li><li><strong>Bit und Byte</strong>Eine Stelle heißt Bit. 8 Bit sind 1 Byte, damit kann man 0 bis 255 darstellen, also 256 Werte.</li><li><strong>Buchstaben</strong>Jeder Buchstabe hat eine Nummer. „A“ ist 65 = 1000001<sub>2</sub>.</li><li><strong>Farben</strong>Am Bildschirm hat Rot, Grün und Blau je ein Byte: jeweils 0 bis 255.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Reste von oben nach unten gelesen. Bei 13 kommt dann 1011 statt 1101 heraus. Immer von unten nach oben.</li>
+        <li>Stellenwerte 1, 2, 3, 4 statt 1, 2, 4, 8. Jede Stelle verdoppelt sich.</li>
+        <li>Von links statt von rechts mit der 1 angefangen. Die Einerstelle ist immer ganz rechts.</li>
+        <li>10<sub>2</sub> als „zehn“ gelesen. Es ist zwei. Darum die kleine 2 dazuschreiben.</li>
+        <li>Mit der Division zu früh aufgehört. Erst bei Ergebnis 0 ist Schluss, auch der letzte Rest 1 gehört dazu.</li>
+      </ul>
+      <p class="hint">Weiter mit Teil 3: <a href="hexadezimalsystem.html">Das Hexadezimalsystem</a>, 16 Ziffern von 0 bis F.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js"></script>
+<script src="binaersystem.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The hexadecimal system simply explained – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="The hexadecimal system simply explained: only 0 and 1, place values 1, 2, 4, 8, converting binary to decimal and decimal to binary. Interactive, with exercises to reveal and a calculator.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/hexadezimalsystem.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/hexadezimalsystem.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../hexadezimalsystem.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin dez bin hex">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Number systems: all parts">
+      <span class="series-title">Number systems</span>
+      <a href="dezimalsystem.html">Part 1: Decimal system</a>
+      <a href="binaersystem.html">Part 2: Binary system</a>
+      <a aria-current="page" href="hexadezimalsystem.html">Part 3: Hexadecimal system</a>
+    </nav>
+    <h1>The hexadecimal system</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">The hexadecimal system (<strong>hex</strong> for short) has <strong>16 digits</strong>. After 0 to 9 it carries on with letters: <strong>A</strong> to <strong>F</strong>.</p>
+        <p>What for? Binary numbers quickly get very long. In hex you write <strong>4 binary places as one single digit</strong>. 11111111<sub>2</sub> becomes FF<sub>16</sub>. That is why programmers use it, for example for colours on the web.</p>
+        <p class="hint">“Hexa” means six, “decimal” ten: 6 + 10 = 16. Here you always bundle at 16.</p>
+      </div>
+      <svg class="fig" id="hx-intro" role="img" aria-label="The 16 digits 0 to 9 and A to F, A is 10 and F is 15"></svg>
+    </div>
+
+    <section>
+      <h2>Step 1: Counting to F and beyond</h2>
+      <p>Each hex digit stands for a value from 0 to 15. You need to learn the letters:</p>
+      <div class="pwt-wrap"><table class="bs-pv-tab hx-tab hx-letters">
+        <tr><th>Hex</th><td class="on"><span class="hl">A</span></td><td class="on"><span class="hl">B</span></td><td class="on"><span class="hl">C</span></td><td class="on"><span class="hl">D</span></td><td class="on"><span class="hl">E</span></td><td class="on"><span class="hl">F</span></td></tr>
+        <tr><th>Decimal</th><td class="val">10</td><td class="val">11</td><td class="val">12</td><td class="val">13</td><td class="val">14</td><td class="val">15</td></tr>
+      </table></div>
+      <p>After F the digits are used up. Then you bundle <strong>16 ones</strong> into <strong>one sixteen</strong>, and a new place appears.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="dz-btns" role="group" aria-label="Counting">
+            <button type="button" class="chip" data-hx="1">+ 1</button>
+            <button type="button" class="chip" data-hx="16">+ 16</button>
+            <button type="button" class="chip" data-hx="-1">− 1</button>
+            <button type="button" class="chip" data-hx="0">reset</button>
+          </div>
+          <div class="calc-out" id="hx-count-out" aria-live="polite"></div>
+          <p class="hint">Count past F with + 1. What comes after 1F?</p>
+        </div>
+        <div><svg class="fig hx-count" id="hx-count" role="img" aria-label="Two hex places with the place values 16 and 1"></svg></div>
+      </div>
+      <div class="formel-row"><span class="formel big">F + 1 = 10<sub>16</sub></span></div>
+      <p class="hint">The small 16 shows: this is a hex number. So 10<sub>16</sub> is sixteen, not ten.</p>
+    </section>
+
+    <section>
+      <h2>Step 2: Hex to decimal</h2>
+      <p>Each place is worth <strong>16 times</strong> the place to its right. From the right: 1, 16, 256, 4096.</p>
+      <div class="formel-row"><span class="formel light">… 4096 · 256 · 16 · 1</span></div>
+      <p>To convert: turn letters into numbers, multiply each digit <strong>by its place value</strong> and add everything up.</p>
+      <div class="vc-rows">
+        <div><div class="vc-in"><label><span>Hex number</span><input type="text" id="hx-h2d" value="2F" autocapitalize="characters" spellcheck="false"></label></div></div>
+      </div>
+      <div class="calc-out dz-wide" id="hx-h2d-out" aria-live="polite"></div>
+      <div class="dz-tasks">
+        <div class="task">
+          <p><strong>Exercise 1:</strong> Convert B4<sub>16</sub> to decimal.</p>
+          <div class="calc-out" data-reveal="B is 11. Place values 16 and 1.">
+            <div class="vrow">11 · 16 + 4 · 1</div>
+            <div class="vrow">= 176 + 4 = <b>180</b></div>
+          </div>
+        </div>
+        <div class="task">
+          <p><strong>Exercise 2:</strong> Convert 1A3<sub>16</sub> to decimal.</p>
+          <div class="calc-out" data-reveal="3 places: 256, 16 and 1.">
+            <div class="vrow">1 · 256 + 10 · 16 + 3 · 1</div>
+            <div class="vrow">= 256 + 160 + 3 = <b>419</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: Decimal to hex</h2>
+      <p>Like in binary, but you divide by <strong>16</strong>:</p>
+      <ol class="mini-list">
+        <li>Divide the number by 16 and write down the <strong>remainder</strong> (0 to 15).</li>
+        <li>If the remainder is 10 to 15, write the <strong>letter</strong> A to F.</li>
+        <li>Keep dividing until you get 0. Read the remainders <strong>from bottom to top</strong>.</li>
+      </ol>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="hx-d2h">Decimal number</label><input type="number" id="hx-d2h" value="300" min="0" max="4095" step="1"></div>
+            <input type="range" id="hx-d2h-r" min="0" max="4095" step="1" value="300" aria-label="Decimal number">
+          </div>
+          <p class="hint">Calculator tip: 300 ÷ 16 = 18.75. Whole part 18, remainder 300 − 18 · 16 = 12.</p>
+        </div>
+        <div class="calc-out" id="hx-d2h-out" aria-live="polite" data-reveal="Keep dividing by 16 yourself. Remember the letters."></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 4: Hex and binary</h2>
+      <p>This is where it gets really easy, because 16 = 2 · 2 · 2 · 2. <strong>One hex digit is exactly 4 binary places.</strong> No dividing, you just swap groups of four.</p>
+      <div class="pwt-wrap"><table class="hx-all">
+        <tr><th>Hex</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td><span class="hl">A</span></td><td><span class="hl">B</span></td><td><span class="hl">C</span></td><td><span class="hl">D</span></td><td><span class="hl">E</span></td><td><span class="hl">F</span></td></tr>
+        <tr><th>Binary</th><td>0000</td><td>0001</td><td>0010</td><td>0011</td><td>0100</td><td>0101</td><td>0110</td><td>0111</td><td>1000</td><td>1001</td><td>1010</td><td>1011</td><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr>
+      </table></div>
+      <ul class="mini-list">
+        <li><strong>Hex → binary:</strong> write each digit as 4 bits and put them together.</li>
+        <li><strong>Binary → hex:</strong> split into groups of four from the <strong>right</strong>, fill up with zeros on the left, write each group as one digit.</li>
+      </ul>
+      <div class="seg bs-seg" role="group" aria-label="Direction">
+        <button type="button" id="hx-h2b" aria-pressed="true">Hex → binary</button>
+        <button type="button" id="hx-b2h" aria-pressed="false">Binary → hex</button>
+      </div>
+      <div class="vc-rows">
+        <div><div class="vc-in"><label><span id="hx-hb-lab">Hex</span><input type="text" id="hx-hb" value="3F" autocapitalize="characters" spellcheck="false"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="hx-hb-out" aria-live="polite" data-reveal="Swap group by group yourself, then compare."></div>
+    </section>
+
+    <section id="hx-calc">
+      <h2>Calculator: all three systems</h2>
+      <p>Choose which system your number is in. The calculator converts it into the other two, with worked steps.</p>
+      <div class="seg bs-seg hx-seg3" role="group" aria-label="Input">
+        <button type="button" id="hc-dec" aria-pressed="false">Decimal</button>
+        <button type="button" id="hc-bin" aria-pressed="false">Binary</button>
+        <button type="button" id="hc-hex" aria-pressed="true">Hex</button>
+      </div>
+      <div class="vc-rows">
+        <div><div class="vc-in"><label><span id="hc-lab">Hex</span><input type="text" id="hc-in" value="C0DE" autocapitalize="characters" spellcheck="false"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="hc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Decimal up to 16,777,215, hex up to 6 places (FFFFFF), binary up to 24 places.</p>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <p><strong>Colours on the web</strong> are written as hex codes, for example #FF8800. Each pair of digits is red, green and blue, each from 00 to FF, so 0 to 255.</p>
+      <div class="hx-color">
+        <div class="hx-sw" id="hx-col-sw" aria-hidden="true"></div>
+        <div>
+          <div class="vc-in"><label><span>Colour #</span><input type="text" id="hx-col" value="FF8800" maxlength="7" autocapitalize="characters" spellcheck="false"></label></div>
+          <div class="calc-out" id="hx-col-out" aria-live="polite"></div>
+        </div>
+      </div>
+      <ul class="uses"><li><strong>1 byte = 2 hex digits</strong>8 bits are two groups of four, so exactly two hex digits: 00 to FF.</li><li><strong>Programming</strong>Memory addresses and error codes are often in hex, usually with 0x in front: 0x1F.</li><li><strong>Device addresses</strong>Every network card has a MAC address like 3C:22:FB:9A:10:07.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Writing a remainder of 12 as “12”. In hex each place is just one digit: 12 becomes C.</li>
+        <li>Place values 1, 16, 32 instead of 1, 16, 256. Each place is worth 16 times as much, not double.</li>
+        <li>Grouping binary from the left. Always from the right, fill up with zeros on the left.</li>
+        <li>Forgetting the leading zeros in hex → binary: 2 is 0010, not 10. Otherwise all places shift.</li>
+        <li>Reading 10<sub>16</sub> as “ten”. It is sixteen.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js"></script>
+<script src="../hexadezimalsystem.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Das Dezimalsystem einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Das Dezimalsystem von Anfang an: zehn Ziffern, Bündeln, Stellenwerttafel, die Null als Platzhalter, große Zahlen lesen und Kommazahlen. Interaktiv, mit Übungen zum Aufdecken und Rechner.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/dezimalsystem.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/dezimalsystem.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/dezimalsystem.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin dez">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Zahlensysteme: alle Teile">
+      <span class="series-title">Zahlensysteme</span>
+      <a aria-current="page" href="dezimalsystem.html">Teil 1: Dezimalsystem</a>
+      <a href="binaersystem.html">Teil 2: Binärsystem</a>
+      <a href="hexadezimalsystem.html">Teil 3: Hexadezimalsystem</a>
+    </nav>
+    <h1>Das Dezimalsystem</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Wir schreiben <strong>jede</strong> Zahl mit nur <strong>zehn Ziffern</strong>: 0, 1, 2, 3, 4, 5, 6, 7, 8 und 9.</p>
+        <p>Wie geht das mit so wenigen Zeichen? Der Trick: Es kommt darauf an, <strong>an welcher Stelle</strong> eine Ziffer steht. Deshalb heißt es auch <strong>Stellenwertsystem</strong>. „Dezimal“ kommt vom lateinischen Wort für zehn.</p>
+        <p class="hint">Zählst du 0, 1, 2 … 9, sind die Ziffern aufgebraucht. Für die nächste Zahl brauchst du eine neue Stelle.</p>
+      </div>
+      <svg class="fig" id="dz-intro" role="img" aria-label="Die zehn Ziffern 0 bis 9, danach kommt 10"></svg>
+    </div>
+
+    <section>
+      <h2>Schritt 1: Immer zehn bündeln</h2>
+      <p>Sobald du <strong>10 Einer</strong> hast, packst du sie zu <strong>1 Zehner</strong> zusammen. Hast du 10 Zehner, werden sie zu <strong>1 Hunderter</strong>. So bleibt an jeder Stelle immer nur eine Ziffer von 0 bis 9.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="dz-btns" role="group" aria-label="Zählen">
+            <button type="button" class="chip" data-add="1">+ 1</button>
+            <button type="button" class="chip" data-add="10">+ 10</button>
+            <button type="button" class="chip" data-add="100">+ 100</button>
+            <button type="button" class="chip" data-add="-1">− 1</button>
+            <button type="button" class="chip" data-add="0">auf 0</button>
+          </div>
+          <div class="calc-out" id="dz-bundle-out" aria-live="polite"></div>
+          <p class="hint">Drück ein paar Mal + 1, bis 10 Einer da sind. Probiere dann 99 + 1.</p>
+        </div>
+        <div><svg class="fig" id="dz-bundle" role="img" aria-label="Hunderterplatten, Zehnerstangen und Einerwürfel"></svg></div>
+      </div>
+      <div class="formel-row">
+        <span class="formel">10 E = 1 Z</span>
+        <span class="formel">10 Z = 1 H</span>
+        <span class="formel">10 H = 1 T</span>
+      </div>
+      <p class="hint">E = Einer, Z = Zehner, H = Hunderter, T = Tausender.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Die Stelle bestimmt den Wert</h2>
+      <p>In 555 steht dreimal die gleiche Ziffer. Trotzdem ist jede 5 etwas anderes wert. Geht eine Ziffer <strong>eine Stelle nach links</strong>, ist sie <strong>10-mal so viel</strong> wert.</p>
+      <svg class="fig dz-555" id="dz-555" role="img" aria-label="555: die erste 5 ist 500 wert, die zweite 50, die dritte 5"></svg>
+      <p>Damit man das gut sieht, schreibt man die Zahl in eine <strong>Stellenwerttafel</strong>:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="dz-place">Zahl</label><input type="number" id="dz-place" value="4725" min="0" max="9999" step="1"></div>
+            <input type="range" id="dz-place-r" min="0" max="9999" step="1" value="4725" aria-label="Zahl">
+          </div>
+          <p class="hint">Tipp: Gib die Zahl im Feld ein, der Regler ist für große Sprünge.</p>
+        </div>
+        <div class="calc-out" id="dz-place-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Die Null hält den Platz frei</h2>
+      <p>Bei 305 gibt es keine Zehner. Trotzdem darf die Stelle nicht einfach wegfallen, sonst rutscht die 3 nach rechts und aus 300 wird 30. Die <strong>Null</strong> sagt: „Hier ist nichts, aber die Stelle gibt es.“</p>
+      <div class="dz-pair">
+        <div class="calc-out" id="dz-zero-a"></div>
+        <div class="calc-out" id="dz-zero-b"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> Schreib als Zahl: 4 T + 6 Z + 2 E</p>
+        <div class="calc-out" data-reveal="Achtung, es gibt keine Hunderter. Was kommt an diese Stelle?">
+          <div class="vrow">T | H | Z | E</div>
+          <div class="vrow">4 | 0 | 6 | 2</div>
+          <div class="vrow"><b>4062</b> (nicht 462)</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Große Zahlen in Dreiergruppen</h2>
+      <p>Nach den Tausendern geht es genauso weiter. Damit man lange Zahlen lesen kann, teilt man sie <strong>von rechts</strong> in <strong>Dreiergruppen</strong>: Einer, Tausender, Millionen. In jeder Gruppe wiederholt sich H, Z, E.</p>
+      <div class="vc-rows">
+        <div><div class="vc-in"><label><span>Zahl</span><input type="text" inputmode="numeric" id="dz-big" value="3405020"></label></div></div>
+      </div>
+      <div class="calc-out dz-wide" id="dz-big-out" aria-live="polite"></div>
+      <p class="hint">Gelesen wird Gruppe für Gruppe: zuerst die Millionen, dann die Tausender, dann der Rest.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 5: Nach dem Komma</h2>
+      <p>Jetzt geht es <strong>nach rechts</strong> weiter. Statt zu bündeln, teilst du: <strong>1 Einer</strong> wird in <strong>10 Zehntel</strong> zerlegt, 1 Zehntel in <strong>10 Hundertstel</strong>. Das <strong>Komma</strong> steht immer direkt nach den Einern.</p>
+      <div class="formel-row">
+        <span class="formel">1 E = 10 z</span>
+        <span class="formel">1 z = 10 h</span>
+      </div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="dz-dec">Zahl</label><input type="text" inputmode="decimal" id="dz-dec" value="0,37"></div>
+            <input type="range" id="dz-dec-r" min="0" max="1" step="0.01" value="0.37" aria-label="Zahl zwischen 0 und 1">
+          </div>
+          <div class="calc-out" id="dz-square-out" aria-live="polite"></div>
+          <p class="hint">Das große Quadrat ist 1 Einer. Ein Streifen ist 1 Zehntel, ein Kästchen 1 Hundertstel.</p>
+        </div>
+        <div><svg class="fig dz-sq" id="dz-square" role="img" aria-label="Einerquadrat mit 10 Zehntel-Streifen und 100 Hundertstel-Kästchen"></svg></div>
+      </div>
+      <p class="hint">z = Zehntel, h = Hundertstel, t = Tausendstel. Kleine Buchstaben, damit man sie nicht mit Zehnern, Hundertern und Tausendern verwechselt.</p>
+    </section>
+
+    <section>
+      <h2>Alle Stellen auf einen Blick</h2>
+      <div class="pwt-wrap">
+        <table class="pwt pwt-all">
+          <tr><th class="p0 grp">M</th><th class="p2">HT</th><th class="p1">ZT</th><th class="p0 grp">T</th><th class="p2">H</th><th class="p1">Z</th><th class="p0 comma">E</th><th class="pd1">z</th><th class="pd2">h</th><th class="pd3">t</th></tr>
+          <tr><td class="p0 grp">1&#8239;000&#8239;000</td><td class="p2">100&#8239;000</td><td class="p1">10&#8239;000</td><td class="p0 grp">1000</td><td class="p2">100</td><td class="p1">10</td><td class="p0 comma">1</td><td class="pd1">0,1</td><td class="pd2">0,01</td><td class="pd3">0,001</td></tr>
+        </table>
+      </div>
+      <p class="hint">Nach links: mal 10. Nach rechts: durch 10.</p>
+    </section>
+
+    <section>
+      <h2>Übungen</h2>
+      <div class="dz-tasks">
+        <div class="task">
+          <p><strong>1.</strong> Was ist die 7 in 3708 wert?</p>
+          <div class="calc-out" data-reveal><div class="vrow">Die 7 steht bei den Hundertern.</div><div class="vrow"><b>7 H = 700</b></div></div>
+        </div>
+        <div class="task">
+          <p><strong>2.</strong> Wie viele Zehner sind 46 Hunderter?</p>
+          <div class="calc-out" data-reveal="1 H = 10 Z"><div class="vrow">46 · 10 Z</div><div class="vrow"><b>460 Zehner</b></div></div>
+        </div>
+        <div class="task">
+          <p><strong>3.</strong> Schreib als Zahl: 2 T + 5 E + 3 z</p>
+          <div class="calc-out" data-reveal="Leere Stellen bekommen eine Null."><div class="vrow">T | H | Z | E , z</div><div class="vrow">2 | 0 | 0 | 5 , 3</div><div class="vrow"><b>2005,3</b></div></div>
+        </div>
+        <div class="task">
+          <p><strong>4.</strong> Was ist größer: 0,8 oder 0,75?</p>
+          <div class="calc-out" data-reveal="Vergleiche Stelle für Stelle, zuerst die Zehntel."><div class="vrow">0,8 = 0,80</div><div class="vrow">8 z &gt; 7 z</div><div class="vrow"><b>0,8 ist größer</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rechner: Zahl zerlegen</h2>
+      <p>Gib eine Zahl ein, auch mit Komma. Der Rechner trägt sie in die Stellenwerttafel ein, zerlegt sie und schreibt sie in Worten.</p>
+      <div class="vc-rows">
+        <div><div class="vc-in"><label><span>Zahl</span><input type="text" inputmode="decimal" id="dc-in" value="2048,75"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="dc-out" aria-live="polite" data-reveal="Zerlege die Zahl zuerst selbst, dann vergleiche."></div>
+      <p class="hint">Bis zu 9 Stellen vor und 3 nach dem Komma. Leerzeichen zwischen den Dreiergruppen sind erlaubt.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Geld</strong>2,35 € sind 2 Euro und 35 Cent, also 35 Hundertstel Euro.</li><li><strong>Messen</strong>1,75 m: 1 Meter, 7 Zehntel Meter (dm) und 5 Hundertstel Meter (cm).</li><li><strong>Große Zahlen lesen</strong>Einwohner, Entfernungen, Preise: Dreiergruppen machen sie lesbar.</li><li><strong>Schriftlich rechnen</strong>Beim Untereinanderrechnen steht immer Stelle unter Stelle und Komma unter Komma.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Null vergessen: „dreitausendfünf“ ist 3005, nicht 305.</li>
+        <li>0,75 für größer halten als 0,8, weil 75 mehr ist als 8. Richtig: 0,8 = 0,80 und 80 Hundertstel sind mehr als 75.</li>
+        <li>Die erste Stelle nach dem Komma „Zehner“ nennen. Sie heißt Zehntel.</li>
+        <li>Dreiergruppen von links abteilen. Immer von rechts, also von den Einern aus.</li>
+        <li>Eine Null am Ende hinter dem Komma ändert nichts (2,50 = 2,5). Vor dem Komma schon: 250 ist nicht 25.</li>
+      </ul>
+      <p class="hint">Weiter mit Teil 2: <a href="binaersystem.html">Das Binärsystem</a>, Zählen nur mit 0 und 1.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js"></script>
+<script src="dezimalsystem.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The decimal system simply explained – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="The decimal system from the start: ten digits, bundling in tens, the place value chart, zero as a placeholder, reading big numbers and decimals. Interactive, with exercises to reveal and a calculator.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/dezimalsystem.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/dezimalsystem.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../dezimalsystem.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin dez">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Number systems: all parts">
+      <span class="series-title">Number systems</span>
+      <a aria-current="page" href="dezimalsystem.html">Part 1: Decimal system</a>
+      <a href="binaersystem.html">Part 2: Binary system</a>
+      <a href="hexadezimalsystem.html">Part 3: Hexadecimal system</a>
+    </nav>
+    <h1>The decimal system</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">We write <strong>every</strong> number with just <strong>ten digits</strong>: 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9.</p>
+        <p>How does that work with so few symbols? The trick: it matters <strong>in which place</strong> a digit stands. That is why it is also called a <strong>place value system</strong>. “Decimal” comes from the Latin word for ten.</p>
+        <p class="hint">Count 0, 1, 2 … 9 and you have used up all the digits. For the next number you need a new place.</p>
+      </div>
+      <svg class="fig" id="dz-intro" role="img" aria-label="The ten digits 0 to 9, then comes 10"></svg>
+    </div>
+
+    <section>
+      <h2>Step 1: Always bundle ten</h2>
+      <p>As soon as you have <strong>10 ones</strong>, you pack them into <strong>1 ten</strong>. When you have 10 tens, they become <strong>1 hundred</strong>. That way every place only ever holds one digit from 0 to 9.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="dz-btns" role="group" aria-label="Counting">
+            <button type="button" class="chip" data-add="1">+ 1</button>
+            <button type="button" class="chip" data-add="10">+ 10</button>
+            <button type="button" class="chip" data-add="100">+ 100</button>
+            <button type="button" class="chip" data-add="-1">− 1</button>
+            <button type="button" class="chip" data-add="0">reset</button>
+          </div>
+          <div class="calc-out" id="dz-bundle-out" aria-live="polite"></div>
+          <p class="hint">Press + 1 a few times until there are 10 ones. Then try 99 + 1.</p>
+        </div>
+        <div><svg class="fig" id="dz-bundle" role="img" aria-label="Hundred flats, ten rods and one cubes"></svg></div>
+      </div>
+      <div class="formel-row">
+        <span class="formel">10 O = 1 T</span>
+        <span class="formel">10 T = 1 H</span>
+        <span class="formel">10 H = 1 Th</span>
+      </div>
+      <p class="hint">O = ones, T = tens, H = hundreds, Th = thousands.</p>
+    </section>
+
+    <section>
+      <h2>Step 2: The place decides the value</h2>
+      <p>555 has the same digit three times. Still, each 5 is worth something different. When a digit moves <strong>one place to the left</strong>, it is worth <strong>10 times as much</strong>.</p>
+      <svg class="fig dz-555" id="dz-555" role="img" aria-label="555: the first 5 is worth 500, the second 50, the third 5"></svg>
+      <p>To see this clearly, you write the number in a <strong>place value chart</strong>:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="dz-place">Number</label><input type="number" id="dz-place" value="4725" min="0" max="9999" step="1"></div>
+            <input type="range" id="dz-place-r" min="0" max="9999" step="1" value="4725" aria-label="Number">
+          </div>
+          <p class="hint">Tip: type the number in the box, the slider is for big jumps.</p>
+        </div>
+        <div class="calc-out" id="dz-place-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: Zero keeps the place</h2>
+      <p>305 has no tens. But the place cannot just disappear, otherwise the 3 slides to the right and 300 becomes 30. The <strong>zero</strong> says: “Nothing here, but the place exists.”</p>
+      <div class="dz-pair">
+        <div class="calc-out" id="dz-zero-a"></div>
+        <div class="calc-out" id="dz-zero-b"></div>
+      </div>
+      <div class="task">
+        <p><strong>Exercise:</strong> Write as a number: 4 Th + 6 T + 2 O</p>
+        <div class="calc-out" data-reveal="Careful, there are no hundreds. What goes in that place?">
+          <div class="vrow">Th | H | T | O</div>
+          <div class="vrow">4 | 0 | 6 | 2</div>
+          <div class="vrow"><b>4062</b> (not 462)</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 4: Big numbers in groups of three</h2>
+      <p>After the thousands it carries on the same way. To make long numbers readable, you split them <strong>from the right</strong> into <strong>groups of three</strong>: ones, thousands, millions. Inside each group H, T, O repeats.</p>
+      <div class="vc-rows">
+        <div><div class="vc-in"><label><span>Number</span><input type="text" inputmode="numeric" id="dz-big" value="3405020"></label></div></div>
+      </div>
+      <div class="calc-out dz-wide" id="dz-big-out" aria-live="polite"></div>
+      <p class="hint">You read it group by group: first the millions, then the thousands, then the rest.</p>
+    </section>
+
+    <section>
+      <h2>Step 5: After the decimal point</h2>
+      <p>Now we continue <strong>to the right</strong>. Instead of bundling, you split: <strong>1 one</strong> is cut into <strong>10 tenths</strong>, 1 tenth into <strong>10 hundredths</strong>. The <strong>decimal point</strong> always comes right after the ones.</p>
+      <div class="formel-row">
+        <span class="formel">1 O = 10 t</span>
+        <span class="formel">1 t = 10 h</span>
+      </div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="dz-dec">Number</label><input type="text" inputmode="decimal" id="dz-dec" value="0.37"></div>
+            <input type="range" id="dz-dec-r" min="0" max="1" step="0.01" value="0.37" aria-label="Number between 0 and 1">
+          </div>
+          <div class="calc-out" id="dz-square-out" aria-live="polite"></div>
+          <p class="hint">The big square is 1 one. A strip is 1 tenth, a small square 1 hundredth.</p>
+        </div>
+        <div><svg class="fig dz-sq" id="dz-square" role="img" aria-label="Unit square with 10 tenth strips and 100 hundredth squares"></svg></div>
+      </div>
+      <p class="hint">t = tenths, h = hundredths, th = thousandths. Small letters, so you don't mix them up with tens, hundreds and thousands.</p>
+    </section>
+
+    <section>
+      <h2>All places at a glance</h2>
+      <div class="pwt-wrap">
+        <table class="pwt pwt-all">
+          <tr><th class="p0 grp">M</th><th class="p2">HTh</th><th class="p1">TTh</th><th class="p0 grp">Th</th><th class="p2">H</th><th class="p1">T</th><th class="p0 comma">O</th><th class="pd1">t</th><th class="pd2">h</th><th class="pd3">th</th></tr>
+          <tr><td class="p0 grp">1,000,000</td><td class="p2">100,000</td><td class="p1">10,000</td><td class="p0 grp">1,000</td><td class="p2">100</td><td class="p1">10</td><td class="p0 comma">1</td><td class="pd1">0.1</td><td class="pd2">0.01</td><td class="pd3">0.001</td></tr>
+        </table>
+      </div>
+      <p class="hint">To the left: times 10. To the right: divided by 10.</p>
+    </section>
+
+    <section>
+      <h2>Exercises</h2>
+      <div class="dz-tasks">
+        <div class="task">
+          <p><strong>1.</strong> What is the 7 in 3708 worth?</p>
+          <div class="calc-out" data-reveal><div class="vrow">The 7 is in the hundreds place.</div><div class="vrow"><b>7 H = 700</b></div></div>
+        </div>
+        <div class="task">
+          <p><strong>2.</strong> How many tens are 46 hundreds?</p>
+          <div class="calc-out" data-reveal="1 H = 10 T"><div class="vrow">46 · 10 T</div><div class="vrow"><b>460 tens</b></div></div>
+        </div>
+        <div class="task">
+          <p><strong>3.</strong> Write as a number: 2 Th + 5 O + 3 t</p>
+          <div class="calc-out" data-reveal="Empty places get a zero."><div class="vrow">Th | H | T | O . t</div><div class="vrow">2 | 0 | 0 | 5 . 3</div><div class="vrow"><b>2005.3</b></div></div>
+        </div>
+        <div class="task">
+          <p><strong>4.</strong> Which is bigger: 0.8 or 0.75?</p>
+          <div class="calc-out" data-reveal="Compare place by place, starting with the tenths."><div class="vrow">0.8 = 0.80</div><div class="vrow">8 t &gt; 7 t</div><div class="vrow"><b>0.8 is bigger</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Calculator: split a number</h2>
+      <p>Type a number, decimals are fine. The calculator puts it in the place value chart, splits it up and writes it in words.</p>
+      <div class="vc-rows">
+        <div><div class="vc-in"><label><span>Number</span><input type="text" inputmode="decimal" id="dc-in" value="2048.75"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="dc-out" aria-live="polite" data-reveal="Split the number yourself first, then compare."></div>
+      <p class="hint">Up to 9 places before and 3 after the decimal point. Commas between the groups of three are allowed.</p>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>Money</strong>€2.35 is 2 euros and 35 cents, so 35 hundredths of a euro.</li><li><strong>Measuring</strong>1.75 m: 1 metre, 7 tenths of a metre (dm) and 5 hundredths of a metre (cm).</li><li><strong>Reading big numbers</strong>Populations, distances, prices: groups of three make them readable.</li><li><strong>Written calculation</strong>When you add in columns, place goes under place and point under point.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Forgetting the zero: “three thousand and five” is 3005, not 305.</li>
+        <li>Thinking 0.75 is bigger than 0.8 because 75 is more than 8. Correct: 0.8 = 0.80, and 80 hundredths are more than 75.</li>
+        <li>Calling the first place after the point “tens”. It is the tenths.</li>
+        <li>Splitting into groups of three from the left. Always from the right, starting at the ones.</li>
+        <li>A zero at the end after the point changes nothing (2.50 = 2.5). Before the point it does: 250 is not 25.</li>
+      </ul>
+      <p class="hint">Continue with part 2: <a href="binaersystem.html">The binary system</a>, counting with only 0 and 1.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js"></script>
+<script src="../dezimalsystem.js"></script>
+</body>
+</html>
