@@ -836,3 +836,31 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .trig .vc-in input { width: 110px; }
 @media (max-width: 860px) { .trig .wf-tasks { grid-template-columns: minmax(0, 1fr); } }
 .trig #wf-names-out .vrow { line-height: 1.5; margin: .5rem 0; }
+/* Winkelfunktionen Teil 2: Einheitskreis */
+.trig .ucfig { max-width: 560px; user-select: none; -webkit-user-select: none; }
+.trig .ucfig text { font-family: var(--font); fill: currentColor; }
+.trig .ucgrid { stroke: var(--border); stroke-width: 1; }
+.trig .ucaxis { stroke: var(--muted); stroke-width: 1.6; }
+.trig .ucircle2 { fill: none; stroke: var(--text); stroke-width: 2; }
+.trig .rad { stroke-width: 3.5; }
+.trig .quad { font-size: 20px; font-weight: 800; fill: var(--border); }
+.trig .quad.on { fill: var(--primary); }
+.trig .mirror { stroke-width: 1.8; stroke-dasharray: 6 5; }
+.trig .sinl { stroke: var(--pa); } .trig .cosl { stroke: var(--ph); }
+.trig .ghostrad { stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.trig .pt2 { fill: var(--muted); }
+.trig .ptl.pQ { fill: var(--muted); }
+.trig .tanline { stroke: var(--pb); stroke-width: 1.8; stroke-dasharray: 3 5; }
+.trig .ray { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 5; }
+.trig .raystrong { stroke: var(--muted); stroke-width: 2; }
+.trig .stan { stroke: var(--pb); }
+.trig .fig .ltan { fill: var(--pb); }
+.trig .handle.hP, .trig .hdot.hP { color: var(--pv); }
+.trig .ptl.pP { fill: var(--pv); }
+.trig .signs { border-collapse: collapse; margin: .8rem 0; font-variant-numeric: tabular-nums; }
+.trig .signs th, .trig .signs td { border: 1px solid var(--border); padding: .35rem .8rem; text-align: center; }
+.trig .signs th { background: var(--bg-soft); }
+.trig .signs tr.on td { background: var(--primary-soft); font-weight: 800; }
+.trig .formel-row[hidden] { display: none; }
+.trig .signs { font-size: .92rem; }
+.trig .signs td, .trig .signs th { padding: .3rem .55rem; white-space: nowrap; }

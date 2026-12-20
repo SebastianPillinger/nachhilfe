@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einheitskreis einfach erklärt: sin, cos und tan über 90° – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Winkelfunktionen Teil 2: der Einheitskreis. P = (cos α | sin α), Vorzeichen in den Quadranten, zwei Lösungen bei sin α = 0,5, Tangens und sin² + cos² = 1. Interaktiv, mit Übungen und Rechner.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/winkelfunktionen-einheitskreis.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/winkelfunktionen-einheitskreis.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/winkelfunktionen-einheitskreis.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin trig">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Winkelfunktionen: alle Teile">
+      <span class="series-title">Winkelfunktionen</span>
+      <a href="winkelfunktionen.html">Teil 1: sin, cos und tan</a><a aria-current="page" href="winkelfunktionen-einheitskreis.html">Teil 2: Einheitskreis</a>
+      <span class="soon">Teil 3: Sinusfunktion folgt</span>
+    </nav>
+    <h1>Winkelfunktionen: der Einheitskreis</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Im rechtwinkligen Dreieck kann ein Winkel höchstens knapp 90° groß sein. Was ist dann sin 150° oder cos 250°? Die Antwort liefert der <strong>Einheitskreis</strong>.</p>
+        <p>Das ist ein Kreis um den Ursprung mit dem Radius <strong>1</strong>. Damit gelten sin, cos und tan für jeden Winkel von 0° bis 360°.</p>
+        <p class="hint">Grundlage ist Teil 1: <a href="winkelfunktionen.html">sin, cos und tan im rechtwinkligen Dreieck</a>.</p>
+      </div>
+      <svg viewBox="0 0 300 300" role="img" aria-label="Einheitskreis mit Radius 1">
+        <line x1="20" y1="150" x2="280" y2="150" stroke="var(--muted)" stroke-width="1.6"/>
+        <line x1="150" y1="280" x2="150" y2="20" stroke="var(--muted)" stroke-width="1.6"/>
+        <circle cx="150" cy="150" r="105" fill="none" stroke="var(--text)" stroke-width="2.5"/>
+        <line x1="150" y1="150" x2="236" y2="90" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="236" cy="90" r="6" fill="var(--pv)"/>
+        <text x="186" y="110" font-size="18" font-weight="800">1</text>
+        <text x="246" y="84" font-size="18" font-weight="800" fill="var(--pv)">P</text>
+        <text x="258" y="168" font-size="14" fill="var(--muted)">1</text>
+      </svg>
+    </div>
+
+    <section>
+      <h2>Schritt 1: Vom Dreieck zum Kreis</h2>
+      <p>Der Punkt P liegt auf dem Kreis. Von P aus entsteht ein rechtwinkliges Dreieck mit der Hypotenuse <strong>1</strong>. Weil man durch 1 dividiert, ist <span class="cak">cos α</span> genau die <strong>x-Koordinate</strong> von P und <span class="cgk">sin α</span> genau die <strong>y-Koordinate</strong>.</p>
+      <div class="formel-row"><span class="formel big">P = (<span class="cak">cos α</span> | <span class="cgk">sin α</span>)</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="uc1-a">Winkel α in °</label><input type="number" id="uc1-a" value="35" min="0" max="90" step="1"></div>
+            <input type="range" id="uc1-a-r" min="0" max="90" step="1" value="35" aria-label="Winkel α">
+          </div>
+          <div class="calc-out" id="uc1-out" aria-live="polite"></div>
+          <p class="hint">Zieh den Punkt P oder verschiebe den Regler. Probiere 0° und 90°.</p>
+        </div>
+        <div><svg class="fig ucfig" id="uc1" role="img" aria-label="Einheitskreis mit Punkt P im ersten Quadranten"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Über 90° hinaus</h2>
+      <p>Jetzt darf P einmal ganz um den Kreis laufen. Die Regel bleibt gleich: <span class="cak">cos α</span> ist die x-Koordinate, <span class="cgk">sin α</span> die y-Koordinate. Links vom Ursprung ist x negativ, unten ist y negativ. So bekommen sin und cos ein <strong>Vorzeichen</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="uc2-a">Winkel α in °</label><input type="number" id="uc2-a" value="145" min="0" max="359" step="1"></div>
+            <input type="range" id="uc2-a-r" min="0" max="359" step="1" value="145" aria-label="Winkel α">
+          </div>
+          <div class="calc-out" id="uc2-out" aria-live="polite"></div>
+          <table class="signs" id="uc2-signs">
+            <tr><th>Quadrant</th><th>Winkel</th><th class="cak">cos</th><th class="cgk">sin</th></tr>
+            <tr data-q="1"><td>I</td><td>0°–90°</td><td>+</td><td>+</td></tr>
+            <tr data-q="2"><td>II</td><td>90°–180°</td><td>−</td><td>+</td></tr>
+            <tr data-q="3"><td>III</td><td>180°–270°</td><td>−</td><td>−</td></tr>
+            <tr data-q="4"><td>IV</td><td>270°–360°</td><td>+</td><td>−</td></tr>
+          </table>
+        </div>
+        <div><svg class="fig ucfig" id="uc2" role="img" aria-label="Einheitskreis mit vier Quadranten"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Zwei Winkel, gleicher Wert</h2>
+      <p>Spiegelst du P an der y-Achse, bleibt die y-Koordinate gleich. Also haben zwei Winkel denselben <span class="cgk">Sinus</span>. Spiegelst du an der x-Achse, bleibt der <span class="cak">Cosinus</span> gleich. Darum gibt es fast immer <strong>zwei Lösungen</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" role="group" aria-label="Was bleibt gleich?">
+            <button type="button" id="uc3-sin" aria-pressed="true">Gleicher Sinus</button>
+            <button type="button" id="uc3-cos" aria-pressed="false">Gleicher Cosinus</button>
+          </div>
+          <div>
+            <div class="knob-head"><label for="uc3-a">Winkel α in °</label><input type="number" id="uc3-a" value="30" min="0" max="359" step="1"></div>
+            <input type="range" id="uc3-a-r" min="0" max="359" step="1" value="30" aria-label="Winkel α">
+          </div>
+          <div class="calc-out" id="uc3-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig ucfig" id="uc3" role="img" aria-label="Punkt P und gespiegelter Punkt Q"></svg></div>
+      </div>
+      <div class="formel-row" id="uc3-rule-sin"><span class="formel light">sin(180° − α) = sin α</span></div>
+      <div class="formel-row" id="uc3-rule-cos" hidden><span class="formel light">cos(360° − α) = cos α</span></div>
+      <div class="wf-tasks">
+        <div class="task">
+          <p><strong>Aufgabe 1:</strong> sin α = 0,5. Finde beide Winkel zwischen 0° und 360°.</p>
+          <div class="calc-out" data-reveal="Erst den Taschenrechner, dann spiegeln.">
+            <div class="vrow">α<sub>1</sub> = sin<sup>−1</sup>(0,5) = 30°</div>
+            <div class="vrow">α<sub>2</sub> = 180° − 30° = 150°</div>
+            <div class="vrow"><b>α = 30° und α = 150°</b></div>
+          </div>
+        </div>
+        <div class="task">
+          <p><strong>Aufgabe 2:</strong> cos α = −0,6. Finde beide Winkel zwischen 0° und 360°.</p>
+          <div class="calc-out" data-reveal="Beim Cosinus spiegelst du an der x-Achse.">
+            <div class="vrow">α<sub>1</sub> = cos<sup>−1</sup>(−0,6) ≈ 126,87°</div>
+            <div class="vrow">α<sub>2</sub> = 360° − 126,87° ≈ 233,13°</div>
+            <div class="vrow"><b>α ≈ 126,87° und α ≈ 233,13°</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Der Taschenrechner zeigt immer nur eine Lösung. Die zweite musst du selbst finden.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Der Tangens</h2>
+      <p>Aus Teil 1 weißt du tan α = GK : AK. Im Einheitskreis ist GK = sin α und AK = cos α. Also:</p>
+      <div class="formel-row"><span class="formel big"><span class="ctan">tan α</span> = <span class="fr"><span class="cgk">sin α</span><span class="cak">cos α</span></span></span></div>
+      <p>Man sieht den Tangens auch als Strecke: Verlängere den Radius bis zur senkrechten Linie bei x = 1. Die Höhe dort ist <span class="ctan">tan α</span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="uc4-a">Winkel α in °</label><input type="number" id="uc4-a" value="35" min="0" max="359" step="1"></div>
+            <input type="range" id="uc4-a-r" min="0" max="359" step="1" value="35" aria-label="Winkel α">
+          </div>
+          <div class="calc-out" id="uc4-out" aria-live="polite"></div>
+          <p class="hint">Probiere 90°: Der Radius wird parallel zur Linie und trifft sie nie. tan 90° gibt es nicht.</p>
+        </div>
+        <div><svg class="fig ucfig" id="uc4" role="img" aria-label="Einheitskreis mit Tangens als Strecke bei x = 1"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 5: sin² + cos² = 1</h2>
+      <p>Das Dreieck im Einheitskreis hat die Katheten <span class="cak">cos α</span> und <span class="cgk">sin α</span> und die Hypotenuse 1. Mit dem <a href="pythagoras.html">Satz des Pythagoras</a> folgt:</p>
+      <div class="formel-row"><span class="formel big"><span class="cgk">sin²α</span> + <span class="cak">cos²α</span> = 1</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="uc5-a">Winkel α in °</label><input type="number" id="uc5-a" value="35" min="0" max="359" step="1"></div>
+            <input type="range" id="uc5-a-r" min="0" max="359" step="1" value="35" aria-label="Winkel α">
+          </div>
+          <div class="calc-out" id="uc5-out" aria-live="polite"></div>
+          <p class="hint">Egal welcher Winkel: Es kommt immer 1 heraus.</p>
+        </div>
+        <div><svg class="fig ucfig" id="uc5" role="img" aria-label="Rechtwinkliges Dreieck im Einheitskreis"></svg></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> sin α = 0,6 und α liegt im 2. Quadranten. Berechne cos α, ohne α auszurechnen.</p>
+        <div class="calc-out" data-reveal="Formel umformen. Welches Vorzeichen hat cos im 2. Quadranten?">
+          <div class="vrow">cos²α = 1 − sin²α = 1 − 0,6² = 0,64</div>
+          <div class="vrow">cos α = ±√0,64 = ±0,8</div>
+          <div class="vrow">2. Quadrant: cos ist negativ</div>
+          <div class="vrow"><b>cos α = −0,8</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Punkt am Einheitskreis</span><span class="formel">P = (cos α | sin α)</span></div>
+        <div class="formel-box"><span>Tangens</span><span class="formel">tan α = <span class="fr"><span>sin α</span><span>cos α</span></span></span></div>
+        <div class="formel-box"><span>Pythagoras</span><span class="formel">sin²α + cos²α = 1</span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Gleicher Sinus</span><span class="formel light">sin(180° − α) = sin α</span></div>
+        <div class="formel-box"><span>Gleicher Cosinus</span><span class="formel light">cos(360° − α) = cos α</span></div>
+        <div class="formel-box"><span>Gleicher Tangens</span><span class="formel light">tan(α + 180°) = tan α</span></div>
+      </div>
+    </section>
+
+    <section id="uc-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="calc">
+        <div><label for="ucc-mode">Was weißt du?</label>
+          <select id="ucc-mode">
+            <option value="a">Den Winkel α</option>
+            <option value="sin" selected>Den Wert von sin α</option>
+            <option value="cos">Den Wert von cos α</option>
+            <option value="tan">Den Wert von tan α</option>
+          </select></div>
+        <div><label for="ucc-v" id="ucc-l">sin α =</label><input type="text" inputmode="decimal" id="ucc-v" value="−0,5"></div>
+      </div>
+      <div class="calc-steps calc-out" id="ucc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Negative Zahlen mit Minus eingeben, Dezimalkomma geht auch. Gerundet auf 2 Nachkommastellen.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Gleichungen lösen</strong>sin α = 0,5 hat zwei Lösungen. Ohne Einheitskreis findest du nur eine.</li><li><strong>Stumpfe Winkel</strong>Im allgemeinen Dreieck (Sinussatz, Kosinussatz) brauchst du sin und cos von Winkeln über 90°.</li><li><strong>Drehungen und Kreise</strong>Ein Punkt auf einem Kreis mit Radius r: (r · cos α | r · sin α). Riesenrad, Uhrzeiger, Roboterarm.</li><li><strong>Schwingungen</strong>Der Einheitskreis ist der Start für die Sinusfunktion: Pendel, Feder, Wechselstrom.</li><li><strong>Vektoren</strong>Ein Vektor mit Länge 1 und Winkel α hat die Koordinaten cos α und sin α.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Nur die Lösung vom Taschenrechner angeschrieben. Fast immer gibt es eine zweite.</li>
+        <li>sin und cos vertauscht: cos ist die x-Koordinate (waagrecht), sin die y-Koordinate (senkrecht).</li>
+        <li>Falsches Vorzeichen: Im 2. Quadranten ist cos negativ, im 3. beide, im 4. sin.</li>
+        <li>Beim Sinus an der falschen Achse gespiegelt: gleicher Sinus heißt 180° − α, nicht 360° − α.</li>
+        <li>Negativer Winkel vom Taschenrechner nicht umgerechnet: sin<sup>−1</sup>(−0,5) = −30°, das ist 330°.</li>
+        <li>tan 90° und tan 270° gibt es nicht, weil cos dort 0 ist.</li>
+      </ul>
+      <p class="hint">Teil 3 (Sinusfunktion) folgt bald.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js"></script>
+<script src="winkelfunktionen-einheitskreis.js"></script>
+</body>
+</html>
