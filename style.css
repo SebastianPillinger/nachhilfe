@@ -864,6 +864,32 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .trig .formel-row[hidden] { display: none; }
 .trig .signs { font-size: .92rem; }
 .trig .signs td, .trig .signs th { padding: .3rem .55rem; white-space: nowrap; }
+/* Winkelfunktionen Teil 3: Sinusfunktion */
+.trig .sincurve { fill: none; stroke: var(--pa); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.trig .sincurve.faint { stroke-width: 2.2; opacity: .35; }
+.trig .sincurve.shifted { stroke-dasharray: 9 6; }
+.trig .coscurve { fill: none; stroke: var(--ph); stroke-width: 3.5; stroke-linecap: round; }
+.trig .refcurve { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 6; opacity: .8; }
+.trig .fcurve { fill: none; stroke: var(--pv); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.trig .connector { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.trig .arcline { fill: none; stroke: var(--pb); stroke-width: 6; stroke-linecap: round; }
+.trig .fig .larc { fill: var(--pb); }
+.trig .perbar, .trig .ampline { stroke: var(--pb); stroke-width: 2.5; }
+.trig .fig .lper, .trig .fig .lamp { fill: var(--pb); }
+.trig .camp, .trig .cper { color: var(--pb); font-weight: 700; }
+.trig .edge.thin { stroke-width: 2.5; }
+.trig .arrow.shift line { stroke: var(--pb); stroke-width: 2.5; }
+.trig .arrow.shift polygon { fill: var(--pb); }
+.trig .sffig { max-width: 720px; user-select: none; -webkit-user-select: none; }
+.trig .sffig text, .trig #sf-arc text { font-family: var(--font); fill: currentColor; }
+.trig .sffig .tick, .trig .ucfig .tick { font-size: 12px; fill: var(--muted); }
+.trig .sffig .axl { font-size: 15px; font-weight: 700; fill: var(--muted); font-style: italic; }
+.trig .play-row { display: flex; gap: .6rem; align-items: center; }
+.trig .pitable { border-collapse: collapse; margin: .8rem 0; font-variant-numeric: tabular-nums; color: var(--muted); }
+.trig .pitable th, .trig .pitable td { border: 1px solid var(--border); padding: .35rem .7rem; text-align: center; }
+.trig .pitable th { background: var(--bg-soft); color: var(--text); }
+.trig .pitable-wrap { overflow-x: auto; max-width: 100%; }
+@media (max-width: 520px) { .trig .pitable th, .trig .pitable td { padding: .3rem .4rem; font-size: .9rem; } }
 
 /* Dezimalsystem (nutzt .pyth, .vek, .lin) */
 .dez { --p0: #2a9d55; --p1: #2f7fc1; --p2: #e08a1e; --d1: #7048e8; --d2: #c2255c; --d3: #0c8599; }
