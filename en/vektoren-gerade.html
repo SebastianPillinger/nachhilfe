@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Line in parametric form simply explained – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Vectors part 5: line in parametric form X = P + t · a, line through two points, checking if a point lies on a line and converting to y = k · x + d. Interactive with draggable points and a calculator with worked steps.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/vektoren-gerade.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/vektoren-gerade.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../vektoren-gerade.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Vectors: all parts">
+      <span class="series-title">Vectors</span>
+      <a href="vektoren-grundlagen.html">Part 1: Basics</a>
+      <a href="vektoren-addition.html">Part 2: Addition and subtraction</a>
+      <a href="vektoren-laenge.html">Part 3: Length</a>
+      <a href="vektoren-skalar.html">Part 4: Vector times a number</a>
+      <a aria-current="page" href="vektoren-gerade.html">Part 5: Line in parametric form</a>
+      <a href="vektoren-skalarprodukt.html">Part 6: Dot product</a>
+      <span class="soon">More parts coming</span>
+    </nav>
+    <h1>Vectors: line in parametric form</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">A line is fixed by <strong>one point P</strong> and <strong>one direction</strong> <span class="vec">a</span>. You reach every point X of the line by going a multiple of <span class="vec">a</span> from P:</p>
+        <div class="formel-row"><span class="formel big">X = P + t · <span class="vec">a</span></span></div>
+        <p>P is called the <strong>base point</strong> (starting point), <span class="vec">a</span> the <strong>direction vector</strong> and t the <strong>parameter</strong>. Every number t gives exactly one point of the line: t = 0 is P itself, t = 1 is P + <span class="vec">a</span>, negative t lie on the other side.</p>
+        <p class="hint">All you need is <a href="vektoren-addition.html">point plus vector</a> and <a href="vektoren-skalar.html">vector times a number</a>. That's it.</p>
+      </div>
+      <svg viewBox="0 0 320 230" role="img" aria-label="Line g with point P, direction vector a and point X"><line x1="10" y1="200" x2="320" y2="45" stroke="var(--pv)" stroke-width="2.2" opacity=".75"/><circle cx="10" cy="200" r="3.5" fill="var(--pv)"/><circle cx="70" cy="170" r="3.5" fill="var(--pv)"/><circle cx="130" cy="140" r="3.5" fill="var(--pv)"/><circle cx="190" cy="110" r="3.5" fill="var(--pv)"/><circle cx="250" cy="80" r="3.5" fill="var(--pv)"/><circle cx="310" cy="50" r="3.5" fill="var(--pv)"/><line x1="70" y1="170" x2="206.6" y2="101.7" stroke="var(--pg)" stroke-width="5" stroke-linecap="round"/><polygon points="220.0,95.0 209.7,110.2 201.7,94.1" fill="var(--pg)"/><line x1="70" y1="170" x2="116.6" y2="146.7" stroke="var(--pb)" stroke-width="4.5" stroke-linecap="round"/><polygon points="130,140 119.7,155.2 111.7,139.1" fill="var(--pb)"/><text x="98" y="178" font-size="20" font-weight="800" fill="var(--pb)" text-anchor="middle">a</text><line x1="92" y1="160" x2="103" y2="160" stroke="var(--pb)" stroke-width="1.6"/><polygon points="108,160 102,156.5 102,163.5" fill="var(--pb)"/><circle cx="70" cy="170" r="6" fill="var(--pa)"/><text x="64" y="198" font-size="20" font-weight="800" fill="var(--pa)">P</text><circle cx="220.0" cy="95.0" r="6" fill="var(--pg)"/><text x="224.0" y="123.0" font-size="20" font-weight="800" fill="var(--pg)">X</text><text x="290" y="40" font-size="20" font-weight="800" fill="var(--pv)" text-anchor="end">g</text></svg>
+    </div>
+
+    <section>
+      <h2>Points on the line: plug in t</h2>
+      <p class="hint">Set t with the slider. The green arrow is t · a, it leads from P to the point X. You can also drag P and the tip of a.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="g-t">Parameter t</label><input type="text" inputmode="decimal" id="g-t" value="1.5"></div>
+            <input type="range" id="g-tr" min="-3" max="3" step="0.5" value="1.5" aria-label="Move parameter t">
+          </div>
+          <div class="calc-out" id="v-gp-out" aria-live="polite" data-reveal="Plug in t yourself first: t times the direction vector, then add it to P."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="g-line"> Show the whole line and t values</label>
+            <label><input type="checkbox" id="g-snap" checked> Snap to whole numbers</label>
+          </div>
+          <p class="hint">Try t = 0, t = 1, t = −1 and t = 0.5.</p>
+        </div>
+        <div><svg class="fig vfig" id="v-gp" role="img" aria-label="Line g with point P, direction vector a and point X"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Line through two points</h2>
+      <p>If two points A and B are given, take A as the base point and the connecting vector as the direction:</p>
+      <div class="formel-row"><span class="formel big">X = A + t · <span class="vec">AB</span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-g2-out" aria-live="polite" data-reveal="Set up the equation yourself first: connecting vector AB = B − A, then A as the base point."></div>
+          <div class="checks">
+            <label><input type="checkbox" id="g2-snap" checked> Snap to whole numbers</label>
+          </div>
+        </div>
+        <div><svg class="fig vfig" id="v-g2" role="img" aria-label="Line through two points"></svg>
+          <p class="hint">Drag A and B. Instead of A you can also use B as the base point, and instead of AB any multiple of it. So there are many correct equations for the same line.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Does a point lie on the line? (point test)</h2>
+      <p>Put the point Q in for X and work out t in every row. If you get <strong>the same t</strong> everywhere, Q lies on the line.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="v-gq-out" aria-live="polite" data-reveal="Do the point test yourself first: put in Q and solve every row for t."></div>
+        </div>
+        <div><svg class="fig vfig" id="v-gq" role="img" aria-label="Does a point lie on the line? (point test)"></svg>
+          <p class="hint">Drag the red point Q. If it lies exactly on the line, all t values match.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>And what does this have to do with y = k · x + d?</h2>
+      <p>It is the same line, just written differently. The function starts at the point (0 | d), and for 1 to the right it goes k up. That is exactly a direction vector:</p>
+      <div class="formel-row"><span class="formel light">y = k · x + d &nbsp;⇔&nbsp; X = <span class="cv ca"><span>0</span><span>d</span></span> + t · <span class="cv cb"><span>1</span><span>k</span></span></span></div>
+      <p class="hint">Example: y = 2 · x − 1 ⇒ X = <span class="cv"><span>0</span><span>−1</span></span> + t · <span class="cv"><span>1</span><span>2</span></span>. The other way: direction vector <span class="cv"><span>4</span><span>2</span></span> ⇒ k = 2 : 4 = 0.5.</p>
+      <p>So why the parametric form at all? It can do two things y = k · x + d can't: <strong>vertical lines</strong> (direction vector with x = 0) and <strong>lines in space</strong>. There is no function equation there at all.</p>
+      <p class="hint">To revise: <a href="lineare-funktionen.html">Linear functions: k and d</a></p>
+    </section>
+
+    <section>
+      <h2>All formulas at a glance</h2>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Parametric form</span><span class="formel">X = P + t · <span class="vec">a</span></span></div>
+        <div class="formel-box"><span>Through A and B</span><span class="formel">X = A + t · <span class="vec">AB</span></span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>From y = k · x + d</span><span class="formel light">P = (0 | d), &nbsp;<span class="vec">a</span> = <span class="cv"><span>1</span><span>k</span></span></span></div>
+        <div class="formel-box"><span>Back to k</span><span class="formel light">k = y : x of <span class="vec">a</span></span></div>
+      </div>
+    </section>
+
+    <section id="g-calc">
+      <h2>Calculator with worked steps</h2>
+      <div class="calc">
+        <div><label for="gc-mode">What do you want to calculate?</label>
+          <select id="gc-mode">
+            <option value="punkt">Point for a given t</option>
+            <option value="zwei">Line through A and B</option>
+            <option value="probe">Does Q lie on the line?</option>
+            <option value="tofunc">Parametric form → y = k · x + d</option>
+            <option value="fromfunc">y = k · x + d → parametric form</option>
+          </select></div>
+        <div><label for="gc-dim">Plane or space?</label>
+          <select id="gc-dim">
+            <option value="2">Plane (x, y)</option>
+            <option value="3">Space (x, y, z)</option>
+          </select></div>
+      </div>
+      <div class="vc-rows">
+        <div id="gc-row-P"><div class="vc-label">Base point P</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-P0" value="1"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-P1" value="2"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-P2" value="0"></label></div></div>
+        <div id="gc-row-a"><div class="vc-label">Direction vector <span class="vec">a</span></div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-a0" value="3"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-a1" value="−1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-a2" value="2"></label></div></div>
+        <div id="gc-row-A"><div class="vc-label">Point A</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-A0" value="−2"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-A1" value="1"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-A2" value="0"></label></div></div>
+        <div id="gc-row-B"><div class="vc-label">Point B</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-B0" value="4"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-B1" value="4"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-B2" value="3"></label></div></div>
+        <div id="gc-row-Q"><div class="vc-label">Point Q</div><div class="vc-in"><label><span>x</span><input type="text" inputmode="decimal" id="gc-Q0" value="7"></label><label><span>y</span><input type="text" inputmode="decimal" id="gc-Q1" value="0"></label><label class="vc-z"><span>z</span><input type="text" inputmode="decimal" id="gc-Q2" value="4"></label></div></div>
+        <div id="gc-row-t"><div class="vc-label">Parameter t</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="gc-t" value="2"></label></div></div>
+        <div id="gc-row-kd"><div class="vc-label">Function y = k · x + d</div><div class="vc-in"><label><span>k</span><input type="text" inputmode="decimal" id="gc-k" value="1/2"></label><label><span>d</span><input type="text" inputmode="decimal" id="gc-d" value="3"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="gc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Type negative numbers with a minus. Fractions like 1/2 work too.</p>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>Motion</strong>t as time: a ship starts at P and moves by <span class="vec">a</span> every hour. Where is it after 3 hours? X = P + 3 · <span class="vec">a</span>.</li><li><strong>Are three points on one line?</strong>Set up the line through two points, then do the point test with the third.</li><li><strong>Intersection of two lines</strong>Set both equations equal, with two parameters s and t. That is a system of equations.</li><li><strong>Lines in space</strong>Flight paths, ropes, edges of solids: in space only the parametric form works.</li><li><strong>Vertical lines</strong>x = 3 is not a function, but X = (3 | 0) + t · (0 | 1) works fine.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typical mistakes</h2>
+      <ul class="mistakes">
+        <li>Swapping point and direction: in front is a point (base point), after the t a vector (direction). A + t · B is wrong, correct is A + t · <span class="vec">AB</span>.</li>
+        <li>Forgetting t: X = P + <span class="vec">a</span> is just one point, not a line.</li>
+        <li>Doing the point test in only one row: t must be the same in <strong>all</strong> rows.</li>
+        <li>Thinking the equation is unique: another base point on the line or a multiple of the direction vector gives the same line.</li>
+        <li>Using k = x : y when converting: correct is k = y : x (rise over run).</li>
+      </ul>
+      <p class="hint">Not sure about the basics yet? <a href="vektoren-addition.html">Part 2: Addition and subtraction</a> · <a href="vektoren-skalar.html">Part 4: Vector times a number</a> · <a href="lineare-funktionen.html">Linear functions</a></p>
+    </section>
+  </div>
+</main>
+
+</main>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js" defer></script>
+<script src="../vektoren.js"></script>
+<script src="../vektoren-gerade.js"></script>
+</body>
+</html>
+

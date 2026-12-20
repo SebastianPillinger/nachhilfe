@@ -1042,3 +1042,12 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .vek .arrow.bcopy { color: color-mix(in srgb, var(--pb) 50%, transparent); }
 .vek .arrow.neg, .vek .vlabel.neg { color: color-mix(in srgb, var(--pb) 60%, transparent); }
 .vek .vlabel.res { color: var(--pb); }
+
+/* Vektoren: Gerade in Parameterform (P blau, a orange, t·a und X grün, Gerade violett) */
+.vek .gline { stroke: var(--pv); stroke-width: 2.2; opacity: .75; }
+.vek .arrow.tvec { color: color-mix(in srgb, var(--pg) 80%, transparent); }
+.vek .pt.pX, .vek .ptl.pX { fill: var(--pg); }
+.vek .tickdot2 { fill: var(--pv); }
+.vek .tlab { font-size: 11px; font-weight: 600; fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.vek .handle.hQ, .vek .hdot.hQ { color: var(--red); }
+.vek .ptl.pQ { fill: var(--red); }
