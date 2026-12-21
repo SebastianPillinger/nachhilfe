@@ -1051,3 +1051,36 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .vek .tlab { font-size: 11px; font-weight: 600; fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .vek .handle.hQ, .vek .hdot.hQ { color: var(--red); }
 .vek .ptl.pQ { fill: var(--red); }
+
+/* Zinsen und Zinseszinsen (Kapital blau, Zinsen orange, KESt rot, Zinseszins violett, einfache Zinsen grün) */
+.zins .zfig { max-width: 680px; user-select: none; -webkit-user-select: none; }
+.zins .zfig.zsq { max-width: 420px; }
+.zins .zfig text { font-family: var(--font); fill: currentColor; }
+.zins .zfig .tick { font-size: 12px; fill: var(--muted); }
+.zins .zfig .axl { font-size: 14px; font-weight: 700; fill: var(--muted); }
+.zins .zfig .flab { font-size: 14px; font-weight: 700; fill: var(--muted); }
+.zins .zfig .inlab { font-size: 15px; font-weight: 800; fill: #fff; }
+.zins .zfig .vlab { font-size: 14px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.zins .zfig .vlab.ci { fill: var(--pv); } .zins .zfig .vlab.si { fill: var(--ph); } .zins .zfig .vlab.dbl { fill: var(--muted); }
+.zins .zgrid { stroke: var(--border); stroke-width: 1; }
+.zins .zaxis { stroke: var(--muted); stroke-width: 1.6; }
+.zins .cellK { fill: color-mix(in srgb, var(--pa) 16%, transparent); stroke: color-mix(in srgb, var(--pa) 45%, transparent); stroke-width: 1; }
+.zins .cellZ { fill: var(--pb); }
+.zins .barK { fill: var(--pa); }
+.zins .barOff { fill: color-mix(in srgb, var(--muted) 14%, transparent); }
+.zins .barZ { fill: var(--pb); stroke: var(--surface); stroke-width: 1; }
+.zins .barZ.alt { fill: color-mix(in srgb, var(--pb) 72%, var(--surface)); }
+.zins .barZ.old { fill: color-mix(in srgb, var(--pb) 45%, var(--surface)); }
+.zins .barTax { fill: var(--red); }
+.zins .lineCI { fill: none; stroke: var(--pv); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
+.zins .lineSimple { fill: none; stroke: var(--ph); stroke-width: 3; stroke-dasharray: 9 6; stroke-linecap: round; }
+.zins .dotCI { fill: var(--pv); }
+.zins .lineDouble { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 5; }
+.zins .lineDrop { stroke: var(--red); stroke-width: 2; stroke-dasharray: 4 4; }
+.zins .dotHit { fill: var(--red); }
+.zins .cK, .zins .knob-head label.cK { color: var(--pa); }
+.zins .cz { color: var(--pb); } .zins .cci { color: var(--pv); font-weight: 700; } .zins .csi { color: var(--ph); font-weight: 700; }
+.zins .ov { border-top: .08em solid currentColor; padding: 0 .1em; }
+.zins .vc-in select { width: auto; }
+.zins .vc-rows .checks label { display: flex; gap: .55rem; align-items: center; }
+.zins .zbrk { fill: none; stroke: var(--muted); stroke-width: 2; }
