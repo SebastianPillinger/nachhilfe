@@ -1084,3 +1084,89 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .zins .vc-in select { width: auto; }
 .zins .vc-rows .checks label { display: flex; gap: .55rem; align-items: center; }
 .zins .zbrk { fill: none; stroke: var(--muted); stroke-width: 2; }
+
+/* ---------- Mathe-Spiele: Kopfrechen-Sprint ---------- */
+.spiel .sprint { --ok: #2a9d55; --bad: #d62828; --hurry: #e08a1e; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem 1.5rem 1.6rem; max-width: 760px; scroll-margin-top: 5.5rem; }
+:root[data-theme="dark"] .spiel .sprint { --ok: #6fd39a; --bad: #ff6b6b; --hurry: #f2b25c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spiel .sprint { --ok: #6fd39a; --bad: #ff6b6b; --hurry: #f2b25c; } }
+.spiel section.sprint { margin-top: 1.6rem; }
+.spiel .sp-head h2 { margin-bottom: .2rem; }
+.spiel .sp-head p { margin: 0 0 1.1rem; color: var(--muted); }
+.spiel .sp-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .6rem; margin-bottom: 1.2rem; }
+.spiel .sp-level { font: inherit; text-align: left; cursor: pointer; display: grid; gap: .15rem; padding: .7rem .85rem; border-radius: 12px; border: 2px solid var(--border); background: var(--bg-soft); color: var(--text); transition: border-color .15s, background .15s; }
+.spiel .sp-level:hover { border-color: var(--accent); }
+.spiel .sp-level.active { border-color: var(--primary); background: var(--primary-soft); }
+.spiel .sp-level strong { font-size: .98rem; }
+.spiel .sp-sample { font-variant-numeric: tabular-nums; font-size: .95rem; color: var(--primary); font-weight: 700; min-height: 1.9em; display: flex; align-items: center; }
+.spiel .sp-hs { font-size: .8rem; color: var(--muted); }
+.spiel .sp-go { font-size: 1.1rem; padding: .8rem 1.8rem; }
+.spiel .sp-go svg { width: 1.1rem; height: 1.1rem; }
+.spiel .sp-hud { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; align-items: baseline; font-variant-numeric: tabular-nums; }
+.spiel .sp-hud b { font-size: 1.35rem; }
+.spiel .sp-lbl { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.spiel .sp-level-name { font-weight: 800; color: var(--primary); margin-right: auto; }
+.spiel .sp-bar { height: 8px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border); overflow: hidden; margin: .6rem 0 1rem; }
+.spiel .sp-bar span { display: block; height: 100%; width: 100%; background: var(--primary); transition: width .1s linear, background .3s; }
+.spiel .sprint.hurry .sp-bar span { background: var(--hurry); }
+.spiel .sprint.hurry .sp-time { color: var(--hurry); }
+.spiel .sp-board { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem .6rem; min-height: 6.5rem; padding: .8rem; border-radius: 12px; background: var(--bg-soft); font-size: clamp(1.9rem, 7vw, 2.8rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.spiel .sp-board .fr { font-size: .8em; }
+.spiel .sp-board sup { font-size: .55em; }
+.spiel .sp-eq { color: var(--muted); }
+.spiel .sp-input { min-width: 2.4em; padding: 0 .3em; border-bottom: 4px solid var(--primary); color: var(--primary); text-align: center; display: inline-flex; align-items: center; justify-content: center; min-height: 1.3em; }
+.spiel .sp-input.bad { color: var(--bad); border-color: var(--bad); animation: sp-shake .35s; }
+.spiel .sp-caret { display: inline-block; width: 3px; height: .9em; background: currentColor; margin-left: 2px; animation: sp-blink 1s steps(1) infinite; vertical-align: middle; }
+.spiel .sprint.flash-ok .sp-board { animation: sp-ok .35s; }
+@keyframes sp-ok { from { box-shadow: inset 0 0 0 3px var(--ok); background: color-mix(in srgb, var(--ok) 16%, var(--bg-soft)); } }
+@keyframes sp-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes sp-blink { 50% { opacity: 0; } }
+.spiel .sp-msg { min-height: 2.2em; margin: .5rem 0; text-align: center; font-weight: 600; color: var(--bad); }
+.spiel .sp-msg .fr { font-size: .9em; }
+.spiel .sp-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 360px; margin: 0 auto; outline: none; }
+.spiel .sp-pad button { font: inherit; font-size: 1.35rem; font-weight: 700; padding: .65rem 0; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.spiel .sp-pad button:hover { border-color: var(--accent); }
+.spiel .sp-pad button:active { transform: scale(.96); background: var(--primary-soft); }
+.spiel .sp-pad .sp-k-ok { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.spiel .sp-pad .sp-k-skip, .spiel .sp-pad .sp-k-back { font-size: 1rem; color: var(--muted); }
+.spiel .sp-keys { text-align: center; margin: 1rem 0 0; }
+.spiel kbd { font: inherit; font-size: .85em; padding: .05em .4em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; background: var(--surface-2); }
+@media (hover: none) { .spiel .sp-keys { display: none; } }
+.spiel .sp-end { text-align: center; }
+.spiel .sp-over { font-weight: 800; color: var(--muted); margin: 0; }
+.spiel .sp-final-level { color: var(--primary); }
+.spiel .sp-final { font-size: 4.5rem; font-weight: 800; line-height: 1; margin: .4rem 0 0; color: var(--primary); font-variant-numeric: tabular-nums; }
+.spiel .sp-final-lbl { margin: 0 0 .6rem; color: var(--muted); font-weight: 700; }
+.spiel .sp-record { font-weight: 700; margin: 0; }
+.spiel .sp-record.new { color: var(--ok); font-size: 1.2rem; }
+.spiel .sp-stats { color: var(--muted); font-size: .95rem; }
+.spiel .sp-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 1rem 0 1.6rem; }
+.spiel .sp-end h3 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.spiel .sp-review { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: .4rem; max-width: 520px; text-align: left; }
+.spiel .sp-review li { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: .45rem .8rem; font-size: 1.1rem; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .4rem; }
+.spiel .sp-review li strong { color: var(--ok); }
+.spiel .sp-review .sp-given { margin-left: auto; font-size: .85rem; color: var(--bad); }
+.spiel .sp-review .sp-allright { justify-content: center; color: var(--ok); font-weight: 700; }
+.spiel .sp-review .fr { font-size: .85em; }
+.spiel .sp-learn { margin: 1rem 0 0; }
+.spiel .sp-links { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .6rem; }
+.spiel .sp-links li { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: .7rem .9rem; display: grid; gap: .1rem; }
+.spiel .sp-links span { font-size: .8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 560px) { .spiel .sprint { padding: 1rem .9rem 1.2rem; } .spiel .sp-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Hinweis auf die Spiele auf den Lern-Tool-Seiten */
+.game-teaser { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: 2.4rem; padding: 1rem 1.2rem; border-radius: var(--radius); border: 1.5px dashed var(--accent); background: var(--primary-soft); }
+.game-teaser svg { width: 2.2rem; height: 2.2rem; color: var(--primary); flex: none; }
+.game-teaser p { margin: 0; flex: 1 1 260px; }
+.game-teaser .btn { flex: none; }
+.spiel .sprint.playing .sp-head { display: none; }
+@media (max-width: 560px) {
+  .spiel .sp-hud { flex-wrap: nowrap; gap: .8rem; white-space: nowrap; }
+  .spiel .sp-hud b { font-size: 1.15rem; }
+  .spiel .sp-lbl { font-size: .68rem; }
+  .spiel .sp-level-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .spiel .sp-bar { margin: .45rem 0 .7rem; }
+  .spiel .sp-board { min-height: 5.2rem; padding: .5rem; }
+  .spiel .sp-msg { min-height: 1.6em; margin: .35rem 0; font-size: .92rem; }
+  .spiel .sp-pad { gap: .4rem; }
+  .spiel .sp-pad button { padding: .5rem 0; font-size: 1.25rem; }
+}
