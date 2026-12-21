@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herausheben einfach erklärt: a·b + a·c = a·(b + c) – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Terme umformen Teil 1: Herausheben Schritt für Schritt. Flächenmodell, ggT, Faktor-Kärtchen, Minus herausheben, Klammer herausheben. Mit Zufallsübungen zum Aufdecken und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/herausheben.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/herausheben.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/herausheben.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Terme umformen: alle Teile">
+      <span class="series-title">Terme umformen</span>
+      <a aria-current="page" href="herausheben.html">Teil 1: Herausheben</a><span class="soon">Teil 2: Binomische Formeln (folgt)</span>
+    </nav>
+    <h1>Herausheben: einfach erklärt</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Steckt in <strong>jedem Summanden</strong> derselbe Faktor, kannst du ihn <strong>einmal vor die Klammer</strong> schreiben. Das nennt man Herausheben.</p>
+        <div class="formel-row"><span class="formel big"><span class="hf">a</span>·b + <span class="hf">a</span>·c = <span class="hf">a</span>·(b + c)</span></div>
+        <p>Herausheben ist <strong>Ausmultiplizieren rückwärts</strong>. Du brauchst es zum Vereinfachen, für Gleichungen, zum Kürzen von Brüchen und für die Nullstellen von Parabeln.</p>
+      </div>
+      <svg id="hh-intro" class="fig hfig" viewBox="0 0 356 150" role="img" aria-label="Zwei Rechtecke mit gleicher Höhe a werden zu einem Rechteck a mal (b plus c) zusammengeschoben"></svg>
+    </div>
+
+    <section>
+      <h2>Schritt 1: Ausmultiplizieren am Rechteck</h2>
+      <p>Ein Rechteck mit der Höhe <span class="hf">a</span> und der Breite <span class="p1">b</span> + <span class="p2">c</span> hat die Fläche <span class="hf">a</span>·(<span class="p1">b</span> + <span class="p2">c</span>). Du kannst es aber auch in zwei Teile zerlegen und die Teile einzeln ausrechnen. Die Fläche bleibt gleich.</p>
+      <div class="formel-row"><span class="formel light">a·(b + c) = a·b + a·c</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="hh1-a" class="hf">Höhe a</label><input type="number" id="hh1-a" value="3" min="1" max="6" step="1"></div>
+            <input type="range" id="hh1-a-r" min="1" max="6" step="1" value="3" aria-label="Höhe a">
+          </div>
+          <div>
+            <div class="knob-head"><label for="hh1-b" class="p1">Breite b</label><input type="number" id="hh1-b" value="4" min="1" max="8" step="1"></div>
+            <input type="range" id="hh1-b-r" min="1" max="8" step="1" value="4" aria-label="Breite b">
+          </div>
+          <div>
+            <div class="knob-head"><label for="hh1-c" class="p2">Breite c</label><input type="number" id="hh1-c" value="2" min="1" max="8" step="1"></div>
+            <input type="range" id="hh1-c-r" min="1" max="8" step="1" value="2" aria-label="Breite c">
+          </div>
+          <div class="calc-out" id="hh1-out" aria-live="polite"></div>
+          <p class="hint">Zähl die Kästchen: links und rechts zusammen sind es immer gleich viele wie im ganzen Rechteck.</p>
+        </div>
+        <div><svg class="fig hfig" id="hh1-fig" role="img" aria-label="Rechteck mit Höhe a, in zwei Teile mit Breite b und c zerlegt"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Zahlen herausheben</h2>
+      <p>Jetzt rückwärts: Du hast zwei Rechtecke und willst sie zu <strong>einem</strong> zusammenschieben. Das geht nur, wenn beide <strong>gleich hoch</strong> sind. Die gemeinsame Höhe ist der Faktor, den du heraushebst. Am besten nimmst du die <strong>größte</strong> gemeinsame Höhe, den <strong>ggT</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="vc-in">
+            <label>Zahl 1 <input type="number" id="hh2-m" value="12" min="2" max="48" step="1"></label>
+            <label>Zahl 2 <input type="number" id="hh2-n" value="18" min="2" max="48" step="1"></label>
+          </div>
+          <div class="presets" id="hh2-presets">
+            <button type="button" class="chip" data-p="12,18,2">12 + 18</button>
+            <button type="button" class="chip" data-p="8,20,1">8 + 20</button>
+            <button type="button" class="chip" data-p="15,25,1">15 + 25</button>
+            <button type="button" class="chip" data-p="14,21,1">14 + 21</button>
+          </div>
+          <div>
+            <div class="knob-head"><span class="hf">Gemeinsame Höhe</span></div>
+            <div class="presets hchips" id="hh2-h" aria-label="Gemeinsame Höhe wählen"></div>
+          </div>
+          <div class="seg" id="hh2-seg"><button type="button" aria-pressed="true">Getrennt</button><button type="button" aria-pressed="false">Zusammenschieben</button></div>
+          <div class="calc-out" id="hh2-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig hfig" id="hh2-fig" role="img" aria-label="Zwei Rechtecke mit gleicher Höhe, die zusammengeschoben werden"></svg></div>
+      </div>
+      <p class="hint">Zur Kontrolle denkst du rückwärts: In der Klammer darf <strong>kein gemeinsamer Faktor</strong> mehr stecken. 12 + 18 = 2·(6 + 9) ist nicht fertig, weil 6 und 9 noch beide durch 3 teilbar sind.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Mit Variablen: Faktor-Kärtchen</h2>
+      <p>Bei Termen mit Buchstaben zerlegst du jeden Summanden in seine <strong>einzelnen Faktoren</strong>: Zahlen in Primzahlen, Potenzen in einzelne Buchstaben (x² = x·x). Alles, was in <strong>jedem</strong> Summanden vorkommt, wird herausgehoben. Was übrig bleibt, kommt in die Klammer.</p>
+      <p>Bei Potenzen zählt die <strong>kleinste Hochzahl</strong>: In x⁵ und x³ steckt beide Male x³.</p>
+      <div class="formel-row"><span class="formel light">x⁵ + x³ = x³·(x² + 1)</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <label for="hh3-in" class="knob-head">Term</label>
+            <input type="text" id="hh3-in" value="6x² + 9x" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="presets" id="hh3-presets">
+            <button type="button" class="chip">6x² + 9x</button>
+            <button type="button" class="chip">12ab + 18b</button>
+            <button type="button" class="chip">4x³ − 10x²</button>
+            <button type="button" class="chip">15x²y + 10xy² + 5xy</button>
+          </div>
+          <p class="hint">Hochzahl mit ^ oder ² schreiben, zum Beispiel x^3 oder x³.</p>
+        </div>
+        <div>
+          <div class="card-box" id="hh3-cards" aria-live="polite"></div>
+          <div class="calc-out" id="hh3-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Bleibt nichts übrig, steht 1</h2>
+      <p>Hebst du einen <strong>ganzen</strong> Summanden heraus, bleibt an seiner Stelle eine <strong>1</strong> stehen. Sonst würde beim Ausmultiplizieren etwas fehlen.</p>
+      <div class="formel-row"><span class="formel light"><span class="hf">4</span>x + <span class="hf">4</span> = <span class="hf">4</span>·(x + 1)</span><span class="formel light"><span class="hf">x</span>² + <span class="hf">x</span> = <span class="hf">x</span>·(x + 1)</span></div>
+      <p>Mach immer die <strong>Probe</strong>: Multipliziere die Klammer wieder aus. Kommt der ursprüngliche Term heraus, stimmt es. 4·(x + 1) = 4x + 4 ✓</p>
+      <div class="task">
+        <p><strong>Aufgabe 1:</strong> Hebe heraus: 7a + 7</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">7a = <span class="hf">7</span>·a, &ensp; 7 = <span class="hf">7</span>·1</div>
+          <div class="vrow"><b>7a + 7 = <span class="hf">7</span>·(a + 1)</b></div>
+          <div class="vrow hint">Probe: 7·a + 7·1 = 7a + 7 ✓</div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 2:</strong> Hebe heraus: 5x³ − 5x</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Gemeinsam: ggT(5, 5) = 5, kleinste Hochzahl von x ist 1 → <span class="hf">5x</span></div>
+          <div class="vrow">5x³ : 5x = x², &ensp; 5x : 5x = 1</div>
+          <div class="vrow"><b>5x³ − 5x = <span class="hf">5x</span>·(x² − 1)</b></div>
+          <div class="vrow hint">Probe: 5x·x² − 5x·1 = 5x³ − 5x ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 5: Minus herausheben</h2>
+      <p>Ist der erste Summand negativ, hebt man meistens das <strong>Minus mit heraus</strong>. Dann musst du aufpassen: Du dividierst jeden Summanden durch eine <strong>negative</strong> Zahl, also dreht sich in der Klammer <strong>jedes Vorzeichen um</strong>.</p>
+      <div class="formel-row"><span class="formel light">−a − b = −(a + b)</span><span class="formel light">−a + b = −(a − b)</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="hh5-presets">
+            <button type="button" class="chip">−3x − 6</button>
+            <button type="button" class="chip">−4a + 8</button>
+            <button type="button" class="chip">−x² + 5x</button>
+            <button type="button" class="chip">−10y² − 15y + 5</button>
+          </div>
+          <div class="seg" id="hh5-seg"><button type="button" aria-pressed="false">3 heraus</button><button type="button" aria-pressed="true">−3 heraus</button></div>
+          <p class="hint">Rot: Dieses Vorzeichen hat sich umgedreht.</p>
+        </div>
+        <div class="calc-out" id="hh5-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 6: Eine ganze Klammer herausheben</h2>
+      <p>Der gemeinsame Faktor kann auch eine <strong>ganze Klammer</strong> sein. Du behandelst sie wie einen einzigen Buchstaben.</p>
+      <div class="formel-row"><span class="formel light">x·<span class="hf">(a + b)</span> + 2·<span class="hf">(a + b)</span> = <span class="hf">(a + b)</span>·(x + 2)</span></div>
+      <div class="task">
+        <p><strong>Aufgabe 3:</strong> Hebe heraus: <span class="m">3y·(x − 2) − 5·(x − 2)</span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Gemeinsam ist die Klammer <span class="hf">(x − 2)</span>. Übrig bleiben 3y und −5.</div>
+          <div class="vrow"><b><span class="m">3y·(x − 2) − 5·(x − 2)</span> = <span class="m"><span class="hf">(x − 2)</span>·(3y − 5)</span></b></div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 4 (für Profis):</strong> Hebe heraus: <span class="m">ax + ay + 3x + 3y</span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Kein Faktor steckt in allen vier Summanden. Also zuerst paarweise herausheben:</div>
+          <div class="vrow"><span class="m">ax + ay + 3x + 3y</span> = <span class="m"><span class="hf">a</span>·(x + y) + <span class="hf">3</span>·(x + y)</span></div>
+          <div class="vrow">Jetzt ist <span class="hf">(x + y)</span> gemeinsam:</div>
+          <div class="vrow"><b>= <span class="hf">(x + y)</span>·(a + 3)</b></div>
+          <div class="vrow hint">Probe: <span class="m">(x + y)·a + (x + y)·3</span> = <span class="m">ax + ay + 3x + 3y</span> ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alle Regeln auf einen Blick</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Herausheben</span><span class="formel">a·b + a·c = a·(b + c)</span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Zahlen</span><span class="formel light">größter gemeinsamer Teiler (ggT)</span></div>
+        <div class="formel-box"><span>Buchstaben</span><span class="formel light">kleinste Hochzahl</span></div>
+        <div class="formel-box"><span>Ganzer Summand</span><span class="formel light">4x + 4 = 4·(x + 1)</span></div>
+        <div class="formel-box"><span>Minus heraus</span><span class="formel light">−a + b = −(a − b)</span></div>
+      </div>
+    </section>
+
+    <section id="hh-ex">
+      <h2>Übungen</h2>
+      <p>Hier bekommst du so viele Aufgaben, wie du willst. Wähle die Stufe, rechne auf einem Zettel und deck dann auf.</p>
+      <div class="ex-head">
+        <div class="seg seg3" id="hh-ex-seg"><button type="button" aria-pressed="true">Zahlen</button><button type="button" aria-pressed="false">Mit Variablen</button><button type="button" aria-pressed="false">Mit Minus</button></div>
+        <button type="button" class="chip" id="hh-ex-new">Neue Aufgabe</button>
+      </div>
+      <div class="task">
+        <p><strong>Hebe heraus:</strong> <span class="ex-q" id="hh-ex-q"></span></p>
+        <div class="calc-out" id="hh-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="hh-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="vc-rows">
+        <div><div class="vc-label"><label for="hc-in">Term</label></div><input type="text" id="hc-in" class="hc-in" value="12x²y − 18xy² + 6xy" autocomplete="off" spellcheck="false"></div>
+        <div class="checks"><label><input type="checkbox" id="hc-minus"> Minus mit herausheben</label></div>
+        <p class="hint" id="hc-tip" hidden>Tipp: Der erste Summand ist negativ. Meistens hebt man das Minus mit heraus.</p>
+      </div>
+      <div class="calc-steps calc-out" id="hc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Ganze Zahlen und Buchstaben, Hochzahlen mit ^ oder ² (z. B. 4a^2b − 6ab). Das Malzeichen kannst du weglassen.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Gleichungen lösen</strong>x² − 5x = 0 wird zu x·(x − 5) = 0. Ein Produkt ist 0, wenn ein Faktor 0 ist: x = 0 oder x = 5.</li><li><strong>Nullstellen von Parabeln</strong>Fehlt das c, hebst du x heraus. Mehr dazu bei <a href="quadratische-funktionen-nullstellen.html">Quadratische Funktionen: Nullstellen</a>.</li><li><strong>Brüche kürzen</strong>Aus Summen darf man nicht kürzen. Erst herausheben, dann kürzen: (6x + 9)/3 = 3·(2x + 3)/3 = 2x + 3.</li><li><strong>Geschickt rechnen</strong>17·23 + 17·77 = 17·(23 + 77) = 17·100 = 1700.</li><li><strong>Zinseszinsen</strong>K + K·p/100 = K·(1 + p/100) = K·q. Siehe <a href="zinseszinsen.html">Zinseszinsen</a>.</li><li><strong>Formeln umformen</strong>Steht die gesuchte Größe zweimal in der Formel, hebst du sie heraus und dividierst dann.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Die 1 vergessen: 4x + 4 = 4·(x + 1), nicht 4·x.</li>
+        <li>Nicht alles herausgehoben: 12x + 18 = 2·(6x + 9) ist richtig, aber nicht fertig. In der Klammer steckt noch eine 3.</li>
+        <li>Nur aus einem Summanden herausheben: x² + 3 hat keinen gemeinsamen Faktor. x·(x + 3) wäre x² + 3x.</li>
+        <li>Vorzeichen beim Minus herausheben: −3x + 6 = −3·(x − 2), nicht −3·(x + 2). Jedes Vorzeichen in der Klammer dreht sich um.</li>
+        <li>Bei Potenzen die größte statt der kleinsten Hochzahl herausheben: Aus x⁵ + x³ kann man nur x³ herausheben.</li>
+      </ul>
+      <p class="hint">Teil 2 mit den binomischen Formeln folgt. Dort lernst du, wie man Terme wie x² + 6x + 9 in Klammern verwandelt.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Den ggT findest du schneller, wenn das <strong>Einmaleins</strong> sitzt. Trainier es im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-einmaleins">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js"></script>
+<script src="herausheben.js"></script>
+</body>
+</html>

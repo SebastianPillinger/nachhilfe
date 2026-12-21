@@ -1170,3 +1170,59 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   .spiel .sp-pad { gap: .4rem; }
   .spiel .sp-pad button { padding: .5rem 0; font-size: 1.25rem; }
 }
+
+/* Terme umformen, Teil 1: Herausheben */
+.term .hf { color: var(--pb); font-weight: 800; }
+.term .p1 { color: var(--pa); font-weight: 700; }
+.term .p2 { color: var(--ph); font-weight: 700; }
+.term .knob-head label.hf, .term .knob-head label.p1, .term .knob-head label.p2 { font-weight: 700; }
+.term .flip { color: var(--red); font-weight: 800; }
+.term .formel .hf { font-weight: inherit; }
+.term .hfig { max-width: 640px; user-select: none; -webkit-user-select: none; }
+.term #hh-intro { max-width: 360px; }
+.term .hfig text { font-family: var(--font); fill: currentColor; }
+.term .hfig .part.p1 { fill: color-mix(in srgb, var(--pa) 26%, var(--surface)); stroke: var(--pa); stroke-width: 2.5; }
+.term .hfig .part.p2 { fill: color-mix(in srgb, var(--ph) 26%, var(--surface)); stroke: var(--ph); stroke-width: 2.5; }
+.term .hfig .gl { stroke: var(--surface); stroke-opacity: .85; stroke-width: 1.5; }
+.term .hfig .outline { fill: none; stroke: var(--text); stroke-width: 2.5; }
+.term .hfig .joint { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 4; }
+.term .hfig .dim { stroke-width: 3; stroke-linecap: round; }
+.term .hfig .hfs { stroke: var(--pb); }
+.term .hfig .lab { font-size: 20px; font-weight: 800; }
+.term .hfig .lab.hf { fill: var(--pb); } .term .hfig .lab.p1 { fill: var(--pa); } .term .hfig .lab.p2 { fill: var(--ph); }
+.term .hfig .inl { font-size: 17px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.term .hfig .inl.p1 { fill: var(--pa); } .term .hfig .inl.p2 { fill: var(--ph); }
+.term .hfig .cap { font-size: 15px; font-weight: 700; fill: var(--muted); }
+.term .hfig .op { font-size: 24px; font-weight: 800; fill: var(--muted); }
+.term .hfig .arr { stroke: var(--muted); stroke-width: 2.5; }
+.term .hfig .arrh { fill: var(--muted); }
+.term .hfig .slide { transition: transform .9s ease-in-out; }
+.term .hfig .joined-lab { transition: opacity .4s ease .6s; font-size: 17px; fill: var(--text); }
+.term .chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.term .hchips .chip { min-width: 2.6rem; border-color: var(--pb); color: var(--pb); }
+.term .hchips .chip[aria-pressed="true"] { background: var(--pb); color: #fff; }
+.term .vc-in input[type=number] { width: 80px; }
+.term .seg button { padding: 0 .7rem; }
+.term .seg3 { grid-template-columns: repeat(3, auto); }
+.term .vrow.ok { color: var(--ph); font-weight: 700; line-height: 1.6; }
+.term .vrow.note { color: var(--red); font-weight: 600; line-height: 1.6; }
+.term .vrow.hint { color: var(--muted); font-size: .92em; line-height: 1.6; }
+.term .vrow.res { font-size: 1.15em; }
+.term .calc-out b { white-space: normal; }
+.term .calc-out .vrow { line-height: 1.8; margin: .45rem 0; }
+.term .hf.big { font-size: 1.15em; }
+.term .vrow .gap2 { display: inline-block; width: 1.6em; }
+.term .card-box { display: grid; gap: .55rem; margin-bottom: 1rem; }
+.term .card-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.term .card-term { min-width: 6.5rem; font-weight: 800; font-size: 1.15rem; text-align: right; }
+.term .cards { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.term .card { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.5rem; padding: 0 .45rem; border: 2px solid var(--border); border-radius: 8px; background: var(--surface); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.term .card.com { border-color: var(--pb); background: color-mix(in srgb, var(--pb) 22%, var(--surface)); }
+.term .card.sign { border-style: dashed; color: var(--muted); }
+.term .cards .dot { color: var(--muted); font-weight: 800; }
+.term .ex-head { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: .6rem 0 0; }
+.term .ex-q { font-size: 1.35rem; font-weight: 800; white-space: nowrap; }
+.term .hc-in { max-width: 420px; font-size: 1.1rem !important; }
+.term #hh5-out { align-self: start; }
+@media (max-width: 520px) { .term .card-term { min-width: 0; text-align: left; } }
+.term .m { white-space: nowrap; }
