@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factoring out explained simply: a·b + a·c = a·(b + c) – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Rearranging expressions part 1: factoring out step by step. Area model, highest common factor, factor cards, taking out a minus, taking out a bracket. With random practice tasks to reveal and a calculator with full working.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/herausheben.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/herausheben.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../herausheben.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Rearranging expressions: all parts">
+      <span class="series-title">Rearranging expressions</span>
+      <a aria-current="page" href="herausheben.html">Part 1: Factoring out</a><span class="soon">Part 2: Binomial formulas (coming soon)</span>
+    </nav>
+    <h1>Factoring out: explained simply</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">If <strong>every term</strong> contains the same factor, you can write it <strong>once in front of a bracket</strong>. This is called factoring out.</p>
+        <div class="formel-row"><span class="formel big"><span class="hf">a</span>·b + <span class="hf">a</span>·c = <span class="hf">a</span>·(b + c)</span></div>
+        <p>Factoring out is <strong>expanding backwards</strong>. You need it to simplify, to solve equations, to cancel fractions and to find the zeros of parabolas.</p>
+      </div>
+      <svg id="hh-intro" class="fig hfig" viewBox="0 0 356 150" role="img" aria-label="Two rectangles with the same height a are pushed together into one rectangle a times (b plus c)"></svg>
+    </div>
+
+    <section>
+      <h2>Step 1: Expanding with a rectangle</h2>
+      <p>A rectangle with height <span class="hf">a</span> and width <span class="p1">b</span> + <span class="p2">c</span> has the area <span class="hf">a</span>·(<span class="p1">b</span> + <span class="p2">c</span>). But you can also cut it into two parts and work out each part on its own. The area stays the same.</p>
+      <div class="formel-row"><span class="formel light">a·(b + c) = a·b + a·c</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="hh1-a" class="hf">Height a</label><input type="number" id="hh1-a" value="3" min="1" max="6" step="1"></div>
+            <input type="range" id="hh1-a-r" min="1" max="6" step="1" value="3" aria-label="Height a">
+          </div>
+          <div>
+            <div class="knob-head"><label for="hh1-b" class="p1">Width b</label><input type="number" id="hh1-b" value="4" min="1" max="8" step="1"></div>
+            <input type="range" id="hh1-b-r" min="1" max="8" step="1" value="4" aria-label="Width b">
+          </div>
+          <div>
+            <div class="knob-head"><label for="hh1-c" class="p2">Width c</label><input type="number" id="hh1-c" value="2" min="1" max="8" step="1"></div>
+            <input type="range" id="hh1-c-r" min="1" max="8" step="1" value="2" aria-label="Width c">
+          </div>
+          <div class="calc-out" id="hh1-out" aria-live="polite"></div>
+          <p class="hint">Count the squares: left plus right is always the same as the whole rectangle.</p>
+        </div>
+        <div><svg class="fig hfig" id="hh1-fig" role="img" aria-label="Rectangle with height a, cut into two parts with widths b and c"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 2: Factoring out numbers</h2>
+      <p>Now backwards: you have two rectangles and want to push them together into <strong>one</strong>. That only works if both have the <strong>same height</strong>. The common height is the factor you take out. Best take the <strong>largest</strong> common height, the <strong>highest common factor (HCF)</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="vc-in">
+            <label>Number 1 <input type="number" id="hh2-m" value="12" min="2" max="48" step="1"></label>
+            <label>Number 2 <input type="number" id="hh2-n" value="18" min="2" max="48" step="1"></label>
+          </div>
+          <div class="presets" id="hh2-presets">
+            <button type="button" class="chip" data-p="12,18,2">12 + 18</button>
+            <button type="button" class="chip" data-p="8,20,1">8 + 20</button>
+            <button type="button" class="chip" data-p="15,25,1">15 + 25</button>
+            <button type="button" class="chip" data-p="14,21,1">14 + 21</button>
+          </div>
+          <div>
+            <div class="knob-head"><span class="hf">Common height</span></div>
+            <div class="presets hchips" id="hh2-h" aria-label="Choose the common height"></div>
+          </div>
+          <div class="seg" id="hh2-seg"><button type="button" aria-pressed="true">Apart</button><button type="button" aria-pressed="false">Push together</button></div>
+          <div class="calc-out" id="hh2-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig hfig" id="hh2-fig" role="img" aria-label="Two rectangles with the same height being pushed together"></svg></div>
+      </div>
+      <p class="hint">To check, think backwards: the bracket must have <strong>no common factor</strong> left. 12 + 18 = 2·(6 + 9) is not finished, because 6 and 9 can both still be divided by 3.</p>
+    </section>
+
+    <section>
+      <h2>Step 3: With letters: factor cards</h2>
+      <p>For terms with letters, break every term into its <strong>single factors</strong>: numbers into primes, powers into single letters (x² = x·x). Everything that appears in <strong>every</strong> term is taken out. What is left goes into the bracket.</p>
+      <p>With powers the <strong>smallest exponent</strong> counts: x⁵ and x³ both contain x³.</p>
+      <div class="formel-row"><span class="formel light">x⁵ + x³ = x³·(x² + 1)</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <label for="hh3-in" class="knob-head">Expression</label>
+            <input type="text" id="hh3-in" value="6x² + 9x" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="presets" id="hh3-presets">
+            <button type="button" class="chip">6x² + 9x</button>
+            <button type="button" class="chip">12ab + 18b</button>
+            <button type="button" class="chip">4x³ − 10x²</button>
+            <button type="button" class="chip">15x²y + 10xy² + 5xy</button>
+          </div>
+          <p class="hint">Write powers with ^ or ², for example x^3 or x³.</p>
+        </div>
+        <div>
+          <div class="card-box" id="hh3-cards" aria-live="polite"></div>
+          <div class="calc-out" id="hh3-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 4: If nothing is left, write 1</h2>
+      <p>If you take out a <strong>whole</strong> term, a <strong>1</strong> stays in its place. Otherwise something would be missing when you expand again.</p>
+      <div class="formel-row"><span class="formel light"><span class="hf">4</span>x + <span class="hf">4</span> = <span class="hf">4</span>·(x + 1)</span><span class="formel light"><span class="hf">x</span>² + <span class="hf">x</span> = <span class="hf">x</span>·(x + 1)</span></div>
+      <p>Always <strong>check</strong>: expand the bracket again. If you get the original expression back, it is right. 4·(x + 1) = 4x + 4 ✓</p>
+      <div class="task">
+        <p><strong>Task 1:</strong> Factor out: 7a + 7</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">7a = <span class="hf">7</span>·a, &ensp; 7 = <span class="hf">7</span>·1</div>
+          <div class="vrow"><b>7a + 7 = <span class="hf">7</span>·(a + 1)</b></div>
+          <div class="vrow hint">Check: 7·a + 7·1 = 7a + 7 ✓</div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Task 2:</strong> Factor out: 5x³ − 5x</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Common: HCF(5, 5) = 5, the smallest power of x is 1 → <span class="hf">5x</span></div>
+          <div class="vrow">5x³ : 5x = x², &ensp; 5x : 5x = 1</div>
+          <div class="vrow"><b>5x³ − 5x = <span class="hf">5x</span>·(x² − 1)</b></div>
+          <div class="vrow hint">Check: 5x·x² − 5x·1 = 5x³ − 5x ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 5: Taking out a minus</h2>
+      <p>If the first term is negative, you usually <strong>take out the minus as well</strong>. Be careful: you divide every term by a <strong>negative</strong> number, so <strong>every sign</strong> inside the bracket <strong>flips</strong>.</p>
+      <div class="formel-row"><span class="formel light">−a − b = −(a + b)</span><span class="formel light">−a + b = −(a − b)</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="hh5-presets">
+            <button type="button" class="chip">−3x − 6</button>
+            <button type="button" class="chip">−4a + 8</button>
+            <button type="button" class="chip">−x² + 5x</button>
+            <button type="button" class="chip">−10y² − 15y + 5</button>
+          </div>
+          <div class="seg" id="hh5-seg"><button type="button" aria-pressed="false">Take out 3</button><button type="button" aria-pressed="true">Take out −3</button></div>
+          <p class="hint">Red: this sign has flipped.</p>
+        </div>
+        <div class="calc-out" id="hh5-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 6: Taking out a whole bracket</h2>
+      <p>The common factor can also be a <strong>whole bracket</strong>. Treat it like a single letter.</p>
+      <div class="formel-row"><span class="formel light">x·<span class="hf">(a + b)</span> + 2·<span class="hf">(a + b)</span> = <span class="hf">(a + b)</span>·(x + 2)</span></div>
+      <div class="task">
+        <p><strong>Task 3:</strong> Factor out: <span class="m">3y·(x − 2) − 5·(x − 2)</span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">The bracket <span class="hf">(x − 2)</span> is common. What is left is 3y and −5.</div>
+          <div class="vrow"><b><span class="m">3y·(x − 2) − 5·(x − 2)</span> = <span class="m"><span class="hf">(x − 2)</span>·(3y − 5)</span></b></div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Task 4 (advanced):</strong> Factor out: <span class="m">ax + ay + 3x + 3y</span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">No factor is in all four terms. So first factor out in pairs:</div>
+          <div class="vrow"><span class="m">ax + ay + 3x + 3y</span> = <span class="m"><span class="hf">a</span>·(x + y) + <span class="hf">3</span>·(x + y)</span></div>
+          <div class="vrow">Now <span class="hf">(x + y)</span> is common:</div>
+          <div class="vrow"><b>= <span class="hf">(x + y)</span>·(a + 3)</b></div>
+          <div class="vrow hint">Check: <span class="m">(x + y)·a + (x + y)·3</span> = <span class="m">ax + ay + 3x + 3y</span> ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>All rules at a glance</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Factoring out</span><span class="formel">a·b + a·c = a·(b + c)</span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Numbers</span><span class="formel light">highest common factor (HCF)</span></div>
+        <div class="formel-box"><span>Letters</span><span class="formel light">smallest exponent</span></div>
+        <div class="formel-box"><span>Whole term</span><span class="formel light">4x + 4 = 4·(x + 1)</span></div>
+        <div class="formel-box"><span>Minus out</span><span class="formel light">−a + b = −(a − b)</span></div>
+      </div>
+    </section>
+
+    <section id="hh-ex">
+      <h2>Practice</h2>
+      <p>Get as many tasks as you like. Choose a level, work it out on paper and then reveal.</p>
+      <div class="ex-head">
+        <div class="seg seg3" id="hh-ex-seg"><button type="button" aria-pressed="true">Numbers</button><button type="button" aria-pressed="false">With letters</button><button type="button" aria-pressed="false">With minus</button></div>
+        <button type="button" class="chip" id="hh-ex-new">New task</button>
+      </div>
+      <div class="task">
+        <p><strong>Factor out:</strong> <span class="ex-q" id="hh-ex-q"></span></p>
+        <div class="calc-out" id="hh-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="hh-calc">
+      <h2>Calculator with full working</h2>
+      <div class="vc-rows">
+        <div><div class="vc-label"><label for="hc-in">Expression</label></div><input type="text" id="hc-in" class="hc-in" value="12x²y − 18xy² + 6xy" autocomplete="off" spellcheck="false"></div>
+        <div class="checks"><label><input type="checkbox" id="hc-minus"> Take out the minus as well</label></div>
+        <p class="hint" id="hc-tip" hidden>Tip: the first term is negative. Usually you take out the minus as well.</p>
+      </div>
+      <div class="calc-steps calc-out" id="hc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Whole numbers and letters, powers with ^ or ² (e.g. 4a^2b − 6ab). You can leave out the multiplication sign.</p>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>Solving equations</strong>x² − 5x = 0 becomes x·(x − 5) = 0. A product is 0 if one factor is 0: x = 0 or x = 5.</li><li><strong>Zeros of parabolas</strong>If c is missing, you factor out x. More in <a href="quadratische-funktionen-nullstellen.html">Quadratic functions: zeros</a>.</li><li><strong>Cancelling fractions</strong>You can't cancel out of sums. Factor out first, then cancel: (6x + 9)/3 = 3·(2x + 3)/3 = 2x + 3.</li><li><strong>Clever mental maths</strong>17·23 + 17·77 = 17·(23 + 77) = 17·100 = 1700.</li><li><strong>Compound interest</strong>K + K·p/100 = K·(1 + p/100) = K·q. See <a href="zinseszinsen.html">Compound interest</a>.</li><li><strong>Rearranging formulas</strong>If the unknown appears twice in a formula, factor it out and then divide.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Forgetting the 1: 4x + 4 = 4·(x + 1), not 4·x.</li>
+        <li>Not taking out everything: 12x + 18 = 2·(6x + 9) is correct but not finished. The bracket still contains a 3.</li>
+        <li>Taking out of only one term: x² + 3 has no common factor. x·(x + 3) would be x² + 3x.</li>
+        <li>Signs when taking out a minus: −3x + 6 = −3·(x − 2), not −3·(x + 2). Every sign in the bracket flips.</li>
+        <li>Taking out the largest instead of the smallest power: from x⁵ + x³ you can only take out x³.</li>
+      </ul>
+      <p class="hint">Part 2 on the binomial formulas is coming soon. There you'll learn how to turn expressions like x² + 6x + 9 into brackets.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> You find the HCF faster when your <strong>times tables</strong> are solid. Practise them in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-einmaleins">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js"></script>
+<script src="../herausheben.js"></script>
+</body>
+</html>
