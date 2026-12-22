@@ -141,18 +141,44 @@
       </div>
       <p class="lead-ex">More examples: mass, length of time, number of siblings, money in your wallet.</p>
       <p class="hint">Interval and ratio together are often called <strong>metric</strong> (or cardinal) scales.</p>
+    </section>
+
+    <section>
+      <h2>Step 6: Comparing Celsius and kelvin</h2>
+      <p>With temperature you get both. It cannot get colder than <strong>−273.15 °C</strong>, this is <strong>absolute zero</strong>. The <strong>kelvin scale</strong> starts exactly there with 0 K. So its zero is a true zero.</p>
+      <div class="formel-row"><span class="formel light">kelvin = °C + 273.15</span></div>
+      <p>The columns start at absolute zero. Compare their heights: is B really twice as high as A?</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="skk-a">Temperature A (°C)</label><input type="number" id="skk-a" value="10" min="-200" max="327" step="1"></div>
+            <input type="range" id="skk-a-r" min="-200" max="327" step="1" value="10" aria-label="Temperature A in degrees Celsius">
+          </div>
+          <div>
+            <div class="knob-head"><label for="skk-b">Temperature B (°C)</label><input type="number" id="skk-b" value="20" min="-200" max="327" step="1"></div>
+            <input type="range" id="skk-b-r" min="-200" max="327" step="1" value="20" aria-label="Temperature B in degrees Celsius">
+          </div>
+          <div class="presets" id="skk-pre">
+            <button type="button" class="chip" data-p="10,20">10 °C and 20 °C</button>
+            <button type="button" class="chip" data-p="10,293">Truly double</button>
+          </div>
+          <div class="calc-out" id="skk-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="skk-fig" role="img" aria-label="Two columns starting at absolute zero, Celsius scale on the left, kelvin scale on the right"></svg></div>
+      </div>
+      <p>Same temperature, different scale: <strong>°C</strong> is <strong class="n2">interval</strong>, <strong>kelvin</strong> is <strong class="n3">ratio</strong>. Only the zero makes the difference.</p>
       <div class="task">
         <p><strong>Task 1:</strong> Yesterday it was 10 °C, today it is 20 °C. Is it twice as warm today?</p>
         <div class="calc-out" data-reveal="Think about it yourself first, then compare.">
           <div class="vrow"><b>No.</b> °C is only an interval scale, its zero was agreed on.</div>
           <div class="vrow">Correct: today it is <b>10 °C warmer</b>.</div>
-          <div class="vrow hint">For a true ratio you need kelvin, where 0 means “it can't get colder”: <span class="m">293.15 : 283.15 ≈ 1.035</span>. That is only about 3.5% more.</div>
+          <div class="vrow">In kelvin: <span class="m">293.15 : 283.15 ≈ 1.035</span>. That is only about 3.5% more, not twice as much.</div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Step 6: The staircase</h2>
+      <h2>Step 7: The staircase</h2>
       <p>Every step can do <strong>everything the steps below can do</strong>, plus something new. Tap a step:</p>
       <div class="viz">
         <div class="panel">
@@ -182,7 +208,7 @@
     </section>
 
     <section>
-      <h2>Step 7: Three questions to find the level</h2>
+      <h2>Step 8: Three questions to find the level</h2>
       <p>Think of a variable, for example from your homework, and answer the questions in order. At the first <strong>no</strong> you are done.</p>
       <div class="viz">
         <div class="panel">
@@ -196,7 +222,7 @@
     </section>
 
     <section>
-      <h2>Step 8: Discrete or continuous?</h2>
+      <h2>Step 9: Discrete or continuous?</h2>
       <p>This is a <strong>second, separate question</strong>: are there more values between two values?</p>
       <div class="formel-row"><span class="formel">discrete: count</span><span class="formel">continuous: measure</span></div>
       <p>Zoom in and see what lies between the values:</p>
@@ -220,7 +246,7 @@
     </section>
 
     <section>
-      <h2>Step 9: Both together</h2>
+      <h2>Step 10: Both together</h2>
       <p>So every variable gets two answers. Interval and ratio variables can be either:</p>
       <table class="cmp">
         <thead><tr><th></th><th>discrete</th><th>continuous</th></tr></thead>

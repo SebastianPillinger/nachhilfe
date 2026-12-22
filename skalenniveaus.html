@@ -141,18 +141,44 @@
       </div>
       <p class="lead-ex">Weitere Beispiele: Masse, Dauer, Anzahl der Geschwister, Geld in der Geldbörse.</p>
       <p class="hint">Ratioskala heißt auch <strong>Verhältnisskala</strong>. Intervall- und Ratioskala zusammen nennt man <strong>metrisch</strong> (oder kardinal).</p>
+    </section>
+
+    <section>
+      <h2>Schritt 6: Celsius und Kelvin im Vergleich</h2>
+      <p>Bei der Temperatur gibt es beides. Kälter als <strong>−273,15 °C</strong> geht es nicht, das ist der <strong>absolute Nullpunkt</strong>. Die <strong>Kelvin-Skala</strong> beginnt genau dort mit 0 K. Ihre Null ist also echt.</p>
+      <div class="formel-row"><span class="formel light">Kelvin = °C + 273,15</span></div>
+      <p>Die Säulen beginnen beim absoluten Nullpunkt. Vergleiche ihre Höhen: Ist B wirklich doppelt so hoch wie A?</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="skk-a">Temperatur A (°C)</label><input type="number" id="skk-a" value="10" min="-200" max="327" step="1"></div>
+            <input type="range" id="skk-a-r" min="-200" max="327" step="1" value="10" aria-label="Temperatur A in Grad Celsius">
+          </div>
+          <div>
+            <div class="knob-head"><label for="skk-b">Temperatur B (°C)</label><input type="number" id="skk-b" value="20" min="-200" max="327" step="1"></div>
+            <input type="range" id="skk-b-r" min="-200" max="327" step="1" value="20" aria-label="Temperatur B in Grad Celsius">
+          </div>
+          <div class="presets" id="skk-pre">
+            <button type="button" class="chip" data-p="10,20">10 °C und 20 °C</button>
+            <button type="button" class="chip" data-p="10,293">Echt doppelt</button>
+          </div>
+          <div class="calc-out" id="skk-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="skk-fig" role="img" aria-label="Zwei Säulen ab dem absoluten Nullpunkt, links die Celsius-Skala, rechts die Kelvin-Skala"></svg></div>
+      </div>
+      <p>Gleiche Temperatur, andere Skala: <strong>°C</strong> ist <strong class="n2">Intervall</strong>, <strong>Kelvin</strong> ist <strong class="n3">Ratio</strong>. Entscheidend ist nur der Nullpunkt.</p>
       <div class="task">
         <p><strong>Aufgabe 1:</strong> Gestern hatte es 10 °C, heute hat es 20 °C. Ist es heute doppelt so warm?</p>
         <div class="calc-out" data-reveal="Überleg zuerst selbst, dann vergleiche.">
           <div class="vrow"><b>Nein.</b> °C ist nur eine Intervallskala, die Null wurde nur festgelegt.</div>
           <div class="vrow">Richtig ist: Es ist heute um <b>10 °C wärmer</b>.</div>
-          <div class="vrow hint">Für ein echtes Verhältnis brauchst du Kelvin, dort heißt 0 „kälter geht es nicht“: <span class="m">293,15 : 283,15 ≈ 1,035</span>. Das sind nur rund 3,5 % mehr.</div>
+          <div class="vrow">In Kelvin gerechnet: <span class="m">293,15 : 283,15 ≈ 1,035</span>. Das sind nur rund 3,5 % mehr, nicht doppelt so viel.</div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Schritt 6: Die Treppe</h2>
+      <h2>Schritt 7: Die Treppe</h2>
       <p>Jede Stufe kann <strong>alles, was die Stufen darunter können</strong>, und dazu noch etwas Neues. Tipp eine Stufe an:</p>
       <div class="viz">
         <div class="panel">
@@ -182,7 +208,7 @@
     </section>
 
     <section>
-      <h2>Schritt 7: Mit drei Fragen zum Skalenniveau</h2>
+      <h2>Schritt 8: Mit drei Fragen zum Skalenniveau</h2>
       <p>Denk an ein Merkmal, zum Beispiel aus deiner Hausübung, und beantworte die Fragen der Reihe nach. Beim ersten <strong>Nein</strong> bist du fertig.</p>
       <div class="viz">
         <div class="panel">
@@ -196,7 +222,7 @@
     </section>
 
     <section>
-      <h2>Schritt 8: Diskret oder stetig?</h2>
+      <h2>Schritt 9: Diskret oder stetig?</h2>
       <p>Das ist eine <strong>zweite, eigene Frage</strong>: Gibt es zwischen zwei Werten noch weitere Werte?</p>
       <div class="formel-row"><span class="formel">diskret: zählen</span><span class="formel">stetig: messen</span></div>
       <p>Zoom hinein und schau, was zwischen den Werten liegt:</p>
@@ -220,7 +246,7 @@
     </section>
 
     <section>
-      <h2>Schritt 9: Beides zusammen</h2>
+      <h2>Schritt 10: Beides zusammen</h2>
       <p>Zu jedem Merkmal gehören also zwei Antworten. Vor allem bei Intervall und Ratio kommt beides vor:</p>
       <table class="cmp">
         <thead><tr><th></th><th>diskret</th><th>stetig</th></tr></thead>
