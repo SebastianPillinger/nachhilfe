@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deskriptive Statistik einfach erklärt: Median, Quartile, Mittelwert, Varianz, Standardabweichung – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Deskriptive Statistik Schritt für Schritt: n, fehlende Werte, Ausreißer, Spannweite, Häufigkeiten, Modus, Median, Quartile, IQR, arithmetisches Mittel, Varianz und Standardabweichung. Mit Grafiken, Rechner und Übungen.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/deskriptive-statistik.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/deskriptive-statistik.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/deskriptive-statistik.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term skal desk">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#statistik">&larr; Lern-Tools: Statistik</a>
+    <h1>Deskriptive Statistik: einfach erklärt</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead"><strong>Deskriptiv</strong> heißt beschreibend. Du fasst viele Daten mit wenigen Zahlen zusammen, damit man sie auf einen Blick versteht.</p>
+        <p>Drei Fragen führen dich durch die ganze Seite:</p>
+        <ol class="mini-list">
+          <li><strong>Was habe ich?</strong> Werte zählen, ordnen und anschauen.</li>
+          <li><strong>Was ist typisch?</strong> Modus, Median und arithmetisches Mittel.</li>
+          <li><strong>Wie verschieden sind die Werte?</strong> Spannweite, IQR, Varianz und Standardabweichung.</li>
+        </ol>
+      </div>
+      <svg id="ds-intro" class="fig sfig" viewBox="0 0 356 192" role="img" aria-label="Punkte auf einer Zahlengeraden: Die meisten Schulwege liegen zwischen 2 und 9 km, ein Ausreißer bei 20 km"></svg>
+    </div>
+
+    <section>
+      <h2>Schritt 1: n, gültige und fehlende Werte</h2>
+      <p>12 Kinder werden gefragt: <strong>Wie viele Kilometer ist dein Schulweg lang?</strong> Die Anzahl der Befragten heißt <strong>n</strong>. Zwei Kinder geben nichts an, ihre Werte <strong>fehlen</strong>. Alle anderen Werte sind <strong>gültig</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <p class="hint">Tipp auf eine Karte: Antwort weg oder wieder da.</p>
+          <div class="calc-out" id="ds1-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds1-fig" role="group" aria-label="12 Karten mit den Antworten, zwei davon sind leer"></svg></div>
+      </div>
+      <p><strong>Wichtig:</strong> Gerechnet wird nur mit den <strong>gültigen</strong> Werten. „Keine Angabe“ ist nicht 0 km!</p>
+      <p class="hint">In vielen Formeln steht einfach n. Gemeint ist dann die Anzahl der Werte, mit denen du rechnest, also der gültigen.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Minimum, Maximum, Spannweite</h2>
+      <p>Der erste Handgriff ist immer: <strong>der Größe nach ordnen</strong>. Dann steht der kleinste Wert (Minimum) ganz vorne und der größte (Maximum) ganz hinten.</p>
+      <div class="viz">
+        <div class="panel">
+          <button type="button" class="chip" id="ds2-go">Der Größe nach ordnen</button>
+          <div class="calc-out" id="ds2-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds2-fig" role="img" aria-label="Zehn Karten mit den Schulwegen 5, 3, 20, 4, 5, 2, 9, 3, 4, 5, die geordnet werden"></svg></div>
+      </div>
+      <p>Die <strong>Spannweite</strong> sagt, wie weit die Daten insgesamt auseinanderliegen:</p>
+      <div class="formel-row"><span class="formel">Spannweite = Maximum − Minimum</span></div>
+      <div class="task">
+        <p><strong>Aufgabe 1:</strong> Temperaturen einer Woche in °C: 3; −5; 0; 7; 2; −1; 4. Bestimme Minimum, Maximum und Spannweite.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Geordnet: −5; −1; 0; 2; 3; 4; 7</div>
+          <div class="vrow">Minimum = <b>−5 °C</b>, Maximum = <b>7 °C</b></div>
+          <div class="vrow">Spannweite = 7 − (−5) = 7 + 5 = <b>12 °C</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Ausreißer erkennen</h2>
+      <p>Ein <strong>Ausreißer</strong> ist ein Wert, der auffallend weit weg von allen anderen liegt. Zeichne die Werte als Punkte, dann siehst du ihn sofort. Verschieb den längsten Schulweg:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ds3-v">Längster Schulweg (km)</label><input type="number" id="ds3-v" value="20" min="9" max="20" step="1"></div>
+            <input type="range" id="ds3-v-r" min="9" max="20" step="1" value="20" aria-label="Längster Schulweg in Kilometer">
+          </div>
+          <div class="calc-out" id="ds3-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds3-fig" role="img" aria-label="Punkte auf einer Zahlengeraden, der größte Wert ist verschiebbar"></svg></div>
+      </div>
+      <p>Was machst du mit einem Ausreißer? Frag zuerst nach dem <strong>Grund</strong>:</p>
+      <ul class="mini-list">
+        <li><strong>Tippfehler</strong> (200 km statt 20 km): ausbessern oder als fehlend zählen.</li>
+        <li><strong>Echter Wert</strong> (das Kind wohnt weit weg): behalten und erwähnen.</li>
+      </ul>
+      <p class="hint">Es gibt auch Rechenregeln für Ausreißer. Für den Anfang reicht dein Blick auf die Punkte.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Häufigkeiten</h2>
+      <p>Jetzt zählst du, <strong>wie oft</strong> jeder Wert vorkommt. Das ist die <strong>absolute</strong> Häufigkeit. Die <strong>relative</strong> Häufigkeit ist der Anteil an allen gültigen Werten:</p>
+      <div class="formel-row"><span class="formel">relativ = absolut : Anzahl der Werte</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg3" id="ds4-seg"><button type="button" aria-pressed="true">absolut</button><button type="button" aria-pressed="false">relativ</button><button type="button" aria-pressed="false">Prozent</button></div>
+          <p class="hint">Tipp auf eine Säule.</p>
+          <div class="calc-out" id="ds4-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds4-fig" role="img" aria-label="Säulendiagramm: 2 km einmal, 3 km zweimal, 4 km zweimal, 5 km dreimal, 9 km einmal, 20 km einmal"></svg></div>
+      </div>
+      <p>Mit Prozent kannst du auch verschieden große Gruppen fair vergleichen.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 5: Modus: der häufigste Wert</h2>
+      <p>Der <strong class="n3">Modus</strong> ist der Wert, der <strong>am öftesten</strong> vorkommt. Such einfach die höchste Säule. Beim Schulweg ist es <strong>5 km</strong>.</p>
+      <p>Der Modus klappt sogar bei Namen, zum Beispiel beim Lieblingseis:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="ds5-ex">
+            <button type="button" class="chip">Gruppe A</button><button type="button" class="chip">Gruppe B</button><button type="button" class="chip">Gruppe C</button>
+          </div>
+          <div class="calc-out" id="ds5-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds5-fig" role="img" aria-label="Säulendiagramm mit vier Eissorten, die höchste Säule ist der Modus"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 6: Median: der Wert in der Mitte</h2>
+      <p>Der <strong class="n2">Median</strong> steht genau in der <strong>Mitte der geordneten Liste</strong>. So findest du ihn: Streich links und rechts immer je einen Wert weg.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="ds6-seg"><button type="button" aria-pressed="true">9 Werte</button><button type="button" aria-pressed="false">10 Werte</button></div>
+          <button type="button" class="chip" id="ds6-go">Außen je einen wegstreichen</button>
+          <div class="calc-out" id="ds6-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds6-fig" role="img" aria-label="Geordnete Karten, von außen wird weggestrichen, bis die Mitte übrig bleibt"></svg></div>
+      </div>
+      <ul class="mini-list">
+        <li><strong>Ungerade Anzahl:</strong> Ein Wert bleibt übrig. Das ist der Median.</li>
+        <li><strong>Gerade Anzahl:</strong> Zwei Werte bleiben übrig. Der Median liegt genau dazwischen: addieren und durch 2 dividieren.</li>
+      </ul>
+      <div class="task">
+        <p><strong>Aufgabe 2:</strong> Bestimme den Median von 7; 1; 9; 3; 4.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Zuerst ordnen: 1; 3; <b class="n2">4</b>; 7; 9</div>
+          <div class="vrow">Median = <b class="n2">4</b></div>
+          <div class="vrow hint">Hast du 9 gesagt? Dann hast du das Ordnen vergessen.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 7: Quartile und IQR</h2>
+      <p>Der Median teilt die Liste in zwei Hälften. Jetzt suchst du in <strong>jeder Hälfte wieder die Mitte</strong>. Das sind die <strong class="n0">Quartile</strong>. So entstehen vier Viertel. Tipp der Reihe nach:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="ds7-st">
+            <button type="button" class="chip">1. Median</button><button type="button" class="chip">2. q<sub>1</sub></button><button type="button" class="chip">3. q<sub>3</sub></button><button type="button" class="chip">4. IQR</button>
+          </div>
+          <div class="calc-out" id="ds7-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds7-fig" role="img" aria-label="Geordnete Liste in zwei Hälften, in jeder Hälfte ist die Mitte markiert: q1 ist 3, q3 ist 5"></svg></div>
+      </div>
+      <p>Der <strong>Interquartilsabstand (IQR)</strong> ist die Spannweite der mittleren Hälfte. Die äußeren Viertel mit den Ausreißern bleiben draußen.</p>
+      <div class="formel-row"><span class="formel">IQR = q<sub>3</sub> − q<sub>1</sub></span></div>
+      <p class="hint"><strong>Ungerade Anzahl?</strong> Dann gehört der mittlere Wert zu keiner Hälfte allein. Nimm ihn zu beiden dazu oder lass ihn bei beiden weg, und zwar so, dass jede Hälfte <strong>ungerade viele</strong> Werte hat. Excel und manche Taschenrechner rechnen Quartile etwas anders.</p>
+      <div class="task">
+        <p><strong>Aufgabe 3:</strong> Bestimme q<sub>1</sub>, Median, q<sub>3</sub> und IQR von 1; 4; 5; 8; 10; 11; 15.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">7 Werte, Median ist der 4. Wert: <b class="n2">8</b></div>
+          <div class="vrow">Ohne die 8 hat jede Hälfte 3 Werte. Das ist ungerade, passt also.</div>
+          <div class="vrow">1; <b class="n0">4</b>; 5, also q<sub>1</sub> = <b class="n0">4</b></div>
+          <div class="vrow">10; <b class="n0">11</b>; 15, also q<sub>3</sub> = <b class="n0">11</b></div>
+          <div class="vrow">IQR = 11 − 4 = <b class="n0">7</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 8: Arithmetisches Mittel: gerecht aufteilen</h2>
+      <p>Das <strong class="n1">arithmetische Mittel</strong> kennst du als <strong>Durchschnitt</strong>. Man schreibt <span class="xq">x</span> (sprich „x quer“). Vier Kinder legen ihr Taschengeld zusammen und teilen es gerecht auf. Zieh am Regler:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ds8-mix">Gerecht aufteilen</label></div>
+            <input type="range" id="ds8-mix" min="0" max="100" step="5" value="0">
+          </div>
+          <div>
+            <div class="knob-head"><label for="ds8-b">Ben hat (€)</label><input type="number" id="ds8-b" value="9" min="1" max="17" step="1"></div>
+            <input type="range" id="ds8-b-r" min="1" max="17" step="1" value="9" aria-label="Geld von Ben in Euro">
+          </div>
+          <div class="calc-out" id="ds8-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds8-fig" role="img" aria-label="Vier Säulen mit dem Geld von Anna, Ben, Clara und David, die auf gleiche Höhe gebracht werden"></svg></div>
+      </div>
+      <div class="formel-row"><span class="formel"><span class="xq">x</span> = Summe aller Werte : Anzahl der Werte</span></div>
+      <div class="task">
+        <p><strong>Aufgabe 4:</strong> Berechne das arithmetische Mittel der Schulwege: 2; 3; 3; 4; 4; 5; 5; 5; 9; 20, dazu zwei Kinder ohne Angabe.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Summe: 2 + 3 + 3 + 4 + 4 + 5 + 5 + 5 + 9 + 20 = 60</div>
+          <div class="vrow"><span class="xq">x</span> = 60 : 10 = <b class="n1">6 km</b></div>
+          <div class="vrow hint">Hast du 5 km? Dann hast du durch 12 dividiert. Fehlende Werte zählen nicht mit.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 9: Median oder arithmetisches Mittel?</h2>
+      <p>Beide sagen, was typisch ist. Der Unterschied zeigt sich beim Ausreißer. Verschieb den roten Punkt und schau, wer sich bewegt:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ds9-v">Längster Schulweg (km)</label><input type="number" id="ds9-v" value="20" min="9" max="30" step="1"></div>
+            <input type="range" id="ds9-v-r" min="9" max="30" step="1" value="20" aria-label="Längster Schulweg in Kilometer">
+          </div>
+          <div class="calc-out" id="ds9-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds9-fig" role="img" aria-label="Punkte auf einer Zahlengeraden mit Median und Mittelwert, nur der Mittelwert wandert mit dem Ausreißer"></svg></div>
+      </div>
+      <p><strong>Merk dir:</strong> Gibt es starke Ausreißer, beschreibt der <strong class="n2">Median</strong> das Typische besser.</p>
+      <div class="task">
+        <p><strong>Aufgabe 5:</strong> In einer kleinen Firma verdienen vier Leute 2000 €, 2000 €, 2200 € und 2300 €, die Chefin 11&nbsp;500 €. Berechne Median und arithmetisches Mittel. Welcher Wert ist ehrlicher?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Median = <b class="n2">2200 €</b> (der 3. von 5 Werten)</div>
+          <div class="vrow"><span class="xq">x</span> = 20&nbsp;000 : 5 = <b class="n1">4000 €</b></div>
+          <div class="vrow">Der <b>Median</b> ist ehrlicher: 4 von 5 Leuten verdienen viel weniger als 4000 €.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 10: Varianz: Abstände zum Mittelwert</h2>
+      <p>Anna und Ben spielen Basketball. Beide machen im Schnitt <strong>10 Punkte</strong> pro Spiel. Trotzdem spielen sie ganz verschieden. Darum misst du, wie weit jeder Wert vom Mittelwert <strong>entfernt</strong> ist.</p>
+      <p><strong>Das Problem:</strong> Die Abstände nach oben und unten heben sich auf, ihre Summe ist immer 0. <strong>Der Trick:</strong> Du quadrierst jeden Abstand, dann ist nichts mehr negativ. Jeder Abstand wird zu einem Quadrat:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="ds10-seg"><button type="button" aria-pressed="true">Anna</button><button type="button" aria-pressed="false">Ben</button></div>
+          <div class="calc-out" id="ds10-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds10-fig" role="img" aria-label="Zahlengerade mit Mittelwert 10 und einem Quadrat über jedem Abstand"></svg></div>
+      </div>
+      <p>Die <strong>Varianz</strong> ist der Durchschnitt dieser Quadrate:</p>
+      <div class="formel-row"><span class="formel">Varianz s² = Summe der quadrierten Abstände : Anzahl der Werte</span></div>
+      <p>In vier Schritten: <strong>1.</strong> Mittelwert berechnen, <strong>2.</strong> Abstände bilden, <strong>3.</strong> quadrieren, <strong>4.</strong> Durchschnitt der Quadrate.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 11: Standardabweichung: die Wurzel daraus</h2>
+      <p>Die Varianz hat einen Haken: Durch das Quadrieren ist ihre Einheit „Punkte²“. Darunter kann sich niemand etwas vorstellen. Also ziehst du am Schluss wieder die <strong>Wurzel</strong>:</p>
+      <div class="formel-row"><span class="formel">Standardabweichung s = √Varianz</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="ds11-seg"><button type="button" aria-pressed="true">Anna</button><button type="button" aria-pressed="false">Ben</button></div>
+          <div class="calc-out" id="ds11-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds11-fig" role="img" aria-label="Zahlengerade mit einem Band von Mittelwert minus s bis Mittelwert plus s"></svg></div>
+      </div>
+      <p><strong>Kleine</strong> Standardabweichung: Die Werte liegen eng beisammen. <strong>Große</strong> Standardabweichung: Sie sind weit verstreut.</p>
+      <p class="hint"><strong>n oder n − 1?</strong> Beschreibst du genau deine Daten, dividierst du durch die Anzahl der Werte, so wie hier. Willst du aus einer Stichprobe auf alle schließen, dividierst du durch n − 1. Am Taschenrechner sind das zwei verschiedene Tasten, oft σ (mit n) und s (mit n − 1).</p>
+      <div class="task">
+        <p><strong>Aufgabe 6:</strong> Berechne Varianz und Standardabweichung der Schulwege: 2; 3; 3; 4; 4; 5; 5; 5; 9; 20. Der Mittelwert ist 6 km.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Abstände: −4; −3; −3; −2; −2; −1; −1; −1; +3; +14</div>
+          <div class="vrow">Quadrate: 16 + 9 + 9 + 4 + 4 + 1 + 1 + 1 + 9 + 196 = 250</div>
+          <div class="vrow">Varianz = 250 : 10 = <b>25 km²</b></div>
+          <div class="vrow">s = √25 = <b>5 km</b></div>
+          <div class="vrow hint">Der Ausreißer allein liefert 196 von 250. Auch die Standardabweichung reagiert also stark auf Ausreißer.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alles auf einen Blick</h2>
+      <p>Alle Kennzahlen für unseren Schulweg. Die 12 Antworten: 5; 3; –; 20; 4; 5; 2; 9; 3; –; 4; 5</p>
+      <table class="cmp">
+        <thead><tr><th>Kennzahl</th><th>So geht’s</th><th>Schulweg</th></tr></thead>
+        <tbody>
+          <tr class="grp"><th colspan="3" scope="colgroup">1. Was habe ich?</th></tr>
+          <tr><td>n</td><td>alle Befragten</td><td>12</td></tr>
+          <tr><td>Fehlend</td><td>keine Angabe</td><td>2</td></tr>
+          <tr><td>Gültig</td><td>n − fehlend</td><td>10</td></tr>
+          <tr><td>Minimum</td><td>kleinster Wert</td><td>2 km</td></tr>
+          <tr><td>Maximum</td><td>größter Wert</td><td>20 km</td></tr>
+          <tr><td>Ausreißer</td><td>weit weg von allen anderen</td><td>20 km</td></tr>
+          <tr><td>Häufigkeit</td><td>zählen, dann : Anzahl</td><td>5 km: 30 %</td></tr>
+          <tr class="grp"><th colspan="3" scope="colgroup">2. Was ist typisch?</th></tr>
+          <tr><td>Modus</td><td>häufigster Wert</td><td>5 km</td></tr>
+          <tr><td>Median</td><td>Mitte der geordneten Liste</td><td>4,5 km</td></tr>
+          <tr><td>Arithm. Mittel <span class="xq">x</span></td><td>Summe : Anzahl</td><td>6 km</td></tr>
+          <tr class="grp"><th colspan="3" scope="colgroup">3. Wie verschieden sind die Werte?</th></tr>
+          <tr><td>Spannweite</td><td>Maximum − Minimum</td><td>18 km</td></tr>
+          <tr><td>Quartile</td><td>Mitte jeder Hälfte</td><td>3 km, 5 km</td></tr>
+          <tr><td>IQR</td><td>q<sub>3</sub> − q<sub>1</sub></td><td>2 km</td></tr>
+          <tr><td>Varianz s²</td><td>Durchschnitt der quadrierten Abstände</td><td>25 km²</td></tr>
+          <tr><td>Standardabw. s</td><td>√Varianz</td><td>5 km</td></tr>
+        </tbody>
+      </table>
+      <ul class="mini-list">
+        <li><strong>Ausreißer stören kaum:</strong> Modus, Median, Quartile, IQR</li>
+        <li><strong>Ausreißer stören stark:</strong> Spannweite, arithmetisches Mittel, Varianz, Standardabweichung</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Rechner: deine eigenen Daten</h2>
+      <p>Tipp deine Werte ein, mit Leerzeichen dazwischen. Für einen fehlenden Wert schreib einen Strich.</p>
+      <div class="ds-calc">
+        <label for="dsc-in">Deine Daten</label>
+        <textarea class="ds-in" id="dsc-in" rows="2" spellcheck="false" autocomplete="off">5 3 - 20 4 5 2 9 3 - 4 5</textarea>
+        <p class="ds-info" id="dsc-info" aria-live="polite"></p>
+        <div class="presets" id="dsc-pre">
+          <button type="button" class="chip" data-v="5 3 - 20 4 5 2 9 3 - 4 5">Schulweg</button>
+          <button type="button" class="chip" data-v="9 13 10 7 11">Anna</button>
+          <button type="button" class="chip" data-v="8 16 10 4 12">Ben</button>
+          <button type="button" class="chip" data-v="1,72 1,65 1,80 1,58 - 1,69 1,75 1,65">Körpergröße in m</button>
+        </div>
+        <div id="dsc-res">
+          <svg class="fig sfig" id="dsc-fig" role="img" aria-label="Deine Werte als Punkte auf einer Zahlengeraden"></svg>
+          <p class="hint">Schau zuerst auf die Punkte: Liegt einer weit weg von allen anderen? Ob er ein Ausreißer ist, entscheidest du.</p>
+          <div class="calc-out" id="dsc-out" data-reveal></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ds-ex">
+      <h2>Übungen</h2>
+      <p>Wähle eine Stufe, rechne auf Papier und trag deine Ergebnisse ein. Runde auf 2 Nachkommastellen, wenn nötig.</p>
+      <div class="ex-head">
+        <div class="seg seg4" id="ds-ex-seg"><button type="button" aria-pressed="true">Grundlagen</button><button type="button" aria-pressed="false">Quartile</button><button type="button" aria-pressed="false">Streuung</button><button type="button" aria-pressed="false">Fies gemischt</button></div>
+        <strong id="ds-ex-score" aria-live="polite"></strong>
+      </div>
+      <div class="task">
+        <p><strong>Daten:</strong> <span class="ex-q" id="ds-ex-q" aria-live="polite"></span></p>
+        <p class="ds-info" id="ds-ex-hint"></p>
+        <div class="ds-fields" id="ds-ex-f"></div>
+        <p class="ds-info" id="ds-ex-msg" aria-live="polite"></p>
+        <div class="sk-go"><button type="button" class="btn btn-small" id="ds-ex-check">Prüfen</button><button type="button" class="chip" id="ds-ex-show">Lösung zeigen</button><button type="button" class="chip" id="ds-ex-new">Neue Aufgabe</button></div>
+        <div class="calc-out" id="ds-ex-sol" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Gehälter und Mieten</strong>Einzelne sehr hohe Werte ziehen den Durchschnitt hinauf. Darum steht in Berichten oft der Median.</li><li><strong>Sport</strong>Der Mittelwert zeigt die Leistung, die Standardabweichung die Verlässlichkeit.</li><li><strong>Technik</strong>Eine Maschine arbeitet gut, wenn ihre Teile kaum voneinander abweichen, also bei kleiner Standardabweichung.</li><li><strong>Umfragen</strong>Fehlende Werte ehrlich angeben, Häufigkeiten in Prozent: So wird eine Umfrage vergleichbar.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Median oder Quartile suchen, ohne vorher zu <strong>ordnen</strong>.</li>
+        <li>Fehlende Werte als 0 mitrechnen oder durch alle Befragten dividieren.</li>
+        <li>Beim Modus die Häufigkeit hinschreiben: Der Modus ist der <strong>Wert</strong> (5 km), nicht „3-mal“.</li>
+        <li>Doppelte Werte beim Ordnen nur einmal aufschreiben. Jeder Wert zählt so oft, wie er vorkommt.</li>
+        <li>Bei der Varianz das Quadrieren vergessen. Ergibt die Summe der Abstände 0, fehlt genau dieser Schritt.</li>
+        <li>Varianz und Standardabweichung verwechseln: Erst mit der Wurzel hast du die Standardabweichung.</li>
+      </ul>
+      <p class="hint">Nicht sicher, welche Kennzahl bei deinen Daten erlaubt ist? Schau bei den <a href="skalenniveaus.html">Skalenniveaus</a> nach. Viele verschiedene Messwerte? Dann hilft der <a href="statistik-rechner.html">Statistik-Rechner</a> mit Klassen und Histogramm.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> In der Statistik rechnest du ständig mit Anteilen. Trainier <strong>Prozente</strong> im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="handy.js"></script>
+<script src="reveal.js"></script>
+<script src="deskriptive-statistik.js"></script>
+</body>
+</html>

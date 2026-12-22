@@ -1664,3 +1664,69 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   .skal #sk-ex-s, .skal #sk-ex-d { display: grid; grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .skal .bar { transition: none; } }
+
+/* Statistik: deskriptive Statistik (nutzt .term und .skal): Min/Max/Quartile blau, Mittelwert orange, Median grün, Modus violett, Ausreißer rot */
+.desk #ds-intro { max-width: 380px; }
+.desk .xq { text-decoration: overline; text-decoration-thickness: .08em; }
+.desk sub { font-size: .7em; line-height: 0; }
+.desk .calc-out b { white-space: nowrap; }
+.desk .sfig .red { fill: var(--red); }
+.desk .kc rect { fill: var(--surface); stroke: var(--border); stroke-width: 2.5; }
+.desk .kc.n0 rect, .desk .kc.n2 rect { stroke: var(--lv); fill: color-mix(in srgb, var(--lv) 14%, var(--surface)); }
+.desk .kc.fill rect { fill: color-mix(in srgb, var(--lv) 38%, var(--surface)); stroke-width: 3.5; }
+.desk .kc.leer rect { fill: none; stroke: var(--red); stroke-dasharray: 6 5; }
+.desk .sfig .kt { font-size: 21px; font-weight: 800; }
+.desk .kc.leer .kt { fill: var(--red); }
+.desk .kc.weg { opacity: .35; } .desk .kc.off { opacity: .3; }
+.desk .strich { stroke: var(--red); stroke-width: 3; stroke-linecap: round; }
+.desk .mitte { stroke: var(--ph); stroke-width: 3; stroke-dasharray: 6 4; }
+.desk .tap { cursor: pointer; } .desk .tap:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; border-radius: 8px; }
+.desk .slide { transition: transform .8s ease-in-out; }
+.desk .late { opacity: 0; transition: opacity .3s; } .desk .sorted .late { opacity: 1; transition: opacity .4s ease .7s; }
+.desk .sorted .kc.end rect { stroke: var(--pa); fill: color-mix(in srgb, var(--pa) 30%, var(--surface)); transition: fill .3s ease .7s, stroke .3s ease .7s; }
+.desk .sfig .lab { font-size: 18px; font-weight: 800; fill: var(--lv, var(--text)); }
+.desk .brace path { fill: none; stroke: var(--lv, var(--muted)); stroke-width: 2.5; } .desk .brace.red path { stroke: var(--red); }
+.desk .sfig .brace .bt { font-size: 17px; font-weight: 800; fill: var(--lv, var(--muted)); } .desk .sfig .brace.red .bt { fill: var(--red); }
+.desk .pkt { fill: var(--pa); stroke: var(--surface); stroke-width: 1.5; } .desk .pkt.out { fill: var(--red); } .desk .pkt.neu { fill: var(--pb); }
+.desk .saeule rect { fill: color-mix(in srgb, var(--lv, var(--pa)) 32%, var(--surface)); stroke: var(--lv, var(--pa)); stroke-width: 2; }
+.desk .saeule.on rect { fill: color-mix(in srgb, var(--lv, var(--pa)) 70%, var(--surface)); }
+.desk .saeule rect.hit { fill: transparent; stroke: none; } .desk #ds4-fig .saeule { cursor: pointer; }
+.desk .mlinie { stroke: var(--pb); stroke-width: 3; stroke-dasharray: 8 5; }
+.desk .zeiger .zl { stroke: var(--lv); stroke-width: 3.5; }
+.desk .quad { fill: color-mix(in srgb, var(--pb) 24%, var(--surface)); stroke: var(--pb); stroke-width: 2; }
+.desk .sfig .qt { font-size: 17px; font-weight: 800; }
+.desk .band { fill: color-mix(in srgb, var(--pb) 22%, var(--surface)); }
+.desk .ds-dev { margin-top: 0; }
+.desk table.cmp .grp th, .desk .ds-res .grp th { color: var(--primary); padding-top: 1rem; font-size: 1rem; }
+.desk table.cmp td:last-child { font-weight: 800; white-space: nowrap; }
+.desk table.cmp td:first-child { color: var(--text); font-size: 1rem; font-weight: 700; }
+.desk .panel .hint { margin: 0; }
+.desk .ex-q { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.desk .ex-q span { min-width: 2.6rem; padding: .3rem .5rem; text-align: center; border: 2px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 1.2rem; }
+.desk .ex-q .leer { border: 2px dashed var(--red); color: var(--red); background: none; }
+.desk .ds-in { width: 100%; font: 600 1.1rem/1.5 var(--font); padding: .7rem .8rem; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); resize: vertical; }
+.desk .ds-in:focus { outline: none; border-color: var(--primary); }
+.desk .ds-calc { max-width: 760px; } .desk .ds-calc label { display: block; font-weight: 700; margin-bottom: .4rem; } .desk .ds-calc .presets { margin: .7rem 0; }
+.desk .ds-calc .sfig { margin: .6rem 0; }
+.desk .ds-info { margin: .6rem 0; color: var(--muted); font-size: .97rem; overflow-wrap: anywhere; } .desk .ds-info:empty { display: none; }
+.desk .ds-info.good { color: var(--ph); } .desk .ds-info.bad { color: var(--red); font-weight: 700; }
+.desk .ds-res { border-collapse: collapse; width: 100%; line-height: 1.45; }
+.desk .ds-res th, .desk .ds-res td { text-align: left; padding: .45rem .5rem .45rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.desk .ds-res tr:not(.grp) th { width: 9.5rem; font-weight: 700; } .desk .ds-res td { color: var(--muted); overflow-wrap: anywhere; }
+.desk .ds-res .erg { text-align: right; padding-right: 0; color: var(--text); width: 6rem; }
+.desk .ds-h { font-weight: 700; color: var(--primary); margin: 1rem 0 .3rem; }
+.desk .ds-scroll { overflow-x: auto; } .desk .ds-freq { border-collapse: collapse; line-height: 1.4; }
+.desk .ds-freq th, .desk .ds-freq td { border: 1px solid var(--border); padding: .35rem .6rem; text-align: center; white-space: nowrap; } .desk .ds-freq th { text-align: left; }
+.desk .ds-more { margin: .8rem 0; } .desk .ds-more summary { cursor: pointer; font-weight: 700; color: var(--primary); } .desk .ds-more table { max-width: 420px; margin-top: .5rem; }
+.desk .ds-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: .8rem; margin: .9rem 0; }
+.desk .ds-fields label { display: grid; gap: .3rem; font-weight: 700; font-size: .95rem; }
+.desk .ds-fields input { width: 100%; min-height: 44px; font: 700 1.1rem var(--font); padding: .3rem .6rem; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+.desk .ds-fields input.is-ok { border-color: var(--ok-text); background: var(--ok-bg); } .desk .ds-fields input.is-bad { border-color: var(--err-text); background: var(--err-bg); }
+.desk .sk-go .chip { min-height: 44px; } .desk .sk-go [hidden] { display: none; }
+.desk #ds-ex-sol { margin-top: .9rem; }
+.desk #ds7-st { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) {
+  .desk #ds-ex-seg { width: 100%; grid-template-columns: 1fr 1fr; border-radius: 16px; }
+  .desk .ds-res tr:not(.grp) th { width: 6.6rem; } .desk .ds-res .erg { width: 4.2rem; } .desk .ds-res { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) { .desk .slide, .desk .late, .desk .sorted .late, .desk .sorted .kc.end rect { transition: none; } }

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descriptive statistics explained simply: median, quartiles, mean, variance, standard deviation – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Descriptive statistics step by step: n, missing values, outliers, range, frequencies, mode, median, quartiles, IQR, arithmetic mean, variance and standard deviation. With graphics, a calculator and practice tasks.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/deskriptive-statistik.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/deskriptive-statistik.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../deskriptive-statistik.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term skal desk">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#statistik">&larr; Learning tools: Statistics</a>
+    <h1>Descriptive statistics: explained simply</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead"><strong>Descriptive</strong> statistics describes data. You sum up many values with a few numbers, so that everyone understands them at a glance.</p>
+        <p>Three questions guide you through this page:</p>
+        <ol class="mini-list">
+          <li><strong>What do I have?</strong> Count, order and look at the values.</li>
+          <li><strong>What is typical?</strong> Mode, median and arithmetic mean.</li>
+          <li><strong>How different are the values?</strong> Range, IQR, variance and standard deviation.</li>
+        </ol>
+      </div>
+      <svg id="ds-intro" class="fig sfig" viewBox="0 0 356 192" role="img" aria-label="Dots on a number line: most ways to school are between 2 and 9 km, with one outlier at 20 km"></svg>
+    </div>
+
+    <section>
+      <h2>Step 1: n, valid and missing values</h2>
+      <p>12 children are asked: <strong>How many kilometres is your way to school?</strong> The number of children asked is called <strong>n</strong>. Two children give no answer, so their values are <strong>missing</strong>. All other values are <strong>valid</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <p class="hint">Tap a card to remove an answer or bring it back.</p>
+          <div class="calc-out" id="ds1-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds1-fig" role="group" aria-label="12 cards with the answers, two of them are empty"></svg></div>
+      </div>
+      <p><strong>Important:</strong> you only calculate with the <strong>valid</strong> values. “No answer” is not 0 km!</p>
+      <p class="hint">Many formulas simply say n. They mean the number of values you calculate with, so the valid ones.</p>
+    </section>
+
+    <section>
+      <h2>Step 2: Minimum, maximum, range</h2>
+      <p>The first thing to do is always: <strong>put the values in order</strong>. Then the smallest value (minimum) comes first and the largest (maximum) comes last.</p>
+      <div class="viz">
+        <div class="panel">
+          <button type="button" class="chip" id="ds2-go">Put in order</button>
+          <div class="calc-out" id="ds2-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds2-fig" role="img" aria-label="Ten cards with the distances 5, 3, 20, 4, 5, 2, 9, 3, 4, 5 that are put in order"></svg></div>
+      </div>
+      <p>The <strong>range</strong> tells you how far apart the data are overall:</p>
+      <div class="formel-row"><span class="formel">Range = maximum − minimum</span></div>
+      <div class="task">
+        <p><strong>Task 1:</strong> Temperatures of one week in °C: 3, −5, 0, 7, 2, −1, 4. Find the minimum, maximum and range.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">In order: −5, −1, 0, 2, 3, 4, 7</div>
+          <div class="vrow">Minimum = <b>−5 °C</b>, maximum = <b>7 °C</b></div>
+          <div class="vrow">Range = 7 − (−5) = 7 + 5 = <b>12 °C</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: Spotting outliers</h2>
+      <p>An <strong>outlier</strong> is a value that lies strikingly far away from all the others. Draw the values as dots and you see it at once. Move the longest way to school:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ds3-v">Longest way (km)</label><input type="number" id="ds3-v" value="20" min="9" max="20" step="1"></div>
+            <input type="range" id="ds3-v-r" min="9" max="20" step="1" value="20" aria-label="Longest way to school in kilometres">
+          </div>
+          <div class="calc-out" id="ds3-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds3-fig" role="img" aria-label="Dots on a number line, the largest value can be moved"></svg></div>
+      </div>
+      <p>What do you do with an outlier? First ask for the <strong>reason</strong>:</p>
+      <ul class="mini-list">
+        <li><strong>Typing mistake</strong> (200 km instead of 20 km): correct it or count it as missing.</li>
+        <li><strong>Real value</strong> (the child lives far away): keep it and mention it.</li>
+      </ul>
+      <p class="hint">There are also rules to calculate outliers. To begin with, looking at the dots is enough.</p>
+    </section>
+
+    <section>
+      <h2>Step 4: Frequencies</h2>
+      <p>Now you count <strong>how often</strong> each value occurs. This is the <strong>absolute</strong> frequency. The <strong>relative</strong> frequency is the share of all valid values:</p>
+      <div class="formel-row"><span class="formel">relative = absolute : number of values</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg3" id="ds4-seg"><button type="button" aria-pressed="true">absolute</button><button type="button" aria-pressed="false">relative</button><button type="button" aria-pressed="false">per cent</button></div>
+          <p class="hint">Tap a bar.</p>
+          <div class="calc-out" id="ds4-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds4-fig" role="img" aria-label="Bar chart: 2 km once, 3 km twice, 4 km twice, 5 km three times, 9 km once, 20 km once"></svg></div>
+      </div>
+      <p>With per cent you can fairly compare groups of different sizes.</p>
+    </section>
+
+    <section>
+      <h2>Step 5: Mode: the most frequent value</h2>
+      <p>The <strong class="n3">mode</strong> is the value that occurs <strong>most often</strong>. Just look for the tallest bar. For the way to school it is <strong>5 km</strong>.</p>
+      <p>The mode even works with names, for example favourite ice cream:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="ds5-ex">
+            <button type="button" class="chip">Group A</button><button type="button" class="chip">Group B</button><button type="button" class="chip">Group C</button>
+          </div>
+          <div class="calc-out" id="ds5-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds5-fig" role="img" aria-label="Bar chart with four ice cream flavours, the tallest bar is the mode"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 6: Median: the value in the middle</h2>
+      <p>The <strong class="n2">median</strong> is exactly in the <strong>middle of the ordered list</strong>. To find it, cross out one value on the left and one on the right, again and again.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="ds6-seg"><button type="button" aria-pressed="true">9 values</button><button type="button" aria-pressed="false">10 values</button></div>
+          <button type="button" class="chip" id="ds6-go">Cross out one on each side</button>
+          <div class="calc-out" id="ds6-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds6-fig" role="img" aria-label="Ordered cards, crossed out from the outside until the middle is left"></svg></div>
+      </div>
+      <ul class="mini-list">
+        <li><strong>Odd number of values:</strong> one value is left. That is the median.</li>
+        <li><strong>Even number of values:</strong> two values are left. The median is exactly between them: add them and divide by 2.</li>
+      </ul>
+      <div class="task">
+        <p><strong>Task 2:</strong> Find the median of 7, 1, 9, 3, 4.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">First put them in order: 1, 3, <b class="n2">4</b>, 7, 9</div>
+          <div class="vrow">Median = <b class="n2">4</b></div>
+          <div class="vrow hint">Did you say 9? Then you forgot to put them in order.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 7: Quartiles and IQR</h2>
+      <p>The median splits the list into two halves. Now find the <strong>middle of each half</strong>. These are the <strong class="n0">quartiles</strong>. This gives you four quarters. Tap one after the other:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="ds7-st">
+            <button type="button" class="chip">1. Median</button><button type="button" class="chip">2. q<sub>1</sub></button><button type="button" class="chip">3. q<sub>3</sub></button><button type="button" class="chip">4. IQR</button>
+          </div>
+          <div class="calc-out" id="ds7-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds7-fig" role="img" aria-label="Ordered list in two halves with the middle of each half marked: q1 is 3, q3 is 5"></svg></div>
+      </div>
+      <p>The <strong>interquartile range (IQR)</strong> is the range of the middle half. The outer quarters with the outliers stay outside.</p>
+      <div class="formel-row"><span class="formel">IQR = q<sub>3</sub> − q<sub>1</sub></span></div>
+      <p class="hint"><strong>Odd number of values?</strong> Then the middle value does not belong to one half alone. Add it to both halves or leave it out of both, so that each half has an <strong>odd number</strong> of values. Excel and some calculators work out quartiles slightly differently.</p>
+      <div class="task">
+        <p><strong>Task 3:</strong> Find q<sub>1</sub>, the median, q<sub>3</sub> and the IQR of 1, 4, 5, 8, 10, 11, 15.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">7 values, the median is the 4th value: <b class="n2">8</b></div>
+          <div class="vrow">Without the 8 each half has 3 values. That is odd, so it fits.</div>
+          <div class="vrow">1, <b class="n0">4</b>, 5, so q<sub>1</sub> = <b class="n0">4</b></div>
+          <div class="vrow">10, <b class="n0">11</b>, 15, so q<sub>3</sub> = <b class="n0">11</b></div>
+          <div class="vrow">IQR = 11 − 4 = <b class="n0">7</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 8: Arithmetic mean: sharing fairly</h2>
+      <p>You know the <strong class="n1">arithmetic mean</strong> as the <strong>average</strong>. We write <span class="xq">x</span> (say “x bar”). Four children put their pocket money together and share it fairly. Move the slider:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ds8-mix">Share fairly</label></div>
+            <input type="range" id="ds8-mix" min="0" max="100" step="5" value="0">
+          </div>
+          <div>
+            <div class="knob-head"><label for="ds8-b">Ben has (€)</label><input type="number" id="ds8-b" value="9" min="1" max="17" step="1"></div>
+            <input type="range" id="ds8-b-r" min="1" max="17" step="1" value="9" aria-label="Ben’s money in euros">
+          </div>
+          <div class="calc-out" id="ds8-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds8-fig" role="img" aria-label="Four bars with the money of Anna, Ben, Clara and David that are levelled to the same height"></svg></div>
+      </div>
+      <div class="formel-row"><span class="formel"><span class="xq">x</span> = sum of all values : number of values</span></div>
+      <div class="task">
+        <p><strong>Task 4:</strong> Work out the mean of the ways to school: 2, 3, 3, 4, 4, 5, 5, 5, 9, 20, plus two children without an answer.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Sum: 2 + 3 + 3 + 4 + 4 + 5 + 5 + 5 + 9 + 20 = 60</div>
+          <div class="vrow"><span class="xq">x</span> = 60 : 10 = <b class="n1">6 km</b></div>
+          <div class="vrow hint">Did you get 5 km? Then you divided by 12. Missing values do not count.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 9: Median or mean?</h2>
+      <p>Both tell you what is typical. The difference shows up with an outlier. Move the red dot and see which one moves:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ds9-v">Longest way (km)</label><input type="number" id="ds9-v" value="20" min="9" max="30" step="1"></div>
+            <input type="range" id="ds9-v-r" min="9" max="30" step="1" value="20" aria-label="Longest way to school in kilometres">
+          </div>
+          <div class="calc-out" id="ds9-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds9-fig" role="img" aria-label="Dots on a number line with median and mean, only the mean moves with the outlier"></svg></div>
+      </div>
+      <p><strong>Remember:</strong> with strong outliers the <strong class="n2">median</strong> describes better what is typical.</p>
+      <div class="task">
+        <p><strong>Task 5:</strong> In a small company four people earn €2000, €2000, €2200 and €2300, the boss earns €11,500. Work out the median and the mean. Which one is more honest?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Median = <b class="n2">€2200</b> (the 3rd of 5 values)</div>
+          <div class="vrow"><span class="xq">x</span> = 20,000 : 5 = <b class="n1">€4000</b></div>
+          <div class="vrow">The <b>median</b> is more honest: 4 of 5 people earn much less than €4000.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 10: Variance: distances from the mean</h2>
+      <p>Anna and Ben play basketball. Both score <strong>10 points</strong> per game on average. Still, they play very differently. So you measure how <strong>far</strong> each value is from the mean.</p>
+      <p><strong>The problem:</strong> distances above and below cancel out, their sum is always 0. <strong>The trick:</strong> you square each distance, then nothing is negative any more. Each distance becomes a square:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="ds10-seg"><button type="button" aria-pressed="true">Anna</button><button type="button" aria-pressed="false">Ben</button></div>
+          <div class="calc-out" id="ds10-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds10-fig" role="img" aria-label="Number line with mean 10 and a square above each distance"></svg></div>
+      </div>
+      <p>The <strong>variance</strong> is the average of these squares:</p>
+      <div class="formel-row"><span class="formel">Variance s² = sum of the squared distances : number of values</span></div>
+      <p>In four steps: <strong>1.</strong> work out the mean, <strong>2.</strong> find the distances, <strong>3.</strong> square them, <strong>4.</strong> take the average of the squares.</p>
+    </section>
+
+    <section>
+      <h2>Step 11: Standard deviation: the square root of it</h2>
+      <p>The variance has a catch: because of the squaring its unit is “points²”. Nobody can picture that. So at the end you take the <strong>square root</strong>:</p>
+      <div class="formel-row"><span class="formel">Standard deviation s = √variance</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="ds11-seg"><button type="button" aria-pressed="true">Anna</button><button type="button" aria-pressed="false">Ben</button></div>
+          <div class="calc-out" id="ds11-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="ds11-fig" role="img" aria-label="Number line with a band from mean minus s to mean plus s"></svg></div>
+      </div>
+      <p><strong>Small</strong> standard deviation: the values are close together. <strong>Large</strong> standard deviation: they are widely scattered.</p>
+      <p class="hint"><strong>n or n − 1?</strong> If you describe exactly your data, you divide by the number of values, as we do here. If you want to draw conclusions about everyone from a sample, you divide by n − 1. On a calculator these are two different keys, often σ (with n) and s (with n − 1).</p>
+      <div class="task">
+        <p><strong>Task 6:</strong> Work out the variance and standard deviation of the ways to school: 2, 3, 3, 4, 4, 5, 5, 5, 9, 20. The mean is 6 km.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Distances: −4, −3, −3, −2, −2, −1, −1, −1, +3, +14</div>
+          <div class="vrow">Squares: 16 + 9 + 9 + 4 + 4 + 1 + 1 + 1 + 9 + 196 = 250</div>
+          <div class="vrow">Variance = 250 : 10 = <b>25 km²</b></div>
+          <div class="vrow">s = √25 = <b>5 km</b></div>
+          <div class="vrow hint">The outlier alone makes up 196 of 250. So the standard deviation also reacts strongly to outliers.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Everything at a glance</h2>
+      <p>All measures for our way to school. The 12 answers: 5, 3, –, 20, 4, 5, 2, 9, 3, –, 4, 5</p>
+      <table class="cmp">
+        <thead><tr><th>Measure</th><th>How it works</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr class="grp"><th colspan="3" scope="colgroup">1. What do I have?</th></tr>
+          <tr><td>n</td><td>everyone who was asked</td><td>12</td></tr>
+          <tr><td>Missing</td><td>no answer</td><td>2</td></tr>
+          <tr><td>Valid</td><td>n − missing</td><td>10</td></tr>
+          <tr><td>Minimum</td><td>smallest value</td><td>2 km</td></tr>
+          <tr><td>Maximum</td><td>largest value</td><td>20 km</td></tr>
+          <tr><td>Outlier</td><td>far away from all the others</td><td>20 km</td></tr>
+          <tr><td>Frequency</td><td>count, then : number</td><td>5 km: 30 %</td></tr>
+          <tr class="grp"><th colspan="3" scope="colgroup">2. What is typical?</th></tr>
+          <tr><td>Mode</td><td>most frequent value</td><td>5 km</td></tr>
+          <tr><td>Median</td><td>middle of the ordered list</td><td>4.5 km</td></tr>
+          <tr><td>Mean <span class="xq">x</span></td><td>sum : number</td><td>6 km</td></tr>
+          <tr class="grp"><th colspan="3" scope="colgroup">3. How different are the values?</th></tr>
+          <tr><td>Range</td><td>maximum − minimum</td><td>18 km</td></tr>
+          <tr><td>Quartiles</td><td>middle of each half</td><td>3 km, 5 km</td></tr>
+          <tr><td>IQR</td><td>q<sub>3</sub> − q<sub>1</sub></td><td>2 km</td></tr>
+          <tr><td>Variance s²</td><td>average of the squared distances</td><td>25 km²</td></tr>
+          <tr><td>Std. deviation s</td><td>√variance</td><td>5 km</td></tr>
+        </tbody>
+      </table>
+      <ul class="mini-list">
+        <li><strong>Outliers hardly matter for:</strong> mode, median, quartiles, IQR</li>
+        <li><strong>Outliers matter a lot for:</strong> range, mean, variance, standard deviation</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Calculator: your own data</h2>
+      <p>Type in your values with spaces between them. Write a dash for a missing value.</p>
+      <div class="ds-calc">
+        <label for="dsc-in">Your data</label>
+        <textarea class="ds-in" id="dsc-in" rows="2" spellcheck="false" autocomplete="off">5 3 - 20 4 5 2 9 3 - 4 5</textarea>
+        <p class="ds-info" id="dsc-info" aria-live="polite"></p>
+        <div class="presets" id="dsc-pre">
+          <button type="button" class="chip" data-v="5 3 - 20 4 5 2 9 3 - 4 5">Way to school</button>
+          <button type="button" class="chip" data-v="9 13 10 7 11">Anna</button>
+          <button type="button" class="chip" data-v="8 16 10 4 12">Ben</button>
+          <button type="button" class="chip" data-v="1.72 1.65 1.80 1.58 - 1.69 1.75 1.65">Height in m</button>
+        </div>
+        <div id="dsc-res">
+          <svg class="fig sfig" id="dsc-fig" role="img" aria-label="Your values as dots on a number line"></svg>
+          <p class="hint">Look at the dots first: is one of them far away from all the others? You decide whether it is an outlier.</p>
+          <div class="calc-out" id="dsc-out" data-reveal></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ds-ex">
+      <h2>Practice</h2>
+      <p>Choose a level, work on paper and enter your results. Round to 2 decimal places if necessary.</p>
+      <div class="ex-head">
+        <div class="seg seg4" id="ds-ex-seg"><button type="button" aria-pressed="true">Basics</button><button type="button" aria-pressed="false">Quartiles</button><button type="button" aria-pressed="false">Spread</button><button type="button" aria-pressed="false">Tricky mix</button></div>
+        <strong id="ds-ex-score" aria-live="polite"></strong>
+      </div>
+      <div class="task">
+        <p><strong>Data:</strong> <span class="ex-q" id="ds-ex-q" aria-live="polite"></span></p>
+        <p class="ds-info" id="ds-ex-hint"></p>
+        <div class="ds-fields" id="ds-ex-f"></div>
+        <p class="ds-info" id="ds-ex-msg" aria-live="polite"></p>
+        <div class="sk-go"><button type="button" class="btn btn-small" id="ds-ex-check">Check</button><button type="button" class="chip" id="ds-ex-show">Show solution</button><button type="button" class="chip" id="ds-ex-new">New task</button></div>
+        <div class="calc-out" id="ds-ex-sol" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>Wages and rents</strong>A few very high values pull the average up. That is why reports often give the median.</li><li><strong>Sport</strong>The mean shows performance, the standard deviation shows reliability.</li><li><strong>Engineering</strong>A machine works well if its parts hardly differ, so if the standard deviation is small.</li><li><strong>Surveys</strong>Report missing values honestly and give frequencies in per cent, then surveys can be compared.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Looking for the median or quartiles without putting the values <strong>in order</strong> first.</li>
+        <li>Counting missing values as 0 or dividing by everyone who was asked.</li>
+        <li>Writing down the frequency as the mode: the mode is the <strong>value</strong> (5 km), not “3 times”.</li>
+        <li>Writing repeated values only once when ordering. Each value counts as often as it occurs.</li>
+        <li>Forgetting to square for the variance. If the sum of the distances is 0, exactly this step is missing.</li>
+        <li>Mixing up variance and standard deviation: only the square root gives you the standard deviation.</li>
+      </ul>
+      <p class="hint">Not sure which measure is allowed for your data? Have a look at the <a href="skalenniveaus.html">levels of measurement</a>. Many different measured values? Then the <a href="../statistik-rechner.html" hreflang="de">statistics calculator (in German)</a> with classes and a histogram helps.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> Statistics is full of proportions. Practise <strong>percentages</strong> in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../handy.js"></script>
+<script src="../reveal.js"></script>
+<script src="../deskriptive-statistik.js"></script>
+</body>
+</html>
