@@ -100,12 +100,25 @@
     var svg = $('ds1-fig'), off = ASKED.map(function (v) { return v === null; });
     var ALT = ASKED.map(function (v) { return v === null ? 6 : v; }); // Wert, falls eine leere Karte angetippt wird
     svg.setAttribute('viewBox', '0 0 480 190');
+    var WORDS = tr(['', 'Ein', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf'],
+      ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven']);
+    // Satz über der Grafik, passend zur Anzahl der leeren Karten
+    function sentence(miss, n) {
+      var w = '<strong>' + WORDS[miss] + '</strong>';
+      if (miss === 0) return tr('<strong>Alle</strong> Kinder antworten, kein Wert <strong>fehlt</strong>. Alle Werte sind <strong>gültig</strong>.', '<strong>All</strong> children answer, so no value is <strong>missing</strong>. All values are <strong>valid</strong>.');
+      if (miss === n) return tr('<strong>Kein</strong> Kind gibt etwas an, alle Werte <strong>fehlen</strong>. Kein Wert ist <strong>gültig</strong>.', '<strong>No</strong> child gives an answer, so all values are <strong>missing</strong>. No value is <strong>valid</strong>.');
+      return (miss === 1
+        ? tr(w + ' Kind gibt nichts an, sein Wert <strong>fehlt</strong>.', w + ' child gives no answer, so this value is <strong>missing</strong>.')
+        : tr(w + ' Kinder geben nichts an, ihre Werte <strong>fehlen</strong>.', w + ' children give no answer, so their values are <strong>missing</strong>.')) + ' ' +
+        (miss === n - 1 ? tr('Nur ein Wert ist <strong>gültig</strong>.', 'Only one value is <strong>valid</strong>.') : tr('Alle anderen Werte sind <strong>gültig</strong>.', 'All other values are <strong>valid</strong>.'));
+    }
     function draw() {
       svg.innerHTML = off.map(function (o, i) {
         var x = 4 + (i % 6) * 80, y = 8 + Math.floor(i / 6) * 92;
         return '<g data-i="' + i + '" class="tap" tabindex="0" role="button" aria-label="' + tr('Kind ', 'Child ') + (i + 1) + ': ' + (o ? tr('keine Angabe', 'no answer') : ALT[i] + ' km') + '">' + card(x, y, 72, 80, o ? '–' : ALT[i], o ? 'leer' : 'n2') + '</g>';
       }).join('');
       var miss = off.filter(Boolean).length, n = off.length;
+      $('ds1-text').innerHTML = sentence(miss, n);
       $('ds1-out').innerHTML = row(tr('Befragt', 'Asked') + ': <b>n = ' + n + '</b>') +
         row(tr('Fehlende Werte', 'Missing values') + ': <b>' + miss + '</b>') +
         row(tr('Gültige Werte', 'Valid values') + ': ' + n + ' − ' + miss + ' = <b class="n2">' + (n - miss) + '</b>');
