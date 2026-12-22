@@ -50,7 +50,7 @@
 
     <div class="intro">
       <div>
-        <p class="lead">Zwei Vektoren addierst du <strong>Zeile für Zeile</strong>: x plus x, y plus y. Beim Subtrahieren genauso mit Minus.</p>
+        <p class="lead">Zwei Vektoren addierst du <strong>Zeile für Zeile</strong>: x plus x, y plus y. Beim Subtrahieren drehst du den zweiten Vektor vorher um und addierst dann genauso.</p>
         <div class="formel-row"><span class="formel big"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> + <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> + x<sub>2</sub></span><span>y<sub>1</sub> + y<sub>2</sub></span></span></span></div>
         <p class="hint">Beispiel: <span class="cv cva"><span>4</span><span>1</span></span> + <span class="cv cvb"><span>1</span><span>3</span></span> = <span class="cv"><span>4 + 1</span><span>1 + 3</span></span> = <span class="cv"><span>5</span><span>4</span></span>. Im Raum genauso, nur mit drei Zeilen.</p>
         <p class="hint">In <a href="vektoren-grundlagen.html">Teil 1</a> hast du schon <strong>Punkt plus Vektor</strong> gerechnet (B = A + <span class="vec">AB</span>). Hier geht es um <strong>Vektor plus Vektor</strong>: Das Ergebnis ist wieder ein Vektor.</p>
@@ -70,27 +70,27 @@
           </div>
         </div>
         <div><svg class="fig vfig" id="v-add" role="img" aria-label="Vektor a, daran Vektor b und die Summe a plus b"></svg>
-          <p class="hint">Zieh die Spitzen von <span class="vec">a</span> und <span class="vec">b</span>. Mit dem Parallelogramm siehst du: Erst <span class="vec">b</span>, dann <span class="vec">a</span> landet am selben Punkt. Die Reihenfolge ist egal: <span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">b</span> + <span class="vec">a</span>.</p></div>
+          <p class="hint">Zieh den grauen Startpunkt und die Spitzen von <span class="vec">a</span> und <span class="vec">b</span>. Wo du anfängst, ist egal: Ein Vektor darf überall beginnen. Mit dem Parallelogramm siehst du: Erst <span class="vec">b</span>, dann <span class="vec">a</span> landet am selben Punkt. Die Reihenfolge ist egal: <span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">b</span> + <span class="vec">a</span>.</p></div>
       </div>
     </section>
 
     <section>
-      <h2>Subtrahieren: von der Spitze von b zur Spitze von a</h2>
-      <p>Rechnerisch ziehst du Zeile für Zeile ab:</p>
-      <div class="formel-row"><span class="formel big"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> − <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> − x<sub>2</sub></span><span>y<sub>1</sub> − y<sub>2</sub></span></span></span></div>
-      <p>Grafisch: Zeichne <span class="vec">a</span> und <span class="vec">b</span> vom selben Punkt aus. Dann ist <span class="vec">a</span> − <span class="vec">b</span> der Pfeil <strong>von der Spitze von <span class="vec">b</span> zur Spitze von <span class="vec">a</span></strong>. Das kennst du schon: Spitze minus Schaft.</p>
+      <h2>Subtrahieren: b umdrehen, dann addieren</h2>
+      <p>Subtrahieren ist Addieren mit dem <strong>umgedrehten Vektor</strong>. Du drehst <span class="vec">b</span> um (das ist −<span class="vec">b</span>) und hängst ihn wie bei der Addition an die Spitze von <span class="vec">a</span>.</p>
+      <div class="formel-row"><span class="formel big"><span class="vec">a</span> − <span class="vec">b</span> = <span class="vec">a</span> + (−<span class="vec">b</span>)</span></div>
+      <p>Rechnerisch heißt umdrehen: jede Zeile von <span class="vec">b</span> bekommt das umgekehrte Vorzeichen. Dann ganz normal Zeile für Zeile addieren:</p>
+      <div class="formel-row"><span class="formel light"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> − <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> + <span class="cv"><span>−x<sub>2</sub></span><span>−y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> − x<sub>2</sub></span><span>y<sub>1</sub> − y<sub>2</sub></span></span></span></div>
       <div class="viz">
         <div class="panel">
-          <div class="calc-out" id="v-sub-out" aria-live="polite" data-reveal="Rechne a − b zuerst selbst. Achtung bei Minus mal Minus: 2 − (−3) = 5."></div>
+          <div class="calc-out" id="v-sub-out" aria-live="polite" data-reveal="Rechne a − b zuerst selbst: b umdrehen (alle Vorzeichen ändern), dann zu a addieren."></div>
           <div class="checks">
-            <label><input type="checkbox" id="s-neg"> Als <span class="vec">a</span> + (−<span class="vec">b</span>) zeigen</label>
+            <label><input type="checkbox" id="s-orig" checked> <span class="vec">b</span> an seinem eigenen Platz zeigen</label>
             <label><input type="checkbox" id="s-snap" checked> Auf ganze Zahlen einrasten</label>
           </div>
         </div>
-        <div><svg class="fig vfig" id="v-sub" role="img" aria-label="Vektoren a und b vom Ursprung und die Differenz a minus b"></svg>
-          <p class="hint">Zieh die Spitzen von <span class="vec">a</span> und <span class="vec">b</span>. Der grüne Pfeil zeigt immer zur Spitze von <span class="vec">a</span>, also zu dem Vektor, der vorne steht.</p></div>
+        <div><svg class="fig vfig" id="v-sub" role="img" aria-label="Vektor a, daran der umgedrehte Vektor minus b, und die Differenz a minus b"></svg>
+          <p class="hint">Zieh den grauen Startpunkt, die Spitze von <span class="vec">a</span> und die Spitze von −<span class="vec">b</span>. Rechts siehst du <span class="vec">b</span> selbst: −<span class="vec">b</span> ist genauso lang, zeigt aber genau in die Gegenrichtung.</p></div>
       </div>
-      <p class="hint">Andersherum gerechnet, also <span class="vec">b</span> − <span class="vec">a</span>, zeigt der Pfeil genau in die Gegenrichtung.</p>
     </section>
 
     <section>
@@ -101,6 +101,7 @@
       </div>
       <div class="formel-row grouped">
         <div class="formel-box"><span>Subtraktion</span><span class="formel"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> − <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> − x<sub>2</sub></span><span>y<sub>1</sub> − y<sub>2</sub></span></span></span></div>
+        <div class="formel-box"><span>Subtrahieren heißt</span><span class="formel"><span class="vec">a</span> − <span class="vec">b</span> = <span class="vec">a</span> + (−<span class="vec">b</span>)</span></div>
         <div class="formel-box"><span>Umgekehrt</span><span class="formel light"><span class="vec">b</span> − <span class="vec">a</span> = −(<span class="vec">a</span> − <span class="vec">b</span>)</span></div>
       </div>
       <div class="formel-row grouped">
@@ -143,7 +144,7 @@
       <ul class="mistakes">
         <li>Minus vor Klammer vergessen: <span class="cv"><span>2</span><span>1</span></span> − <span class="cv"><span>−3</span><span>4</span></span> = <span class="cv"><span>2 − (−3)</span><span>1 − 4</span></span> = <span class="cv"><span>5</span><span>−3</span></span>, nicht <span class="cv"><span>−1</span><span>−3</span></span>.</li>
         <li>Pfeile beim Addieren Schaft an Schaft gezeichnet: Für die Summe muss <span class="vec">b</span> an der <strong>Spitze</strong> von <span class="vec">a</span> anfangen.</li>
-        <li>Richtung bei a − b verkehrt: Der Pfeil zeigt zur Spitze von <span class="vec">a</span>, nicht zu <span class="vec">b</span>. Sonst hast du <span class="vec">b</span> − <span class="vec">a</span>.</li>
+        <li>Beim Subtrahieren <span class="vec">b</span> nicht umgedreht: Wer <span class="vec">b</span> unverändert anhängt, rechnet <span class="vec">a</span> + <span class="vec">b</span>. Zuerst umdrehen, dann anhängen.</li>
         <li>Punkte addiert: A + B ergibt keinen sinnvollen Punkt. Du addierst einen Vektor zu einem Punkt oder Vektoren zueinander.</li>
         <li>Längen addiert: |<span class="vec">a</span> + <span class="vec">b</span>| ist meistens <strong>kleiner</strong> als |<span class="vec">a</span>| + |<span class="vec">b</span>|. Gleich ist es nur, wenn beide in dieselbe Richtung zeigen.</li>
       </ul>
