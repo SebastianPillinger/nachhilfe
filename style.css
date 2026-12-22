@@ -1339,3 +1339,80 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   .beweg .bw-ctrl { gap: .7rem; } .beweg .bw-ctrl .btn { min-width: 8.4rem; }
 }
 .vek .handle.hS, .vek .hdot.hS { color: var(--muted); }
+
+/* Serie Gleichungen (nutzt .term und .misch) */
+.eqs { display: grid; grid-template-columns: auto auto auto 1fr; gap: .3rem .55rem; align-items: center; overflow-x: auto; overflow-y: hidden; line-height: 1.7; padding: .15rem 0; }
+.eqs > span { white-space: nowrap; }
+.eqs .el { text-align: right; }
+.eqs .er { grid-column: 3; }
+.eqs .ero { display: contents; }
+.eqs .ero > span { white-space: nowrap; }
+.eqs .ee { font-weight: 700; }
+.eqs .eo { grid-column: 4; color: var(--pb); font-weight: 700; padding-left: .9rem; }
+.eqs .en { grid-column: 1 / -1; white-space: normal; color: var(--muted); font-size: .92em; margin-top: .3rem; }
+.eqs .en.case { color: var(--text); font-size: 1em; line-height: 2.2; margin-top: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.35; margin: 0 .12em; }
+.fr > span { padding: .05em .3em; }
+.fr > span:first-child { border-bottom: 1.6px solid currentColor; }
+.rt { white-space: nowrap; }
+.rt > span { border-top: 1.6px solid currentColor; padding: .06em .12em 0; }
+.fr .fr { font-size: .8em; }
+.gleich .eqs sup, .gleich .calc-out sup, .gleich .ex-q sup, .gleich .formel sup { font-size: .7em; line-height: 0; vertical-align: .55em; }
+.gleich .calc-out .vrow.probe { line-height: 2.1; }
+.gleich .calc-out .vrow.res { line-height: 2.1; }
+.gleich .ex-q { white-space: nowrap; font-size: 1.3rem; font-weight: 800; line-height: 2; }
+.gleich .task > p .m { font-weight: 700; }
+.gleich #gl-intro-scale { max-width: 380px; }
+.gleich .tilt { transition: transform .6s ease-in-out; }
+.gleich .foot { fill: color-mix(in srgb, var(--muted) 45%, var(--surface)); }
+.gleich .pin { fill: var(--text); }
+.gleich .plate { fill: var(--text); }
+.gleich .unit { fill: var(--pa); }
+.gleich .hfig .ut { font-size: 13px; font-weight: 800; fill: var(--surface); }
+.gleich .hfig .part.pale { fill-opacity: .4; }
+.gleich .hfig .part.thin { stroke-width: 1.2; }
+.gleich .hfig .lab.px { fill: var(--pv); } .gleich .hfig .lab.flip { fill: var(--red); }
+.gleich .hfig .lab.hf { fill: var(--pb); }
+.gleich .hfig .lab.small { font-size: 16px; }
+.gleich .hfig .dim.px { stroke: var(--pv); }
+.gleich .axis { stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; }
+.gleich .grd { stroke: var(--border); stroke-width: 1; }
+.gleich .hfig .tick { font-size: 13px; font-weight: 600; fill: var(--muted); }
+.gleich .jump { fill: none; stroke-width: 3; stroke-linecap: round; }
+.gleich .ja { stroke: var(--pa); } .gleich .jb { stroke: var(--pb); }
+.gleich .dotx { fill: var(--pv); } .gleich .dotb { fill: var(--text); } .gleich .dots { fill: var(--ph); } .gleich .dotf { fill: var(--red); }
+.gleich .flow { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.gleich .curve { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.gleich .cv { stroke: var(--pv); } .gleich .cl { stroke: var(--pb); }
+.gleich .cv.fake { stroke-dasharray: 8 7; opacity: .75; }
+.gleich .read { stroke-width: 2.6; stroke-dasharray: 6 5; } .gleich .r1 { stroke: var(--pa); } .gleich .r2 { stroke: var(--pb); }
+.gleich .ops { display: flex; flex-wrap: wrap; gap: .45rem; }
+.gleich .ways { width: 100%; max-width: 760px; border-collapse: collapse; margin: 1rem 0; }
+.gleich .ways th, .gleich .ways td { border-bottom: 1px solid var(--border); padding: .6rem .7rem; text-align: left; line-height: 1.6; }
+.gleich .ways th { font-size: .85rem; color: var(--muted); }
+.gleich .ways td:first-child { font-weight: 700; white-space: nowrap; }
+.gleich .en-form { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; font-weight: 700; font-size: 1.15rem; }
+.gleich .en-form input { width: 76px; text-align: center; }
+.gleich .en-form .hoch { display: inline-flex; align-items: center; gap: .35rem; transform: translateY(-.8rem); font-size: .95rem; }
+.gleich .en-form .hoch input { width: 62px; }
+.gleich .en-form [hidden], .gleich .hoch[hidden] { display: none; }
+.gleich .en-form.is-log .hoch { transform: none; font-size: inherit; }
+.gleich .en-form.is-log #lc-b { transform: translateY(.5rem); width: 62px; }
+.gleich #lc-seg { max-width: 440px; margin-bottom: 1.6rem; }
+@media (max-width: 860px) { .gleich .gl-pic { order: -1; } }
+@media (max-width: 520px) {
+  .gleich .eqs { font-size: .96rem; gap: .3rem .4rem; }
+  .gleich .eqs { grid-template-columns: auto auto 1fr; }
+  .gleich .eqs .ero { display: block; }
+  .gleich .eqs .eo { padding-left: .7rem; }
+  .gleich .ex-q { font-size: 1.12rem; white-space: normal; }
+  .gleich #gl-ex-seg { width: 100%; }
+  .gleich #gl-ex-seg button { font-size: .84rem; min-height: 46px; }
+  .gleich .ways th, .gleich .ways td { padding: .5rem .35rem; font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) { .gleich .tilt { transition: none; } }
+.gleich .formel.rule { white-space: normal; font-size: 1.3rem; }
+.gleich .gl-next { margin-top: 2.4rem; font-weight: 600; }
+.gleich .viz + .calc-out, .gleich .calc-out.bf-way { margin-top: 1rem; }
+.gleich .viz .calc-out.bf-way { margin-top: 0; }
+.gleich .gl-intro { width: 100%; justify-self: center; }

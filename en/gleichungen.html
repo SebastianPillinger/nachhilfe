@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solving equations explained simply: introduction with a scale – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Equations part 1: what an equation is and how to get x on its own with plus and minus. With an interactive scale, number line, random practice tasks and a calculator with full working.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/gleichungen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/gleichungen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body data-teil="1">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../gleichungen.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term misch gleich">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Equations: all parts">
+      <span class="series-title">Equations</span>
+      <a aria-current="page" href="gleichungen.html">Part 1: Plus and minus</a><a href="gleichungen-mal-dividiert.html">Part 2: Times and divide</a><a href="gleichungen-klammern.html">Part 3: x on both sides</a><a href="gleichungen-brueche.html">Part 4: Fractions</a><a href="gleichungen-quadratisch.html">Part 5: Quadratic</a><a href="gleichungen-wurzel.html">Part 6: Roots</a><a href="gleichungen-logarithmus.html">Part 7: Exponents and logs</a>
+    </nav>
+    <h1>Solving equations: introduction</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">An equation is like a <strong>balanced scale</strong>: there is the same amount to the left and to the right of the equals sign. x is the number you don’t know yet.</p>
+        <div class="formel-row"><span class="formel big">left = right</span></div>
+        <p>Solving an equation means: get x <strong>on its own</strong> on one side without tipping the scale.</p>
+      </div>
+      <div class="gl-intro"><svg id="gl-intro-scale" class="fig hfig" role="img" aria-label="Balanced scale: x and 3 weights on the left, 7 weights on the right"></svg></div>
+    </div>
+
+    <section>
+      <h2>Step 1: What is x?</h2>
+      <p>The parcel x has an unknown weight. Try out numbers with the slider: for which x does the scale balance? That number is the <strong>solution</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="gl1-presets"><button type="button" class="chip" aria-pressed="true" data-p="1,3,0,7">x + 3 = 7</button><button type="button" class="chip" aria-pressed="false" data-p="1,2,0,10">x + 2 = 10</button><button type="button" class="chip" aria-pressed="false" data-p="0,9,1,4">9 = x + 4</button></div>
+          <div>
+            <div class="knob-head"><label for="gl1-x" class="cx">Try x</label><input type="number" id="gl1-x" value="1" min="0" max="10" step="1"></div>
+            <input type="range" id="gl1-x-r" min="0" max="10" step="1" value="1" aria-label="Try x">
+          </div>
+          <div class="calc-out" id="gl1-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl1-fig" role="img" aria-label="Scale that tips or balances depending on x"></svg></div>
+      </div>
+      <p class="hint">If you put the solution in place of x, both sides give the same number. This is called the <strong>check</strong>.</p>
+    </section>
+
+    <section>
+      <h2>Step 2: Do the same on both sides</h2>
+      <p>Trying numbers takes long. This is faster: take weights away until x is <strong>on its own</strong>. If you only take something from the left, the scale tips. You have to do <strong>the same</strong> on the right.</p>
+      <div class="formel-row"><span class="formel rule">What you do on the left, you do on the right.</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="gl2-presets"><button type="button" class="chip" aria-pressed="true" data-p="1,3,0,7,4">x + 3 = 7</button><button type="button" class="chip" aria-pressed="false" data-p="1,5,0,8,3">x + 5 = 8</button><button type="button" class="chip" aria-pressed="false" data-p="0,11,1,2,9">11 = x + 2</button></div>
+          <div class="ops" id="gl2-ops"><button type="button" class="chip" data-op="l">Left − 1</button><button type="button" class="chip" data-op="r">Right − 1</button><button type="button" class="chip" data-op="1">Both sides − 1</button><button type="button" class="chip" data-op="reset">Start again</button></div>
+          <div class="calc-out" id="gl2-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl2-fig" role="img" aria-label="Scale you can take weights from"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: Do the opposite</h2>
+      <p>How do you know what to take away? Look at what happens to x and do the <strong>opposite</strong>. The opposite of plus is minus, the opposite of minus is plus.</p>
+      <p>On the number line: you jump <span class="p1">there</span> from x and land on the result. To find x, you jump <span class="hf">back</span>. You write what you do next to the equation, after a vertical bar.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="gl3-seg"><button type="button" aria-pressed="true">x + a = b</button><button type="button" aria-pressed="false">x − a = b</button></div>
+          <div>
+            <div class="knob-head"><label for="gl3-a" class="p1">Number a</label><input type="number" id="gl3-a" value="5" min="1" max="12" step="1"></div>
+            <input type="range" id="gl3-a-r" min="1" max="12" step="1" value="5" aria-label="Number a">
+          </div>
+          <div>
+            <div class="knob-head"><label for="gl3-b">Result b</label><input type="number" id="gl3-b" value="8" min="-10" max="15" step="1"></div>
+            <input type="range" id="gl3-b-r" min="-10" max="15" step="1" value="8" aria-label="Result b">
+          </div>
+          <div class="calc-out" id="gl3-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl3-fig" role="img" aria-label="Number line with a jump from x to the result and back"></svg></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 1:</strong> Solve <span class="m">x + 14 = 31</span></p>
+        <div class="calc-out" data-reveal data-solve="x + 14 = 31"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 2:</strong> Solve <span class="m">x − 9 = 6</span></p>
+        <div class="calc-out" data-reveal data-solve="x − 9 = 6"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 3:</strong> Solve <span class="m">x + 8 = 3</span></p>
+        <div class="calc-out" data-reveal>
+          <div data-solve="x + 8 = 3"></div>
+          <div class="vrow hint">The result can be negative. That no longer works on the scale, but it does on the number line.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 4: When the equation looks different</h2>
+      <p>The rule always stays the same, only the packaging changes:</p>
+      <ol class="mini-list">
+        <li><strong>x is on the right:</strong> 12 = x + 5. That’s fine. Just get x on its own on the right. 7 = x is the same as x = 7.</li>
+        <li><strong>x comes second:</strong> 5 + x = 12 is the same as x + 5 = 12.</li>
+        <li><strong>Minus in front of x:</strong> 10 − x = 4. First <span class="hf">add x</span> on both sides. Then the minus is gone.</li>
+      </ol>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <label for="gl4-in" class="knob-head">Equation</label>
+            <input type="text" id="gl4-in" value="10 − x = 4" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="presets" id="gl4-in-presets"><button type="button" class="chip">12 = x + 5</button><button type="button" class="chip">5 + x = 12</button><button type="button" class="chip">10 − x = 4</button><button type="button" class="chip">−3 = 6 − x</button><button type="button" class="chip">x + 4 − 9 = 1</button></div>
+          <p class="hint">You can also type in your own equation.</p>
+        </div>
+        <div class="calc-out bf-way" data-solve-in="gl4-in" aria-live="polite"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 4:</strong> Lena has some money in her pocket. She spends €8 and has €15 left. How much did she have?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">x is the money at the start. €8 are gone, €15 are left:</div>
+          <div data-solve="x − 8 = 15"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gl-ex">
+      <h2>Practice</h2>
+      <p>Get as many tasks as you like. In “Tricky mix” x can also be on the right, come second or have a minus in front.</p>
+      <div class="ex-head">
+        <div class="seg seg3" id="gl-ex-seg"><button type="button" aria-pressed="true">Easy</button><button type="button" aria-pressed="false">With negatives</button><button type="button" aria-pressed="false">Tricky mix</button></div>
+        <button type="button" class="chip" id="gl-ex-new">New task</button>
+      </div>
+      <div class="task">
+        <p><strong>Solve for x:</strong> <span class="ex-q" id="gl-ex-q"></span></p>
+        <div class="calc-out" id="gl-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="gl-calc">
+      <h2>Calculator with full working</h2>
+      <p>Type in your equation and compare the working.</p>
+      <div class="vc-rows">
+        <div><div class="vc-label"><label for="gc-in">Equation</label></div><input type="text" id="gc-in" class="hc-in" value="x − 17 = 25" autocomplete="off" spellcheck="false"></div>
+        <div class="presets" id="gc-in-presets"><button type="button" class="chip">x − 17 = 25</button><button type="button" class="chip">x + 2.5 = 4</button><button type="button" class="chip">30 = 12 + x</button><button type="button" class="chip">8 − x = 11</button></div>
+      </div>
+      <div class="calc-steps calc-out" data-solve-in="gc-in" aria-live="polite" data-reveal></div>
+      <p class="hint">The calculator can also handle the equations from all parts up to roots.</p>
+    </section>
+
+    <section id="gl-ways">
+      <h2>Which equation do you have?</h2>
+      <p>This is how the series continues. Each part builds on the one before. Find the row that matches your task.</p>
+      <table class="ways"><thead><tr><th>Example</th><th>Trick</th><th>Page</th></tr></thead><tbody>
+        <tr><td>x + 3 = 7</td><td>do the opposite, keep the scale balanced</td><td>this page</td></tr>
+        <tr><td>2x + 3 = 11</td><td>first undo plus/minus, then divide</td><td><a href="gleichungen-mal-dividiert.html">Part 2: Times and divide</a></td></tr>
+        <tr><td>3(x + 1) = x + 7</td><td>remove brackets, all x on one side</td><td><a href="gleichungen-klammern.html">Part 3: x on both sides</a></td></tr>
+        <tr><td>x/2 + x/3 = 5</td><td>multiply by the common denominator</td><td><a href="gleichungen-brueche.html">Part 4: Fractions</a></td></tr>
+        <tr><td>x² − 5x + 6 = 0</td><td>take the root, factor out or use the formula</td><td><a href="gleichungen-quadratisch.html">Part 5: Quadratic</a></td></tr>
+        <tr><td>√(x + 6) = x</td><td>square both sides, the check is a must</td><td><a href="gleichungen-wurzel.html">Part 6: Roots</a></td></tr>
+        <tr><td>2<sup>x</sup> = 10</td><td>take the logarithm</td><td><a href="gleichungen-logarithmus.html">Part 7: Exponents and logs</a></td></tr>
+      </tbody></table>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>Thinking backwards</strong>You know the result and look for the start: money, age, temperature.</li><li><strong>Word problems</strong>The text becomes an equation, for example in <a href="mischungsaufgaben.html">mixture problems</a> and <a href="bewegungsaufgaben.html">motion problems</a>.</li><li><strong>Rearranging formulas</strong>In physics you need exactly the same steps, just with more letters.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Only working on one side: x + 3 = 7 does not become x = 7.</li>
+        <li>Doing the same instead of the opposite: for x + 3 = 7 you write | − 3, not | + 3.</li>
+        <li>Forgetting the minus in front of x: with 10 − x = 4, after | − 10 you have −x = −6, not x = −6.</li>
+        <li>Writing chains: x + 3 = 7 − 3 = 4 is wrong. Write every step on a new line.</li>
+        <li>Skipping the check. It takes five seconds and shows you every mistake.</li>
+      </ul>
+    </section>
+
+    <p class="gl-next">Happy with plus and minus? <a href="gleichungen-mal-dividiert.html">Go to part 2: Times and divide &rarr;</a></p>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> Equations get faster when <strong>plus and minus</strong> come easily. Practise in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-plusminus">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js"></script>
+<script src="../terme.js"></script>
+<script src="../gleichungen.js"></script>
+<script src="../gleichungen-bilder.js"></script>
+</body>
+</html>

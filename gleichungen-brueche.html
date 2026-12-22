@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruchgleichungen einfach erklärt: gemeinsamer Nenner und x im Nenner – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Gleichungen Teil 4: Brüche mit dem gemeinsamen Nenner wegbringen, Minus vor dem Bruch, x im Nenner mit Definitionsmenge und kreuzweise multiplizieren. Mit Zufallsübungen und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/gleichungen-brueche.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/gleichungen-brueche.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body data-teil="4">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/gleichungen-brueche.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term misch gleich">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Gleichungen: alle Teile">
+      <span class="series-title">Gleichungen</span>
+      <a href="gleichungen.html">Teil 1: Plus und minus</a><a href="gleichungen-mal-dividiert.html">Teil 2: Mal und dividiert</a><a href="gleichungen-klammern.html">Teil 3: x auf beiden Seiten</a><a aria-current="page" href="gleichungen-brueche.html">Teil 4: Brüche</a><a href="gleichungen-quadratisch.html">Teil 5: Quadratisch</a><a href="gleichungen-wurzel.html">Teil 6: Wurzeln</a><a href="gleichungen-logarithmus.html">Teil 7: Exponent und Logarithmus</a>
+    </nav>
+    <h1>Gleichungen mit Brüchen</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Brüche in Gleichungen schauen schlimm aus, sind es aber nicht. Mit <strong>einem Schritt</strong> wirst du alle los: Multipliziere die ganze Gleichung mit dem gemeinsamen Nenner.</p>
+        <div class="formel-row"><span class="formel light"><span class="fr"><span>x</span><span>2</span></span> + <span class="fr"><span>x</span><span>3</span></span> = 5 &ensp;<span class="hf">| · 6</span></span></div>
+        <p>Danach hast du eine Gleichung wie in <a href="gleichungen-klammern.html">Teil 3</a>. Zuerst kommen Brüche mit Zahlen im Nenner, dann solche mit x im Nenner.</p>
+      </div>
+      
+    </div>
+
+    <section>
+      <h2>Schritt 1: Mal gemeinsamer Nenner</h2>
+      <p>Eine Hälfte und ein Drittel kannst du nicht direkt zusammenzählen. Teile x darum in <strong>gleich große Stücke</strong>, die für beide Brüche passen. Wie viele Stücke, sagt dir der gemeinsame Nenner (kgV).</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="gl9-a" class="p1">1. Nenner</label><input type="number" id="gl9-a" value="2" min="2" max="6" step="1"></div>
+            <input type="range" id="gl9-a-r" min="2" max="6" step="1" value="2" aria-label="1. Nenner">
+          </div>
+          <div>
+            <div class="knob-head"><label for="gl9-b" class="hf">2. Nenner</label><input type="number" id="gl9-b" value="3" min="2" max="6" step="1"></div>
+            <input type="range" id="gl9-b-r" min="2" max="6" step="1" value="3" aria-label="2. Nenner">
+          </div>
+          <div>
+            <div class="knob-head"><label for="gl9-c">Ergebnis</label><input type="number" id="gl9-c" value="5" min="1" max="20" step="1"></div>
+            <input type="range" id="gl9-c-r" min="1" max="20" step="1" value="5" aria-label="Ergebnis">
+          </div>
+          <div class="calc-out" id="gl9-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl9-fig" role="img" aria-label="Balken für x, in gleich große Stücke geteilt"></svg></div>
+      </div>
+      <p class="hint">Multipliziere <strong>jedes</strong> Glied, auch die Zahl ohne Bruch. Hier wird aus 5 also 6·5.</p>
+      <div class="task">
+        <p><strong>Aufgabe 1:</strong> Löse <span class="fr"><span>x</span><span>4</span></span> − <span class="fr"><span>x</span><span>6</span></span> = 2</p>
+        <div class="calc-out" data-reveal data-solve="x/4 − x/6 = 2"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 2:</strong> Löse <span class="fr"><span>2x</span><span>3</span></span> + 1 = <span class="fr"><span>x</span><span>2</span></span> + 3</p>
+        <div class="calc-out" data-reveal data-solve="2x/3 + 1 = x/2 + 3"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Der Zähler hat mehrere Glieder</h2>
+      <p>Der Bruchstrich ist wie eine <strong>unsichtbare Klammer</strong>. Sobald er wegfällt, musst du sie hinschreiben. Besonders wichtig ist das bei einem <span class="flip">Minus vor dem Bruch</span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <label for="gl4b-in" class="knob-head">Gleichung</label>
+            <input type="text" id="gl4b-in" value="(x + 1)/2 − (x − 3)/4 = 3" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="presets" id="gl4b-in-presets"><button type="button" class="chip">(x + 5)/3 = 4</button><button type="button" class="chip">(x + 1)/2 − (x − 3)/4 = 3</button><button type="button" class="chip">x − (x + 2)/5 = 6</button><button type="button" class="chip">(2x − 1)/3 = (x + 4)/2</button></div>
+          <p class="hint">Den ganzen Zähler in Klammern schreiben, dann / und den Nenner.</p>
+        </div>
+        <div class="calc-out bf-way" data-solve-in="gl4b-in" aria-live="polite"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 3:</strong> Löse <span class="fr"><span>x + 4</span><span>3</span></span> − <span class="fr"><span>x − 2</span><span>6</span></span> = 3</p>
+        <div class="calc-out" data-reveal data-solve="(x + 4)/3 − (x − 2)/6 = 3"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: x steht im Nenner</h2>
+      <p>Durch 0 darf man nicht dividieren. Schau darum <strong>zuerst</strong>, für welche x ein Nenner 0 wäre. Diese Zahlen sind verboten. Man schreibt das als Definitionsmenge D auf.</p>
+      <div class="formel-row"><span class="formel light"><span class="fr"><span>6</span><span>x − 2</span></span> &ensp;→&ensp; x ≠ 2 &ensp;→&ensp; D = ℝ \ {2}</span></div>
+      <p>Dann multiplizierst du wieder mit dem Nenner, auch wenn x darin steht.</p>
+      <div class="calc-out bf-way" data-solve="12/x + 1 = 4"></div>
+      <div class="task">
+        <p><strong>Aufgabe 4:</strong> Löse <span class="fr"><span>15</span><span>x − 2</span></span> = 5</p>
+        <div class="calc-out" data-reveal data-solve="15/(x − 2) = 5"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Bruch = Bruch, kreuzweise multiplizieren</h2>
+      <p>Steht links <strong>genau ein</strong> Bruch und rechts <strong>genau ein</strong> Bruch, gibt es eine Abkürzung: jeweils Zähler mal gegenüberliegender Nenner.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="p1">a</span></span><span><span class="p2">b</span></span></span> = <span class="fr"><span><span class="p2">c</span></span><span><span class="p1">d</span></span></span> &ensp;⇒&ensp; <span class="p1">a·d</span> = <span class="p2">c·b</span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <label for="gl4k-in" class="knob-head">Gleichung</label>
+            <input type="text" id="gl4k-in" value="6/(x + 1) = 4/(x − 1)" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="presets" id="gl4k-in-presets"><button type="button" class="chip">6/(x + 1) = 4/(x − 1)</button><button type="button" class="chip">3/x = 5/(x + 4)</button><button type="button" class="chip">(x + 1)/(x − 3) = 3/2</button></div>
+        </div>
+        <div class="calc-out bf-way" data-solve-in="gl4k-in" aria-live="polite"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 5:</strong> Löse <span class="fr"><span>8</span><span>x + 3</span></span> = <span class="fr"><span>2</span><span>x − 3</span></span></p>
+        <div class="calc-out" data-reveal data-solve="8/(x + 3) = 2/(x − 3)"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 5: Die Falle mit der verbotenen Lösung</h2>
+      <p>Manchmal rechnest du alles richtig und bekommst genau die <strong>verbotene</strong> Zahl heraus. Dann gibt es <strong>keine Lösung</strong>. Darum die Definitionsmenge nie vergessen.</p>
+      <div class="task">
+        <p><strong>Aufgabe 6:</strong> Löse <span class="fr"><span>x</span><span>x − 2</span></span> = <span class="fr"><span>2</span><span>x − 2</span></span></p>
+        <div class="calc-out" data-reveal data-solve="x/(x − 2) = 2/(x − 2)"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 7:</strong> Löse <span class="fr"><span>1</span><span>x</span></span> + <span class="fr"><span>1</span><span>2x</span></span> = <span class="fr"><span>3</span><span>4</span></span></p>
+        <div class="calc-out" data-reveal data-solve="1/x + 1/(2x) = 3/4"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 8:</strong> Ein Schlauch füllt ein Becken in 3 Stunden, ein zweiter in 6 Stunden. Wie lange dauert es mit beiden zusammen?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">In x Stunden schafft der erste x/3 und der zweite x/6 vom Becken. Zusammen soll es 1 ganzes Becken sein:</div>
+          <div data-solve="x/3 + x/6 = 1"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gl-ex">
+      <h2>Übungen</h2>
+      <p>Hier bekommst du so viele Aufgaben, wie du willst. Bei „x im Nenner“ musst du auf verbotene Zahlen aufpassen.</p>
+      <div class="ex-head">
+        <div class="seg seg3" id="gl-ex-seg"><button type="button" aria-pressed="true">Einfache Brüche</button><button type="button" aria-pressed="false">Lange Zähler</button><button type="button" aria-pressed="false">x im Nenner</button></div>
+        <button type="button" class="chip" id="gl-ex-new">Neue Aufgabe</button>
+      </div>
+      <div class="task">
+        <p><strong>Löse nach x auf:</strong> <span class="ex-q" id="gl-ex-q"></span></p>
+        <div class="calc-out" id="gl-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="gl-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <p>Gib deine Gleichung ein. Brüche schreibst du mit einem Schrägstrich.</p>
+      <div class="vc-rows">
+        <div><div class="vc-label"><label for="gc-in">Gleichung</label></div><input type="text" id="gc-in" class="hc-in" value="(3x − 2)/4 + x/6 = 5" autocomplete="off" spellcheck="false"></div>
+        <div class="presets" id="gc-in-presets"><button type="button" class="chip">(3x − 2)/4 + x/6 = 5</button><button type="button" class="chip">2/3 x = 8</button><button type="button" class="chip">10/x − 3 = 2</button><button type="button" class="chip">1/(x − 1) + 1/(x + 1) = 4/(x² − 1)</button></div>
+      </div>
+      <div class="calc-steps calc-out" data-solve-in="gc-in" aria-live="polite" data-reveal></div>
+      <p class="hint">Brüche mit / schreiben, zum Beispiel (x + 1)/2. Hochzahl mit ^ oder ², Wurzel als √( ) oder wurzel( ). Das Malzeichen kannst du weglassen.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Gemeinsam arbeiten</strong>Zwei Pumpen, zwei Maler, zwei Drucker: Die Anteile pro Stunde werden addiert.</li><li><strong>Verhältnisse und Maßstab</strong>3 cm auf der Karte zu 5 km wie 7 cm zu x: kreuzweise multiplizieren.</li><li><strong>Physikformeln</strong>Widerstände parallel oder Linsenformel: Die gesuchte Größe steht im Nenner.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Die Zahl ohne Bruch nicht mitmultiplizieren: x/2 + x/3 = 5 wird zu 3x + 2x = 30, nicht = 5.</li>
+        <li>Klammer um den Zähler vergessen: −(x − 3)/4 mal 4 ist −x + 3, nicht −x − 3.</li>
+        <li>Kreuzweise multiplizieren, obwohl auf einer Seite noch etwas dazugezählt wird. Das geht nur bei Bruch = Bruch.</li>
+        <li>Die Definitionsmenge vergessen und eine verbotene Zahl als Lösung angeben.</li>
+      </ul>
+    </section>
+
+    <p class="gl-next">Bruchgleichungen geschafft? <a href="gleichungen-quadratisch.html">Weiter zu Teil 5: Quadratisch &rarr;</a></p>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Wärm dich mit ein paar <strong>Brüchen</strong> auf, im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js"></script>
+<script src="terme.js"></script>
+<script src="gleichungen.js"></script>
+<script src="gleichungen-bilder.js"></script>
+</body>
+</html>
