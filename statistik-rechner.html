@@ -55,6 +55,8 @@
     .tool tr.hi td{background:color-mix(in srgb,var(--c-hi) 12%,transparent)}
     @media(max-width:860px){.viz{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side h2,.side .info,.side .leg{grid-column:1/-1}.ctl{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:520px){.side{grid-template-columns:minmax(0,1fr)}}
+    /* Handy: der Regler bleibt oben stehen, die beiden Grafiken laufen darunter durch */
+    @media screen and (max-width:860px){.viz{display:flex;flex-direction:column;align-items:stretch;gap:0}.side{display:contents}.side>*{order:3;margin:0 0 16px}.side>h2{order:0;margin:0 0 8px}.side>.knob:not(.adv):not(.leg){order:1;position:sticky;top:3.6rem;z-index:5;margin:0 0 16px;padding:8px 12px 2px;background:var(--c-pan);border:2px solid var(--c-bar);border-radius:12px;box-shadow:0 8px 12px -8px rgba(16,40,64,.45)}.side .leg{border:1px solid var(--c-rule);border-radius:12px;padding:12px}.charts{order:2;margin-bottom:20px}.tool input[type=range]{touch-action:pan-y}}
     @media print{.ctl,.noprint,.tbtn,.side{display:none!important}.viz{grid-template-columns:minmax(0,1fr)}section{break-inside:avoid}}
     .adv summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center;color:var(--c-mut)}
     .adv[open]{display:grid;gap:8px}

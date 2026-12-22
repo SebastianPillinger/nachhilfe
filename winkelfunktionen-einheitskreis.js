@@ -154,7 +154,7 @@
     });
     function stop() { self.drag = false; }
     svg.addEventListener('pointerup', stop); svg.addEventListener('pointercancel', stop);
-    svg.style.touchAction = 'none';
+    svg.style.touchAction = 'pan-y pinch-zoom'; // Ziehen nur auf den Punkten, siehe handy.js
     window.addEventListener('resize', function () { if (!self.drag) self.draw(); });
   }
 
