@@ -197,7 +197,43 @@
     draw();
   })();
 
-  // ---------- Schritt 6: Treppe ----------
+  // ---------- Schritt 6: Celsius und Kelvin, Säulen ab dem absoluten Nullpunkt ----------
+  (function kelvin() {
+    var svg = $('skk-fig');
+    svg.setAttribute('viewBox', '0 0 480 420');
+    var A = knob('skk-a', draw), B = knob('skk-b', draw);
+    function K(c) { return c + 273.15; }
+    function Y(k) { return 372 - k * 0.55; }
+    function draw() {
+      var a = A(), b = B(), s = '', i;
+      s += text(92, 22, '°C', 'cap', 'end') + text(388, 22, 'K', 'cap', 'start');
+      s += line(110, Y(600), 110, Y(0), 'ax') + line(370, Y(600), 370, Y(0), 'ax');
+      for (i = -200; i <= 300; i += 100) s += line(98, Y(K(i)), 110, Y(K(i)), i ? 'ax' : 'ax zero') + text(92, Y(K(i)) + 6, num(i), 'tick' + (i ? '' : ' zero'), 'end');
+      for (i = 0; i <= 600; i += 100) s += line(370, Y(i), 382, Y(i), i ? 'ax' : 'ax zero') + text(388, Y(i) + 6, i, 'tick' + (i ? '' : ' zero'), 'start');
+      [[a, 'A', 'n0', 177], [b, 'B', 'n1', 303]].forEach(function (m) {
+        var y = Y(K(m[0]));
+        s += '<g class="mark ' + m[2] + '"><rect x="' + (m[3] - 38) + '" y="' + y + '" width="76" height="' + (Y(0) - y) + '" rx="4"/>' +
+          text(m[3], y - 10, m[1] + ' = ' + num(m[0]) + ' °C', 'big') + '</g>';
+      });
+      s += line(98, Y(0), 370, Y(0), 'zeroline') + text(240, 402, tr('absoluter Nullpunkt: −273,15 °C = 0 K', 'absolute zero: −273.15 °C = 0 K'), 'tick zero');
+      svg.innerHTML = s;
+      var ka = K(a), kb = K(b), q = num(kb / ka, 3);
+      $('skk-out').innerHTML = units(['°C', 'K'], [a, ka], [b, kb], [a === 0 ? tr('geht nicht', 'impossible') : num(b / a, 3), q]) +
+        '<div class="vrow ok">' + (a === b
+          ? tr('Beide sind gleich warm.', 'Both are equally warm.')
+          : tr('Nur Kelvin zählt: B ist rund ' + num(kb / ka) + '-mal so warm wie A.', 'Only kelvin counts: B is about ' + num(kb / ka) + ' times as warm as A.')) + '</div>';
+    }
+    all('#skk-pre button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-p').split(',');
+        ['skk-a', 'skk-b'].forEach(function (id, i) { $(id).value = p[i]; $(id + '-r').value = p[i]; });
+        draw();
+      });
+    });
+    draw();
+  })();
+
+  // ---------- Schritt 7: Treppe ----------
   (function climb() {
     var svg = $('sk5-fig'), chips = all('#sk5-lv button');
     var CAN = tr([
@@ -225,7 +261,7 @@
     show(1);
   })();
 
-  // ---------- Schritt 7: Drei Fragen ----------
+  // ---------- Schritt 8: Drei Fragen ----------
   (function decide() {
     var svg = $('sk6-fig'), at = 0, done = -1;
     var Q = tr(['Kann man die Antworten sinnvoll ordnen?', 'Sind die Abstände gleich groß und messbar?', 'Gibt es einen echten Nullpunkt („gar nichts“)?'],
@@ -267,7 +303,7 @@
     draw();
   })();
 
-  // ---------- Schritt 8: diskret oder stetig, hineinzoomen ----------
+  // ---------- Schritt 9: diskret oder stetig, hineinzoomen ----------
   (function zoom() {
     var svg = $('sk7-fig'), seg = all('#sk7-seg button'), rng = $('sk7-z'), mode = 0;
     // from/step je Zoomstufe, win = Teilstrich, bei dem weiter hineingezoomt wird
