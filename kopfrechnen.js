@@ -147,7 +147,7 @@
   // Passende Lern-Tools zum Nachlesen
   var LEARN = {
     negativ: [['lineare-funktionen.html', EN ? 'Linear functions' : 'Lineare Funktionen'], ['vektoren-addition.html', EN ? 'Vector addition' : 'Vektoren: Addition und Subtraktion']],
-    prozent: [['zinsen.html', EN ? 'Simple interest' : 'Zinsen: Einfache Zinsen']],
+    prozent: [['zinsen.html', EN ? 'Simple interest' : 'Zinsen: Einfache Zinsen'], ['mischungsaufgaben.html', EN ? 'Mixture problems' : 'Mischungsaufgaben']],
     quadrate: [['binomische-formeln.html', EN ? 'Binomial formulas' : 'Binomische Formeln'], ['pythagoras.html', EN ? 'Pythagorean theorem' : 'Satz des Pythagoras'], ['binaersystem.html', EN ? 'Binary system' : 'Binärsystem']],
     plusminus: [['dezimalsystem.html', EN ? 'Decimal system' : 'Dezimalsystem']],
     einmaleins: [['herausheben.html', EN ? 'Factoring out' : 'Herausheben']]
