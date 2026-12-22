@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levels of measurement explained simply: nominal, ordinal, interval, ratio, discrete and continuous – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Levels of measurement step by step: nominal, ordinal, interval and ratio scale, plus discrete and continuous. With interactive graphics, three questions to find the level and practice tasks with instant feedback.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/skalenniveaus.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/skalenniveaus.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../skalenniveaus.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term skal">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#statistik">&larr; Learning tools: Statistics</a>
+    <h1>Levels of measurement: explained simply</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">The <strong>level of measurement</strong> tells you what you may do with your data. With every step you may do <strong>more</strong>.</p>
+        <div class="formel-row"><span class="formel big">Nominal → Ordinal → Interval → Ratio</span></div>
+        <p>You need it before you work out a mean or draw a diagram. After that we look at the difference between <strong>discrete</strong> and <strong>continuous</strong>.</p>
+      </div>
+      <svg id="sk-intro" class="fig sfig" viewBox="0 0 356 212" role="img" aria-label="Staircase with four steps: nominal, ordinal, interval, ratio"></svg>
+    </div>
+
+    <section>
+      <h2>Step 1: Variables and values</h2>
+      <p>In statistics you ask many people or things about one property. The property is called a <strong>variable</strong>, the possible answers are called its <strong>values</strong>.</p>
+      <table class="cmp">
+        <thead><tr><th>Variable (question)</th><th>Values (answers)</th></tr></thead>
+        <tbody>
+          <tr><td>Pet</td><td>dog, cat, fish, …</td></tr>
+          <tr><td>Place in a race</td><td>1st, 2nd, 3rd, …</td></tr>
+          <tr><td>Height</td><td>172 cm, 180.5 cm, …</td></tr>
+        </tbody>
+      </table>
+      <p>The level of measurement always belongs to the <strong>variable</strong>. So first think about which answers are possible.</p>
+    </section>
+
+    <section>
+      <h2>Step 2: Nominal: only names</h2>
+      <p>With a <strong class="n0">nominal</strong> variable the answers are only <strong>names</strong>. You can say whether two answers are the same, and count how often each one occurs. There is no correct order.</p>
+      <div class="viz">
+        <div class="panel">
+          <p class="hint">29 children were asked about their pet.</p>
+          <button type="button" class="chip" id="sk1-mix">Shuffle the order</button>
+          <div class="calc-out" id="sk1-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="sk1-fig" role="img" aria-label="Bar chart: dog 9, cat 12, fish 3, bird 5"></svg></div>
+      </div>
+      <p><strong>Careful:</strong> numbers can be just names, too. Shirt number 10 is not twice as good as number 5.</p>
+      <p class="lead-ex">More examples: eye colour, blood group, postcode.</p>
+    </section>
+
+    <section>
+      <h2>Step 3: Ordinal: names with an order</h2>
+      <p>With an <strong class="n1">ordinal</strong> variable you can put the answers <strong>in a meaningful order</strong>. But you don't know the <strong>distances</strong> between them. Move the times and see what is left of them in the ranking.</p>
+      <div class="viz">
+        <div class="panel">
+          <p class="hint">Anna always takes 10.0 seconds.</p>
+          <div>
+            <div class="knob-head"><label for="sk2-b">Ben's time (s)</label><input type="number" id="sk2-b" value="10.4" min="10.1" max="20" step="0.1"></div>
+            <input type="range" id="sk2-b-r" min="10.1" max="20" step="0.1" value="10.4" aria-label="Ben's time">
+          </div>
+          <div>
+            <div class="knob-head"><label for="sk2-c">Clara's time (s)</label><input type="number" id="sk2-c" value="18" min="10.1" max="20" step="0.1"></div>
+            <input type="range" id="sk2-c-r" min="10.1" max="20" step="0.1" value="18" aria-label="Clara's time">
+          </div>
+          <div class="presets" id="sk2-pre">
+            <button type="button" class="chip" data-p="10.4,18">Close at the front</button>
+            <button type="button" class="chip" data-p="17,18.5">Close at the back</button>
+          </div>
+          <div class="calc-out" id="sk2-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="sk2-fig" role="img" aria-label="Measured running times on an axis at the top, the ranking from 1st to 3rd place below"></svg></div>
+      </div>
+      <p class="lead-ex">More examples: T-shirt size (S, M, L), hotel stars, school grades.</p>
+    </section>
+
+    <section>
+      <h2>Step 4: Interval: equal distances</h2>
+      <p>With an <strong class="n2">interval</strong> variable the distances are <strong>the same size everywhere</strong>. From 10 °C to 20 °C is just as far as from 20 °C to 30 °C. So you may add and subtract.</p>
+      <p>But the <strong>zero</strong> is only something people <strong>agreed on</strong>. Celsius and Fahrenheit have their zeros in different places. That is why “twice as warm” makes no sense:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="sk3-a">Temperature A (°C)</label><input type="number" id="sk3-a" value="10" min="-20" max="40" step="1"></div>
+            <input type="range" id="sk3-a-r" min="-20" max="40" step="1" value="10" aria-label="Temperature A in degrees Celsius">
+          </div>
+          <div>
+            <div class="knob-head"><label for="sk3-b">Temperature B (°C)</label><input type="number" id="sk3-b" value="20" min="-20" max="40" step="1"></div>
+            <input type="range" id="sk3-b-r" min="-20" max="40" step="1" value="20" aria-label="Temperature B in degrees Celsius">
+          </div>
+          <div class="calc-out" id="sk3-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="sk3-fig" role="img" aria-label="Thermometer with a Celsius scale on the left and a Fahrenheit scale on the right, the zeros are in different places"></svg></div>
+      </div>
+      <p class="lead-ex">More examples: calendar year, time of day.</p>
+    </section>
+
+    <section>
+      <h2>Step 5: Ratio: a true zero</h2>
+      <p>With a <strong class="n3">ratio</strong> variable, 0 really means <strong>“nothing at all”</strong>. 0 cm means no length at all, whether you measure in centimetres or inches. So now you may also <strong>divide</strong> and say “twice as long”.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="sk4-a">Length A (cm)</label><input type="number" id="sk4-a" value="8" min="1" max="20" step="1"></div>
+            <input type="range" id="sk4-a-r" min="1" max="20" step="1" value="8" aria-label="Length A in centimetres">
+          </div>
+          <div>
+            <div class="knob-head"><label for="sk4-b">Length B (cm)</label><input type="number" id="sk4-b" value="16" min="1" max="20" step="1"></div>
+            <input type="range" id="sk4-b-r" min="1" max="20" step="1" value="16" aria-label="Length B in centimetres">
+          </div>
+          <div class="calc-out" id="sk4-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="sk4-fig" role="img" aria-label="Two bars above a ruler with centimetres and inches, both scales start at the same zero"></svg></div>
+      </div>
+      <p class="lead-ex">More examples: mass, length of time, number of siblings, money in your wallet.</p>
+      <p class="hint">Interval and ratio together are often called <strong>metric</strong> (or cardinal) scales.</p>
+      <div class="task">
+        <p><strong>Task 1:</strong> Yesterday it was 10 °C, today it is 20 °C. Is it twice as warm today?</p>
+        <div class="calc-out" data-reveal="Think about it yourself first, then compare.">
+          <div class="vrow"><b>No.</b> °C is only an interval scale, its zero was agreed on.</div>
+          <div class="vrow">Correct: today it is <b>10 °C warmer</b>.</div>
+          <div class="vrow hint">For a true ratio you need kelvin, where 0 means “it can't get colder”: <span class="m">293.15 : 283.15 ≈ 1.035</span>. That is only about 3.5% more.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 6: The staircase</h2>
+      <p>Every step can do <strong>everything the steps below can do</strong>, plus something new. Tap a step:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="sk5-lv">
+            <button type="button" class="chip">Nominal</button><button type="button" class="chip">Ordinal</button><button type="button" class="chip">Interval</button><button type="button" class="chip">Ratio</button>
+          </div>
+          <div class="calc-out" id="sk5-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="sk5-fig" role="img" aria-label="Staircase with four steps and the allowed operations"></svg></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 2:</strong> A group has the T-shirt sizes S, S, M, L, XL. Which of these can you give: mode, median, arithmetic mean?</p>
+        <div class="calc-out" data-reveal="Think about it yourself first, then compare.">
+          <div class="vrow">T-shirt sizes are <b class="n1">ordinal</b>.</div>
+          <div class="vrow"><span class="good">✓</span> Mode: <b>S</b> (it occurs twice)</div>
+          <div class="vrow"><span class="good">✓</span> Median: <b>M</b> (the middle one of 5 ordered values)</div>
+          <div class="vrow"><span class="bad">✗</span> Arithmetic mean: you can't calculate S + M.</div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Task 3 (food for thought):</strong> School grades are ordinal. Why do we still use grade averages?</p>
+        <div class="calc-out" data-reveal="Think about it yourself first, then compare.">
+          <div class="vrow">For the average we pretend that the distances between the grades are <b>all equal</b>. That is practical and common, but strictly speaking <b>not allowed</b>.</div>
+          <div class="vrow">The clean choice would be the <b>median</b> of the grades.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 7: Three questions to find the level</h2>
+      <p>Think of a variable, for example from your homework, and answer the questions in order. At the first <strong>no</strong> you are done.</p>
+      <div class="viz">
+        <div class="panel">
+          <p class="sk-ask" id="sk6-q" aria-live="polite"></p>
+          <div class="sk-yn" id="sk6-yn"><button type="button" class="chip" id="sk6-y">Yes</button><button type="button" class="chip" id="sk6-n">No</button></div>
+          <button type="button" class="chip" id="sk6-re">Start again</button>
+        </div>
+        <div><svg class="fig sfig" id="sk6-fig" role="img" aria-label="Decision tree with three questions leading to nominal, ordinal, interval or ratio"></svg></div>
+      </div>
+      <p class="hint">Tip for question 3: say “twice as much” out loud. If it makes sense (twice as heavy), it is ratio. If it sounds odd (twice as much o'clock), it is interval.</p>
+    </section>
+
+    <section>
+      <h2>Step 8: Discrete or continuous?</h2>
+      <p>This is a <strong>second, separate question</strong>: are there more values between two values?</p>
+      <div class="formel-row"><span class="formel">discrete: count</span><span class="formel">continuous: measure</span></div>
+      <p>Zoom in and see what lies between the values:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="sk7-seg"><button type="button" aria-pressed="true">Siblings</button><button type="button" aria-pressed="false">Height</button></div>
+          <div>
+            <div class="knob-head"><label for="sk7-z">Zoom in</label></div>
+            <input type="range" id="sk7-z" min="0" max="3" step="1" value="1">
+          </div>
+          <div class="calc-out" id="sk7-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="sk7-fig" role="img" aria-label="Number line you can zoom into step by step"></svg></div>
+      </div>
+      <p>Three things to remember:</p>
+      <ul class="mini-list">
+        <li><strong>Nominal and ordinal</strong> are always discrete, because they are separate categories.</li>
+        <li><strong>Rounded is still continuous:</strong> you write down 172 cm, but nobody is exactly 172 cm tall.</li>
+        <li><strong>Money</strong> is strictly speaking discrete (smallest unit 1 cent). Because the steps are so small, it is often treated as continuous. This is called <strong>quasi-continuous</strong>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Step 9: Both together</h2>
+      <p>So every variable gets two answers. Interval and ratio variables can be either:</p>
+      <table class="cmp">
+        <thead><tr><th></th><th>discrete</th><th>continuous</th></tr></thead>
+        <tbody>
+          <tr><td><strong class="n0">Nominal</strong></td><td>blood group</td><td>doesn't exist</td></tr>
+          <tr><td><strong class="n1">Ordinal</strong></td><td>hotel stars</td><td>doesn't exist</td></tr>
+          <tr><td><strong class="n2">Interval</strong></td><td>year of birth</td><td>temperature in °C</td></tr>
+          <tr><td><strong class="n3">Ratio</strong></td><td>siblings</td><td>height</td></tr>
+        </tbody>
+      </table>
+      <div class="task">
+        <p><strong>Task 4:</strong> Find both for the <strong>time of day</strong> a train arrives and for its <strong>journey time</strong>.</p>
+        <div class="calc-out" data-reveal="Think about it yourself first, then compare.">
+          <div class="vrow">Time of day: <b class="n2">interval</b>, continuous. 0:00 does not mean “no time”, and 10:00 is not “twice as much” as 5:00.</div>
+          <div class="vrow">Journey time: <b class="n3">ratio</b>, continuous. 0 minutes means “no journey at all”, and 40 minutes is twice as long as 20 minutes.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Everything at a glance</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Question 1: What may I calculate?</span><span class="formel sk-line">Nominal → Ordinal → Interval → Ratio</span></div>
+        <div class="formel-box"><span>Question 2: Is there anything in between?</span><span class="formel">discrete or continuous</span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Nominal</span><span class="formel light">only names, mode</span></div>
+        <div class="formel-box"><span>Ordinal</span><span class="formel light">order, median</span></div>
+        <div class="formel-box"><span>Interval</span><span class="formel light">equal distances, mean</span></div>
+        <div class="formel-box"><span>Ratio</span><span class="formel light">true zero, “twice as much”</span></div>
+      </div>
+    </section>
+
+    <section id="sk-ex">
+      <h2>Practice</h2>
+      <p>Which level of measurement fits? Choose a difficulty and tap your answer.</p>
+      <div class="ex-head">
+        <div class="seg seg3" id="sk-ex-seg"><button type="button" aria-pressed="true">Level only</button><button type="button" aria-pressed="false">+ discrete/cont.</button><button type="button" aria-pressed="false">Tricky mix</button></div>
+        <strong id="sk-ex-score" aria-live="polite"></strong>
+      </div>
+      <div class="task">
+        <p><strong>Variable:</strong> <span class="ex-q" id="sk-ex-q" aria-live="polite"></span></p>
+        <div class="sk-pick" role="group" aria-label="Level of measurement"><span>Level of measurement</span><div id="sk-ex-s"><button type="button" class="chip">Nominal</button><button type="button" class="chip">Ordinal</button><button type="button" class="chip">Interval</button><button type="button" class="chip">Ratio</button></div></div>
+        <div class="sk-pick" id="sk-ex-dbox" role="group" aria-label="Discrete or continuous"><span>Discrete or continuous?</span><div id="sk-ex-d"><button type="button" class="chip">discrete</button><button type="button" class="chip">continuous</button></div></div>
+        <div class="sk-go"><button type="button" class="btn btn-small" id="sk-ex-check">Check</button><button type="button" class="chip" id="sk-ex-new">New task</button></div>
+        <div class="calc-out" id="sk-ex-sol" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>The right average</strong>Mode, median or arithmetic mean: the level of measurement decides what is allowed.</li><li><strong>The right diagram</strong>Discrete goes with a bar chart with gaps, continuous with a histogram. Try it in the <a href="../statistik-rechner.html" hreflang="de">statistics calculator (in German)</a>.</li><li><strong>Grouping into classes</strong>With continuous variables almost every value occurs only once. That is why you group them into classes.</li><li><strong>Surveys</strong>If you think about the level of measurement first, you ask questions you can actually evaluate later.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>“It's a number, so I can calculate with it.” Postcodes and shirt numbers are still only nominal.</li>
+        <li>“20 °C is twice as warm as 10 °C.” There is no “twice as much” on interval scales.</li>
+        <li>Mixing up time of day and length of time: time of day is interval, length of time is ratio.</li>
+        <li>“Rounded, so discrete.” What counts is the variable, not how precisely you write it down.</li>
+        <li>“Large counts are continuous.” Even 1 million inhabitants are counted, so discrete.</li>
+      </ul>
+      <p class="hint">Continue with the <a href="../statistik-rechner.html" hreflang="de">statistics calculator (in German)</a>: classes, histogram and distribution function for continuous data.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> Statistics is full of proportions. Practise <strong>percentages</strong> in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../handy.js"></script>
+<script src="../reveal.js"></script>
+<script src="../skalenniveaus.js"></script>
+</body>
+</html>
