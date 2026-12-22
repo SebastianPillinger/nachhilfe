@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mixture problems explained simply with marbles – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Mixture problems step by step: pouring marbles together, table, equation. With water, pure substances and prices, random practice tasks to reveal and a calculator with full working.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/mischungsaufgaben.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/mischungsaufgaben.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../mischungsaufgaben.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term misch">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Word problems: all parts">
+      <span class="series-title">Word problems</span>
+      <a aria-current="page" href="mischungsaufgaben.html">Part 1: Mixture problems</a><span class="soon">Motion problems coming soon</span>
+    </nav>
+    <h1>Mixture problems: explained simply</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">If you pour two bags of marbles together, <strong>no marble gets lost</strong>. That is all there is to mixture problems, no matter if they are about juice, salt, gold or coffee.</p>
+        <p>The trick: don't work with the percentages alone. Count <strong>how many blue marbles</strong> are really inside.</p>
+      </div>
+      <svg id="mi-intro" class="fig hfig" viewBox="0 0 296 134" role="img" aria-label="1 of 4 and 3 of 6 blue marbles together give 4 of 10, so 40 percent"></svg>
+    </div>
+
+    <section>
+      <h2>Step 1: What is a share?</h2>
+      <p>The <strong>share</strong> tells you what part of the marbles is blue. Divide the blue ones by <strong>all</strong> marbles.</p>
+      <div class="formel-row"><span class="formel light">share = blue : all</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi1-n">All marbles</label><input type="number" id="mi1-n" value="10" min="1" max="20" step="1"></div>
+            <input type="range" id="mi1-n-r" min="1" max="20" step="1" value="10" aria-label="All marbles">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi1-b" class="p1">Of these blue</label><input type="number" id="mi1-b" value="3" min="0" max="20" step="1"></div>
+            <input type="range" id="mi1-b-r" min="0" max="20" step="1" value="3" aria-label="Of these blue">
+          </div>
+          <div class="calc-out" id="mi1-out" aria-live="polite"></div>
+        </div>
+        <div class="mi-pic"><svg class="fig hfig" id="mi1-fig" role="img" aria-label="Jar with blue and orange marbles"></svg></div>
+      </div>
+      <p>It works the other way round too: if you know the share, you get the blue marbles by <strong>multiplying</strong>. 30 % of 20 marbles is 20·0.3 = 6 blue ones.</p>
+      <div class="formel-row"><span class="formel light">blue = all · share</span></div>
+    </section>
+
+    <section>
+      <h2>Step 2: Pouring two bags together</h2>
+      <p>Pour the marbles together, then sort them. You can add up the <strong>blue</strong> ones and you can add up <strong>all</strong> of them. Only then work out the new share.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi2-n1">Bag 1: all</label><input type="number" id="mi2-n1" value="10" min="1" max="20" step="1"></div>
+            <input type="range" id="mi2-n1-r" min="1" max="20" step="1" value="10" aria-label="Bag 1: all">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi2-b1" class="p1">Bag 1: blue</label><input type="number" id="mi2-b1" value="2" min="0" max="20" step="1"></div>
+            <input type="range" id="mi2-b1-r" min="0" max="20" step="1" value="2" aria-label="Bag 1: blue">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi2-n2">Bag 2: all</label><input type="number" id="mi2-n2" value="20" min="1" max="20" step="1"></div>
+            <input type="range" id="mi2-n2-r" min="1" max="20" step="1" value="20" aria-label="Bag 2: all">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi2-b2" class="p1">Bag 2: blue</label><input type="number" id="mi2-b2" value="13" min="0" max="20" step="1"></div>
+            <input type="range" id="mi2-b2-r" min="0" max="20" step="1" value="13" aria-label="Bag 2: blue">
+          </div>
+        </div>
+        <div class="mi-pic">
+          <div class="seg seg3" id="mi2-seg"><button type="button" aria-pressed="true">Apart</button><button type="button" aria-pressed="false">Pour together</button><button type="button" aria-pressed="false">Sort</button></div>
+          <svg class="fig hfig" id="mi2-fig" role="img" aria-label="Two jars of marbles being poured into one big jar"></svg>
+          <div class="calc-out" id="mi2-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: Where does the mixture end up?</h2>
+      <p>Bag 1 has 20 % blue marbles, bag 2 has 80 %. The mixture is <strong>always in between</strong>, closer to the <strong>larger amount</strong>. It works like a seesaw: the green point where it balances is the share of the mixture.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi3-m1">Marbles in bag 1</label><input type="number" id="mi3-m1" value="20" min="10" max="100" step="10"></div>
+            <input type="range" id="mi3-m1-r" min="10" max="100" step="10" value="20" aria-label="Marbles in bag 1">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi3-m2">Marbles in bag 2</label><input type="number" id="mi3-m2" value="60" min="10" max="100" step="10"></div>
+            <input type="range" id="mi3-m2-r" min="10" max="100" step="10" value="60" aria-label="Marbles in bag 2">
+          </div>
+          <div class="calc-out" id="mi3-out" aria-live="polite"></div>
+        </div>
+        <div class="mi-pic"><svg class="fig hfig" id="mi3-fig" role="img" aria-label="Seesaw from 0 to 100 percent with two bags and the balance point"></svg></div>
+      </div>
+      <p class="hint">This is your quickest check: if your result is not between the two shares, something went wrong.</p>
+    </section>
+
+    <section>
+      <h2>Step 4: From marbles to juice</h2>
+      <p>You can't count liquids, but it works exactly the same way. Imagine the <strong>pure juice</strong> sinks to the bottom: those are your blue marbles. The rest is water.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi4-m1">Type 1: amount (l)</label><input type="number" id="mi4-m1" value="3" min="1" max="6" step="1"></div>
+            <input type="range" id="mi4-m1-r" min="1" max="6" step="1" value="3" aria-label="Type 1: amount (l)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi4-p1" class="p1">Type 1: juice (%)</label><input type="number" id="mi4-p1" value="20" min="0" max="100" step="5"></div>
+            <input type="range" id="mi4-p1-r" min="0" max="100" step="5" value="20" aria-label="Type 1: juice (%)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi4-m2">Type 2: amount (l)</label><input type="number" id="mi4-m2" value="2" min="1" max="6" step="1"></div>
+            <input type="range" id="mi4-m2-r" min="1" max="6" step="1" value="2" aria-label="Type 2: amount (l)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi4-p2" class="p1">Type 2: juice (%)</label><input type="number" id="mi4-p2" value="45" min="0" max="100" step="5"></div>
+            <input type="range" id="mi4-p2-r" min="0" max="100" step="5" value="45" aria-label="Type 2: juice (%)">
+          </div>
+        </div>
+        <div class="mi-pic">
+          <svg class="fig hfig" id="mi4-fig" role="img" aria-label="Two glasses of juice together make a third"></svg>
+          <div class="calc-out" id="mi4-out" aria-live="polite"></div>
+        </div>
+      </div>
+      <p>In every row you work out <strong>amount · share</strong>. You may add up the last column, because no juice gets lost:</p>
+      <div class="formel-row"><span class="formel big">m<sub>1</sub>·p<sub>1</sub> + m<sub>2</sub>·p<sub>2</sub> = m·p</span></div>
+      <p class="hint">m<sub>1</sub>, m<sub>2</sub> are the amounts, p<sub>1</sub>, p<sub>2</sub> the shares as decimals (20 % = 0.2). The mixture has the amount m = m<sub>1</sub> + m<sub>2</sub> and the share p.</p>
+      <div class="task">
+        <p><strong>Task 1:</strong> 4 l of fruit drink with 10 % juice are mixed with 6 l of fruit drink with 60 % juice. What percentage of juice does the mixture have?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Pure juice: <span class="p1">4·0.1 + 6·0.6 = 0.4 + 3.6 = 4 l</span></div>
+          <div class="vrow">Total amount: 4 + 6 = 10 l</div>
+          <div class="vrow"><b>Share = 4 : 10 = 0.4 = 40 %</b></div>
+          <div class="vrow hint">Check: 40 % is between 10 % and 60 % and closer to the larger amount ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 5: How much to add? Try it out</h2>
+      <p>Usually you are not looking for the share but for an <strong>amount</strong>. An example:</p>
+      <p><strong>You have 6 l of fruit drink with 20 % juice. How many litres with 60 % juice must you add so that the mixture has 30 % juice?</strong></p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi5-x" class="cx">Litres of type 2</label><input type="number" id="mi5-x" value="5" min="0" max="8" step="1"></div>
+            <input type="range" id="mi5-x-r" min="0" max="8" step="1" value="5" aria-label="Litres of type 2">
+          </div>
+          <div class="calc-out" id="mi5-out" aria-live="polite"></div>
+        </div>
+        <div class="mi-pic"><svg class="fig hfig" id="mi5-fig" role="img" aria-label="Two bars: juice that is in it and juice that is needed"></svg></div>
+      </div>
+      <p class="hint">Move the slider until both bars are equally long.</p>
+    </section>
+
+    <section>
+      <h2>Step 6: The same with an equation</h2>
+      <p>So that you don't have to guess, call the unknown amount <span class="cx">x</span> and fill in the table. The mixture then has 6 + <span class="cx">x</span> litres.</p>
+      <table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">Amount</th><th scope="col">Share</th><th scope="col">pure juice</th></tr></thead><tbody><tr><th scope="row">Type 1</th><td>6</td><td>0.2</td><td>6·0.2</td></tr><tr><th scope="row">Type 2</th><td><span class="cx">x</span></td><td>0.6</td><td><span class="cx">x</span>·0.6</td></tr><tr class="sum"><th scope="row">Mixture</th><td>6 + <span class="cx">x</span></td><td>0.3</td><td>(6 + <span class="cx">x</span>)·0.3</td></tr></tbody></table>
+      <p>The <strong>last column already is the equation</strong>: row 1 + row 2 = mixture.</p>
+      <div class="formel-row"><span class="formel light">6·0.2 + <span class="cx">x</span>·0.6 = (6 + <span class="cx">x</span>)·0.3</span></div>
+      <div class="task">
+        <p><strong>Task 2:</strong> Solve the equation.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">1.2 + 0.6<span class="cx">x</span> = 1.8 + 0.3<span class="cx">x</span> <span class="op">|&nbsp;− 0.3<span class="cx">x</span></span></div>
+          <div class="vrow">1.2 + 0.3<span class="cx">x</span> = 1.8 <span class="op">|&nbsp;− 1.2</span></div>
+          <div class="vrow">0.3<span class="cx">x</span> = 0.6 <span class="op">|&nbsp;: 0.3</span></div>
+          <div class="vrow"><span class="cx">x</span> = 2</div>
+          <div class="vrow"><b>You must add 2 l of type 2.</b></div>
+          <div class="vrow hint">Check: 1.2 + 2·0.6 = 2.4 l of juice in 8 l, and 2.4 : 8 = 0.3 = 30 % ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 7: The total amount is given</h2>
+      <p>Sometimes you only know how much you want in the end, for example <strong>10 litres</strong>. If you take <span class="cx">x</span> litres of type 1, the <strong>rest</strong> is type 2: 10 − <span class="cx">x</span>.</p>
+      <div class="task">
+        <p><strong>Task 3:</strong> You need 10 l with 30 % juice. There is type 1 with 20 % and type 2 with 45 %. How much of each do you take?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">Amount</th><th scope="col">Share</th><th scope="col">pure juice</th></tr></thead><tbody><tr><th scope="row">Type 1</th><td><span class="cx">x</span></td><td>0.2</td><td><span class="cx">x</span>·0.2</td></tr><tr><th scope="row">Type 2</th><td>10 − <span class="cx">x</span></td><td>0.45</td><td>(10 − <span class="cx">x</span>)·0.45</td></tr><tr class="sum"><th scope="row">Mixture</th><td>10</td><td>0.3</td><td>10·0.3</td></tr></tbody></table></div>
+          <div class="vrow"><span class="cx">x</span>·0.2 + (10 − <span class="cx">x</span>)·0.45 = 10·0.3</div>
+          <div class="vrow">0.2<span class="cx">x</span> + 4.5 − 0.45<span class="cx">x</span> = 3</div>
+          <div class="vrow">4.5 − 0.25<span class="cx">x</span> = 3 <span class="op">|&nbsp;− 4.5</span></div>
+          <div class="vrow">−0.25<span class="cx">x</span> = −1.5 <span class="op">|&nbsp;: (−0.25)</span></div>
+          <div class="vrow note">Dividing by a negative number: minus divided by minus gives plus.</div>
+          <div class="vrow"><span class="cx">x</span> = 6, &ensp;10 − 6 = 4</div>
+          <div class="vrow"><b>You take 6 l of type 1 and 4 l of type 2.</b></div>
+          <div class="vrow hint">Check: 6·0.2 + 4·0.45 = 1.2 + 1.8 = 3 and 10·0.3 = 3 ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 8: Water and pure substance</h2>
+      <p>In some problems a share seems to be missing. It is hidden in the text: <strong>water</strong> contains no juice at all, so 0 %. A <strong>pure</strong> substance is all blue, so 100 %.</p>
+      <div class="formel-row"><span class="formel light">water: p = 0</span><span class="formel light">pure substance: p = 1</span></div>
+      <div class="task">
+        <p><strong>Task 4:</strong> 5 l of a juice drink have 40 % juice. How much water must you add so that only 25 % is left?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">5·0.4 + <span class="cx">x</span>·0 = (5 + <span class="cx">x</span>)·0.25</div>
+          <div class="vrow">2 = 1.25 + 0.25<span class="cx">x</span> <span class="op">|&nbsp;− 1.25</span></div>
+          <div class="vrow">0.75 = 0.25<span class="cx">x</span> <span class="op">|&nbsp;: 0.25</span></div>
+          <div class="vrow"><span class="cx">x</span> = 3</div>
+          <div class="vrow"><b>You must add 3 l of water.</b></div>
+          <div class="vrow hint">Check: there are still 2 l of juice, now in 8 l: 2 : 8 = 0.25 = 25 % ✓</div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Task 5:</strong> 8 kg of a salt solution have 10 % salt. How much pure salt must you add to get 20 %?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">8·0.1 + <span class="cx">x</span>·1 = (8 + <span class="cx">x</span>)·0.2</div>
+          <div class="vrow">0.8 + <span class="cx">x</span> = 1.6 + 0.2<span class="cx">x</span> <span class="op">|&nbsp;− 0.2<span class="cx">x</span></span></div>
+          <div class="vrow">0.8 + 0.8<span class="cx">x</span> = 1.6 <span class="op">|&nbsp;− 0.8</span></div>
+          <div class="vrow">0.8<span class="cx">x</span> = 0.8 <span class="op">|&nbsp;: 0.8</span></div>
+          <div class="vrow"><span class="cx">x</span> = 1</div>
+          <div class="vrow"><b>You must add 1 kg of salt.</b></div>
+          <div class="vrow hint">Check: 0.8 + 1 = 1.8 kg of salt in 9 kg, and 1.8 : 9 = 0.2 = 20 % ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 9: Mixing prices</h2>
+      <p>Coffee, tea or nuts are mixed too. Instead of the share you use the <strong>price per kg</strong>, and instead of blue marbles you count <strong>euros</strong>. The calculation stays the same.</p>
+      <div class="task">
+        <p><strong>Task 6:</strong> You mix coffee at €12/kg with coffee at €17/kg. You want 10 kg at €15/kg. How much of each type do you need?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">Amount (kg)</th><th scope="col">Price per kg</th><th scope="col">Cost (€)</th></tr></thead><tbody><tr><th scope="row">Type 1</th><td><span class="cx">x</span></td><td>12</td><td><span class="cx">x</span>·12</td></tr><tr><th scope="row">Type 2</th><td>10 − <span class="cx">x</span></td><td>17</td><td>(10 − <span class="cx">x</span>)·17</td></tr><tr class="sum"><th scope="row">Mixture</th><td>10</td><td>15</td><td>10·15</td></tr></tbody></table></div>
+          <div class="vrow">12<span class="cx">x</span> + 170 − 17<span class="cx">x</span> = 150</div>
+          <div class="vrow">170 − 5<span class="cx">x</span> = 150 <span class="op">|&nbsp;− 170</span></div>
+          <div class="vrow">−5<span class="cx">x</span> = −20 <span class="op">|&nbsp;: (−5)</span></div>
+          <div class="vrow"><span class="cx">x</span> = 4, &ensp;10 − 4 = 6</div>
+          <div class="vrow"><b>You need 4 kg at €12/kg and 6 kg at €17/kg.</b></div>
+          <div class="vrow hint">Check: 4·12 + 6·17 = 48 + 102 = 150 and 10·15 = 150 ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Everything at a glance</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Mixture equation</span><span class="formel">m<sub>1</sub>·p<sub>1</sub> + m<sub>2</sub>·p<sub>2</sub> = m·p</span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Share wanted</span><span class="formel light">pure substance : total amount</span></div>
+        <div class="formel-box"><span>Amount wanted</span><span class="formel light">type 2: x, mixture: m<sub>1</sub> + x</span></div>
+        <div class="formel-box"><span>Total amount known</span><span class="formel light">type 1: x, type 2: m − x</span></div>
+      </div>
+      <details class="extra">
+        <summary>Extra: the mixing cross (alligation)</summary>
+        <p>Some schools use the mixing cross as a shortcut. You work out the distances to the target <strong>crosswise</strong> and get the ratio of the amounts.</p>
+        <div class="formel-row"><span class="formel light">m<sub>1</sub> : m<sub>2</sub> = |p<sub>2</sub> − p| : |p − p<sub>1</sub>|</span></div>
+        <p>Example from task 3: 20 % and 45 %, target 30 %.<br>Type 1 gets the distance of type 2: 45 − 30 = 15.<br>Type 2 gets the distance of type 1: 30 − 20 = 10.<br>The ratio is 15 : 10 = 3 : 2. For 10 l that is 6 l and 4 l ✓</p>
+      </details>
+    </section>
+
+    <section id="mi-ex">
+      <h2>Practice</h2>
+      <p>Get as many tasks as you like. Draw the table on paper first, work it out and then reveal. "Mixed and tricky" also includes water, pure substances and prices.</p>
+      <div class="ex-head">
+        <div class="seg seg4" id="mi-ex-seg"><button type="button" aria-pressed="true">Find the share</button><button type="button" aria-pressed="false">Find the amount</button><button type="button" aria-pressed="false">Both amounts</button><button type="button" aria-pressed="false">Mixed and tricky</button></div>
+        <button type="button" class="chip" id="mi-ex-new">New task</button>
+      </div>
+      <div class="task">
+        <p class="ex-q" id="mi-ex-q"></p>
+        <div class="calc-out" id="mi-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="mi-calc">
+      <h2>Calculator with full working</h2>
+      <div class="vc-rows">
+        <div><div class="vc-label"><label for="mc-kind">What are you looking for?</label></div>
+          <select id="mc-kind"><option value="p">Share or price of the mixture</option><option value="m2" selected>Amount of type 2</option><option value="both">Both amounts (total amount known)</option><option value="p2">Share or price of type 2</option></select></div>
+        <div class="vc-in">
+          <label>Calculate with <select id="mc-mode"><option value="pct">percent</option><option value="price">prices</option></select></label>
+          <label>Unit <select id="mc-unit"><option>l</option><option>ml</option><option>kg</option><option>g</option></select></label>
+        </div>
+        <div class="mc-group"><div class="vc-label">Type 1</div><div class="vc-in">
+          <label>Amount <input type="text" inputmode="decimal" id="mc-m1" value="6" autocomplete="off"> <span class="u"></span></label>
+          <label><span class="pword">Share</span> <input type="text" inputmode="decimal" id="mc-p1" value="20" autocomplete="off"> <span class="u"></span></label>
+        </div></div>
+        <div class="mc-group"><div class="vc-label">Type 2</div><div class="vc-in">
+          <label>Amount <input type="text" inputmode="decimal" id="mc-m2" value="4" autocomplete="off"> <span class="u"></span></label>
+          <label><span class="pword">Share</span> <input type="text" inputmode="decimal" id="mc-p2" value="60" autocomplete="off"> <span class="u"></span></label>
+        </div></div>
+        <div class="mc-group"><div class="vc-label">Mixture</div><div class="vc-in">
+          <label>Amount <input type="text" inputmode="decimal" id="mc-m" value="10" autocomplete="off"> <span class="u"></span></label>
+          <label><span class="pword">Share</span> <input type="text" inputmode="decimal" id="mc-p" value="30" autocomplete="off"> <span class="u"></span></label>
+        </div></div>
+      </div>
+      <div class="calc-steps calc-out" id="mc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">For water enter 0 %, for a pure substance 100 %.</p>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>Cooking and drinks</strong>Diluting syrup or mixing two juices until the taste is right.</li><li><strong>Chemistry and pharmacy</strong>Bringing acids, salt solutions or alcohol to the right strength.</li><li><strong>Jewellery</strong>Gold is mixed with other metals. 18-carat gold has a gold share of 75 %.</li><li><strong>Trade</strong>Setting the price of a coffee, tea or nut mix.</li><li><strong>Average grades</strong>If a test counts double, that is a mixture too: the test has the larger amount.</li><li><strong>Investing money</strong>One part earns 1 %, another 3 %. How much does it earn altogether? More on <a href="zinsen.html">interest</a>.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Adding percentages: 20 % and 60 % never make 80 %. The mixture is always in between.</li>
+        <li>Just taking the middle: (20 % + 60 %) : 2 = 40 % is only right if both amounts are equal.</li>
+        <li>Forgetting the x in the mixture: if you add x litres, there are 6 + x litres, not 6 any more.</li>
+        <li>Forgetting the bracket: (6 + x)·0.3 = 1.8 + 0.3x. The 0.3 belongs to both parts.</li>
+        <li>Converting percent wrongly: 5 % = 0.05, not 0.5.</li>
+        <li>Signs when dividing: −0.25x = −1.5 gives x = +6.</li>
+      </ul>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> Mixtures are easier when you are quick with <strong>percentages</strong>. Practise them in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js"></script>
+<script src="../terme.js"></script>
+<script src="../mischungsaufgaben.js"></script>
+</body>
+</html>

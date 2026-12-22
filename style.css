@@ -1248,3 +1248,57 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 @media (max-width: 860px) { .term .bf-pic { order: -1; } }
 @media (max-width: 520px) { .term .formel.big { font-size: 1.32rem; padding: .5rem .7rem; } .term .formel { font-size: 1.15rem; padding: .4rem .7rem; } .term .formel.light { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .term .hfig .slide, .term .hfig .turn { transition: none; } }
+
+/* Textaufgaben, Teil 1: Mischungsaufgaben (nutzt .term) */
+.misch .cx { color: var(--pv); font-weight: 700; }
+:root[data-theme="dark"] .misch { --pv: #b197fc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .misch { --pv: #b197fc; } }
+.misch .jar { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
+.misch .marble { transition: transform .9s ease-in-out; }
+.misch .mb circle { fill: var(--pa); } .misch .mo circle { fill: var(--pb); }
+.misch .marble .shine { fill: #fff; fill-opacity: .6; }
+.misch #mi-intro { max-width: 340px; }
+.misch #mi1-fig { max-width: 460px; }
+.misch .hfig .lab { fill: var(--text); }
+.misch .hfig .lab.p1 { fill: var(--pa); } .misch .hfig .lab.p2 { fill: var(--ph); }
+.misch .beam { stroke: var(--text); stroke-width: 6; stroke-linecap: round; }
+.misch .tk { stroke: var(--muted); stroke-width: 1.5; }
+.misch .mid { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.misch .pivot { fill: var(--ph); }
+.misch .bag { stroke: var(--text); stroke-width: 2; }
+.misch .bag.low { fill: color-mix(in srgb, var(--pa) 20%, var(--pb)); }
+.misch .bag.high { fill: color-mix(in srgb, var(--pa) 80%, var(--pb)); }
+.misch .hfig .bagt { font-size: 17px; font-weight: 800; fill: #fff; paint-order: stroke; stroke: rgba(0, 0, 0, .55); stroke-width: 3px; }
+.misch .water { fill: color-mix(in srgb, var(--pa) 14%, var(--surface)); }
+.misch .pure { fill: var(--pa); }
+.misch .hfig .part.px { fill: color-mix(in srgb, var(--pv) 26%, var(--surface)); stroke: var(--pv); stroke-width: 2.5; }
+.misch .hfig .inl.px { fill: var(--pv); }
+.misch .mixtab { border-collapse: collapse; margin: .5rem 0 .7rem; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.misch .mixtab th, .misch .mixtab td { padding: .4rem .75rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.misch .mixtab thead th { font-size: .85rem; color: var(--muted); white-space: normal; }
+.misch .mixtab .sum th, .misch .mixtab .sum td { border-top: 2.5px solid var(--text); border-bottom: 0; }
+.misch .ex-q { font-size: 1.12rem; font-weight: 600; white-space: normal; line-height: 1.6; }
+.misch .task > p { max-width: 70ch; }
+.misch .viz + p { margin-top: 1.1rem; }
+.misch #mi2-seg { margin-bottom: .9rem; }
+.misch .vc-in label .pword { font-size: 1rem; }
+.misch .mc-group { display: grid; gap: .3rem; }
+.misch .mc-group[hidden] { display: none; }
+.misch .vc-in label { flex-wrap: nowrap; }
+.misch .vc-in input { width: 84px; }
+.misch .vc-rows select { max-width: 420px; }
+.misch .vc-in select { width: auto; }
+.misch details.extra { max-width: 760px; margin-top: 1.2rem; }
+.misch details.extra summary { color: var(--primary); }
+.misch details.extra p { color: var(--text); }
+.misch .formel sub { font-size: .6em; }
+.misch #mi-ex-seg button { min-height: 44px; }
+@media (max-width: 860px) { .misch .mi-pic { order: -1; } }
+@media (max-width: 520px) {
+  .misch .mixtab th, .misch .mixtab td { padding: .35rem .25rem; font-size: .9rem; }
+  .misch .calc-out .op { margin-left: .4em; }
+  .misch #mi-ex-seg, .misch #mi2-seg { width: 100%; border-radius: 16px; }
+  .misch #mi-ex-seg { grid-template-columns: 1fr 1fr; }
+  .misch .formel.big { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .misch .marble { transition: none; } }

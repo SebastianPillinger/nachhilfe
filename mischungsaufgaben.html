@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mischungsaufgaben einfach erklärt mit Murmeln – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Mischungsaufgaben Schritt für Schritt: Murmeln zusammenschütten, Tabelle, Gleichung. Mit Wasser, reinem Stoff und Preisen, Zufallsübungen zum Aufdecken und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/mischungsaufgaben.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/mischungsaufgaben.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/mischungsaufgaben.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term misch">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Textaufgaben: alle Teile">
+      <span class="series-title">Textaufgaben</span>
+      <a aria-current="page" href="mischungsaufgaben.html">Teil 1: Mischungsaufgaben</a><span class="soon">Bewegungsaufgaben folgen</span>
+    </nav>
+    <h1>Mischungsaufgaben: einfach erklärt</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Schüttest du zwei Säckchen Murmeln zusammen, geht <strong>keine Murmel verloren</strong>. Mehr steckt hinter Mischungsaufgaben nicht, egal ob es um Saft, Salz, Gold oder Kaffee geht.</p>
+        <p>Der Trick: Du rechnest nicht mit den Prozenten allein, sondern zählst, <strong>wie viele blaue Murmeln</strong> wirklich drin sind.</p>
+      </div>
+      <svg id="mi-intro" class="fig hfig" viewBox="0 0 296 134" role="img" aria-label="1 von 4 und 3 von 6 blauen Murmeln ergeben zusammen 4 von 10, also 40 Prozent"></svg>
+    </div>
+
+    <section>
+      <h2>Schritt 1: Was ist ein Anteil?</h2>
+      <p>Der <strong>Anteil</strong> sagt dir, welcher Teil der Murmeln blau ist. Du dividierst die blauen durch <strong>alle</strong> Murmeln.</p>
+      <div class="formel-row"><span class="formel light">Anteil = blaue : alle</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi1-n">Alle Murmeln</label><input type="number" id="mi1-n" value="10" min="1" max="20" step="1"></div>
+            <input type="range" id="mi1-n-r" min="1" max="20" step="1" value="10" aria-label="Alle Murmeln">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi1-b" class="p1">Davon blau</label><input type="number" id="mi1-b" value="3" min="0" max="20" step="1"></div>
+            <input type="range" id="mi1-b-r" min="0" max="20" step="1" value="3" aria-label="Davon blau">
+          </div>
+          <div class="calc-out" id="mi1-out" aria-live="polite"></div>
+        </div>
+        <div class="mi-pic"><svg class="fig hfig" id="mi1-fig" role="img" aria-label="Glas mit blauen und orangen Murmeln"></svg></div>
+      </div>
+      <p>Umgekehrt geht es auch: Kennst du den Anteil, bekommst du die blauen Murmeln durch <strong>Multiplizieren</strong>. 30 % von 20 Murmeln sind 20·0,3 = 6 blaue.</p>
+      <div class="formel-row"><span class="formel light">blaue = alle · Anteil</span></div>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Zwei Säckchen zusammenschütten</h2>
+      <p>Schütte die Murmeln zusammen und sortiere sie dann. Die <strong>blauen</strong> kannst du addieren und <strong>alle</strong> kannst du addieren. Erst danach rechnest du den neuen Anteil aus.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi2-n1">Säckchen 1: alle</label><input type="number" id="mi2-n1" value="10" min="1" max="20" step="1"></div>
+            <input type="range" id="mi2-n1-r" min="1" max="20" step="1" value="10" aria-label="Säckchen 1: alle">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi2-b1" class="p1">Säckchen 1: blau</label><input type="number" id="mi2-b1" value="2" min="0" max="20" step="1"></div>
+            <input type="range" id="mi2-b1-r" min="0" max="20" step="1" value="2" aria-label="Säckchen 1: blau">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi2-n2">Säckchen 2: alle</label><input type="number" id="mi2-n2" value="20" min="1" max="20" step="1"></div>
+            <input type="range" id="mi2-n2-r" min="1" max="20" step="1" value="20" aria-label="Säckchen 2: alle">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi2-b2" class="p1">Säckchen 2: blau</label><input type="number" id="mi2-b2" value="13" min="0" max="20" step="1"></div>
+            <input type="range" id="mi2-b2-r" min="0" max="20" step="1" value="13" aria-label="Säckchen 2: blau">
+          </div>
+        </div>
+        <div class="mi-pic">
+          <div class="seg seg3" id="mi2-seg"><button type="button" aria-pressed="true">Getrennt</button><button type="button" aria-pressed="false">Zusammenschütten</button><button type="button" aria-pressed="false">Sortieren</button></div>
+          <svg class="fig hfig" id="mi2-fig" role="img" aria-label="Zwei Gläser mit Murmeln, die in ein großes Glas geschüttet werden"></svg>
+          <div class="calc-out" id="mi2-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Wo liegt die Mischung?</h2>
+      <p>Säckchen 1 hat 20 % blaue Murmeln, Säckchen 2 hat 80 %. Die Mischung liegt <strong>immer dazwischen</strong>, und zwar näher bei der <strong>größeren Menge</strong>. Das ist wie bei einer Wippe: Der grüne Punkt, an dem sie im Gleichgewicht ist, ist der Anteil der Mischung.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi3-m1">Murmeln in Säckchen 1</label><input type="number" id="mi3-m1" value="20" min="10" max="100" step="10"></div>
+            <input type="range" id="mi3-m1-r" min="10" max="100" step="10" value="20" aria-label="Murmeln in Säckchen 1">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi3-m2">Murmeln in Säckchen 2</label><input type="number" id="mi3-m2" value="60" min="10" max="100" step="10"></div>
+            <input type="range" id="mi3-m2-r" min="10" max="100" step="10" value="60" aria-label="Murmeln in Säckchen 2">
+          </div>
+          <div class="calc-out" id="mi3-out" aria-live="polite"></div>
+        </div>
+        <div class="mi-pic"><svg class="fig hfig" id="mi3-fig" role="img" aria-label="Wippe von 0 bis 100 Prozent mit zwei Säckchen und dem Gleichgewichtspunkt"></svg></div>
+      </div>
+      <p class="hint">Das ist deine schnellste Kontrolle: Liegt dein Ergebnis nicht zwischen den beiden Anteilen, hast du dich verrechnet.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Von Murmeln zu Saft</h2>
+      <p>Bei Flüssigkeiten kannst du nichts zählen, aber es funktioniert genauso. Stell dir vor, der <strong>reine Saft</strong> sinkt nach unten: Das sind deine blauen Murmeln. Der Rest ist Wasser.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi4-m1">Sorte 1: Menge (l)</label><input type="number" id="mi4-m1" value="3" min="1" max="6" step="1"></div>
+            <input type="range" id="mi4-m1-r" min="1" max="6" step="1" value="3" aria-label="Sorte 1: Menge (l)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi4-p1" class="p1">Sorte 1: Saft (%)</label><input type="number" id="mi4-p1" value="20" min="0" max="100" step="5"></div>
+            <input type="range" id="mi4-p1-r" min="0" max="100" step="5" value="20" aria-label="Sorte 1: Saft (%)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi4-m2">Sorte 2: Menge (l)</label><input type="number" id="mi4-m2" value="2" min="1" max="6" step="1"></div>
+            <input type="range" id="mi4-m2-r" min="1" max="6" step="1" value="2" aria-label="Sorte 2: Menge (l)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="mi4-p2" class="p1">Sorte 2: Saft (%)</label><input type="number" id="mi4-p2" value="45" min="0" max="100" step="5"></div>
+            <input type="range" id="mi4-p2-r" min="0" max="100" step="5" value="45" aria-label="Sorte 2: Saft (%)">
+          </div>
+        </div>
+        <div class="mi-pic">
+          <svg class="fig hfig" id="mi4-fig" role="img" aria-label="Zwei Gläser mit Saft ergeben zusammen ein drittes"></svg>
+          <div class="calc-out" id="mi4-out" aria-live="polite"></div>
+        </div>
+      </div>
+      <p>In jeder Zeile rechnest du <strong>Menge · Anteil</strong>. Die letzte Spalte darfst du addieren, weil kein Saft verloren geht:</p>
+      <div class="formel-row"><span class="formel big">m<sub>1</sub>·p<sub>1</sub> + m<sub>2</sub>·p<sub>2</sub> = m·p</span></div>
+      <p class="hint">m<sub>1</sub>, m<sub>2</sub> sind die Mengen, p<sub>1</sub>, p<sub>2</sub> die Anteile als Kommazahl (20 % = 0,2). Zur Mischung gehören m = m<sub>1</sub> + m<sub>2</sub> und der Anteil p.</p>
+      <div class="task">
+        <p><strong>Aufgabe 1:</strong> 4 l Fruchtgetränk mit 10 % Saft werden mit 6 l Fruchtgetränk mit 60 % Saft gemischt. Wie viel Prozent Saft hat die Mischung?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Reiner Saft: <span class="p1">4·0,1 + 6·0,6 = 0,4 + 3,6 = 4 l</span></div>
+          <div class="vrow">Gesamte Menge: 4 + 6 = 10 l</div>
+          <div class="vrow"><b>Anteil = 4 : 10 = 0,4 = 40 %</b></div>
+          <div class="vrow hint">Kontrolle: 40 % liegt zwischen 10 % und 60 % und näher bei der größeren Menge ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 5: Wie viel muss dazu? Probier es aus</h2>
+      <p>Meistens ist nicht der Anteil gesucht, sondern eine <strong>Menge</strong>. Ein Beispiel:</p>
+      <p><strong>Du hast 6 l Fruchtgetränk mit 20 % Saft. Wie viele Liter mit 60 % Saft musst du dazugeben, damit die Mischung 30 % Saft hat?</strong></p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="mi5-x" class="cx">Liter von Sorte 2</label><input type="number" id="mi5-x" value="5" min="0" max="8" step="1"></div>
+            <input type="range" id="mi5-x-r" min="0" max="8" step="1" value="5" aria-label="Liter von Sorte 2">
+          </div>
+          <div class="calc-out" id="mi5-out" aria-live="polite"></div>
+        </div>
+        <div class="mi-pic"><svg class="fig hfig" id="mi5-fig" role="img" aria-label="Zwei Balken: Saft, der drin ist, und Saft, der gebraucht wird"></svg></div>
+      </div>
+      <p class="hint">Schieb den Regler, bis beide Balken gleich lang sind.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 6: Dasselbe mit einer Gleichung</h2>
+      <p>Damit du nicht probieren musst, nennst du die gesuchte Menge <span class="cx">x</span> und füllst die Tabelle aus. Die Mischung hat dann 6 + <span class="cx">x</span> Liter.</p>
+      <table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">Menge</th><th scope="col">Anteil</th><th scope="col">reiner Saft</th></tr></thead><tbody><tr><th scope="row">Sorte 1</th><td>6</td><td>0,2</td><td>6·0,2</td></tr><tr><th scope="row">Sorte 2</th><td><span class="cx">x</span></td><td>0,6</td><td><span class="cx">x</span>·0,6</td></tr><tr class="sum"><th scope="row">Mischung</th><td>6 + <span class="cx">x</span></td><td>0,3</td><td>(6 + <span class="cx">x</span>)·0,3</td></tr></tbody></table>
+      <p>Die <strong>letzte Spalte ist schon die Gleichung</strong>: Zeile 1 + Zeile 2 = Mischung.</p>
+      <div class="formel-row"><span class="formel light">6·0,2 + <span class="cx">x</span>·0,6 = (6 + <span class="cx">x</span>)·0,3</span></div>
+      <div class="task">
+        <p><strong>Aufgabe 2:</strong> Löse die Gleichung.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">1,2 + 0,6<span class="cx">x</span> = 1,8 + 0,3<span class="cx">x</span> <span class="op">|&nbsp;− 0,3<span class="cx">x</span></span></div>
+          <div class="vrow">1,2 + 0,3<span class="cx">x</span> = 1,8 <span class="op">|&nbsp;− 1,2</span></div>
+          <div class="vrow">0,3<span class="cx">x</span> = 0,6 <span class="op">|&nbsp;: 0,3</span></div>
+          <div class="vrow"><span class="cx">x</span> = 2</div>
+          <div class="vrow"><b>Du musst 2 l von Sorte 2 dazugeben.</b></div>
+          <div class="vrow hint">Probe: 1,2 + 2·0,6 = 2,4 l Saft in 8 l, und 2,4 : 8 = 0,3 = 30 % ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 7: Die gesamte Menge ist vorgegeben</h2>
+      <p>Manchmal weißt du nur, wie viel am Ende herauskommen soll, zum Beispiel <strong>10 Liter</strong>. Nimmst du <span class="cx">x</span> Liter von Sorte 1, bleibt für Sorte 2 der <strong>Rest</strong>: 10 − <span class="cx">x</span>.</p>
+      <div class="task">
+        <p><strong>Aufgabe 3:</strong> Du brauchst 10 l mit 30 % Saft. Es gibt Sorte 1 mit 20 % und Sorte 2 mit 45 %. Wie viel nimmst du von jeder Sorte?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">Menge</th><th scope="col">Anteil</th><th scope="col">reiner Saft</th></tr></thead><tbody><tr><th scope="row">Sorte 1</th><td><span class="cx">x</span></td><td>0,2</td><td><span class="cx">x</span>·0,2</td></tr><tr><th scope="row">Sorte 2</th><td>10 − <span class="cx">x</span></td><td>0,45</td><td>(10 − <span class="cx">x</span>)·0,45</td></tr><tr class="sum"><th scope="row">Mischung</th><td>10</td><td>0,3</td><td>10·0,3</td></tr></tbody></table></div>
+          <div class="vrow"><span class="cx">x</span>·0,2 + (10 − <span class="cx">x</span>)·0,45 = 10·0,3</div>
+          <div class="vrow">0,2<span class="cx">x</span> + 4,5 − 0,45<span class="cx">x</span> = 3</div>
+          <div class="vrow">4,5 − 0,25<span class="cx">x</span> = 3 <span class="op">|&nbsp;− 4,5</span></div>
+          <div class="vrow">−0,25<span class="cx">x</span> = −1,5 <span class="op">|&nbsp;: (−0,25)</span></div>
+          <div class="vrow note">Division durch eine negative Zahl: Minus durch Minus ergibt Plus.</div>
+          <div class="vrow"><span class="cx">x</span> = 6, &ensp;10 − 6 = 4</div>
+          <div class="vrow"><b>Du nimmst 6 l von Sorte 1 und 4 l von Sorte 2.</b></div>
+          <div class="vrow hint">Probe: 6·0,2 + 4·0,45 = 1,2 + 1,8 = 3 und 10·0,3 = 3 ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 8: Wasser und reiner Stoff</h2>
+      <p>Bei manchen Aufgaben scheint ein Anteil zu fehlen. Er versteckt sich im Text: Im <strong>Wasser</strong> ist gar kein Saft, also 0 %. <strong>Reiner</strong> Stoff ist ganz blau, also 100 %.</p>
+      <div class="formel-row"><span class="formel light">Wasser: p = 0</span><span class="formel light">reiner Stoff: p = 1</span></div>
+      <div class="task">
+        <p><strong>Aufgabe 4:</strong> 5 l Saftgetränk haben 40 % Saft. Wie viel Wasser musst du dazugeben, damit es nur noch 25 % sind?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">5·0,4 + <span class="cx">x</span>·0 = (5 + <span class="cx">x</span>)·0,25</div>
+          <div class="vrow">2 = 1,25 + 0,25<span class="cx">x</span> <span class="op">|&nbsp;− 1,25</span></div>
+          <div class="vrow">0,75 = 0,25<span class="cx">x</span> <span class="op">|&nbsp;: 0,25</span></div>
+          <div class="vrow"><span class="cx">x</span> = 3</div>
+          <div class="vrow"><b>Du musst 3 l Wasser dazugeben.</b></div>
+          <div class="vrow hint">Probe: Es bleiben 2 l Saft, jetzt in 8 l: 2 : 8 = 0,25 = 25 % ✓</div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 5:</strong> 8 kg Salzlösung haben 10 % Salz. Wie viel reines Salz musst du dazugeben, damit es 20 % sind?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">8·0,1 + <span class="cx">x</span>·1 = (8 + <span class="cx">x</span>)·0,2</div>
+          <div class="vrow">0,8 + <span class="cx">x</span> = 1,6 + 0,2<span class="cx">x</span> <span class="op">|&nbsp;− 0,2<span class="cx">x</span></span></div>
+          <div class="vrow">0,8 + 0,8<span class="cx">x</span> = 1,6 <span class="op">|&nbsp;− 0,8</span></div>
+          <div class="vrow">0,8<span class="cx">x</span> = 0,8 <span class="op">|&nbsp;: 0,8</span></div>
+          <div class="vrow"><span class="cx">x</span> = 1</div>
+          <div class="vrow"><b>Du musst 1 kg Salz dazugeben.</b></div>
+          <div class="vrow hint">Probe: 0,8 + 1 = 1,8 kg Salz in 9 kg, und 1,8 : 9 = 0,2 = 20 % ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 9: Preise mischen</h2>
+      <p>Auch Kaffee, Tee oder Nüsse werden gemischt. Statt des Anteils nimmst du den <strong>Preis pro kg</strong>, und statt der blauen Murmeln zählst du <strong>Euro</strong>. Die Rechnung bleibt gleich.</p>
+      <div class="task">
+        <p><strong>Aufgabe 6:</strong> Du mischst Kaffee zu 12 €/kg mit Kaffee zu 17 €/kg. Es sollen 10 kg zu 15 €/kg werden. Wie viel brauchst du von jeder Sorte?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">Menge (kg)</th><th scope="col">Preis pro kg</th><th scope="col">Kosten (€)</th></tr></thead><tbody><tr><th scope="row">Sorte 1</th><td><span class="cx">x</span></td><td>12</td><td><span class="cx">x</span>·12</td></tr><tr><th scope="row">Sorte 2</th><td>10 − <span class="cx">x</span></td><td>17</td><td>(10 − <span class="cx">x</span>)·17</td></tr><tr class="sum"><th scope="row">Mischung</th><td>10</td><td>15</td><td>10·15</td></tr></tbody></table></div>
+          <div class="vrow">12<span class="cx">x</span> + 170 − 17<span class="cx">x</span> = 150</div>
+          <div class="vrow">170 − 5<span class="cx">x</span> = 150 <span class="op">|&nbsp;− 170</span></div>
+          <div class="vrow">−5<span class="cx">x</span> = −20 <span class="op">|&nbsp;: (−5)</span></div>
+          <div class="vrow"><span class="cx">x</span> = 4, &ensp;10 − 4 = 6</div>
+          <div class="vrow"><b>Du brauchst 4 kg zu 12 €/kg und 6 kg zu 17 €/kg.</b></div>
+          <div class="vrow hint">Probe: 4·12 + 6·17 = 48 + 102 = 150 und 10·15 = 150 ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alles auf einen Blick</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Mischungsgleichung</span><span class="formel">m<sub>1</sub>·p<sub>1</sub> + m<sub>2</sub>·p<sub>2</sub> = m·p</span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Anteil gesucht</span><span class="formel light">reiner Stoff : gesamte Menge</span></div>
+        <div class="formel-box"><span>Menge gesucht</span><span class="formel light">Sorte 2: x, Mischung: m<sub>1</sub> + x</span></div>
+        <div class="formel-box"><span>Gesamte Menge bekannt</span><span class="formel light">Sorte 1: x, Sorte 2: m − x</span></div>
+      </div>
+      <details class="extra">
+        <summary>Zusatz: das Mischungskreuz</summary>
+        <p>Manche Schulen verwenden zur Abkürzung das Mischungskreuz. Du rechnest <strong>über Kreuz</strong> die Abstände zum Ziel aus und bekommst das Verhältnis der Mengen.</p>
+        <div class="formel-row"><span class="formel light">m<sub>1</sub> : m<sub>2</sub> = |p<sub>2</sub> − p| : |p − p<sub>1</sub>|</span></div>
+        <p>Beispiel aus Aufgabe 3: 20 % und 45 %, Ziel 30 %.<br>Sorte 1 bekommt den Abstand von Sorte 2: 45 − 30 = 15.<br>Sorte 2 bekommt den Abstand von Sorte 1: 30 − 20 = 10.<br>Das Verhältnis ist 15 : 10 = 3 : 2. Bei 10 l sind das 6 l und 4 l ✓</p>
+      </details>
+    </section>
+
+    <section id="mi-ex">
+      <h2>Übungen</h2>
+      <p>Hier bekommst du so viele Aufgaben, wie du willst. Zeichne zuerst die Tabelle auf einen Zettel, rechne und deck dann auf. Bei „Fies gemischt“ kommen auch Wasser, reiner Stoff und Preise vor.</p>
+      <div class="ex-head">
+        <div class="seg seg4" id="mi-ex-seg"><button type="button" aria-pressed="true">Anteil gesucht</button><button type="button" aria-pressed="false">Menge gesucht</button><button type="button" aria-pressed="false">Beide Mengen</button><button type="button" aria-pressed="false">Fies gemischt</button></div>
+        <button type="button" class="chip" id="mi-ex-new">Neue Aufgabe</button>
+      </div>
+      <div class="task">
+        <p class="ex-q" id="mi-ex-q"></p>
+        <div class="calc-out" id="mi-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="mi-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="vc-rows">
+        <div><div class="vc-label"><label for="mc-kind">Was ist gesucht?</label></div>
+          <select id="mc-kind"><option value="p">Anteil oder Preis der Mischung</option><option value="m2" selected>Menge von Sorte 2</option><option value="both">Beide Mengen (gesamte Menge bekannt)</option><option value="p2">Anteil oder Preis von Sorte 2</option></select></div>
+        <div class="vc-in">
+          <label>Gerechnet wird mit <select id="mc-mode"><option value="pct">Prozent</option><option value="price">Preisen</option></select></label>
+          <label>Einheit <select id="mc-unit"><option>l</option><option>ml</option><option>kg</option><option>g</option></select></label>
+        </div>
+        <div class="mc-group"><div class="vc-label">Sorte 1</div><div class="vc-in">
+          <label>Menge <input type="text" inputmode="decimal" id="mc-m1" value="6" autocomplete="off"> <span class="u"></span></label>
+          <label><span class="pword">Anteil</span> <input type="text" inputmode="decimal" id="mc-p1" value="20" autocomplete="off"> <span class="u"></span></label>
+        </div></div>
+        <div class="mc-group"><div class="vc-label">Sorte 2</div><div class="vc-in">
+          <label>Menge <input type="text" inputmode="decimal" id="mc-m2" value="4" autocomplete="off"> <span class="u"></span></label>
+          <label><span class="pword">Anteil</span> <input type="text" inputmode="decimal" id="mc-p2" value="60" autocomplete="off"> <span class="u"></span></label>
+        </div></div>
+        <div class="mc-group"><div class="vc-label">Mischung</div><div class="vc-in">
+          <label>Menge <input type="text" inputmode="decimal" id="mc-m" value="10" autocomplete="off"> <span class="u"></span></label>
+          <label><span class="pword">Anteil</span> <input type="text" inputmode="decimal" id="mc-p" value="30" autocomplete="off"> <span class="u"></span></label>
+        </div></div>
+      </div>
+      <div class="calc-steps calc-out" id="mc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Für Wasser trägst du 0 % ein, für reinen Stoff 100 %.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Kochen und Getränke</strong>Sirup verdünnen oder zwei Säfte mischen, bis der Geschmack passt.</li><li><strong>Chemie und Apotheke</strong>Säuren, Salzlösungen oder Alkohol auf die richtige Stärke bringen.</li><li><strong>Schmuck</strong>Gold wird mit anderen Metallen gemischt. 750er-Gold hat einen Goldanteil von 75 %.</li><li><strong>Handel</strong>Preis für eine Kaffee-, Tee- oder Nussmischung festlegen.</li><li><strong>Notendurchschnitt</strong>Zählt die Schularbeit doppelt, ist das auch eine Mischung: Sie hat die größere Menge.</li><li><strong>Geld anlegen</strong>Ein Teil bringt 1 %, ein Teil 3 %. Wie viel bringt alles zusammen? Mehr zu <a href="zinsen.html">Zinsen</a>.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Prozente addieren: 20 % und 60 % ergeben nie 80 %. Die Mischung liegt immer dazwischen.</li>
+        <li>Einfach die Mitte nehmen: (20 % + 60 %) : 2 = 40 % stimmt nur, wenn beide Mengen gleich groß sind.</li>
+        <li>Das x bei der Mischung vergessen: Kommt x Liter dazu, sind es 6 + x Liter und nicht mehr 6.</li>
+        <li>Die Klammer vergessen: (6 + x)·0,3 = 1,8 + 0,3x. Die 0,3 gehört zu beiden Teilen.</li>
+        <li>Prozent falsch umwandeln: 5 % = 0,05 und nicht 0,5.</li>
+        <li>Vorzeichen beim Dividieren: −0,25x = −1,5 ergibt x = +6.</li>
+      </ul>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Mischungen gehen leichter, wenn <strong>Prozentrechnen</strong> sitzt. Trainier es im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js"></script>
+<script src="terme.js"></script>
+<script src="mischungsaufgaben.js"></script>
+</body>
+</html>
