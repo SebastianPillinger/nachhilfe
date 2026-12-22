@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binomialverteilung einfach erklärt mit dem Urnenmodell: Formel, Beispiele, Rechner – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Binomialverteilung Schritt für Schritt mit dem Urnenmodell: Treffer und Niete, Ziehen mit Zurücklegen, Baumdiagramm, Binomialkoeffizient, Formel, höchstens und mindestens, Erwartungswert und Standardabweichung. Mit Simulation, Rechner und Übungen.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/binomialverteilung.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/binomialverteilung.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/binomialverteilung.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term skal desk binom">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#statistik">&larr; Lern-Tools: Statistik</a>
+    <h1>Binomialverteilung mit dem Urnenmodell: einfach erklärt</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Du machst etwas <strong>mehrmals</strong> und zählst, <strong>wie oft es klappt</strong>. Wie wahrscheinlich sind genau 2 Treffer? Das beantwortet die Binomialverteilung.</p>
+        <p>Der Trick: Stell dir jede solche Aufgabe als <strong>Urne</strong> vor.</p>
+        <ul class="mini-list">
+          <li><strong class="n1">Orange Kugel</strong>: Treffer</li>
+          <li><strong class="n0">Blaue Kugel</strong>: Niete</li>
+        </ul>
+        <p>Diese Farben bleiben auf der ganzen Seite gleich.</p>
+      </div>
+      <svg id="bv-intro" class="fig sfig" viewBox="0 0 340 192" role="img" aria-label="Urne mit 3 orangen und 7 blauen Kugeln, daneben 5 gezogene Kugeln, davon 2 orange"></svg>
+    </div>
+
+    <section>
+      <h2>Schritt 1: Die Urne: Treffer oder Niete</h2>
+      <p>In der Urne liegen <strong>10 Kugeln</strong>. Du ziehst eine, ohne hinzuschauen. Es gibt nur zwei Möglichkeiten: <strong class="n1">Treffer</strong> oder <strong class="n0">Niete</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv1-k">Orange Kugeln</label><input type="number" id="bv1-k" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="bv1-k-r" min="1" max="9" step="1" value="3" aria-label="Anzahl der orangen Kugeln">
+          </div>
+          <button type="button" class="chip" id="bv1-go">Eine Kugel ziehen</button>
+          <div class="calc-out" id="bv1-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv1-fig" role="img" aria-label="Urne mit 10 Kugeln und der gezogenen Kugel daneben"></svg></div>
+      </div>
+      <p>Die <strong class="n1">Trefferwahrscheinlichkeit</strong> heißt <strong>p</strong>:</p>
+      <div class="formel-row"><span class="formel">p = Treffer-Kugeln : alle Kugeln</span></div>
+      <p>Für die Niete bleibt der Rest: <strong class="n0">1 − p</strong>. Beide zusammen ergeben immer 1, also 100&nbsp;%.</p>
+      <div class="task">
+        <p><strong>Aufgabe 1:</strong> In einer Urne sind 4 orange und 16 blaue Kugeln. Wie groß sind p und 1&nbsp;−&nbsp;p?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Alle Kugeln: 4 + 16 = 20</div>
+          <div class="vrow">p = 4 : 20 = <b class="n1">0,2</b></div>
+          <div class="vrow">1 − p = 1 − 0,2 = <b class="n0">0,8</b></div>
+          <div class="vrow hint">Hast du 4 : 16 gerechnet? Du musst durch alle Kugeln dividieren, nicht nur durch die blauen.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Mit oder ohne Zurücklegen?</h2>
+      <p>Jetzt ziehst du <strong>mehrmals</strong>. Was passiert mit der gezogenen Kugel? Probier beides aus und schau, was p macht:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="bv2-seg"><button type="button" aria-pressed="true">mit Zurücklegen</button><button type="button" aria-pressed="false">ohne</button></div>
+          <button type="button" class="chip" id="bv2-go">Nächste Kugel ziehen</button>
+          <div class="calc-out" id="bv2-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv2-fig" role="img" aria-label="Urne mit 10 Kugeln, daneben die gezogenen Kugeln mit der Wahrscheinlichkeit für orange bei jedem Zug"></svg></div>
+      </div>
+      <p>Die Binomialverteilung gilt nur, wenn <strong>alle vier Punkte</strong> stimmen:</p>
+      <ol class="mini-list">
+        <li>Es gibt nur <strong>Treffer oder Niete</strong>.</li>
+        <li>Die Anzahl der Züge <strong>n</strong> steht vorher fest.</li>
+        <li><strong>p bleibt gleich</strong>, wie beim Ziehen mit Zurücklegen.</li>
+        <li>Die Züge <strong>beeinflussen einander nicht</strong>.</li>
+      </ol>
+      <p class="hint">Bei sehr vielen Kugeln ändert sich p auch ohne Zurücklegen kaum. Dann rechnet man trotzdem oft mit der Binomialverteilung, zum Beispiel bei Umfragen.</p>
+      <div class="task">
+        <p><strong>Aufgabe 2:</strong> Wo passt die Binomialverteilung?</p>
+        <ul class="mini-list">
+          <li><strong>A</strong> Du wirfst 10-mal eine Münze und zählst „Kopf“.</li>
+          <li><strong>B</strong> Du ziehst 5 Karten auf einmal und zählst die Asse.</li>
+          <li><strong>C</strong> Du würfelst so lange, bis ein Sechser kommt.</li>
+        </ul>
+        <div class="calc-out" data-reveal="Entscheide zuerst selbst, dann vergleiche.">
+          <div class="vrow"><b>A passt:</b> n = 10 und p = 0,5 bleiben gleich.</div>
+          <div class="vrow"><b>B passt nicht:</b> Das ist Ziehen ohne Zurücklegen, p ändert sich.</div>
+          <div class="vrow"><b>C passt nicht:</b> n steht nicht vorher fest.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Jede Aufgabe wird zur Urne</h2>
+      <p>Würfel, Münze, Test oder Fabrik: Überleg dir, <strong>welche Urne dazu passt</strong>. Dann hast du p und n sofort.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="bv3-ex">
+            <button type="button" class="chip">10-mal würfeln</button><button type="button" class="chip">5-mal Münze</button><button type="button" class="chip">8 Fragen raten</button><button type="button" class="chip">50 Teile prüfen</button>
+          </div>
+          <div class="calc-out" id="bv3-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv3-fig" role="img" aria-label="Die passende Urne zur gewählten Situation"></svg></div>
+      </div>
+      <p>Diese drei Buchstaben brauchst du ab jetzt immer:</p>
+      <ul class="mini-list">
+        <li><strong>n</strong>: Wie oft wird gezogen?</li>
+        <li><strong class="n1">p</strong>: Wie wahrscheinlich ist ein Treffer bei einem Zug?</li>
+        <li><strong>X</strong>: Wie viele Treffer sind es am Ende? X heißt <strong>Zufallsvariable</strong>.</li>
+      </ul>
+      <p><strong>P(X = 2)</strong> liest du so: „die Wahrscheinlichkeit für genau 2 Treffer“.</p>
+      <p class="hint">Ein Treffer muss nichts Gutes sein. Treffer ist einfach das, was du zählst, zum Beispiel ein defektes Teil.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Ein Weg durch den Baum</h2>
+      <p>Du ziehst <strong>3-mal</strong> aus der Urne mit p = 0,3. Bei jedem Zug teilt sich der Baum in <strong class="n1">Treffer</strong> und <strong class="n0">Niete</strong>. Tipp rechts auf das Ende eines Weges:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="bv4-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv4-fig" role="group" aria-label="Baumdiagramm mit 3 Zügen und 8 Wegen"></svg></div>
+      </div>
+      <p><strong>Entlang eines Weges wird multipliziert.</strong> Tipp jetzt alle Wege mit genau 1 Treffer an. Was fällt dir auf? Jeder hat <strong>dieselbe</strong> Wahrscheinlichkeit, nur die Reihenfolge ist anders.</p>
+      <div class="task">
+        <p><strong>Aufgabe 3:</strong> p = 0,3. Wie wahrscheinlich ist genau diese Reihenfolge: Treffer, Treffer, Niete, Niete?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><b class="n1">0,3</b> · <b class="n1">0,3</b> · <b class="n0">0,7</b> · <b class="n0">0,7</b> = 0,0441</div>
+          <div class="vrow">Das sind <b>4,41&nbsp;%</b>.</div>
+          <div class="vrow">Kürzer geschrieben: <b class="n1">0,3<sup>2</sup></b> · <b class="n0">0,7<sup>2</sup></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 5: Wie viele Wege gibt es?</h2>
+      <p>Die Treffer können an verschiedenen Stellen kommen. Hier siehst du <strong>jede mögliche Reihenfolge</strong>:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv5-n">Züge n</label><input type="number" id="bv5-n" value="4" min="2" max="6" step="1"></div>
+            <input type="range" id="bv5-n-r" min="2" max="6" step="1" value="4" aria-label="Anzahl der Züge n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv5-k">Treffer k</label><input type="number" id="bv5-k" value="2" min="0" max="4" step="1"></div>
+            <input type="range" id="bv5-k-r" min="0" max="4" step="1" value="2" aria-label="Anzahl der Treffer k">
+          </div>
+          <div class="calc-out" id="bv5-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv5-fig" role="img" aria-label="Alle Reihenfolgen mit k orangen und n minus k blauen Kugeln"></svg></div>
+      </div>
+      <p>Zum Glück musst du nicht zählen. Die Anzahl der Wege ist der <strong class="n3">Binomialkoeffizient</strong>, gesprochen <strong>„n über k“</strong>:</p>
+      <div class="formel-row"><span class="formel"><span class="cv nk"><span>n</span><span>k</span></span> = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span></span></div>
+      <p><strong>Einfacher im Kopf:</strong> Oben k Zahlen von n abwärts, unten k Zahlen von k abwärts. Am Taschenrechner ist es die Taste <strong>nCr</strong>.</p>
+      <p class="hint">Das Rufzeichen heißt „Fakultät“: 4! = 4 · 3 · 2 · 1 = 24. Und 0! = 1.</p>
+      <div class="task">
+        <p><strong>Aufgabe 4:</strong> Du ziehst 6-mal. Auf wie viele Arten kommen genau 2 Treffer zustande?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><span class="cv nk"><span>6</span><span>2</span></span> = <span class="fr"><span>6 · 5</span><span>2 · 1</span></span> = <span class="fr"><span>30</span><span>2</span></span> = <b class="n3">15</b></div>
+          <div class="vrow hint">Stell oben n = 6 und k = 2 ein und zähl nach.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 6: Die Formel zusammensetzen</h2>
+      <p>Jetzt hast du alle Bausteine: <strong>Anzahl der Wege</strong> mal <strong>Wahrscheinlichkeit eines Weges</strong>.</p>
+      <div class="formel-row"><span class="formel big">P(X = k) = <span class="cv nk n3"><span>n</span><span>k</span></span> · <span class="n1">p<sup>k</sup></span> · <span class="n0">(1 − p)<sup>n − k</sup></span></span></div>
+      <ul class="mini-list">
+        <li><strong class="n3">n über k</strong>: So viele Wege gibt es.</li>
+        <li><strong class="n1">p<sup>k</sup></strong>: k-mal Treffer.</li>
+        <li><strong class="n0">(1 − p)<sup>n − k</sup></strong>: Der Rest sind Nieten.</li>
+      </ul>
+      <p>Probier es mit unserer Urne aus, p = 0,3:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv6-n">Züge n</label><input type="number" id="bv6-n" value="5" min="2" max="8" step="1"></div>
+            <input type="range" id="bv6-n-r" min="2" max="8" step="1" value="5" aria-label="Anzahl der Züge n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv6-k">Treffer k</label><input type="number" id="bv6-k" value="2" min="0" max="5" step="1"></div>
+            <input type="range" id="bv6-k-r" min="0" max="5" step="1" value="2" aria-label="Anzahl der Treffer k">
+          </div>
+          <div class="calc-out" id="bv6-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv6-fig" role="img" aria-label="Ein Weg mit k Treffern und n minus k Nieten, darunter die Wahrscheinlichkeiten"></svg></div>
+      </div>
+      <p class="hint"><strong>Kontrolle:</strong> Die beiden Hochzahlen ergeben zusammen immer n.</p>
+      <div class="task">
+        <p><strong>Aufgabe 5:</strong> Ein Test hat 5 Fragen mit je 4 Antworten, eine davon ist richtig. Du rätst überall. Wie wahrscheinlich sind genau 2 richtige?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Urne: 4 Kugeln, 1 orange. Also p = 0,25 und n = 5, k = 2.</div>
+          <div class="vrow">P(X = 2) = <span class="cv nk"><span>5</span><span>2</span></span> · <b class="n1">0,25<sup>2</sup></b> · <b class="n0">0,75<sup>3</sup></b></div>
+          <div class="vrow">= <b class="n3">10</b> · <b class="n1">0,0625</b> · <b class="n0">0,421875</b> ≈ 0,2637</div>
+          <div class="vrow">Das sind rund <b>26,37&nbsp;%</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 7: Die ganze Verteilung</h2>
+      <p>Rechne die Formel für <strong>jedes k</strong> von 0 bis n aus und zeichne je eine Säule. Das ist die <strong>Binomialverteilung</strong>. Tipp auf eine Säule und verschieb n und p:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv7-n">Züge n</label><input type="number" id="bv7-n" value="5" min="1" max="20" step="1"></div>
+            <input type="range" id="bv7-n-r" min="1" max="20" step="1" value="5" aria-label="Anzahl der Züge n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv7-p">p in %</label><input type="number" id="bv7-p" value="30" min="5" max="95" step="5"></div>
+            <input type="range" id="bv7-p-r" min="5" max="95" step="5" value="30" aria-label="Trefferwahrscheinlichkeit p in Prozent">
+          </div>
+          <div class="calc-out" id="bv7-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv7-fig" role="img" aria-label="Säulendiagramm der Binomialverteilung"></svg></div>
+      </div>
+      <ul class="mini-list">
+        <li><strong>p = 50&nbsp;%:</strong> Die Säulen sind symmetrisch.</li>
+        <li><strong>Kleines p:</strong> Der Berg rutscht nach links, zu wenigen Treffern.</li>
+        <li><strong>Großes p:</strong> Der Berg rutscht nach rechts, zu vielen Treffern.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Schritt 8: Stimmt das wirklich?</h2>
+      <p>Lass den Computer ziehen! Eine <strong>Serie</strong> heißt: 5-mal ziehen mit Zurücklegen, p = 0,3, und die Treffer zählen. Die Säulen zeigen, <strong>wie oft es wirklich passiert ist</strong>. Die waagrechten Striche sind die berechneten Werte.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="bv8-go">
+            <button type="button" class="chip" data-t="1">1 Serie</button><button type="button" class="chip" data-t="10">10 Serien</button><button type="button" class="chip" data-t="1000">1000 Serien</button><button type="button" class="chip" data-t="0">Zurücksetzen</button>
+          </div>
+          <div class="calc-out" id="bv8-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv8-fig" role="img" aria-label="Säulendiagramm der gezogenen Serien, dazu Striche für die berechneten Werte"></svg></div>
+      </div>
+      <p><strong>Merk dir:</strong> Je öfter du es wiederholst, desto besser passt die Formel zur Wirklichkeit.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 9: Höchstens, mindestens, mehr als</h2>
+      <p>Meistens ist nicht nach einer Säule gefragt, sondern nach <strong>mehreren</strong>. Dann zählst du sie zusammen. Hier ist n = 10 und p = 0,3:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="bv9-ex">
+            <button type="button" class="chip">genau</button><button type="button" class="chip">höchstens</button><button type="button" class="chip">mindestens</button><button type="button" class="chip">weniger als</button><button type="button" class="chip">mehr als</button>
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv9-k">k</label><input type="number" id="bv9-k" value="2" min="1" max="9" step="1"></div>
+            <input type="range" id="bv9-k-r" min="1" max="9" step="1" value="2" aria-label="Anzahl der Treffer k">
+          </div>
+          <div class="calc-out" id="bv9-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv9-fig" role="img" aria-label="Säulendiagramm für n = 10 und p = 0,3, die gefragten Säulen sind hervorgehoben"></svg></div>
+      </div>
+      <table class="cmp">
+        <thead><tr><th>In der Angabe</th><th>Zählt 3 mit?</th><th>Schreibweise</th></tr></thead>
+        <tbody>
+          <tr><td>höchstens 3</td><td>ja: 0, 1, 2, 3</td><td>X ≤ 3</td></tr>
+          <tr><td>mindestens 3</td><td>ja: 3, 4, 5, …</td><td>X ≥ 3</td></tr>
+          <tr><td>weniger als 3</td><td>nein: 0, 1, 2</td><td>X &lt; 3</td></tr>
+          <tr><td>mehr als 3</td><td>nein: 4, 5, 6, …</td><td>X &gt; 3</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Spar dir Arbeit:</strong> Sind es viele Säulen, rechne das Gegenteil aus und zieh es von 1 ab.</p>
+      <p class="hint">Der Wahrscheinlichkeitsrechner in GeoGebra kann das auch: Verteilung „Binomial“ wählen, n und p eingeben.</p>
+      <div class="task">
+        <p><strong>Aufgabe 6:</strong> Mia trifft beim Freiwurf mit 80&nbsp;%. Sie wirft 5-mal. Wie wahrscheinlich trifft sie <strong>mindestens 4-mal</strong>?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Mindestens 4 heißt 4 oder 5: P(X ≥ 4) = P(X = 4) + P(X = 5)</div>
+          <div class="vrow">P(X = 4) = <b class="n3">5</b> · <b class="n1">0,8<sup>4</sup></b> · <b class="n0">0,2<sup>1</sup></b> = 0,4096</div>
+          <div class="vrow">P(X = 5) = <b class="n3">1</b> · <b class="n1">0,8<sup>5</sup></b> · <b class="n0">0,2<sup>0</sup></b> = 0,32768</div>
+          <div class="vrow">Zusammen: 0,73728, also rund <b>73,73&nbsp;%</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 10: Mindestens ein Treffer</h2>
+      <p>Das ist ein Klassiker bei Schularbeiten. Das Gegenteil von „mindestens einer“ ist <strong>„gar keiner“</strong>, und das ist leicht:</p>
+      <div class="formel-row"><span class="formel">P(X ≥ 1) = 1 − <span class="n0">(1 − p)<sup>n</sup></span></span></div>
+      <p>Wie oft musst du würfeln, damit fast sicher <strong>mindestens ein Sechser</strong> dabei ist? Schieb n hinauf, bis der Punkt die grüne Linie erreicht:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg3" id="bv10-seg"><button type="button" aria-pressed="true">90&nbsp;%</button><button type="button" aria-pressed="false">95&nbsp;%</button><button type="button" aria-pressed="false">99&nbsp;%</button></div>
+          <div>
+            <div class="knob-head"><label for="bv10-n">Würfe n</label><input type="number" id="bv10-n" value="4" min="1" max="30" step="1"></div>
+            <input type="range" id="bv10-n-r" min="1" max="30" step="1" value="4" aria-label="Anzahl der Würfe n">
+          </div>
+          <div class="calc-out" id="bv10-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv10-fig" role="img" aria-label="Punkte für die Wahrscheinlichkeit von mindestens einem Sechser bei 1 bis 30 Würfen, dazu die Ziellinie"></svg></div>
+      </div>
+      <p>Mit dem <a href="gleichungen-logarithmus.html">Logarithmus</a> kannst du n auch ausrechnen, ganz ohne Probieren.</p>
+      <div class="task">
+        <p><strong>Aufgabe 7:</strong> Bei einer Losbude gewinnen 10&nbsp;% der Lose. Wie viele Lose brauchst du mindestens, damit mit mindestens 90&nbsp;% Wahrscheinlichkeit ein Gewinn dabei ist?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">1 − 0,9<sup>n</sup> ≥ 0,9</div>
+          <div class="vrow">0,9<sup>n</sup> ≤ 0,1</div>
+          <div class="vrow">n ≥ ln(0,1) : ln(0,9) ≈ 21,85</div>
+          <div class="vrow">Aufrunden: <b>22 Lose</b></div>
+          <div class="vrow hint">Vorsicht: ln(0,9) ist negativ. Beim Dividieren dreht sich darum ≤ zu ≥ um.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 11: Erwartungswert</h2>
+      <p>Wie viele Treffer erwartest du <strong>im Schnitt</strong>? Bei 10 Zügen mit 30&nbsp;% Treffern sind es 3. Genau das ist der <strong class="n2">Erwartungswert μ</strong> (sprich „mü“):</p>
+      <div class="formel-row"><span class="formel">μ = E(X) = n · p</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv11-n">Züge n</label><input type="number" id="bv11-n" value="10" min="1" max="50" step="1"></div>
+            <input type="range" id="bv11-n-r" min="1" max="50" step="1" value="10" aria-label="Anzahl der Züge n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv11-p">p in %</label><input type="number" id="bv11-p" value="30" min="5" max="95" step="5"></div>
+            <input type="range" id="bv11-p-r" min="5" max="95" step="5" value="30" aria-label="Trefferwahrscheinlichkeit p in Prozent">
+          </div>
+          <div class="calc-out" id="bv11-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv11-fig" role="img" aria-label="Säulendiagramm mit einer grünen Linie beim Erwartungswert"></svg></div>
+      </div>
+      <p>μ liegt immer dort, wo der Berg am höchsten ist, oder ganz knapp daneben. μ darf auch eine Kommazahl sein.</p>
+    </section>
+
+    <section>
+      <h2>Schritt 12: Standardabweichung</h2>
+      <p>Wie weit weichen die Ergebnisse typischerweise von μ ab? Das sagt die <strong class="n2">Standardabweichung σ</strong> (sprich „sigma“). Unter der Wurzel steht die <strong>Varianz</strong>.</p>
+      <div class="formel-row"><span class="formel">σ = √(n · p · (1 − p))</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv12-n">Züge n</label><input type="number" id="bv12-n" value="25" min="1" max="50" step="1"></div>
+            <input type="range" id="bv12-n-r" min="1" max="50" step="1" value="25" aria-label="Anzahl der Züge n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv12-p">p in %</label><input type="number" id="bv12-p" value="50" min="5" max="95" step="5"></div>
+            <input type="range" id="bv12-p-r" min="5" max="95" step="5" value="50" aria-label="Trefferwahrscheinlichkeit p in Prozent">
+          </div>
+          <div class="calc-out" id="bv12-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv12-fig" role="img" aria-label="Säulendiagramm mit einem grünen Band von μ minus σ bis μ plus σ"></svg></div>
+      </div>
+      <p>Bei großem n liegen rund <strong>zwei Drittel</strong> aller Ergebnisse im grünen Band.</p>
+      <div class="task">
+        <p><strong>Aufgabe 8:</strong> n = 100 und p = 0,2. Berechne Erwartungswert und Standardabweichung.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">μ = 100 · 0,2 = <b class="n2">20</b></div>
+          <div class="vrow">σ = √(100 · 0,2 · 0,8) = √16 = <b class="n2">4</b></div>
+          <div class="vrow">Typisch sind also 16 bis 24 Treffer.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alles auf einen Blick</h2>
+      <p>So gehst du bei jeder Aufgabe vor:</p>
+      <ol class="mini-list">
+        <li>Was ist ein <strong class="n1">Treffer</strong>? Stell dir die Urne vor.</li>
+        <li>Prüf, ob <strong>p bei jedem Zug gleich</strong> bleibt.</li>
+        <li>Schreib <strong>n</strong>, <strong>p</strong> und <strong>k</strong> heraus.</li>
+        <li>Achte auf das Signalwort: genau, höchstens, mindestens?</li>
+        <li>Rechne, bei vielen Säulen über das <strong>Gegenteil</strong>.</li>
+      </ol>
+      <table class="cmp">
+        <thead><tr><th>Gesucht</th><th>Formel</th></tr></thead>
+        <tbody>
+          <tr><td>Anzahl der Wege</td><td><span class="cv nk"><span>n</span><span>k</span></span> = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span></td></tr>
+          <tr><td>genau k Treffer</td><td><span class="cv nk"><span>n</span><span>k</span></span> · p<sup>k</sup> · (1 − p)<sup>n − k</sup></td></tr>
+          <tr><td>kein Treffer</td><td>(1 − p)<sup>n</sup></td></tr>
+          <tr><td>mindestens 1 Treffer</td><td>1 − (1 − p)<sup>n</sup></td></tr>
+          <tr><td>Erwartungswert μ</td><td>n · p</td></tr>
+          <tr><td>Standardabw. σ</td><td>√(n · p · (1 − p))</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Rechner: deine eigene Aufgabe</h2>
+      <p>Gib n, p und k ein. Bei p geht alles: 0,3 oder 30&nbsp;% oder 3/10.</p>
+      <div class="ds-calc">
+        <div class="ds-fields bv-fields">
+          <label><span>Züge n</span><input type="number" id="bvc-n" value="10" min="1" max="1000" step="1"></label>
+          <label><span>p</span><input type="text" id="bvc-p" value="0,3" autocomplete="off"></label>
+          <label><span>Gesucht</span><select id="bvc-m"><option value="0">genau k</option><option value="1">höchstens k</option><option value="2">mindestens k</option><option value="3">weniger als k</option><option value="4">mehr als k</option><option value="5">von … bis …</option></select></label>
+          <label><span id="bvc-a-t">k</span><input type="number" id="bvc-a" value="4" min="0" max="1000" step="1"></label>
+          <label id="bvc-b-l" hidden><span>bis</span><input type="number" id="bvc-b" value="6" min="0" max="1000" step="1"></label>
+        </div>
+        <p class="ds-info bad" id="bvc-info" aria-live="polite"></p>
+        <div class="presets" id="bvc-pre">
+          <button type="button" class="chip" data-v="10;1/6;0;2">10 Würfe, 2 Sechser</button>
+          <button type="button" class="chip" data-v="8;1/4;2;4">8 Fragen raten, mind. 4</button>
+          <button type="button" class="chip" data-v="50;2 %;1;1">50 Teile, höchstens 1 defekt</button>
+          <button type="button" class="chip" data-v="100;0,5;5;45;55">100 Münzen, 45 bis 55</button>
+        </div>
+        <div id="bvc-res">
+          <svg class="fig sfig" id="bvc-fig" role="img" aria-label="Säulendiagramm zu deiner Eingabe, die gefragten Säulen sind hervorgehoben"></svg>
+          <div class="calc-out" id="bvc-out" data-reveal></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bv-ex">
+      <h2>Übungen</h2>
+      <p>Wähle eine Stufe, rechne mit dem Taschenrechner und trag dein Ergebnis ein. Runde auf 2 Nachkommastellen.</p>
+      <div class="ex-head">
+        <div class="seg seg4" id="bv-ex-seg"><button type="button" aria-pressed="true">Genau k</button><button type="button" aria-pressed="false">Höchstens &amp; Co.</button><button type="button" aria-pressed="false">μ und σ</button><button type="button" aria-pressed="false">Fies gemischt</button></div>
+        <strong id="bv-ex-score" aria-live="polite"></strong>
+      </div>
+      <div class="task">
+        <p class="bv-q" id="bv-ex-q" aria-live="polite"></p>
+        <div class="ds-fields" id="bv-ex-f"></div>
+        <p class="ds-info" id="bv-ex-msg" aria-live="polite"></p>
+        <div class="sk-go"><button type="button" class="btn btn-small" id="bv-ex-check">Prüfen</button><button type="button" class="chip" id="bv-ex-show">Lösung zeigen</button><button type="button" class="chip" id="bv-ex-new">Neue Aufgabe</button></div>
+        <div class="calc-out" id="bv-ex-sol" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Qualitätskontrolle</strong>Wie viele defekte Teile sind in einer Lieferung noch normal?</li><li><strong>Medizin</strong>Ein Medikament hilft in 80&nbsp;% der Fälle. Wie vielen von 20 Personen hilft es?</li><li><strong>Sport und Spiel</strong>Wie wahrscheinlich sind 9 von 10 Freiwürfen? War das Können oder Glück?</li><li><strong>Schularbeit und Matura</strong>Die Binomialverteilung kommt bei der Reifeprüfung in Mathematik regelmäßig vor.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Den <strong>Binomialkoeffizienten vergessen</strong>. Dann hast du nur einen einzigen Weg berechnet.</li>
+        <li>Die Hochzahl bei der Niete falsch: Dort steht <strong>n − k</strong>, nicht n.</li>
+        <li><strong>Mindestens</strong> und <strong>mehr als</strong> verwechseln. „Mindestens 3“ zählt die 3 mit, „mehr als 3“ nicht.</li>
+        <li>Beim Gegenteil danebengreifen: Das Gegenteil von „mindestens 3“ ist <strong>„höchstens 2“</strong>, nicht „höchstens 3“.</li>
+        <li>Ohne Zurücklegen gezogen und trotzdem die Binomialverteilung verwendet.</li>
+        <li>p und Treffer passen nicht zusammen: Zählst du die Fehlwürfe, ist p die Wahrscheinlichkeit für einen <strong>Fehlwurf</strong>.</li>
+      </ul>
+      <p class="hint">Mittelwert und Standardabweichung von echten Daten findest du bei der <a href="deskriptive-statistik.html">deskriptiven Statistik</a>.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> In der Statistik rechnest du ständig mit Anteilen. Trainier <strong>Prozente</strong> im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="handy.js"></script>
+<script src="reveal.js"></script>
+<script src="binomialverteilung.js"></script>
+</body>
+</html>

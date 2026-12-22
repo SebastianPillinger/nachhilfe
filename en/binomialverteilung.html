@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The binomial distribution explained simply with the urn model: formula, examples, calculator – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="The binomial distribution step by step with the urn model: success and failure, drawing with replacement, tree diagram, binomial coefficient, formula, at most and at least, expected value and standard deviation. With a simulation, calculator and practice tasks.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/binomialverteilung.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/binomialverteilung.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../binomialverteilung.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term skal desk binom">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#statistik">&larr; Learning tools: Statistics</a>
+    <h1>The binomial distribution with the urn model: explained simply</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">You do something <strong>several times</strong> and count <strong>how often it works</strong>. How likely are exactly 2 successes? The binomial distribution has the answer.</p>
+        <p>The trick: picture every such problem as an <strong>urn</strong> full of balls.</p>
+        <ul class="mini-list">
+          <li><strong class="n1">Orange ball</strong>: success</li>
+          <li><strong class="n0">Blue ball</strong>: failure</li>
+        </ul>
+        <p>These colours stay the same on the whole page.</p>
+      </div>
+      <svg id="bv-intro" class="fig sfig" viewBox="0 0 340 192" role="img" aria-label="Urn with 3 orange and 7 blue balls, next to it 5 drawn balls, 2 of them orange"></svg>
+    </div>
+
+    <section>
+      <h2>Step 1: The urn: success or failure</h2>
+      <p>There are <strong>10 balls</strong> in the urn. You draw one without looking. There are only two possibilities: <strong class="n1">success</strong> or <strong class="n0">failure</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv1-k">Orange balls</label><input type="number" id="bv1-k" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="bv1-k-r" min="1" max="9" step="1" value="3" aria-label="Number of orange balls">
+          </div>
+          <button type="button" class="chip" id="bv1-go">Draw one ball</button>
+          <div class="calc-out" id="bv1-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv1-fig" role="img" aria-label="Urn with 10 balls and the drawn ball next to it"></svg></div>
+      </div>
+      <p>The <strong class="n1">probability of success</strong> is called <strong>p</strong>:</p>
+      <div class="formel-row"><span class="formel">p = success balls : all balls</span></div>
+      <p>The rest is left for failure: <strong class="n0">1 − p</strong>. Together they always make 1, which is 100%.</p>
+      <div class="task">
+        <p><strong>Task 1:</strong> An urn holds 4 orange and 16 blue balls. What are p and 1&nbsp;−&nbsp;p?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">All balls: 4 + 16 = 20</div>
+          <div class="vrow">p = 4 : 20 = <b class="n1">0.2</b></div>
+          <div class="vrow">1 − p = 1 − 0.2 = <b class="n0">0.8</b></div>
+          <div class="vrow hint">Did you work out 4 : 16? You have to divide by all balls, not just by the blue ones.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 2: With or without replacement?</h2>
+      <p>Now you draw <strong>several times</strong>. What happens to the ball you have drawn? Try both and watch what p does:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="bv2-seg"><button type="button" aria-pressed="true">with replacement</button><button type="button" aria-pressed="false">without</button></div>
+          <button type="button" class="chip" id="bv2-go">Draw the next ball</button>
+          <div class="calc-out" id="bv2-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv2-fig" role="img" aria-label="Urn with 10 balls, next to it the drawn balls with the probability of orange in each draw"></svg></div>
+      </div>
+      <p>The binomial distribution only applies if <strong>all four points</strong> are true:</p>
+      <ol class="mini-list">
+        <li>There is only <strong>success or failure</strong>.</li>
+        <li>The number of draws <strong>n</strong> is fixed in advance.</li>
+        <li><strong>p stays the same</strong>, as when drawing with replacement.</li>
+        <li>The draws <strong>do not affect each other</strong>.</li>
+      </ol>
+      <p class="hint">With a very large number of balls, p hardly changes even without replacement. Then people often use the binomial distribution anyway, for example in surveys.</p>
+      <div class="task">
+        <p><strong>Task 2:</strong> Where does the binomial distribution fit?</p>
+        <ul class="mini-list">
+          <li><strong>A</strong> You toss a coin 10 times and count “heads”.</li>
+          <li><strong>B</strong> You draw 5 cards at once and count the aces.</li>
+          <li><strong>C</strong> You roll a die until a six comes up.</li>
+        </ul>
+        <div class="calc-out" data-reveal="Decide for yourself first, then compare.">
+          <div class="vrow"><b>A fits:</b> n = 10 and p = 0.5 stay the same.</div>
+          <div class="vrow"><b>B does not fit:</b> this is drawing without replacement, p changes.</div>
+          <div class="vrow"><b>C does not fit:</b> n is not fixed in advance.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: Every problem becomes an urn</h2>
+      <p>Dice, coin, test or factory: think about <strong>which urn fits</strong>. Then you have p and n straight away.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="bv3-ex">
+            <button type="button" class="chip">Roll a die 10 times</button><button type="button" class="chip">Toss a coin 5 times</button><button type="button" class="chip">Guess 8 questions</button><button type="button" class="chip">Check 50 parts</button>
+          </div>
+          <div class="calc-out" id="bv3-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv3-fig" role="img" aria-label="The urn that matches the chosen situation"></svg></div>
+      </div>
+      <p>From now on you will always need these three letters:</p>
+      <ul class="mini-list">
+        <li><strong>n</strong>: How many draws are there?</li>
+        <li><strong class="n1">p</strong>: How likely is a success in one draw?</li>
+        <li><strong>X</strong>: How many successes are there in the end? X is called a <strong>random variable</strong>.</li>
+      </ul>
+      <p>Read <strong>P(X = 2)</strong> like this: “the probability of exactly 2 successes”.</p>
+      <p class="hint">A success does not have to be something good. It is simply what you count, for example a faulty part.</p>
+    </section>
+
+    <section>
+      <h2>Step 4: One path through the tree</h2>
+      <p>You draw <strong>3 times</strong> from the urn with p = 0.3. At each draw the tree splits into <strong class="n1">success</strong> and <strong class="n0">failure</strong>. Tap the end of a path on the right:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="bv4-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv4-fig" role="group" aria-label="Tree diagram with 3 draws and 8 paths"></svg></div>
+      </div>
+      <p><strong>Multiply along a path.</strong> Now tap all the paths with exactly 1 success. What do you notice? Each has <strong>the same</strong> probability, only the order is different.</p>
+      <div class="task">
+        <p><strong>Task 3:</strong> p = 0.3. How likely is exactly this order: success, success, failure, failure?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><b class="n1">0.3</b> · <b class="n1">0.3</b> · <b class="n0">0.7</b> · <b class="n0">0.7</b> = 0.0441</div>
+          <div class="vrow">That is <b>4.41%</b>.</div>
+          <div class="vrow">Written more briefly: <b class="n1">0.3<sup>2</sup></b> · <b class="n0">0.7<sup>2</sup></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 5: How many paths are there?</h2>
+      <p>The successes can come in different places. Here you see <strong>every possible order</strong>:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv5-n">Draws n</label><input type="number" id="bv5-n" value="4" min="2" max="6" step="1"></div>
+            <input type="range" id="bv5-n-r" min="2" max="6" step="1" value="4" aria-label="Number of draws n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv5-k">Successes k</label><input type="number" id="bv5-k" value="2" min="0" max="4" step="1"></div>
+            <input type="range" id="bv5-k-r" min="0" max="4" step="1" value="2" aria-label="Number of successes k">
+          </div>
+          <div class="calc-out" id="bv5-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv5-fig" role="img" aria-label="All orders with k orange and n minus k blue balls"></svg></div>
+      </div>
+      <p>Luckily you don’t have to count. The number of paths is the <strong class="n3">binomial coefficient</strong>, read as <strong>“n choose k”</strong>:</p>
+      <div class="formel-row"><span class="formel"><span class="cv nk"><span>n</span><span>k</span></span> = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span></span></div>
+      <p><strong>Easier by hand:</strong> k numbers counting down from n on top, k numbers counting down from k below. On your calculator it is the <strong>nCr</strong> key.</p>
+      <p class="hint">The exclamation mark means “factorial”: 4! = 4 · 3 · 2 · 1 = 24. And 0! = 1.</p>
+      <div class="task">
+        <p><strong>Task 4:</strong> You draw 6 times. In how many ways can you get exactly 2 successes?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><span class="cv nk"><span>6</span><span>2</span></span> = <span class="fr"><span>6 · 5</span><span>2 · 1</span></span> = <span class="fr"><span>30</span><span>2</span></span> = <b class="n3">15</b></div>
+          <div class="vrow hint">Set n = 6 and k = 2 above and count them.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 6: Putting the formula together</h2>
+      <p>Now you have all the parts: <strong>number of paths</strong> times <strong>probability of one path</strong>.</p>
+      <div class="formel-row"><span class="formel big">P(X = k) = <span class="cv nk n3"><span>n</span><span>k</span></span> · <span class="n1">p<sup>k</sup></span> · <span class="n0">(1 − p)<sup>n − k</sup></span></span></div>
+      <ul class="mini-list">
+        <li><strong class="n3">n choose k</strong>: that is how many paths there are.</li>
+        <li><strong class="n1">p<sup>k</sup></strong>: k successes.</li>
+        <li><strong class="n0">(1 − p)<sup>n − k</sup></strong>: the rest are failures.</li>
+      </ul>
+      <p>Try it with our urn, p = 0.3:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv6-n">Draws n</label><input type="number" id="bv6-n" value="5" min="2" max="8" step="1"></div>
+            <input type="range" id="bv6-n-r" min="2" max="8" step="1" value="5" aria-label="Number of draws n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv6-k">Successes k</label><input type="number" id="bv6-k" value="2" min="0" max="5" step="1"></div>
+            <input type="range" id="bv6-k-r" min="0" max="5" step="1" value="2" aria-label="Number of successes k">
+          </div>
+          <div class="calc-out" id="bv6-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv6-fig" role="img" aria-label="One path with k successes and n minus k failures, with the probabilities below"></svg></div>
+      </div>
+      <p class="hint"><strong>Check:</strong> the two exponents always add up to n.</p>
+      <div class="task">
+        <p><strong>Task 5:</strong> A test has 5 questions with 4 answers each, one of them is correct. You guess every time. How likely are exactly 2 correct answers?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Urn: 4 balls, 1 orange. So p = 0.25 and n = 5, k = 2.</div>
+          <div class="vrow">P(X = 2) = <span class="cv nk"><span>5</span><span>2</span></span> · <b class="n1">0.25<sup>2</sup></b> · <b class="n0">0.75<sup>3</sup></b></div>
+          <div class="vrow">= <b class="n3">10</b> · <b class="n1">0.0625</b> · <b class="n0">0.421875</b> ≈ 0.2637</div>
+          <div class="vrow">That is about <b>26.37%</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 7: The whole distribution</h2>
+      <p>Work out the formula for <strong>every k</strong> from 0 to n and draw a bar for each. That is the <strong>binomial distribution</strong>. Tap a bar and change n and p:</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv7-n">Draws n</label><input type="number" id="bv7-n" value="5" min="1" max="20" step="1"></div>
+            <input type="range" id="bv7-n-r" min="1" max="20" step="1" value="5" aria-label="Number of draws n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv7-p">p in %</label><input type="number" id="bv7-p" value="30" min="5" max="95" step="5"></div>
+            <input type="range" id="bv7-p-r" min="5" max="95" step="5" value="30" aria-label="Probability of success p in per cent">
+          </div>
+          <div class="calc-out" id="bv7-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv7-fig" role="img" aria-label="Bar chart of the binomial distribution"></svg></div>
+      </div>
+      <ul class="mini-list">
+        <li><strong>p = 50%:</strong> the bars are symmetrical.</li>
+        <li><strong>Small p:</strong> the hill moves to the left, towards few successes.</li>
+        <li><strong>Large p:</strong> the hill moves to the right, towards many successes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Step 8: Is that really true?</h2>
+      <p>Let the computer draw! One <strong>series</strong> means: draw 5 times with replacement, p = 0.3, and count the successes. The bars show <strong>how often it really happened</strong>. The horizontal lines are the calculated values.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="bv8-go">
+            <button type="button" class="chip" data-t="1">1 series</button><button type="button" class="chip" data-t="10">10 series</button><button type="button" class="chip" data-t="1000">1000 series</button><button type="button" class="chip" data-t="0">Reset</button>
+          </div>
+          <div class="calc-out" id="bv8-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv8-fig" role="img" aria-label="Bar chart of the series drawn, with lines for the calculated values"></svg></div>
+      </div>
+      <p><strong>Remember:</strong> the more often you repeat it, the better the formula matches reality.</p>
+    </section>
+
+    <section>
+      <h2>Step 9: At most, at least, more than</h2>
+      <p>Usually the question is not about one bar but about <strong>several</strong>. Then you add them up. Here n = 10 and p = 0.3:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="presets" id="bv9-ex">
+            <button type="button" class="chip">exactly</button><button type="button" class="chip">at most</button><button type="button" class="chip">at least</button><button type="button" class="chip">fewer than</button><button type="button" class="chip">more than</button>
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv9-k">k</label><input type="number" id="bv9-k" value="2" min="1" max="9" step="1"></div>
+            <input type="range" id="bv9-k-r" min="1" max="9" step="1" value="2" aria-label="Number of successes k">
+          </div>
+          <div class="calc-out" id="bv9-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv9-fig" role="img" aria-label="Bar chart for n = 10 and p = 0.3, the bars asked for are highlighted"></svg></div>
+      </div>
+      <table class="cmp">
+        <thead><tr><th>In the question</th><th>Is 3 included?</th><th>Notation</th></tr></thead>
+        <tbody>
+          <tr><td>at most 3</td><td>yes: 0, 1, 2, 3</td><td>X ≤ 3</td></tr>
+          <tr><td>at least 3</td><td>yes: 3, 4, 5, …</td><td>X ≥ 3</td></tr>
+          <tr><td>fewer than 3</td><td>no: 0, 1, 2</td><td>X &lt; 3</td></tr>
+          <tr><td>more than 3</td><td>no: 4, 5, 6, …</td><td>X &gt; 3</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Save yourself work:</strong> if there are many bars, work out the opposite and subtract it from 1.</p>
+      <p class="hint">The probability calculator in GeoGebra can do this too: choose the “Binomial” distribution, then enter n and p.</p>
+      <div class="task">
+        <p><strong>Task 6:</strong> Mia makes 80% of her free throws. She throws 5 times. How likely is she to score <strong>at least 4 times</strong>?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">At least 4 means 4 or 5: P(X ≥ 4) = P(X = 4) + P(X = 5)</div>
+          <div class="vrow">P(X = 4) = <b class="n3">5</b> · <b class="n1">0.8<sup>4</sup></b> · <b class="n0">0.2<sup>1</sup></b> = 0.4096</div>
+          <div class="vrow">P(X = 5) = <b class="n3">1</b> · <b class="n1">0.8<sup>5</sup></b> · <b class="n0">0.2<sup>0</sup></b> = 0.32768</div>
+          <div class="vrow">Together: 0.73728, so about <b>73.73%</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 10: At least one success</h2>
+      <p>This is a classic in tests. The opposite of “at least one” is <strong>“none at all”</strong>, and that is easy:</p>
+      <div class="formel-row"><span class="formel">P(X ≥ 1) = 1 − <span class="n0">(1 − p)<sup>n</sup></span></span></div>
+      <p>How often do you have to roll a die to be almost sure of <strong>at least one six</strong>? Push n up until the dot reaches the green line:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg3" id="bv10-seg"><button type="button" aria-pressed="true">90%</button><button type="button" aria-pressed="false">95%</button><button type="button" aria-pressed="false">99%</button></div>
+          <div>
+            <div class="knob-head"><label for="bv10-n">Rolls n</label><input type="number" id="bv10-n" value="4" min="1" max="30" step="1"></div>
+            <input type="range" id="bv10-n-r" min="1" max="30" step="1" value="4" aria-label="Number of rolls n">
+          </div>
+          <div class="calc-out" id="bv10-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv10-fig" role="img" aria-label="Dots for the probability of at least one six in 1 to 30 rolls, with the target line"></svg></div>
+      </div>
+      <p>With the <a href="gleichungen-logarithmus.html">logarithm</a> you can also calculate n, without any trial and error.</p>
+      <div class="task">
+        <p><strong>Task 7:</strong> At a raffle, 10% of the tickets win. How many tickets do you need at least so that, with a probability of at least 90%, one of them wins?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">1 − 0.9<sup>n</sup> ≥ 0.9</div>
+          <div class="vrow">0.9<sup>n</sup> ≤ 0.1</div>
+          <div class="vrow">n ≥ ln(0.1) : ln(0.9) ≈ 21.85</div>
+          <div class="vrow">Round up: <b>22 tickets</b></div>
+          <div class="vrow hint">Careful: ln(0.9) is negative. That is why ≤ turns into ≥ when you divide.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 11: Expected value</h2>
+      <p>How many successes do you expect <strong>on average</strong>? With 10 draws and 30% successes it is 3. That is exactly the <strong class="n2">expected value μ</strong> (say “mew”):</p>
+      <div class="formel-row"><span class="formel">μ = E(X) = n · p</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv11-n">Draws n</label><input type="number" id="bv11-n" value="10" min="1" max="50" step="1"></div>
+            <input type="range" id="bv11-n-r" min="1" max="50" step="1" value="10" aria-label="Number of draws n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv11-p">p in %</label><input type="number" id="bv11-p" value="30" min="5" max="95" step="5"></div>
+            <input type="range" id="bv11-p-r" min="5" max="95" step="5" value="30" aria-label="Probability of success p in per cent">
+          </div>
+          <div class="calc-out" id="bv11-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv11-fig" role="img" aria-label="Bar chart with a green line at the expected value"></svg></div>
+      </div>
+      <p>μ is always where the hill is highest, or very close to it. μ can also be a decimal.</p>
+    </section>
+
+    <section>
+      <h2>Step 12: Standard deviation</h2>
+      <p>How far from μ are the results typically? The <strong class="n2">standard deviation σ</strong> (say “sigma”) tells you. The expression under the root is the <strong>variance</strong>.</p>
+      <div class="formel-row"><span class="formel">σ = √(n · p · (1 − p))</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="bv12-n">Draws n</label><input type="number" id="bv12-n" value="25" min="1" max="50" step="1"></div>
+            <input type="range" id="bv12-n-r" min="1" max="50" step="1" value="25" aria-label="Number of draws n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv12-p">p in %</label><input type="number" id="bv12-p" value="50" min="5" max="95" step="5"></div>
+            <input type="range" id="bv12-p-r" min="5" max="95" step="5" value="50" aria-label="Probability of success p in per cent">
+          </div>
+          <div class="calc-out" id="bv12-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig sfig" id="bv12-fig" role="img" aria-label="Bar chart with a green band from μ minus σ to μ plus σ"></svg></div>
+      </div>
+      <p>For large n, about <strong>two thirds</strong> of all results lie in the green band.</p>
+      <div class="task">
+        <p><strong>Task 8:</strong> n = 100 and p = 0.2. Work out the expected value and the standard deviation.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">μ = 100 · 0.2 = <b class="n2">20</b></div>
+          <div class="vrow">σ = √(100 · 0.2 · 0.8) = √16 = <b class="n2">4</b></div>
+          <div class="vrow">So 16 to 24 successes are typical.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Everything at a glance</h2>
+      <p>This is how to tackle any problem:</p>
+      <ol class="mini-list">
+        <li>What is a <strong class="n1">success</strong>? Picture the urn.</li>
+        <li>Check that <strong>p stays the same in every draw</strong>.</li>
+        <li>Write down <strong>n</strong>, <strong>p</strong> and <strong>k</strong>.</li>
+        <li>Watch for the key word: exactly, at most, at least?</li>
+        <li>Calculate, and use the <strong>opposite</strong> if there are many bars.</li>
+      </ol>
+      <table class="cmp">
+        <thead><tr><th>Wanted</th><th>Formula</th></tr></thead>
+        <tbody>
+          <tr><td>number of paths</td><td><span class="cv nk"><span>n</span><span>k</span></span> = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span></td></tr>
+          <tr><td>exactly k successes</td><td><span class="cv nk"><span>n</span><span>k</span></span> · p<sup>k</sup> · (1 − p)<sup>n − k</sup></td></tr>
+          <tr><td>no success</td><td>(1 − p)<sup>n</sup></td></tr>
+          <tr><td>at least 1 success</td><td>1 − (1 − p)<sup>n</sup></td></tr>
+          <tr><td>expected value μ</td><td>n · p</td></tr>
+          <tr><td>std. deviation σ</td><td>√(n · p · (1 − p))</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Calculator: your own problem</h2>
+      <p>Enter n, p and k. For p you can use 0.3 or 30% or 3/10.</p>
+      <div class="ds-calc">
+        <div class="ds-fields bv-fields">
+          <label><span>Draws n</span><input type="number" id="bvc-n" value="10" min="1" max="1000" step="1"></label>
+          <label><span>p</span><input type="text" id="bvc-p" value="0.3" autocomplete="off"></label>
+          <label><span>Wanted</span><select id="bvc-m"><option value="0">exactly k</option><option value="1">at most k</option><option value="2">at least k</option><option value="3">fewer than k</option><option value="4">more than k</option><option value="5">from … to …</option></select></label>
+          <label><span id="bvc-a-t">k</span><input type="number" id="bvc-a" value="4" min="0" max="1000" step="1"></label>
+          <label id="bvc-b-l" hidden><span>to</span><input type="number" id="bvc-b" value="6" min="0" max="1000" step="1"></label>
+        </div>
+        <p class="ds-info bad" id="bvc-info" aria-live="polite"></p>
+        <div class="presets" id="bvc-pre">
+          <button type="button" class="chip" data-v="10;1/6;0;2">10 rolls, 2 sixes</button>
+          <button type="button" class="chip" data-v="8;1/4;2;4">Guess 8 questions, at least 4</button>
+          <button type="button" class="chip" data-v="50;2%;1;1">50 parts, at most 1 faulty</button>
+          <button type="button" class="chip" data-v="100;0.5;5;45;55">100 coins, 45 to 55</button>
+        </div>
+        <div id="bvc-res">
+          <svg class="fig sfig" id="bvc-fig" role="img" aria-label="Bar chart for your input, the bars asked for are highlighted"></svg>
+          <div class="calc-out" id="bvc-out" data-reveal></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bv-ex">
+      <h2>Practice</h2>
+      <p>Choose a level, use your calculator and enter your result. Round to 2 decimal places.</p>
+      <div class="ex-head">
+        <div class="seg seg4" id="bv-ex-seg"><button type="button" aria-pressed="true">Exactly k</button><button type="button" aria-pressed="false">At most etc.</button><button type="button" aria-pressed="false">μ and σ</button><button type="button" aria-pressed="false">Tricky mix</button></div>
+        <strong id="bv-ex-score" aria-live="polite"></strong>
+      </div>
+      <div class="task">
+        <p class="bv-q" id="bv-ex-q" aria-live="polite"></p>
+        <div class="ds-fields" id="bv-ex-f"></div>
+        <p class="ds-info" id="bv-ex-msg" aria-live="polite"></p>
+        <div class="sk-go"><button type="button" class="btn btn-small" id="bv-ex-check">Check</button><button type="button" class="chip" id="bv-ex-show">Show solution</button><button type="button" class="chip" id="bv-ex-new">New task</button></div>
+        <div class="calc-out" id="bv-ex-sol" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What is it good for?</h2>
+      <ul class="uses"><li><strong>Quality control</strong>How many faulty parts in a delivery are still normal?</li><li><strong>Medicine</strong>A drug works in 80% of cases. How many out of 20 people does it help?</li><li><strong>Sports and games</strong>How likely are 9 out of 10 free throws? Was it skill or luck?</li><li><strong>Tests and finals</strong>The binomial distribution comes up regularly in school-leaving maths exams.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li><strong>Forgetting the binomial coefficient</strong>. Then you have only worked out one single path.</li>
+        <li>Wrong exponent for the failures: it is <strong>n − k</strong>, not n.</li>
+        <li>Mixing up <strong>at least</strong> and <strong>more than</strong>. “At least 3” includes 3, “more than 3” does not.</li>
+        <li>Getting the opposite wrong: the opposite of “at least 3” is <strong>“at most 2”</strong>, not “at most 3”.</li>
+        <li>Drawing without replacement and still using the binomial distribution.</li>
+        <li>p and the success don’t match: if you count the misses, p is the probability of a <strong>miss</strong>.</li>
+      </ul>
+      <p class="hint">For the mean and standard deviation of real data, see <a href="deskriptive-statistik.html">descriptive statistics</a>.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> Statistics is full of proportions. Practise <strong>percentages</strong> in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../handy.js"></script>
+<script src="../reveal.js"></script>
+<script src="../binomialverteilung.js"></script>
+</body>
+</html>
