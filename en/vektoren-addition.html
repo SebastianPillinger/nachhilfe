@@ -50,7 +50,7 @@
 
     <div class="intro">
       <div>
-        <p class="lead">You add two vectors <strong>row by row</strong>: x plus x, y plus y. Subtracting works the same way with minus.</p>
+        <p class="lead">You add two vectors <strong>row by row</strong>: x plus x, y plus y. To subtract, you reverse the second vector first and then add the same way.</p>
         <div class="formel-row"><span class="formel big"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> + <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> + x<sub>2</sub></span><span>y<sub>1</sub> + y<sub>2</sub></span></span></span></div>
         <p class="hint">Example: <span class="cv cva"><span>4</span><span>1</span></span> + <span class="cv cvb"><span>1</span><span>3</span></span> = <span class="cv"><span>4 + 1</span><span>1 + 3</span></span> = <span class="cv"><span>5</span><span>4</span></span>. In space it works the same, just with three rows.</p>
         <p class="hint">In <a href="vektoren-grundlagen.html">part 1</a> you already did <strong>point plus vector</strong> (B = A + <span class="vec">AB</span>). Here it is <strong>vector plus vector</strong>: the result is a vector again.</p>
@@ -70,27 +70,27 @@
           </div>
         </div>
         <div><svg class="fig vfig" id="v-add" role="img" aria-label="Vector a, vector b attached to it, and the sum a plus b"></svg>
-          <p class="hint">Drag the tips of <span class="vec">a</span> and <span class="vec">b</span>. The parallelogram shows: first <span class="vec">b</span>, then <span class="vec">a</span> ends at the same point. The order doesn't matter: <span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">b</span> + <span class="vec">a</span>.</p></div>
+          <p class="hint">Drag the grey start point and the tips of <span class="vec">a</span> and <span class="vec">b</span>. Where you start doesn't matter: a vector can begin anywhere. The parallelogram shows: first <span class="vec">b</span>, then <span class="vec">a</span> ends at the same point. The order doesn't matter: <span class="vec">a</span> + <span class="vec">b</span> = <span class="vec">b</span> + <span class="vec">a</span>.</p></div>
       </div>
     </section>
 
     <section>
-      <h2>Subtracting: from the tip of b to the tip of a</h2>
-      <p>To calculate, subtract row by row:</p>
-      <div class="formel-row"><span class="formel big"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> − <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> − x<sub>2</sub></span><span>y<sub>1</sub> − y<sub>2</sub></span></span></span></div>
-      <p>To draw it: draw <span class="vec">a</span> and <span class="vec">b</span> from the same point. Then <span class="vec">a</span> − <span class="vec">b</span> is the arrow <strong>from the tip of <span class="vec">b</span> to the tip of <span class="vec">a</span></strong>. You know this already: tip minus tail.</p>
+      <h2>Subtracting: reverse b, then add</h2>
+      <p>Subtracting is adding the <strong>reversed vector</strong>. You turn <span class="vec">b</span> around (that is −<span class="vec">b</span>) and attach it to the tip of <span class="vec">a</span>, just like in addition.</p>
+      <div class="formel-row"><span class="formel big"><span class="vec">a</span> − <span class="vec">b</span> = <span class="vec">a</span> + (−<span class="vec">b</span>)</span></div>
+      <p>In numbers, reversing means: every row of <span class="vec">b</span> gets the opposite sign. Then add row by row as usual:</p>
+      <div class="formel-row"><span class="formel light"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> − <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> + <span class="cv"><span>−x<sub>2</sub></span><span>−y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> − x<sub>2</sub></span><span>y<sub>1</sub> − y<sub>2</sub></span></span></span></div>
       <div class="viz">
         <div class="panel">
-          <div class="calc-out" id="v-sub-out" aria-live="polite" data-reveal="Work out a − b yourself first. Careful with minus minus: 2 − (−3) = 5."></div>
+          <div class="calc-out" id="v-sub-out" aria-live="polite" data-reveal="Work out a − b yourself first: reverse b (change every sign), then add it to a."></div>
           <div class="checks">
-            <label><input type="checkbox" id="s-neg"> Show as <span class="vec">a</span> + (−<span class="vec">b</span>)</label>
+            <label><input type="checkbox" id="s-orig" checked> Show <span class="vec">b</span> in its own place</label>
             <label><input type="checkbox" id="s-snap" checked> Snap to whole numbers</label>
           </div>
         </div>
-        <div><svg class="fig vfig" id="v-sub" role="img" aria-label="Vectors a and b from the origin and the difference a minus b"></svg>
-          <p class="hint">Drag the tips of <span class="vec">a</span> and <span class="vec">b</span>. The green arrow always points to the tip of <span class="vec">a</span>, the vector in front.</p></div>
+        <div><svg class="fig vfig" id="v-sub" role="img" aria-label="Vector a, the reversed vector minus b attached to it, and the difference a minus b"></svg>
+          <p class="hint">Drag the grey start point, the tip of <span class="vec">a</span> and the tip of −<span class="vec">b</span>. On the right you see <span class="vec">b</span> itself: −<span class="vec">b</span> is just as long but points exactly the opposite way.</p></div>
       </div>
-      <p class="hint">The other way round, <span class="vec">b</span> − <span class="vec">a</span>, the arrow points exactly the opposite way.</p>
     </section>
 
     <section>
@@ -101,6 +101,7 @@
       </div>
       <div class="formel-row grouped">
         <div class="formel-box"><span>Subtraction</span><span class="formel"><span class="cv"><span>x<sub>1</sub></span><span>y<sub>1</sub></span></span> − <span class="cv"><span>x<sub>2</sub></span><span>y<sub>2</sub></span></span> = <span class="cv"><span>x<sub>1</sub> − x<sub>2</sub></span><span>y<sub>1</sub> − y<sub>2</sub></span></span></span></div>
+        <div class="formel-box"><span>Subtracting means</span><span class="formel"><span class="vec">a</span> − <span class="vec">b</span> = <span class="vec">a</span> + (−<span class="vec">b</span>)</span></div>
         <div class="formel-box"><span>Reversed</span><span class="formel light"><span class="vec">b</span> − <span class="vec">a</span> = −(<span class="vec">a</span> − <span class="vec">b</span>)</span></div>
       </div>
       <div class="formel-row grouped">
@@ -143,7 +144,7 @@
       <ul class="mistakes">
         <li>Forgetting the minus before a bracket: <span class="cv"><span>2</span><span>1</span></span> − <span class="cv"><span>−3</span><span>4</span></span> = <span class="cv"><span>2 − (−3)</span><span>1 − 4</span></span> = <span class="cv"><span>5</span><span>−3</span></span>, not <span class="cv"><span>−1</span><span>−3</span></span>.</li>
         <li>Drawing the arrows tail to tail when adding: for the sum, <span class="vec">b</span> must start at the <strong>tip</strong> of <span class="vec">a</span>.</li>
-        <li>Wrong direction for a − b: the arrow points to the tip of <span class="vec">a</span>, not to <span class="vec">b</span>. Otherwise you have <span class="vec">b</span> − <span class="vec">a</span>.</li>
+        <li>Not reversing b when subtracting: if you attach <span class="vec">b</span> unchanged, you are calculating <span class="vec">a</span> + <span class="vec">b</span>. Reverse first, then attach.</li>
         <li>Adding points: A + B is not a meaningful point. You add a vector to a point, or vectors to each other.</li>
         <li>Adding lengths: |<span class="vec">a</span> + <span class="vec">b</span>| is usually <strong>smaller</strong> than |<span class="vec">a</span>| + |<span class="vec">b</span>|. They are only equal if both point the same way.</li>
       </ul>
