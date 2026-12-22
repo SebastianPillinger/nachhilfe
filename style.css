@@ -1226,3 +1226,25 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .term #hh5-out { align-self: start; }
 @media (max-width: 520px) { .term .card-term { min-width: 0; text-align: left; } }
 .term .m { white-space: nowrap; }
+
+/* Terme umformen, Teil 2: Binomische Formeln */
+.term #bf-intro { max-width: 260px; }
+.term .hfig .part.hf { fill: color-mix(in srgb, var(--pb) 26%, var(--surface)); stroke: var(--pb); stroke-width: 2.5; }
+.term .hfig .inl.hf { fill: var(--pb); }
+.term .hfig .inl.flip { fill: var(--red); }
+.term .hfig .d1 { stroke: var(--pa); }
+.term .hfig .d2 { stroke: var(--ph); }
+.term .hfig .gone { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.term .hfig .gone.twice { fill: color-mix(in srgb, var(--red) 24%, var(--surface)); stroke: var(--red); stroke-width: 2.5; }
+.term .hfig .strip { fill: none; stroke: var(--pb); stroke-width: 3; }
+.term .hfig .turn { transition: transform 1.2s ease-in-out; }
+.term .hfig .st0, .term .hfig .st1 { transition: opacity .4s ease; }
+.term .seg4 { grid-template-columns: repeat(4, 1fr); }
+.term #bf3-text p { margin: 0; min-height: 6.4em; font-size: .97rem; }
+.term #bf3-text p[hidden] { display: none; }
+.term .bf-way { align-self: start; }
+.term .mini-list + .viz { margin-top: 1rem; }
+/* Am Handy das Bild über die Knöpfe, damit man die Bewegung sieht */
+@media (max-width: 860px) { .term .bf-pic { order: -1; } }
+@media (max-width: 520px) { .term .formel.big { font-size: 1.32rem; padding: .5rem .7rem; } .term .formel { font-size: 1.15rem; padding: .4rem .7rem; } .term .formel.light { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { .term .hfig .slide, .term .hfig .turn { transition: none; } }
