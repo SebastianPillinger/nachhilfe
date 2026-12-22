@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wurzelgleichungen einfach erklärt: quadrieren, Probe, Scheinlösungen – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Gleichungen Teil 6: Wurzel allein stellen, quadrieren und mit der Probe Scheinlösungen finden. Mit Bild, warum sie entstehen, Zufallsübungen zum Aufdecken und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/gleichungen-wurzel.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/gleichungen-wurzel.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body data-teil="6">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/gleichungen-wurzel.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term misch gleich">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Gleichungen: alle Teile">
+      <span class="series-title">Gleichungen</span>
+      <a href="gleichungen.html">Teil 1: Plus und minus</a><a href="gleichungen-mal-dividiert.html">Teil 2: Mal und dividiert</a><a href="gleichungen-klammern.html">Teil 3: x auf beiden Seiten</a><a href="gleichungen-brueche.html">Teil 4: Brüche</a><a href="gleichungen-quadratisch.html">Teil 5: Quadratisch</a><a aria-current="page" href="gleichungen-wurzel.html">Teil 6: Wurzeln</a><a href="gleichungen-logarithmus.html">Teil 7: Exponent und Logarithmus</a>
+    </nav>
+    <h1>Wurzelgleichungen</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Steckt x <strong>unter einer Wurzel</strong>, machst du wieder das Gegenteil: Du <strong>quadrierst</strong>. Dabei können sich falsche Lösungen einschleichen, darum ist die Probe hier Pflicht.</p>
+        <div class="formel-row"><span class="formel big"><span class="rt">√<span>x</span></span> = a &ensp;⇒&ensp; x = a²</span></div>
+        <p>Diese Formel gilt nur, wenn a nicht negativ ist. Warum, siehst du in Schritt 4. Du brauchst dafür auch die <a href="gleichungen-quadratisch.html">quadratischen Gleichungen</a>.</p>
+      </div>
+      
+    </div>
+
+    <section>
+      <h2>Schritt 1: Wurzel und Quadrat sind Gegenteile</h2>
+      <p>Stell dir x als Fläche eines Quadrats vor. Dann ist √x seine <strong>Seite</strong>. Kennst du die Seite, bekommst du die Fläche durch Quadrieren.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="gl13-k" class="p1">√x</label><input type="number" id="gl13-k" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="gl13-k-r" min="1" max="9" step="1" value="3" aria-label="√x">
+          </div>
+          <div class="calc-out" id="gl13-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl13-fig" role="img" aria-label="Quadrat mit Fläche x und Seite Wurzel x"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Zuerst die Wurzel allein stellen</h2>
+      <p>Bevor du quadrierst, muss die Wurzel <strong>ganz allein</strong> auf einer Seite stehen. Sonst bleibt sie dir erhalten.</p>
+      <div class="calc-out bf-way" data-solve="2√x + 1 = 9"></div>
+      <div class="task">
+        <p><strong>Aufgabe 1:</strong> Löse <span class="m">√x − 3 = 4</span></p>
+        <div class="calc-out" data-reveal data-solve="√x − 3 = 4"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Mehr unter der Wurzel</h2>
+      <p>Beim Quadrieren fällt nur die Wurzel weg. Alles, was darunter war, bleibt stehen. Danach löst du eine normale Gleichung.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <label for="gl6a-in" class="knob-head">Gleichung</label>
+            <input type="text" id="gl6a-in" value="√(2x + 1) = 5" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="presets" id="gl6a-in-presets"><button type="button" class="chip">√(2x + 1) = 5</button><button type="button" class="chip">3√(x − 4) = 12</button><button type="button" class="chip">√(3x + 4) − 2 = 3</button><button type="button" class="chip">√(2x + 1) = √(x + 5)</button></div>
+          <p class="hint">Alles, was unter der Wurzel steht, in Klammern schreiben. Statt √ geht auch wurzel( ).</p>
+        </div>
+        <div class="calc-out bf-way" data-solve-in="gl6a-in" aria-live="polite"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 2:</strong> Löse <span class="m">√(5x − 1) + 2 = 9</span></p>
+        <div class="calc-out" data-reveal data-solve="√(5x − 1) + 2 = 9"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Warum die Probe Pflicht ist</h2>
+      <p>Eine Wurzel ist <strong>nie negativ</strong>. √x = −3 hat also keine Lösung. Quadrierst du trotzdem, kommt x = 9 heraus, und das ist falsch: √9 ist 3, nicht −3. So etwas heißt <strong>Scheinlösung</strong>.</p>
+      <p>Im Bild siehst du, woher sie bei √(x + 6) = x kommt:</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="gl14-seg"><button type="button" aria-pressed="true">Vorher</button><button type="button" aria-pressed="false">Quadriert</button></div>
+          <div class="calc-out" id="gl14-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl14-fig" role="img" aria-label="Wurzelkurve und Gerade y = x mit echter Lösung und Scheinlösung"></svg></div>
+      </div>
+      <div class="calc-out bf-way" data-solve="√(x + 6) = x"></div>
+    </section>
+
+    <section>
+      <h2>Schritt 5: x auch außerhalb der Wurzel</h2>
+      <p>Steht auf der anderen Seite eine Summe, quadrierst du die <strong>ganze Klammer</strong> mit der <a href="binomische-formeln.html">binomischen Formel</a>. Die Mitte nicht vergessen!</p>
+      <div class="formel-row"><span class="formel light">(x − 3)² = x² − 6x + 9</span></div>
+      <div class="task">
+        <p><strong>Aufgabe 3:</strong> Löse <span class="m">√(x + 3) = x − 3</span></p>
+        <div class="calc-out" data-reveal data-solve="√(x + 3) = x − 3"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 4:</strong> Löse <span class="m">x − √(x + 2) = 4</span></p>
+        <div class="calc-out" data-reveal data-solve="x − √(x + 2) = 4"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 5 (für Profis):</strong> Löse <span class="m">√(2x + 5) − x = 1</span></p>
+        <div class="calc-out" data-reveal data-solve="√(2x + 5) − x = 1"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 6:</strong> Löse <span class="m">√(x − 1) + 5 = 2</span></p>
+        <div class="calc-out" data-reveal>
+          <div data-solve="√(x − 1) + 5 = 2"></div>
+          <div class="vrow hint">Das siehst du schon vor dem Quadrieren. So sparst du dir Arbeit.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gl-ex">
+      <h2>Übungen</h2>
+      <p>Hier bekommst du so viele Aufgaben, wie du willst. Bei „Mit Scheinlösungen“ zählt nur, was die Probe übersteht.</p>
+      <div class="ex-head">
+        <div class="seg seg3" id="gl-ex-seg"><button type="button" aria-pressed="true">Leicht</button><button type="button" aria-pressed="false">Zuerst umformen</button><button type="button" aria-pressed="false">Mit Scheinlösungen</button></div>
+        <button type="button" class="chip" id="gl-ex-new">Neue Aufgabe</button>
+      </div>
+      <div class="task">
+        <p><strong>Löse nach x auf:</strong> <span class="ex-q" id="gl-ex-q"></span></p>
+        <div class="calc-out" id="gl-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="gl-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <p>Der Rechner kann eine Wurzel auf jeder Seite. Mit dem Knopf √ fügst du ein Wurzelzeichen ein.</p>
+      <div class="vc-rows">
+        <div><div class="vc-label"><label for="gc-in">Gleichung</label></div><input type="text" id="gc-in" class="hc-in" value="√(4x + 9) = x + 1" autocomplete="off" spellcheck="false"></div>
+        <div class="presets" id="gc-in-presets"><button type="button" class="chip">√(4x + 9) = x + 1</button><button type="button" class="chip">5 − √x = 2</button><button type="button" class="chip">√(3x − 2) = √(x + 8)</button><button type="button" class="chip">√(x + 7) = x − 5</button><button type="button" class="chip" data-ins="√(" aria-label="Wurzelzeichen einfügen">√</button></div>
+      </div>
+      <div class="calc-steps calc-out" data-solve-in="gc-in" aria-live="polite" data-reveal></div>
+      <p class="hint">Brüche mit / schreiben, zum Beispiel (x + 1)/2. Hochzahl mit ^ oder ², Wurzel als √( ) oder wurzel( ). Das Malzeichen kannst du weglassen.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Satz des Pythagoras</strong>Die Hypotenuse ist gegeben, x steckt unter der Wurzel. Siehe <a href="pythagoras.html">Satz des Pythagoras</a>.</li><li><strong>Länge von Vektoren</strong>Welches x macht den Vektor genau 5 lang? Siehe <a href="vektoren-laenge.html">Vektoren: Länge</a>.</li><li><strong>Physik</strong>Pendel und freier Fall haben eine Wurzel in der Formel.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Quadrieren, bevor die Wurzel allein steht.</li>
+        <li>Jedes Glied einzeln quadrieren: (x − 3)² ist x² − 6x + 9, nicht x² − 9.</li>
+        <li>Die Zahl vor der Wurzel nicht mitquadrieren: (2√x)² = 4x, nicht 2x.</li>
+        <li>Die Probe weglassen und eine Scheinlösung angeben.</li>
+      </ul>
+    </section>
+
+    <p class="gl-next">Bereit für den letzten Teil? <a href="gleichungen-logarithmus.html">Weiter zu Teil 7: Exponent und Logarithmus &rarr;</a></p>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> <strong>Quadratzahlen und Wurzeln</strong> im Kopf sparen dir viel Zeit. Trainier sie im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-quadrate">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js"></script>
+<script src="terme.js"></script>
+<script src="gleichungen.js"></script>
+<script src="gleichungen-bilder.js"></script>
+</body>
+</html>

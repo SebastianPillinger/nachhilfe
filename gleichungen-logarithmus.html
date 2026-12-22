@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exponentialgleichungen und Logarithmus einfach erklärt: 2ˣ = 10 lösen – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Gleichungen Teil 7: x in der Hochzahl mit gleicher Basis oder ln lösen, Logarithmus verstehen und Logarithmusgleichungen. Mit Kurve zum Ablesen, Zufallsübungen und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/gleichungen-logarithmus.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/gleichungen-logarithmus.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body data-teil="7">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/gleichungen-logarithmus.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="index.html#rechner">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term misch gleich">
+  <div class="wrap">
+    <a class="legal-back" href="index.html">&larr; Zurück zur Startseite</a>
+    <nav class="series" aria-label="Gleichungen: alle Teile">
+      <span class="series-title">Gleichungen</span>
+      <a href="gleichungen.html">Teil 1: Plus und minus</a><a href="gleichungen-mal-dividiert.html">Teil 2: Mal und dividiert</a><a href="gleichungen-klammern.html">Teil 3: x auf beiden Seiten</a><a href="gleichungen-brueche.html">Teil 4: Brüche</a><a href="gleichungen-quadratisch.html">Teil 5: Quadratisch</a><a href="gleichungen-wurzel.html">Teil 6: Wurzeln</a><a aria-current="page" href="gleichungen-logarithmus.html">Teil 7: Exponent und Logarithmus</a>
+    </nav>
+    <h1>Exponentialgleichungen und Logarithmus</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Jetzt steht x <strong>oben in der Hochzahl</strong>. Dafür hilft weder dividieren noch Wurzelziehen. Du brauchst ein neues Gegenteil: den <strong>Logarithmus</strong>.</p>
+        <div class="formel-row"><span class="formel big">b<sup>x</sup> = a &ensp;⇔&ensp; x = log<sub>b</sub>(a)</span></div>
+        <p>Der Logarithmus beantwortet eine einzige Frage: <strong>b hoch wie viel ist a?</strong></p>
+      </div>
+      
+    </div>
+
+    <section>
+      <h2>Schritt 1: 2 hoch wie viel?</h2>
+      <p>Die Hochzahl sagt, wie oft du die Basis mit sich selbst multiplizierst. Schieb x und schau, wie schnell es wächst. Bei 2<sup>x</sup> = 8 suchst du die passende Hochzahl.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="gl15-x" class="cx">Hochzahl x</label><input type="number" id="gl15-x" value="3" min="0" max="6" step="1"></div>
+            <input type="range" id="gl15-x-r" min="0" max="6" step="1" value="3" aria-label="Hochzahl x">
+          </div>
+          <div>
+            <div class="knob-head"><label for="gl15-b" class="p1">Basis</label><input type="number" id="gl15-b" value="2" min="2" max="5" step="1"></div>
+            <input type="range" id="gl15-b-r" min="2" max="5" step="1" value="2" aria-label="Basis">
+          </div>
+          <div class="calc-out" id="gl15-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl15-fig" role="img" aria-label="Säulen mit den Potenzen der Basis"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Gleiche Basis, gleiche Hochzahl</h2>
+      <p>Kannst du beide Seiten mit <strong>derselben Basis</strong> schreiben, brauchst du keinen Logarithmus. Dann müssen einfach die Hochzahlen gleich sein.</p>
+      <div class="formel-row"><span class="formel">b<sup>u</sup> = b<sup>v</sup> &ensp;⇒&ensp; u = v</span></div>
+      <div class="calc-out bf-way" data-exp="1,2,1,1,0,32"></div>
+      <div class="task">
+        <p><strong>Aufgabe 1:</strong> Löse <span class="m">3<sup>2x − 1</sup> = 27</span></p>
+        <div class="calc-out" data-reveal data-exp="1,3,2,-1,0,27"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 2:</strong> Löse <span class="m">5<sup>x + 3</sup> = <span class="fr"><span>1</span><span>25</span></span></span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Ein Bruch wird zu einer negativen Hochzahl: 1/25 = 0,04 = 5<sup>−2</sup>.</div>
+          <div data-exp="1,5,1,3,0,0.04"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Wenn es sich nicht ausgeht</h2>
+      <p>2<sup>x</sup> = 10 geht mit keiner ganzen Zahl: 2³ = 8 ist zu wenig, 2⁴ = 16 zu viel. Die Lösung liegt <strong>dazwischen</strong> und heißt log<sub>2</sub>(10). Geh vom <span class="p1">Ergebnis a</span> waagrecht zur Kurve und dann senkrecht hinunter zu <span class="hf">x</span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="gl16-a" class="p1">Ergebnis a</label><input type="number" id="gl16-a" value="10" min="1" max="17" step="1"></div>
+            <input type="range" id="gl16-a-r" min="1" max="17" step="1" value="10" aria-label="Ergebnis a">
+          </div>
+          <div class="calc-out" id="gl16-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl16-fig" role="img" aria-label="Kurve y = 2 hoch x mit Ablesen des Logarithmus"></svg></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 3:</strong> Berechne im Kopf: <span class="m">log<sub>2</sub>(32)</span>, <span class="m">log<sub>3</sub>(81)</span>, <span class="m">log<sub>10</sub>(1000)</span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">2 hoch wie viel ist 32? <b class="m">log<sub>2</sub>(32) = 5</b></div>
+          <div class="vrow">3 hoch wie viel ist 81? <b class="m">log<sub>3</sub>(81) = 4</b></div>
+          <div class="vrow">10 hoch wie viel ist 1000? <b class="m">log<sub>10</sub>(1000) = 3</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Mit dem Taschenrechner: ln</h2>
+      <p>Viele Taschenrechner haben nur <strong>ln</strong> (Basis e ≈ 2,718) und <strong>lg</strong> oder <strong>log</strong> (Basis 10). Das reicht, denn mit dieser Regel holst du die Hochzahl <strong>nach vorne</strong>:</p>
+      <div class="formel-row"><span class="formel">ln(b<sup>x</sup>) = x·ln(b)</span></div>
+      <div class="calc-out bf-way" data-exp="1,2,1,0,0,10"></div>
+      <p class="hint">Mit lg statt ln kommt dasselbe heraus. Wichtig ist nur, dass du oben und unten denselben nimmst.</p>
+      <div class="task">
+        <p><strong>Aufgabe 4:</strong> Löse <span class="m">5<sup>x</sup> = 60</span></p>
+        <div class="calc-out" data-reveal data-exp="1,5,1,0,0,60"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 5: Zuerst die Potenz allein stellen</h2>
+      <p>Wie immer: Bring zuerst alles weg, was <strong>außen</strong> steht. Erst wenn die Potenz allein ist, kommt der Logarithmus.</p>
+      <p><span class="flip">Achtung:</span> 3·2<sup>x</sup> ist nicht 6<sup>x</sup>. Die Hochzahl gehört nur zur 2.</p>
+      <div class="calc-out bf-way" data-exp="3,2,1,0,4,40"></div>
+      <div class="task">
+        <p><strong>Aufgabe 5:</strong> Löse <span class="m">4·3<sup>2x</sup> − 5 = 95</span></p>
+        <div class="calc-out" data-reveal data-exp="4,3,2,0,-5,95"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 6:</strong> Löse <span class="m">2·e<sup>x</sup> = 14</span></p>
+        <div class="calc-out" data-reveal data-exp="2,e,1,0,0,14"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 7:</strong> 500 € werden mit 3 % pro Jahr verzinst. Nach wie vielen Jahren sind es 800 €?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Jedes Jahr mal 1,03, also:</div>
+          <div data-exp="500,1.03,1,0,0,800"></div>
+          <div class="vrow hint">Mehr dazu bei <a href="zinseszinsen.html">Zinseszinsen</a>.</div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 8 (für Profis):</strong> Löse <span class="m">2<sup>x + 1</sup> = 3<sup>x</sup></span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><span class="m">ln(2<sup>x + 1</sup>) = ln(3<sup>x</sup>)</span></div>
+          <div class="vrow"><span class="m">(x + 1)·ln(2) = x·ln(3)</span></div>
+          <div class="vrow"><span class="m">x·ln(2) + ln(2) = x·ln(3)</span> <span class="op">| − x·ln(2)</span></div>
+          <div class="vrow"><span class="m">ln(2) = x·ln(3) − x·ln(2)</span></div>
+          <div class="vrow">x herausheben: <span class="m">ln(2) = x·(ln(3) − ln(2))</span></div>
+          <div class="vrow"><b class="m">x = <span class="fr"><span>ln(2)</span><span>ln(3) − ln(2)</span></span> ≈ 1,71</b></div>
+          <div class="vrow hint">Probe: 2<sup>2,71</sup> ≈ 6,54 und 3<sup>1,71</sup> ≈ 6,54 ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 6: x steht im Logarithmus</h2>
+      <p>Umgekehrt geht es genauso. Steht x <strong>im</strong> Logarithmus, schreibst du die Gleichung als Potenz. Die Basis bleibt die Basis, die andere Seite wird zur Hochzahl.</p>
+      <div class="formel-row"><span class="formel">log<sub>b</sub>(x) = r &ensp;⇒&ensp; x = b<sup>r</sup></span></div>
+      <div class="calc-out bf-way" data-log="1,2,1,0,0,5"></div>
+      <div class="task">
+        <p><strong>Aufgabe 9:</strong> Löse <span class="m">lg(x − 3) = 2</span></p>
+        <div class="calc-out" data-reveal>
+          <div data-log="1,10,1,-3,0,2"></div>
+          <div class="vrow hint">lg hat die Basis 10.</div>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 10:</strong> Löse <span class="m">2·log<sub>3</sub>(x + 1) − 1 = 5</span></p>
+        <div class="calc-out" data-reveal data-log="2,3,1,1,-1,5"></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe 11:</strong> Löse <span class="m">ln(2x) = 3</span></p>
+        <div class="calc-out" data-reveal data-log="1,e,2,0,0,3"></div>
+      </div>
+    </section>
+
+    <section id="gl-ex">
+      <h2>Übungen</h2>
+      <p>Hier bekommst du so viele Aufgaben, wie du willst. Für „Mit ln“ brauchst du einen Taschenrechner.</p>
+      <div class="ex-head">
+        <div class="seg seg3" id="gl-ex-seg"><button type="button" aria-pressed="true">Gleiche Basis</button><button type="button" aria-pressed="false">Mit ln</button><button type="button" aria-pressed="false">x im Logarithmus</button></div>
+        <button type="button" class="chip" id="gl-ex-new">Neue Aufgabe</button>
+      </div>
+      <div class="task">
+        <p><strong>Löse nach x auf:</strong> <span class="ex-q" id="gl-ex-q"></span></p>
+        <div class="calc-out" id="gl-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="gl-calc">
+      <h2>Rechner mit Rechenweg</h2>
+      <p>Wähl aus, wo x steht, und trag deine Zahlen ein. Für die Basis kannst du auch e schreiben. Was es nicht gibt, setzt du auf 0 oder 1.</p>
+      <div class="seg" id="lc-seg"><button type="button" aria-pressed="true">x in der Hochzahl</button><button type="button" aria-pressed="false">x im Logarithmus</button></div>
+      <div class="en-form"><input type="text" id="lc-k" value="3" inputmode="text" aria-label="Zahl vor der Potenz oder dem Logarithmus" autocomplete="off"><span>·</span><span data-only="log" hidden>log</span><input type="text" id="lc-b" value="2" inputmode="text" aria-label="Basis" autocomplete="off"><span data-only="log" hidden>(</span><span class="hoch" id="lc-in"><input type="text" id="lc-m" value="1" inputmode="text" aria-label="Zahl vor dem x" autocomplete="off"><span><span class="cx">x</span> +</span><input type="text" id="lc-n" value="1" inputmode="text" aria-label="Zahl nach dem x" autocomplete="off"></span><span data-only="log" hidden>)</span><span>+</span><input type="text" id="lc-d" value="4" inputmode="text" aria-label="Zahl dahinter" autocomplete="off"><span>=</span><input type="text" id="lc-e" value="52" inputmode="text" aria-label="Rechte Seite" autocomplete="off"></div>
+      <div class="calc-steps calc-out" id="lc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Minus trägst du als negative Zahl ein, zum Beispiel −5. Basis 10 wird als lg geschrieben, Basis e als ln.</p>
+    </section>
+
+    <section>
+      <h2>Wofür brauchst du das?</h2>
+      <ul class="uses"><li><strong>Zinsen und Verdopplung</strong>Wie lange, bis sich mein Geld verdoppelt? Siehe <a href="zinseszinsen.html">Zinseszinsen</a>.</li><li><strong>Wachstum und Zerfall</strong>Bakterien, Halbwertszeit, Koffein im Blut: Gesucht ist die Zeit in der Hochzahl.</li><li><strong>Skalen</strong>pH-Wert, Dezibel und Erdbebenstärke sind Logarithmen.</li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Durch die Basis dividieren: 2<sup>x</sup> = 10 ergibt nicht x = 5.</li>
+        <li>Zu früh logarithmieren: Zuerst muss die Potenz allein stehen.</li>
+        <li>ln(10)/ln(2) ist nicht ln(5). Zuerst beide ln ausrechnen, dann dividieren.</li>
+        <li>Zahl und Basis zusammenziehen: 3·2<sup>x</sup> ist nicht 6<sup>x</sup>.</li>
+        <li>Zu früh runden. Runde erst das Endergebnis.</li>
+      </ul>
+    </section>
+
+    <p class="gl-next">Geschafft, das war der letzte Teil! <a href="gleichungen.html#gl-ways">Zurück zur Übersicht aller Gleichungen</a></p>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Potenzen erkennst du schneller, wenn du sie im Kopf hast. Trainier sie im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-quadrate">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="reveal.js"></script>
+<script src="terme.js"></script>
+<script src="gleichungen.js"></script>
+<script src="gleichungen-bilder.js"></script>
+<script src="gleichungen-logarithmus.js"></script>
+</body>
+</html>

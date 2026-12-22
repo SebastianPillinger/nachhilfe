@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solving quadratic equations explained simply: root, factoring out, formula – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Equations part 5: x² = a with two solutions, factoring out x, the quadratic formula and the discriminant step by step. With random practice tasks to reveal and a calculator with full working.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/gleichungen-quadratisch.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/gleichungen-quadratisch.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body data-teil="5">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../gleichungen-quadratisch.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="../index.html#rechner">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin term misch gleich">
+  <div class="wrap">
+    <a class="legal-back" href="../index.html">&larr; Back to the homepage</a>
+    <nav class="series" aria-label="Equations: all parts">
+      <span class="series-title">Equations</span>
+      <a href="gleichungen.html">Part 1: Plus and minus</a><a href="gleichungen-mal-dividiert.html">Part 2: Times and divide</a><a href="gleichungen-klammern.html">Part 3: x on both sides</a><a href="gleichungen-brueche.html">Part 4: Fractions</a><a aria-current="page" href="gleichungen-quadratisch.html">Part 5: Quadratic</a><a href="gleichungen-wurzel.html">Part 6: Roots</a><a href="gleichungen-logarithmus.html">Part 7: Exponents and logs</a>
+    </nav>
+    <h1>Quadratic equations</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">As soon as there is an <strong>x²</strong>, there can be <strong>two solutions</strong>, one or none. There are three ways. Start with the easiest.</p>
+        <div class="formel-row"><span class="formel light">a·x² + b·x + c = 0</span></div>
+        <p>First look at <strong>what is missing</strong>: if there is no x, take the root. If there is no number, factor out x. If nothing is missing, use the formula.</p>
+      </div>
+      
+    </div>
+
+    <section>
+      <h2>Step 1: x² = 9</h2>
+      <p>Which number squared gives 9? 3, but also <strong>−3</strong>, because (−3)·(−3) = 9. The opposite of squaring is taking the root, and when solving you always think of <strong>both</strong> signs.</p>
+      <div class="formel-row"><span class="formel">x² = a &ensp;⇒&ensp; x = ±<span class="rt">√<span>a</span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="gl10-a" class="p2">Number a</label><input type="number" id="gl10-a" value="9" min="-9" max="40" step="1"></div>
+            <input type="range" id="gl10-a-r" min="-9" max="40" step="1" value="9" aria-label="Number a">
+          </div>
+          <div class="calc-out" id="gl10-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl10-fig" role="img" aria-label="Number line with the two solutions of x² = a"></svg></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 1:</strong> Solve <span class="m">x² = 64</span></p>
+        <div class="calc-out" data-reveal data-solve="x² = 64"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 2: No x term: take the root</h2>
+      <p>If there is still something with x², remove it first, just like in <a href="gleichungen-mal-dividiert.html">part 2</a>. Only take the root when x² is <strong>on its own</strong>.</p>
+      <p>The same works if a whole bracket is squared. Then you get two small equations.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <label for="gl5w-in" class="knob-head">Equation</label>
+            <input type="text" id="gl5w-in" value="2x² − 18 = 32" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="presets" id="gl5w-in-presets"><button type="button" class="chip">2x² − 18 = 32</button><button type="button" class="chip">x² + 5 = 1</button><button type="button" class="chip">x² = 7</button><button type="button" class="chip">(x − 3)² = 16</button></div>
+        </div>
+        <div class="calc-out bf-way" data-solve-in="gl5w-in" aria-live="polite"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 2:</strong> Solve <span class="m">3x² − 48 = 0</span></p>
+        <div class="calc-out" data-reveal data-solve="3x² − 48 = 0"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 3:</strong> Solve <span class="m">(x + 2)² = 25</span></p>
+        <div class="calc-out" data-reveal data-solve="(x + 2)² = 25"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: No number: factor out x</h2>
+      <p>In x² + 5x = 0 every term contains an x. You can <a href="herausheben.html">factor it out</a>. Then you have a product that equals 0, and there is a powerful rule for that:</p>
+      <div class="formel-row"><span class="formel">u·v = 0 &ensp;⇒&ensp; u = 0 or v = 0</span></div>
+      <div class="calc-out bf-way" data-solve="x² + 5x = 0"></div>
+      <p><span class="flip">Never divide by x!</span> x² = 6x would turn into x = 6, and the solution x = 0 would be lost.</p>
+      <div class="task">
+        <p><strong>Task 4:</strong> Solve <span class="m">x² = 6x</span></p>
+        <div class="calc-out" data-reveal data-solve="x² = 6x"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 5:</strong> Solve <span class="m">(x − 4)(x + 7) = 0</span></p>
+        <div class="calc-out" data-reveal>
+          <div data-solve="(x − 4)(x + 7) = 0"></div>
+          <div class="vrow hint">Don’t expand! It already is a product that equals 0.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 4: Nothing missing: the formula</h2>
+      <p>First bring everything to one side so that the other side is <strong>0</strong>. Then read off a, b and c <strong>including their signs</strong> and put them in.</p>
+      <div class="formel-row"><span class="formel">x<sub>1,2</sub> = <span class="fr"><span>−b ± <span class="rt">√<span>b² − 4ac</span></span></span><span>2a</span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <label for="gl5f-in" class="knob-head">Equation</label>
+            <input type="text" id="gl5f-in" value="x² − 5x + 6 = 0" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="presets" id="gl5f-in-presets"><button type="button" class="chip">x² − 5x + 6 = 0</button><button type="button" class="chip">2x² + 3x − 5 = 0</button><button type="button" class="chip">x² + 2x = 15</button><button type="button" class="chip">x² − 4x + 1 = 0</button></div>
+          <p class="hint">Always put negative numbers in brackets when inserting them.</p>
+        </div>
+        <div class="calc-out bf-way" data-solve-in="gl5f-in" aria-live="polite"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 6:</strong> Solve <span class="m">x² + 3x − 10 = 0</span></p>
+        <div class="calc-out" data-reveal data-solve="x² + 3x − 10 = 0"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 7:</strong> Solve <span class="m">2x² − 12x + 18 = 0</span></p>
+        <div class="calc-out" data-reveal>
+          <div data-solve="2x² − 12x + 18 = 0"></div>
+          <div class="vrow hint">Dividing by 2 first makes the numbers smaller.</div>
+        </div>
+      </div>
+      <details class="extra">
+        <summary>Extra: the short formula (p-q formula)</summary>
+        <p>If there is no number in front of x², so x² + p·x + q = 0, this formula works too. The result is the same.</p>
+        <div class="formel-row"><span class="formel light">x<sub>1,2</sub> = −<span class="fr"><span>p</span><span>2</span></span> ± <span class="rt">√<span>(<span class="fr"><span>p</span><span>2</span></span>)² − q</span></span></span></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Step 5: How many solutions are there?</h2>
+      <p>Only the number <strong>under the root</strong> decides that. It is called the discriminant D. Move the parabola up and down: where it cuts the x-axis are the solutions.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="gl11-c">Number c</label><input type="number" id="gl11-c" value="3" min="-3" max="9" step="1"></div>
+            <input type="range" id="gl11-c-r" min="-3" max="9" step="1" value="3" aria-label="Number c">
+          </div>
+          <div class="calc-out" id="gl11-out" aria-live="polite"></div>
+        </div>
+        <div class="gl-pic"><svg class="fig hfig" id="gl11-fig" role="img" aria-label="Parabola y = x² − 4x + c and where it cuts the x-axis"></svg></div>
+      </div>
+      <div class="formel-row"><span class="formel light">D &gt; 0: two solutions</span><span class="formel light">D = 0: one solution</span><span class="formel light">D &lt; 0: no solution</span></div>
+      <div class="task">
+        <p><strong>Task 8:</strong> Solve <span class="m">x² + 2x + 5 = 0</span></p>
+        <div class="calc-out" data-reveal data-solve="x² + 2x + 5 = 0"></div>
+      </div>
+      <div class="task">
+        <p><strong>Task 9:</strong> A rectangle is 3 cm longer than it is wide and has an area of 40 cm². How wide is it?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Width x, length x + 3, area = width times length:</div>
+          <div data-solve="x(x + 3) = 40"></div>
+          <div class="vrow hint">A width can’t be negative. So the rectangle is 5 cm wide and 8 cm long.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>All formulas at a glance</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>no x term</span><span class="formel">x² = a ⇒ x = ±<span class="rt">√<span>a</span></span></span></div>
+        <div class="formel-box"><span>no number</span><span class="formel">x·(a·x + b) = 0</span></div>
+        <div class="formel-box"><span>nothing missing</span><span class="formel">x<sub>1,2</sub> = <span class="fr"><span>−b ± <span class="rt">√<span>b² − 4ac</span></span></span><span>2a</span></span></span></div>
+      </div>
+    </section>
+
+    <section id="gl-ex">
+      <h2>Practice</h2>
+      <p>Get as many tasks as you like. In “All mixed” you sometimes have to bring everything to one side first.</p>
+      <div class="ex-head">
+        <div class="seg seg3" id="gl-ex-seg"><button type="button" aria-pressed="true">Take the root</button><button type="button" aria-pressed="false">Factor out</button><button type="button" aria-pressed="false">All mixed</button></div>
+        <button type="button" class="chip" id="gl-ex-new">New task</button>
+      </div>
+      <div class="task">
+        <p><strong>Solve for x:</strong> <span class="ex-q" id="gl-ex-q"></span></p>
+        <div class="calc-out" id="gl-ex-sol" data-reveal></div>
+      </div>
+    </section>
+
+    <section id="gl-calc">
+      <h2>Calculator with full working</h2>
+      <p>The calculator automatically picks the shortest way: root, factoring out or formula.</p>
+      <div class="vc-rows">
+        <div><div class="vc-label"><label for="gc-in">Equation</label></div><input type="text" id="gc-in" class="hc-in" value="3x² − 2x = x² + 12" autocomplete="off" spellcheck="false"></div>
+        <div class="presets" id="gc-in-presets"><button type="button" class="chip">3x² − 2x = x² + 12</button><button type="button" class="chip">x² − 6x + 9 = 0</button><button type="button" class="chip">5x² = 45</button><button type="button" class="chip">(x + 1)(x − 2) = 10</button></div>
+      </div>
+      <div class="calc-steps calc-out" data-solve-in="gc-in" aria-live="polite" data-reveal></div>
+      <p class="hint">Write fractions with /, for example (x + 1)/2. Powers with ^ or ², roots as √( ) or sqrt( ). You can leave out the multiplication sign.</p>
+    </section>
+
+    <section>
+      <h2>What do you need it for?</h2>
+      <ul class="uses"><li><strong>Zeros of a parabola</strong>Exactly the same calculation. See <a href="quadratische-funktionen-nullstellen.html">Quadratic functions: zeros</a>.</li><li><strong>Areas</strong>You know the area and look for a side.</li><li><strong>Throwing and falling</strong>When does the ball hit the ground? The height depends on t².</li><li><strong>Pythagorean theorem</strong>a² + b² = c² always leads to x² = number. See <a href="pythagoras.html">Pythagorean theorem</a>.</li></ul>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Forgetting the negative solution: x² = 9 has two solutions, 3 and −3.</li>
+        <li>Dividing by x. You lose x = 0.</li>
+        <li>Using the formula although the right side isn’t 0.</li>
+        <li>Sign of −b: if b = −5, then −b = <strong>+5</strong>.</li>
+        <li>Dividing only the root by 2a. The fraction bar goes under <strong>everything</strong>.</li>
+      </ul>
+    </section>
+
+    <p class="gl-next">Happy with quadratic equations? <a href="gleichungen-wurzel.html">Go to part 6: Roots &rarr;</a></p>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> Taking roots is faster when you know your <strong>square numbers</strong>. Practise them in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-quadrate">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../reveal.js"></script>
+<script src="../terme.js"></script>
+<script src="../gleichungen.js"></script>
+<script src="../gleichungen-bilder.js"></script>
+</body>
+</html>
