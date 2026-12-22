@@ -1730,3 +1730,34 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   .desk .ds-res tr:not(.grp) th { width: 6.6rem; } .desk .ds-res .erg { width: 4.2rem; } .desk .ds-res { font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) { .desk .slide, .desk .late, .desk .sorted .late, .desk .sorted .kc.end rect { transition: none; } }
+
+/* Statistik: Binomialverteilung (nutzt .term, .skal und .desk): Treffer orange, Niete blau, Erwartungswert grün, Anzahl der Wege violett */
+.binom #bv-intro { max-width: 380px; }
+.binom sup { font-size: .68em; line-height: 0; vertical-align: .55em; }
+.binom .formel .n0, .binom .formel .n1, .binom .formel .n3 { color: var(--lv); }
+.binom .nk { font-size: .82em; padding: .05em .42em; line-height: 1.1; } .binom .nk::before, .binom .nk::after { width: .3em; } .binom .nk::before { border-radius: .3em 0 0 .3em / 50% 0 0 50%; } .binom .nk::after { border-radius: 0 .3em .3em 0 / 0 50% 50% 0; }
+.binom .mini-list + p, .binom .mini-list + table, .binom .mini-list + .viz, .binom .mini-list + .reveal { margin-top: 1rem; } .binom #bv-ex-sol { margin-top: .9rem; }
+.binom .calc-out .vrow { line-height: 1.9; }
+.binom .urne { fill: color-mix(in srgb, var(--muted) 9%, var(--surface)); stroke: var(--muted); stroke-width: 3; stroke-linejoin: round; }
+.binom .kugel circle { fill: color-mix(in srgb, var(--lv) 82%, var(--surface)); stroke: var(--lv); stroke-width: 2; }
+.binom .kugel.zug circle { stroke: var(--text); stroke-width: 4; }
+.binom .kugel.weg circle { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; }
+.binom .leerk { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 4; }
+.binom .ast { stroke: color-mix(in srgb, var(--lv) 35%, var(--surface)); stroke-width: 2.5; } .binom .ast.on { stroke: var(--lv); stroke-width: 6; }
+.binom .kugel.blass { opacity: .5; } .binom .start { fill: var(--text); }
+.binom .sfig .astl { font-size: 18px; font-weight: 800; fill: var(--lv); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.binom rect.hit { fill: transparent; stroke: none; }
+.binom .weg-box { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+.binom .gl { stroke: var(--border); stroke-width: 1; } .binom .sfig .tick.y { font-size: 13px; }
+.binom .sfig .saeule .cat { font-size: 16px; } .binom .sfig .saeule .val { font-size: 15px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.binom .saeule.aus rect:not(.hit) { fill: color-mix(in srgb, var(--muted) 16%, var(--surface)); stroke: color-mix(in srgb, var(--muted) 55%, var(--surface)); stroke-width: 1.5; }
+.binom #bv7-fig .saeule { cursor: pointer; }
+.binom .soll { stroke: var(--text); stroke-width: 3.5; stroke-linecap: round; }
+.binom .bp { fill: color-mix(in srgb, var(--pb) 30%, var(--surface)); stroke: var(--pb); stroke-width: 1.5; } .binom .bp.war { fill: var(--pb); }
+.binom .bp.jetzt { fill: var(--pb); stroke: var(--text); stroke-width: 3; } .binom .ziel { stroke: var(--ph); stroke-width: 3; stroke-dasharray: 8 5; }
+.binom .mu { stroke: var(--ph); stroke-width: 4; } .binom .band2 { fill: color-mix(in srgb, var(--ph) 18%, transparent); }
+.binom .bv-fields { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); } .binom .bv-fields select { min-height: 44px; font-weight: 700; border: 2px solid var(--border); border-radius: 10px; }
+.binom .ds-fields label[hidden] { display: none; }
+.binom .bv-q { font-size: 1.12rem; line-height: 1.6; }
+.binom table.cmp td:nth-child(2):last-child { white-space: normal; }
+@media (max-width: 520px) { .binom #bv-ex-seg { width: 100%; grid-template-columns: 1fr 1fr; border-radius: 16px; } }
