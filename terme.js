@@ -1,6 +1,6 @@
 // Gemeinsame Bausteine der Serie "Terme umformen" (DE und EN):
 // Terme einlesen, schreiben und damit rechnen, dazu kleine DOM-Helfer.
-// Wird vor herausheben.js, binomische-formeln.js und mischungsaufgaben.js geladen.
+// Wird vor herausheben.js, binomische-formeln.js, mischungsaufgaben.js und bewegungsaufgaben.js geladen.
 window.TERM = (function () {
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var NS = 'http://www.w3.org/2000/svg';

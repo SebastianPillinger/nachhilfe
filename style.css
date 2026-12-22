@@ -1302,3 +1302,39 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   .misch .formel.big { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .misch .marble { transition: none; } }
+
+/* Textaufgaben, Teil 2: Bewegungsaufgaben (nutzt .term und .misch) */
+.beweg #bw-intro { max-width: 340px; }
+.beweg .road { fill: color-mix(in srgb, var(--muted) 24%, var(--surface)); }
+.beweg .lane { stroke: var(--surface); stroke-width: 3; stroke-dasharray: 14 10; }
+.beweg .veh .body { fill: currentColor; }
+.beweg .veh .win { fill: var(--surface); fill-opacity: .85; }
+.beweg .veh .wheel { fill: #14212e; stroke: #cdd6de; stroke-width: 1.5; }
+.beweg .veh .bk { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.beweg .veh .rider { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.beweg .va { color: var(--pa); } .beweg .vb { color: var(--pb); }
+.beweg .meetbar { fill: var(--ph); }
+.beweg .hfig .num { font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.beweg .hfig .part.gap { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.beweg .hfig .inl.gap { fill: var(--muted); font-size: 15px; }
+.beweg .grd { stroke: var(--border); stroke-width: 1; }
+.beweg .axis { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.beweg .way { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.beweg .way.wa { stroke: var(--pa); } .beweg .way.wb { stroke: var(--pb); }
+.beweg .way.pale { stroke-width: 2; stroke-opacity: .4; stroke-dasharray: 4 6; }
+.beweg .da { fill: var(--pa); } .beweg .db { fill: var(--pb); }
+.beweg .mdot { fill: var(--ph); stroke: var(--surface); stroke-width: 2; }
+.beweg .read { stroke: var(--ph); stroke-width: 2; stroke-dasharray: 5 4; }
+.beweg .bw-ctrl { display: flex; align-items: center; gap: 1rem; max-width: 640px; margin: .6rem auto 0; }
+.beweg .bw-ctrl .btn { min-width: 9.2rem; flex: none; justify-content: center; }
+.beweg .bw-ctrl label { flex: 1; min-width: 0; display: grid; font-weight: 700; font-variant-numeric: tabular-nums; }
+.beweg .bw-state { max-width: 640px; margin: .2rem auto .4rem; min-height: 1.6em; color: var(--ph); font-weight: 800; }
+.beweg .sol-dia { max-width: 520px; margin: .4rem 0 0; }
+.beweg .mixtab { margin-bottom: .9rem; }
+.beweg #bw-ex-seg button { min-height: 44px; }
+.beweg #bc-first { width: auto; }
+.beweg [hidden] { display: none; }
+@media (max-width: 520px) {
+  .beweg #bw-ex-seg { width: 100%; border-radius: 16px; grid-template-columns: 1fr 1fr; }
+  .beweg .bw-ctrl { gap: .7rem; } .beweg .bw-ctrl .btn { min-width: 8.4rem; }
+}
