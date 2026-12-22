@@ -150,6 +150,7 @@
     prozent: [['zinsen.html', EN ? 'Simple interest' : 'Zinsen: Einfache Zinsen'], ['mischungsaufgaben.html', EN ? 'Mixture problems' : 'Mischungsaufgaben']],
     quadrate: [['binomische-formeln.html', EN ? 'Binomial formulas' : 'Binomische Formeln'], ['pythagoras.html', EN ? 'Pythagorean theorem' : 'Satz des Pythagoras'], ['binaersystem.html', EN ? 'Binary system' : 'Binärsystem']],
     plusminus: [['dezimalsystem.html', EN ? 'Decimal system' : 'Dezimalsystem']],
+    geteilt: [['bewegungsaufgaben.html', EN ? 'Motion problems' : 'Bewegungsaufgaben']],
     einmaleins: [['herausheben.html', EN ? 'Factoring out' : 'Herausheben']]
   };
 
