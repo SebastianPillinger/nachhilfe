@@ -1462,3 +1462,129 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .gleich .viz + .calc-out, .gleich .calc-out.bf-way { margin-top: 1rem; }
 .gleich .viz .calc-out.bf-way { margin-top: 0; }
 .gleich .gl-intro { width: 100%; justify-self: center; }
+
+/* ---------- Lern-Tools am Handy (body.tool-page, dazu handy.js) ----------
+   Abschnitt = eigene Karte mit farbigem Kopf, Übung = umrahmter Kasten.
+   Im Kasten bleibt die Grafik (.stage) oben stehen, die Regler laufen darunter durch. */
+.secbar { display: none; }
+.stage > svg { display: block; }
+/* Am PC bleibt bei zwei Grafiken die Steuerung dazwischen */
+.viz-rest:has(> .stage.two) { display: flex; flex-direction: column; }
+.viz-rest:has(> .stage.two) > .bw-ctrl, .viz-rest:has(> .stage.two) > .bw-state { width: 100%; }
+.stage.two { display: contents; }
+.stage.two > svg:last-child { order: 1; }
+.tool-page .handle { touch-action: none; }
+@media screen and (max-width: 860px), screen and (max-width: 950px) and (max-height: 500px) {
+  .tool-page { --bar: 3rem; --figh: clamp(190px, 42vh, 400px); }
+  @supports (height: 1svh) { .tool-page { --figh: clamp(190px, 42svh, 400px); } }
+  html:has(.tool-page) { scroll-padding-top: 3.6rem; }
+  .tool-page .topbar { position: static; }
+  .tool-page main.pyth { background: var(--bg-soft); padding: 0 0 3rem; }
+  .tool-page main > .wrap { padding: 1rem .6rem 0; }
+  .tool-page .legal-back { margin-bottom: .7rem; }
+
+  /* Abschnitts-Leiste */
+  .tool-page .secbar {
+    display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; align-items: stretch;
+    position: sticky; top: 0; z-index: 30; height: var(--bar);
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .secbar button { font: inherit; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; }
+  .secbar .secbar-go { font-size: 1.9rem; line-height: 1; color: var(--primary); padding-bottom: .25rem; }
+  .secbar .secbar-go:disabled { opacity: .25; }
+  .secbar .secbar-now { display: flex; align-items: center; justify-content: center; gap: .5rem; min-width: 0; font-size: .95rem; font-weight: 700; }
+  .secbar .secbar-now::after { content: ""; flex: none; width: .45rem; height: .45rem; margin: -.2rem .1rem 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .secbar-count { flex: none; padding: .05rem .5rem; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: .8rem; font-variant-numeric: tabular-nums; }
+  .secbar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .secbar-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; }
+  .secbar-line i { display: block; width: 0; height: 100%; background: var(--primary); transition: width .3s; }
+  .secbar-list {
+    position: absolute; top: 100%; left: 0; right: 0; max-height: 70vh; overflow-y: auto; margin: 0; padding: .3rem 0; list-style: none;
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  }
+  .secbar-list[hidden] { display: none; }
+  .secbar .secbar-list button { display: block; width: 100%; min-height: 44px; padding: .55rem 1rem; text-align: left; line-height: 1.35; }
+  .secbar .secbar-list button[aria-current] { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+
+  /* Serie: eine Zeile zum Wischen */
+  .tool-page .series { flex-wrap: nowrap; overflow-x: auto; margin: 0 -.6rem 1rem; padding: 0 .6rem .2rem; scrollbar-width: none; }
+  .tool-page .series::-webkit-scrollbar { display: none; }
+  .tool-page .series > * { flex: none; }
+  .tool-page .series a { background: var(--surface); }
+
+  .tool-page h1 { font-size: 1.8rem; hyphens: auto; overflow-wrap: break-word; }
+
+  /* Jeder Abschnitt ist eine Karte */
+  .tool-page .intro { gap: 1rem; }
+  .tool-page main .wrap > section {
+    margin: 1.6rem 0 0; padding: 0 .8rem 1.1rem; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .tool-page main .wrap > section > h2:first-child {
+    margin: 0 -.8rem 1rem; padding: .75rem .9rem; font-size: 1.2rem; line-height: 1.3;
+    background: var(--primary); color: var(--on-primary); border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  }
+  .tool-page section > :last-child { margin-bottom: 0; }
+
+  /* Aufgaben klar von der Erklärung trennen */
+  .tool-page .task { margin-top: 1.3rem; padding: .85rem .8rem; border-left: 5px solid var(--accent); border-radius: 10px; }
+
+  /* Übungs-Kasten */
+  .tool-page .viz {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 1.1rem -.35rem;
+    border: 2px solid var(--accent); border-radius: 14px; background: var(--bg-soft);
+  }
+  .tool-page .viz::before {
+    content: "Ausprobieren"; padding: .3rem .8rem; border-radius: 11px 11px 0 0;
+    background: var(--primary-soft); color: var(--primary); font-size: .8rem; font-weight: 800; letter-spacing: .04em;
+  }
+  html[lang="en"] .tool-page .viz::before { content: "Try it out"; }
+  .tool-page .viz > .panel { background: none; border: 0; border-radius: 0; padding: .7rem .8rem .8rem; gap: .55rem; order: 2; }
+  .tool-page .viz > :not(.panel):not(.stage):not(.viz-rest) { margin: 0 .8rem .8rem; order: 3; }
+  .tool-page .viz > .viz-rest { display: contents; }
+  .tool-page .viz-rest > :not(.stage) { order: 3; margin: 0 .8rem .8rem; }
+  .tool-page .viz .viz-rest > .seg, .tool-page .viz .viz-rest > .bw-ctrl, .tool-page .viz .viz-rest > .bw-state { order: 1; width: auto !important; margin: .6rem .8rem 0; }
+  .tool-page .seg3 button { padding: 0 .3rem; font-size: .84rem; }
+
+  /* Die Grafik bleibt stehen */
+  .tool-page .stage {
+    position: sticky; top: var(--bar); z-index: 5; order: 0; padding: .35rem .3rem;
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 6px 10px -8px rgba(16, 40, 64, .45);
+  }
+  .tool-page .stage > svg { display: block; width: 100%; max-width: min(100%, calc(var(--figh) * var(--ratio, 1))) !important; height: auto; margin: 0 auto; }
+  .tool-page .stage.two { display: block; --figh: clamp(100px, 19vh, 170px); }
+  .tool-page .stage.two > svg:last-child { --figh: clamp(170px, 30vh, 280px); }
+  .tool-page .viz input, .tool-page .viz button { scroll-margin-top: calc(var(--figh) + 5rem); }
+
+  /* Kompakte Regler */
+  .tool-page .panel .knob-head input[type=number] { padding: 4px 8px; width: 78px; }
+  .tool-page .panel input[type=range] { height: 32px; touch-action: pan-y; }
+  .tool-page .panel .hint { margin: 0; }
+
+  /* Beweis-Animationen: Bild, dann Bedienung, dann Text */
+  .tool-page .proof-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .tool-page .proof-wrap > .viz-rest { display: contents; }
+  .tool-page .proof-wrap .stage { box-shadow: none; }
+  .tool-page .proof-wrap .viz-rest > :not(.stage) { order: 2; margin: .4rem 0; }
+  .tool-page .proof-wrap .viz-rest > .proof-state, .tool-page .proof-wrap .viz-rest > input[type=range], .tool-page .proof-wrap .viz-rest > p:has(> button) { order: 1; }
+
+  /* Lange Formeln und Tabellen passen in die Karte */
+  .tool-page .formel { max-width: 100%; white-space: normal; font-size: 1.15rem; padding: .4rem .7rem; }
+  .tool-page .formel.big { font-size: 1.35rem; padding: .5rem .7rem; }
+  .tool-page .formel.light { font-size: 1rem; }
+  .tool-page .calc-out b { white-space: normal; }
+  .tool-page table.cmp th, .tool-page table.cmp td { padding: .5rem .35rem; font-size: .92rem; }
+}
+/* Handy quer: Regler links, Grafik rechts */
+@media screen and (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  .tool-page { --figh: calc(100vh - 4.5rem); }
+  .tool-page .viz.has-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-auto-rows: min-content; }
+  .tool-page .viz.has-stage::before { grid-column: 1 / -1; }
+  .tool-page .viz.has-stage .stage { grid-column: 2; grid-row: 2 / span 12; align-self: start; border: 0; box-shadow: none; background: none; }
+  .tool-page .viz.has-stage > .panel, .tool-page .viz.has-stage > .viz-rest > :not(.stage) { grid-column: 1; min-width: 0; }
+  .tool-page .stage:has(.fx-show) { --figh: calc(100vh - 6.6rem); }
+  .tool-page .stage.two { --figh: 32vh; }
+  .tool-page .stage.two > svg:last-child { --figh: 44vh; }
+}
+/* Startseite: Kopfzeile passt auch auf 360 px */
+@media (max-width: 380px) { .topbar-inner { padding: .6rem .7rem; } }

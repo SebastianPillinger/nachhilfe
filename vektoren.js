@@ -119,7 +119,7 @@
     function stop() { self.dragging = null; }
     svg.addEventListener('pointerup', stop);
     svg.addEventListener('pointercancel', stop);
-    svg.style.touchAction = 'none';
+    svg.style.touchAction = 'pan-y pinch-zoom'; // Ziehen nur auf den Punkten, siehe handy.js
   }
 
   window.VEK = { Board: Board, col: col, vec: vec, pt: pt, fmt: fmt, par: par, parse: parse, el: el };
