@@ -66,34 +66,37 @@
         <div><svg class="fig sfig" id="bv1-fig" role="img" aria-label="Urn with 10 balls and the drawn ball next to it"></svg></div>
       </div>
       <p>The <strong class="n1">probability of success</strong> is called <strong>p</strong>:</p>
-      <div class="formel-row"><span class="formel">p = success balls : all balls</span></div>
+      <div class="formel-row"><span class="formel big">p = <span class="fr"><span>M</span><span>N</span></span></span><span class="formel light">p = <span class="fr"><span>number of orange balls</span><span>number of all balls</span></span></span></div>
+      <ul class="mini-list">
+        <li><strong>M</strong>: number of orange balls, the successes</li>
+        <li><strong>N</strong>: number of all balls in the urn</li>
+      </ul>
       <p>The rest is left for failure: <strong class="n0">1 − p</strong>. Together they always make 1, which is 100%.</p>
       <div class="task">
         <p><strong>Task 1:</strong> An urn holds 4 orange and 16 blue balls. What are p and 1&nbsp;−&nbsp;p?</p>
         <div class="calc-out" data-reveal>
-          <div class="vrow">All balls: 4 + 16 = 20</div>
-          <div class="vrow">p = 4 : 20 = <b class="n1">0.2</b></div>
+          <div class="vrow">Orange: M = 4, all balls: N = 4 + 16 = 20</div>
+          <div class="vrow">p = <span class="fr"><span>M</span><span>N</span></span> = <span class="fr"><span>4</span><span>20</span></span> = <b class="n1">0.2</b></div>
           <div class="vrow">1 − p = 1 − 0.2 = <b class="n0">0.8</b></div>
-          <div class="vrow hint">Did you work out 4 : 16? You have to divide by all balls, not just by the blue ones.</div>
+          <div class="vrow hint">Did you work out <span class="fr"><span>4</span><span>16</span></span>? You have to divide by all balls, not just by the blue ones.</div>
         </div>
       </div>
     </section>
 
     <section>
       <h2>Step 2: With or without replacement?</h2>
-      <p>Now you draw <strong>several times</strong>. What happens to the ball you have drawn? Try both and watch what p does:</p>
+      <p>Now you draw <strong>several times</strong>. What happens to the ball you have drawn? Try both and watch the probabilities of <strong class="n1">success</strong> and <strong class="n0">failure</strong>. What you have drawn is framed:</p>
       <div class="viz">
         <div class="panel">
           <div class="seg" id="bv2-seg"><button type="button" aria-pressed="true">with replacement</button><button type="button" aria-pressed="false">without</button></div>
           <button type="button" class="chip" id="bv2-go">Draw the next ball</button>
           <div class="calc-out" id="bv2-out" aria-live="polite"></div>
         </div>
-        <div><svg class="fig sfig" id="bv2-fig" role="img" aria-label="Urn with 10 balls, next to it the drawn balls with the probability of orange in each draw"></svg></div>
+        <div><svg class="fig sfig" id="bv2-fig" role="img" aria-label="Urn with 10 balls, next to it the drawn balls with the probabilities of success and failure in each draw"></svg></div>
       </div>
-      <p>The binomial distribution only applies if <strong>all four points</strong> are true:</p>
+      <p>So you draw <strong>n times</strong>. The binomial distribution applies if <strong>all three points</strong> are true:</p>
       <ol class="mini-list">
         <li>There is only <strong>success or failure</strong>.</li>
-        <li>The number of draws <strong>n</strong> is fixed in advance.</li>
         <li><strong>p stays the same</strong>, as when drawing with replacement.</li>
         <li>The draws <strong>do not affect each other</strong>.</li>
       </ol>
@@ -103,12 +106,12 @@
         <ul class="mini-list">
           <li><strong>A</strong> You toss a coin 10 times and count “heads”.</li>
           <li><strong>B</strong> You draw 5 cards at once and count the aces.</li>
-          <li><strong>C</strong> You roll a die until a six comes up.</li>
+          <li><strong>C</strong> You roll a die 20 times and count how often each number from 1 to 6 comes up.</li>
         </ul>
         <div class="calc-out" data-reveal="Decide for yourself first, then compare.">
           <div class="vrow"><b>A fits:</b> n = 10 and p = 0.5 stay the same.</div>
           <div class="vrow"><b>B does not fit:</b> this is drawing without replacement, p changes.</div>
-          <div class="vrow"><b>C does not fit:</b> n is not fixed in advance.</div>
+          <div class="vrow"><b>C does not fit:</b> there are six outcomes, not just success or failure. If you only count the sixes, it fits.</div>
         </div>
       </div>
     </section>
@@ -137,14 +140,24 @@
 
     <section>
       <h2>Step 4: One path through the tree</h2>
-      <p>You draw <strong>3 times</strong> from the urn with p = 0.3. At each draw the tree splits into <strong class="n1">success</strong> and <strong class="n0">failure</strong>. Tap the end of a path on the right:</p>
+      <p>You draw <strong>3 times</strong> from the urn. At each draw the tree splits into <strong class="n1">success</strong> (left) and <strong class="n0">failure</strong> (right). Every branch shows its probability. Set up the urn and tap the end of a path at the bottom:</p>
       <div class="viz">
         <div class="panel">
+          <div class="seg" id="bv4-seg"><button type="button" aria-pressed="true">with replacement</button><button type="button" aria-pressed="false">without</button></div>
+          <div>
+            <div class="knob-head"><label for="bv4-m">Orange balls</label><input type="number" id="bv4-m" value="3" min="2" max="7" step="1"></div>
+            <input type="range" id="bv4-m-r" min="2" max="7" step="1" value="3" aria-label="Orange balls">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv4-b">Blue balls</label><input type="number" id="bv4-b" value="7" min="2" max="7" step="1"></div>
+            <input type="range" id="bv4-b-r" min="2" max="7" step="1" value="7" aria-label="Blue balls">
+          </div>
           <div class="calc-out" id="bv4-out" aria-live="polite"></div>
         </div>
-        <div><svg class="fig sfig" id="bv4-fig" role="group" aria-label="Tree diagram with 3 draws and 8 paths"></svg></div>
+        <div><svg class="fig sfig" id="bv4-fig" role="group" aria-label="Tree diagram from top to bottom: urn at the top, 3 draws, 8 paths"></svg></div>
       </div>
       <p><strong>Multiply along a path.</strong> Now tap all the paths with exactly 1 success. What do you notice? Each has <strong>the same</strong> probability, only the order is different.</p>
+      <p class="hint">Switch to “without”: now the fractions change from level to level. For the binomial distribution you need “with replacement”.</p>
       <div class="task">
         <p><strong>Task 3:</strong> p = 0.3. How likely is exactly this order: success, success, failure, failure?</p>
         <div class="calc-out" data-reveal>
@@ -157,7 +170,7 @@
 
     <section>
       <h2>Step 5: How many paths are there?</h2>
-      <p>The successes can come in different places. Here you see <strong>every possible order</strong>:</p>
+      <p>You draw 4 times and want exactly 2 successes. They can come in draws 1 and 2, or in draws 1 and 3, and so on. <strong>Each row in the picture is one such order</strong>, which is one path through the tree: <strong class="n1">S</strong> is a success, <strong class="n0">F</strong> a failure. How many rows are there?</p>
       <div class="viz">
         <div class="panel">
           <div>
@@ -170,7 +183,7 @@
           </div>
           <div class="calc-out" id="bv5-out" aria-live="polite"></div>
         </div>
-        <div><svg class="fig sfig" id="bv5-fig" role="img" aria-label="All orders with k orange and n minus k blue balls"></svg></div>
+        <div><svg class="fig sfig" id="bv5-fig" role="img" aria-label="Table of all orders: columns are the draws, each row is a path with k successes"></svg></div>
       </div>
       <p>Luckily you don’t have to count. The number of paths is the <strong class="n3">binomial coefficient</strong>, read as <strong>“n choose k”</strong>:</p>
       <div class="formel-row"><span class="formel"><span class="cv nk"><span>n</span><span>k</span></span> = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span></span></div>
@@ -390,6 +403,7 @@
       <table class="cmp">
         <thead><tr><th>Wanted</th><th>Formula</th></tr></thead>
         <tbody>
+          <tr><td>success in one draw</td><td>p = <span class="fr"><span>M</span><span>N</span></span></td></tr>
           <tr><td>number of paths</td><td><span class="cv nk"><span>n</span><span>k</span></span> = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span></td></tr>
           <tr><td>exactly k successes</td><td><span class="cv nk"><span>n</span><span>k</span></span> · p<sup>k</sup> · (1 − p)<sup>n − k</sup></td></tr>
           <tr><td>no success</td><td>(1 − p)<sup>n</sup></td></tr>
@@ -427,14 +441,14 @@
 
     <section id="bv-ex">
       <h2>Practice</h2>
-      <p>Choose a level, use your calculator and enter your result. Round to 2 decimal places.</p>
+      <p>Choose a level. First write down what is given, then use your calculator and enter your result. Round to 2 decimal places.</p>
       <div class="ex-head">
         <div class="seg seg4" id="bv-ex-seg"><button type="button" aria-pressed="true">Exactly k</button><button type="button" aria-pressed="false">At most etc.</button><button type="button" aria-pressed="false">μ and σ</button><button type="button" aria-pressed="false">Tricky mix</button></div>
         <strong id="bv-ex-score" aria-live="polite"></strong>
       </div>
       <div class="task">
         <p class="bv-q" id="bv-ex-q" aria-live="polite"></p>
-        <div class="ds-fields" id="bv-ex-f"></div>
+        <div id="bv-ex-f"></div>
         <p class="ds-info" id="bv-ex-msg" aria-live="polite"></p>
         <div class="sk-go"><button type="button" class="btn btn-small" id="bv-ex-check">Check</button><button type="button" class="chip" id="bv-ex-show">Show solution</button><button type="button" class="chip" id="bv-ex-new">New task</button></div>
         <div class="calc-out" id="bv-ex-sol" aria-live="polite" hidden></div>

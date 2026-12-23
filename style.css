@@ -1742,10 +1742,17 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .binom .kugel circle { fill: color-mix(in srgb, var(--lv) 82%, var(--surface)); stroke: var(--lv); stroke-width: 2; }
 .binom .kugel.zug circle { stroke: var(--text); stroke-width: 4; }
 .binom .kugel.weg circle { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; }
+.binom .kl, .pyth.binom .fig .kl { font-weight: 800; fill: var(--surface); }
+.binom .zelle rect { fill: none; stroke: none; } .binom .zelle.da rect { fill: color-mix(in srgb, var(--lv) 16%, var(--surface)); stroke: var(--lv); stroke-width: 2.5; } .binom .zelle.blass { opacity: .45; }
+.binom .sfig .lab.kopf { font-size: 15px; } .binom .sfig .pz { font-size: 14px; font-weight: 600; }
+.binom .sbruch text { font-size: 16px; font-weight: 700; fill: var(--lv); } .binom .sbruch line { stroke: var(--lv); stroke-width: 2; } .binom .sbruch.on text { font-weight: 900; }
+.binom .sfig .lab.zahl { fill: var(--muted); } .binom .sfig .wegnr { font-size: 14px; font-weight: 600; fill: var(--muted); }
+.binom .bv-group { margin: .9rem 0; } .binom .bv-gt { display: block; font-weight: 800; color: var(--primary); margin-bottom: .1rem; } .binom .bv-group .ds-fields { margin: .3rem 0 0; }
+.binom .bv-group + .bv-group { border-top: 1px solid var(--border); padding-top: .8rem; }
+.binom .formel.big .fr { font-size: .8em; } .binom .formel.light .fr { font-size: 1em; }
 .binom .leerk { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 4; }
 .binom .ast { stroke: color-mix(in srgb, var(--lv) 35%, var(--surface)); stroke-width: 2.5; } .binom .ast.on { stroke: var(--lv); stroke-width: 6; }
-.binom .kugel.blass { opacity: .5; } .binom .start { fill: var(--text); }
-.binom .sfig .astl { font-size: 18px; font-weight: 800; fill: var(--lv); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.binom .kugel.blass { opacity: .5; }
 .binom rect.hit { fill: transparent; stroke: none; }
 .binom .weg-box { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
 .binom .gl { stroke: var(--border); stroke-width: 1; } .binom .sfig .tick.y { font-size: 13px; }
