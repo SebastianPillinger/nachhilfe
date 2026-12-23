@@ -1857,3 +1857,29 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .sico .sc-figs { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; } .sico .sc-figs .fig { flex: 0 1 400px; margin: 0; }
 @media (max-width: 860px) { .sico .sc-two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .sico .sc-in { gap: .6rem .5rem; } .sico .sc-in input { padding-inline: 6px; } .pyth.sico .formel.big { font-size: 1.32rem; padding: .5rem .7rem; } }
+
+/* Prozentrechnen (Ganzes blau, dazu orange, weg rot, Faktor violett, gesuchter alter Wert grün) */
+.proz .zfig .inlab { fill: var(--surface); } .proz .zfig .inlab.dk { fill: var(--red); }
+.proz .zfig .pval { font-size: 17px; font-weight: 800; fill: var(--text); }
+.proz .zfig .outlab { font-size: 14px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.proz .zfig .cz { fill: var(--pb); } .proz .zfig .cK { fill: var(--pa); } .proz .zfig .cr { fill: var(--red); }
+.proz .ghost100 { fill: color-mix(in srgb, var(--muted) 10%, transparent); }
+.proz .barAlt { fill: var(--ph); }
+.proz .barGone { fill: color-mix(in srgb, var(--red) 12%, transparent); stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.proz .line100 { stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.proz .cf { color: var(--pv); font-weight: 800; } .proz .cr { color: var(--red); }
+.proz .panel .seg.seg3 { grid-template-columns: repeat(3, 1fr); } .proz .panel .seg button { font-size: .88rem; padding: .3rem .2rem; line-height: 1.2; }
+.proz .viz + .task { margin-top: 1.4rem; }
+.proz table.cmp td:first-child { color: var(--text); font-size: 1rem; }
+.proz table.cmp td.f { font-weight: 800; color: var(--pv); white-space: nowrap; }
+.proz .pq-q { font-size: 1.2rem; font-weight: 700; min-height: 3.2em; margin: 1rem 0 .6rem; }
+.proz .pq-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.proz .pq-opts .chip { min-height: 48px; font-size: 1.1rem; justify-content: center; text-align: center; }
+.proz .pq-opts .chip:disabled { cursor: default; opacity: .55; background: transparent; color: var(--primary); }
+.proz .pq-opts .chip.is-ok:disabled { opacity: 1; background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-text); }
+.proz .pq-opts .chip.is-no:disabled { opacity: 1; color: var(--red); border-color: var(--red); }
+.proz .pq-fb { min-height: 3.2em; margin: .9rem 0; padding-left: .7rem; border-left: 4px solid transparent; }
+.proz .pq-fb.ok { border-color: var(--ph); } .proz .pq-fb.no { border-color: var(--red); }
+.proz .pq-fb.ok b { color: var(--ph); } .proz .pq-fb.no b { color: var(--red); }
+.proz .pq-foot { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 520px) { .proz .pq-opts { grid-template-columns: 1fr 1fr; } }

@@ -147,7 +147,7 @@
   // Passende Lern-Tools zum Nachlesen
   var LEARN = {
     negativ: [['gleichungen-klammern.html', EN ? 'Equations: x on both sides' : 'Gleichungen: x auf beiden Seiten'], ['lineare-funktionen.html', EN ? 'Linear functions' : 'Lineare Funktionen'], ['vektoren-addition.html', EN ? 'Vector addition' : 'Vektoren: Addition und Subtraktion']],
-    prozent: [['zinsen.html', EN ? 'Simple interest' : 'Zinsen: Einfache Zinsen'], ['mischungsaufgaben.html', EN ? 'Mixture problems' : 'Mischungsaufgaben']],
+    prozent: [['prozentrechnen.html', EN ? 'Percentages' : 'Prozentrechnen'], ['zinsen.html', EN ? 'Simple interest' : 'Zinsen: Einfache Zinsen'], ['mischungsaufgaben.html', EN ? 'Mixture problems' : 'Mischungsaufgaben']],
     quadrate: [['gleichungen-quadratisch.html', EN ? 'Quadratic equations' : 'Quadratische Gleichungen'], ['binomische-formeln.html', EN ? 'Binomial formulas' : 'Binomische Formeln'], ['potenzregeln.html', EN ? 'Laws of exponents' : 'Potenzregeln'], ['pythagoras.html', EN ? 'Pythagorean theorem' : 'Satz des Pythagoras'], ['binaersystem.html', EN ? 'Binary system' : 'Binärsystem']],
     plusminus: [['gleichungen.html', EN ? 'Equations' : 'Gleichungen'], ['dezimalsystem.html', EN ? 'Decimal system' : 'Dezimalsystem']],
     geteilt: [['gleichungen-mal-dividiert.html', EN ? 'Equations: times and divide' : 'Gleichungen: mal und dividiert'], ['geschwindigkeit.html', EN ? 'Speed' : 'Geschwindigkeit'], ['bewegungsaufgaben.html', EN ? 'Motion problems' : 'Bewegungsaufgaben']],
