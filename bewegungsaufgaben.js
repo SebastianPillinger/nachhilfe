@@ -68,7 +68,7 @@
     var small = W < 480, H = small ? 262 : 340, meet = c.type === 'meet', dA = c.dA || 0, dB = c.dB || 0;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = '';
-    var f = { x0: 42, x1: W - (small ? 84 : 116), y0: H - 40, y1: 32 }, ax = B0.axes(svg, f, tmax, smax, u), px = ax.px, py = ax.py;
+    var f = { x0: 42, x1: W - (small ? 102 : 122), y0: H - 40, y1: 32 }, ax = B0.axes(svg, f, tmax, smax, u), px = ax.px, py = ax.py;
     var met = mo.tau <= tmax + 1e-9 && mo.place <= smax + 1e-9;
     var endA = Math.min(tmax, dA + (meet ? c.s : smax) / c.vA), endB = Math.min(tmax, dB + (meet ? c.s : smax - c.s) / c.vB);
     function path(g, d, end) {
@@ -93,7 +93,12 @@
       if (lb < lo) { la = Math.max(la, lo + two); lb = lo; }
       [[la, 'A', 'p1', mo.place], [lb, 'B', 'hf', Math.abs(c.s - mo.place)]].forEach(function (g) {
         deltaText(svg, xb + 9, g[0], 'inl ' + g[2], g[1], '', 'start');
-        text(svg, xb + 9, g[0] + 17, 'dv ' + g[2], (exact(g[3], 2) ? '' : '≈') + fmt(g[3], 2) + S + u.s, 'start');
+        // so viele Kommastellen, wie rechts Platz haben
+        for (var n = 2, lab; n >= 0; n--) {
+          lab = (exact(g[3], n) ? '' : '≈') + fmt(g[3], n) + S + u.s;
+          if (lab.length * 8.7 + (lab.charAt(0) === '≈' ? 3 : 0) <= W - xb - 9) break;
+        }
+        text(svg, xb + 9, g[0] + 17, 'dv ' + g[2], lab, 'start');
       });
       var right = mx > f.x1 - 60;
       text(svg, right ? mx - 7 : mx + 7, f.y0 - 7, 'inl p2', (exact(mo.tau, 2) ? '' : '≈ ') + fmt(mo.tau, 2) + ' ' + u.t, right ? 'end' : 'start');
