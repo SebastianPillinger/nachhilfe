@@ -1792,3 +1792,20 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   .abl .abl-ex li { grid-template-columns: 1.7rem minmax(0, 1fr); } .abl .abl-ex li .why { grid-column: 2; }
   .abl .calc-out .why { display: block; margin-left: 0; line-height: 1.4; }
 }
+
+/* Potenzregeln (nutzt .pyth, .vek, .lin, .abl): Basis a blau, Basis b grün, Hochzahl m orange, Hochzahl n lila */
+.pot .rt { display: inline-flex; white-space: nowrap; vertical-align: baseline; }
+.pyth.pot .rt .rw { align-self: stretch; width: .5em; height: auto; margin: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.pot .rad { align-self: baseline; border-top: .085em solid currentColor; padding: .02em .1em 0 .06em; line-height: 1.25; }
+.pot .rt .ri { align-self: flex-start; font-size: .5em; line-height: 1; margin: .1em -.35em 0 0; vertical-align: baseline; }
+.pot .pot-rnd { justify-self: stretch; }
+.pot .seg3 { grid-template-columns: repeat(3, 1fr); }
+.pyth.pot .pot-name { display: block; width: 100%; max-width: 440px; height: auto; margin: .6rem 0 1rem; }
+.pyth.pot .pot-name text { font-family: var(--font); fill: currentColor; } .pyth.pot .pot-name text.ca { fill: var(--pa); } .pyth.pot .pot-name text.cn { fill: var(--pv); } .pyth.pot .pot-name text.ck { fill: var(--ph); }
+.pot .pot-steps { display: flex; align-items: stretch; margin: 1rem 0 1.2rem; max-width: 760px; }
+.pot .pot-steps div { flex: 1 1 0; min-width: 0; text-align: center; padding: .7rem .2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); font-size: 1.15rem; font-weight: 700; display: flex; flex-direction: column; justify-content: space-between; gap: .35rem; align-items: center; }
+.pot .pot-steps div b { font-size: 1.3rem; min-height: 2.6rem; display: flex; align-items: center; } .pot .pot-steps div.on { border: 2.5px solid var(--pv); background: var(--surface); }
+.pot .pot-steps i { flex: none; align-self: center; font-style: normal; font-weight: 800; color: var(--muted); font-size: .95rem; padding: 0 .35rem; text-align: center; }
+.pot .pot-steps i::after { content: "→"; display: block; line-height: 1; }
+.pot .calc-out .vrow { overflow-wrap: anywhere; } .pot table.cmp td:first-child { font-size: 1rem; font-weight: 700; }
+@media (max-width: 600px) { .pot .pot-steps div { font-size: 1rem; } .pot .pot-steps div b { font-size: 1.1rem; } .pot .pot-steps i { padding: 0 .12rem; font-size: .8rem; } }
