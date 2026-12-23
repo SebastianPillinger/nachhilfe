@@ -236,20 +236,67 @@
     setMode('hex');
   })();
 
-  // ---------- Farbe aus Hex-Code ----------
+  // ---------- Farbe mischen: Regler R, G, B und Hex-Code ----------
   (function color() {
     var inp = $('hx-col'); if (!inp) return;
-    var out = $('hx-col-out'), sw = $('hx-col-sw');
-    function run() {
-      var s = clean(inp.value).replace(/^#/, '');
-      if (!/^[0-9A-F]{6}$/.test(s)) { out.innerHTML = '<p class="warn">' + (EN ? 'Please enter 6 hex digits, e.g. FF8800.' : 'Bitte 6 Hex-Ziffern eingeben, z. B. FF8800.') + '</p>'; return; }
-      sw.style.background = '#' + s;
-      var names = EN ? ['red', 'green', 'blue'] : ['Rot', 'Grün', 'Blau'];
-      out.innerHTML = [0, 1, 2].map(function (i) {
-        var p = s.slice(i * 2, i * 2 + 2);
-        return row(names[i] + ': ' + sub(hx(p), 16) + ' = ' + HEX.indexOf(p[0]) + ' · 16 + ' + HEX.indexOf(p[1]) + ' = <b>' + parseInt(p, 16) + '</b>');
+    var out = $('hx-col-out'), svg = $('hx-col-fig');
+    var keys = ['r', 'g', 'b'], names = EN ? ['Red', 'Green', 'Blue'] : ['Rot', 'Grün', 'Blau'];
+    var num = {}, rng = {};
+    keys.forEach(function (k) { num[k] = $('hx-' + k); rng[k] = $('hx-' + k + '-r'); });
+    function hex2(v) { return pad(v.toString(16).toUpperCase(), 2); }
+    function vals() {
+      return keys.map(function (k) {
+        var v = Math.round(+String(num[k].value).replace(',', '.'));
+        if (!isFinite(v)) v = +rng[k].value;
+        return Math.max(0, Math.min(255, v));
+      });
+    }
+    function draw(v) {
+      var code = v.map(hex2).join('');
+      clear(svg);
+      svg.setAttribute('viewBox', '0 0 320 230');
+      el('rect', { x: 40, y: 10, width: 240, height: 150, rx: 18, class: 'hx-swatch', fill: '#' + code }, svg);
+      var t = el('text', { x: 160, y: 206, 'text-anchor': 'middle', class: 'hx-code' }, svg);
+      el('tspan', { class: 'hx-hash' }, t, '#');
+      code.match(/../g).forEach(function (p, i) { el('tspan', { class: 'c' + keys[i] }, t, p); });
+      return code;
+    }
+    function show(v) {
+      draw(v);
+      out.innerHTML = v.map(function (x, i) {
+        var h = hex2(x);
+        return row('<span class="c' + keys[i] + '">' + names[i] + '</span>: ' + x + ' = ' + Math.floor(x / 16) + ' · 16 + ' + (x % 16) +
+          ' → <b>' + sub(hx(h), 16) + '</b>');
       }).join('');
     }
-    inp.addEventListener('input', run); run();
+    // Regler und Zahlenfeld → Hex-Code
+    function fromKnobs() {
+      var v = vals();
+      inp.value = v.map(hex2).join('');
+      inp.classList.remove('bad');
+      show(v);
+    }
+    keys.forEach(function (k) {
+      rng[k].addEventListener('input', function () { num[k].value = rng[k].value; fromKnobs(); });
+      num[k].addEventListener('input', function () {
+        var v = +String(num[k].value).replace(',', '.');
+        if (isFinite(v)) rng[k].value = Math.max(0, Math.min(255, Math.round(v)));
+        fromKnobs();
+      });
+    });
+    // Hex-Code → Regler
+    inp.addEventListener('input', function () {
+      var s = clean(inp.value).replace(/^#/, '');
+      if (!/^[0-9A-F]{6}$/.test(s)) {
+        inp.classList.add('bad');
+        out.innerHTML = '<p class="warn">' + (EN ? 'Please enter 6 hex digits, e.g. FF8800.' : 'Bitte 6 Hex-Ziffern eingeben, z. B. FF8800.') + '</p>';
+        return;
+      }
+      inp.classList.remove('bad');
+      var v = [0, 1, 2].map(function (i) { return parseInt(s.slice(i * 2, i * 2 + 2), 16); });
+      keys.forEach(function (k, i) { num[k].value = v[i]; rng[k].value = v[i]; });
+      show(v);
+    });
+    fromKnobs();
   })();
 })();

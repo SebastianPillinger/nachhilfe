@@ -1060,10 +1060,19 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .hex .hx-seg3 { grid-template-columns: repeat(3, 1fr); max-width: 460px; }
 .hex .hc-h { font-size: 1rem; color: var(--primary); margin: 1rem 0 .3rem; }
 .hex .hc-h:first-child { margin-top: 0; }
-.hex .hx-color { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: .8rem 0 1.2rem; }
-.hex .hx-sw { width: 110px; height: 110px; border-radius: 16px; border: 1px solid var(--border); flex: none; }
-.hex .hx-color .calc-out { margin-top: .6rem; }
-.hex .hx-color input { width: 110px; }
+.hex { --cr: #e03131; --cg: #2f9e44; --cb: #1c7ed6; }
+:root[data-theme="dark"] .hex { --cr: #ff6b6b; --cg: #69db7c; --cb: #74c0fc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hex { --cr: #ff6b6b; --cg: #69db7c; --cb: #74c0fc; } }
+.hex .cr { color: var(--cr); fill: var(--cr); } .hex .cg { color: var(--cg); fill: var(--cg); } .hex .cb { color: var(--cb); fill: var(--cb); }
+.hex .knob-head label.cr { color: var(--cr); } .hex .knob-head label.cg { color: var(--cg); } .hex .knob-head label.cb { color: var(--cb); }
+#hx-r-r { accent-color: var(--cr); } #hx-g-r { accent-color: var(--cg); } #hx-b-r { accent-color: var(--cb); }
+.hex .hx-rgb { margin: .8rem 0 1.2rem; }
+.hex .hx-rgb #hx-col { width: 120px; text-align: right; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.hex .hx-rgb #hx-col.bad { border-color: var(--red); }
+.hex .hx-colfig { max-width: 420px; }
+.hex .fig .hx-swatch { stroke: var(--border); stroke-width: 2; }
+.hex .fig .hx-code { font-size: 38px; font-weight: 800; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.hex .fig .hx-hash { fill: var(--muted); }
 .hex .seg + .vc-rows, .bin .seg + .vc-rows { margin-top: .9rem; }
 
 /* Vektoren Teil 3: Vektor mal Zahl */
