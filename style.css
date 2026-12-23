@@ -1857,3 +1857,33 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .sico .sc-figs { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; } .sico .sc-figs .fig { flex: 0 1 400px; margin: 0; }
 @media (max-width: 860px) { .sico .sc-two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .sico .sc-in { gap: .6rem .5rem; } .sico .sc-in input { padding-inline: 6px; } .pyth.sico .formel.big { font-size: 1.32rem; padding: .5rem .7rem; } }
+
+/* Exponentialfunktionen (nutzt .pyth, .vek, .lin, .abl): a und N0 orange, b grün, Kurve lila, Zeit T blau */
+.expo .xa { color: var(--pb); } .expo .xb { color: var(--ph); }
+.expo .knob-head label.xa { color: var(--pb); } .expo .knob-head label.xb { color: var(--ph); } .expo .knob-head label.xt { color: var(--pa); }
+.expo .nw { white-space: nowrap; font-weight: 700; }
+.expo .rt { display: inline-flex; white-space: nowrap; vertical-align: baseline; }
+.pyth.expo .rt .rw { align-self: stretch; width: .5em; height: auto; margin: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.expo .rad { align-self: baseline; border-top: .085em solid currentColor; padding: .02em .1em 0 .06em; line-height: 1.25; }
+.expo .rt .ri { align-self: flex-start; font-size: .5em; line-height: 1; margin: .1em -.35em 0 0; vertical-align: baseline; }
+.expo .pt.pk { fill: var(--ph); } .expo .pt.pS { fill: var(--pa); }
+.expo .ebar { stroke: var(--pv); stroke-width: 7; stroke-linecap: butt; opacity: .28; }
+.expo .emir { stroke: var(--muted); stroke-width: 2.4; stroke-dasharray: 7 6; }
+.expo .ehop { fill: none; stroke: var(--ph); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lin.expo .vfig .lab.sm { font-size: 12.5px; }
+.expo .tline { stroke: var(--pa); stroke-width: 4; stroke-linecap: round; } .expo .nline { stroke: var(--red); stroke-width: 3; stroke-dasharray: 5 5; }
+.expo .calc-out .small { margin: .5rem 0 0; font-size: .92em; }
+.expo .etab { border-collapse: collapse; margin: .5rem 0; font-variant-numeric: tabular-nums; }
+.expo .etab:not(.cmp2) td { white-space: nowrap; }
+.expo .etab th, .expo .etab td { border: 1px solid var(--border); padding: .25rem .6rem; text-align: center; } .expo .etab th { background: var(--bg-soft); }
+.expo .etab.big { font-size: 1.15rem; } .expo .etab.big th, .expo .etab.big td { padding: .5rem .9rem; }
+.expo .etab.cmp2 th, .expo .etab.cmp2 td { padding: .5rem .8rem; text-align: left; }
+.expo .task .btn { margin: .2rem 0 1rem; } .expo .task .seg { max-width: 420px; margin-bottom: 1rem; }
+.expo .ep-pts { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; font-size: 1.25rem; font-weight: 800; margin: .4rem 0 1rem; }
+.expo .el-btns { display: flex; flex-wrap: wrap; gap: .6rem; margin: .9rem 0; } .expo .el-btns .chip { min-height: 44px; font-size: 1rem; }
+.expo .el-btns .chip:disabled { cursor: default; opacity: .55; background: transparent; color: var(--primary); }
+.expo .el-btns .chip.is-ok:disabled { opacity: 1; background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-text); }
+.expo .el-btns .chip.is-bad:disabled { opacity: 1; background: var(--err-bg); color: var(--err-text); border-color: var(--err-text); }
+.expo .el-fb.ok, .expo .el-fb.no { border-left: 4px solid var(--ph); padding-left: .8rem; margin-bottom: 1rem; } .expo .el-fb.no { border-color: var(--red); } .expo .el-fb p { margin: 0 0 .3rem; }
+.expo .viz + .task, .expo .mini-list + .task, .expo .viz + .mini-list { margin-top: 1.3rem; }
+@media (max-width: 520px) { .expo .etab.big th, .expo .etab.big td { padding: .45rem .55rem; } .expo .etab.cmp2 th, .expo .etab.cmp2 td { padding: .4rem .45rem; font-size: .92rem; } }
