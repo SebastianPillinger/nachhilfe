@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sine rule explained simply – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Trigonometry part 4: the sine rule (law of sines) explained simply. Find sides and angles in any triangle, with a draggable triangle, examples, sliders and the ambiguous case.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/sinussatz.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/sinussatz.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../sinussatz.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin trig abl sico">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#dreiecke">&larr; Learning tools: Triangles and angles</a>
+    <nav class="series" aria-label="Trigonometry: all parts">
+      <span class="series-title">Trigonometry</span>
+      <a href="winkelfunktionen.html">Part 1: sin, cos and tan</a><a href="winkelfunktionen-einheitskreis.html">Part 2: unit circle</a><a href="winkelfunktionen-sinusfunktion.html">Part 3: sine function</a><a aria-current="page" href="sinussatz.html">Part 4: sine rule</a><a href="cosinussatz.html">Part 5: cosine rule</a>
+    </nav>
+    <h1>Sine rule: explained simply</h1>
+    <p class="lead">The sine rule works in <strong>every</strong> triangle, even <strong>without a right angle</strong>.</p>
+
+    <section>
+      <h2>A side and the angle opposite belong together</h2>
+      <p>Each side forms a pair with the angle <strong>opposite</strong>: <span class="ta">a</span> and <span class="ta">α</span>, <span class="tb">b</span> and <span class="tb">β</span>, <span class="tc">c</span> and <span class="tc">γ</span>. Drag the corners and watch the three fractions.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="calc-out" id="ss-drag-out" aria-live="polite"></div>
+          <button class="btn btn-small abl-rnd" type="button" id="ss-drag-z">🎲 Random triangle</button>
+        </div>
+        <div><svg class="fig" id="ss-drag" role="group" aria-label="Triangle with draggable corners, sides and opposite angles in the same colour"></svg></div>
+      </div>
+      <p>Side divided by the sine of the opposite angle gives the <strong>same</strong> for all three pairs. That is the sine rule:</p>
+      <div class="formel-row"><span class="formel big"><span class="fr"><span><span class="ta">a</span></span><span>sin <span class="ta">α</span></span></span> = <span class="fr"><span><span class="tb">b</span></span><span>sin <span class="tb">β</span></span></span> = <span class="fr"><span><span class="tc">c</span></span><span>sin <span class="tc">γ</span></span></span></span></div>
+      <p>You only ever need <strong>two</strong> of the three fractions: one <strong>complete pair</strong> you know, and the pair with the unknown part.</p>
+    </section>
+
+    <section>
+      <h2>Finding a side</h2>
+      <p>Write the unknown side on the top left. Then there is only one step to rearrange.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="ta">a</span> = 6 cm, <span class="ta">α</span> = 40°, <span class="tb">β</span> = 65°. How long is <span class="tb">b</span>?</p>
+        <ol>
+          <li><span class="m"><span class="fr"><span><span class="tb">b</span></span><span>sin <span class="tb">β</span></span></span> = <span class="fr"><span><span class="ta">a</span></span><span>sin <span class="ta">α</span></span></span></span><span class="why"><span class="ta">a</span> and <span class="ta">α</span> are the complete pair. <span class="tb">b</span> is unknown.</span></li>
+          <li><span class="m"><span class="fr"><span><span class="tb">b</span></span><span>sin <span class="tb">65°</span></span></span> = <span class="fr"><span><span class="ta">6</span></span><span>sin <span class="ta">40°</span></span></span></span><span class="why">Substitute.</span></li>
+          <li><span class="m"><span class="tb">b</span> = <span class="fr"><span><span class="ta">6</span> · sin <span class="tb">65°</span></span><span>sin <span class="ta">40°</span></span></span></span><span class="why">Multiply both sides by sin 65°.</span></li>
+          <li><span class="m"><b>b ≈ 8.46 cm</b></span><span class="why">Makes sense: 65° is greater than 40°, so b must be longer than a.</span></li>
+        </ol>
+      </div>
+      <p>If you have <strong>two angles</strong>, you also know the third, because together they are always 180°.</p>
+      <div class="formel-row"><span class="formel light"><span class="ta">α</span> + <span class="tb">β</span> + <span class="tc">γ</span> = 180°</span></div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg2" id="ss1-s" role="group" aria-label="Choice"><button type="button" data-v="b" aria-pressed="true">find b</button><button type="button" data-v="c" aria-pressed="false">find c</button></div>
+          <div>
+            <div class="knob-head"><label for="ss1-a" class="ta">a (cm)</label><input type="number" id="ss1-a" value="7" min="3" max="12" step="1"></div>
+            <input type="range" id="ss1-a-r" min="3" max="12" step="1" value="7" aria-label="a (cm)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="ss1-al" class="ta">α (°)</label><input type="number" id="ss1-al" value="50" min="30" max="80" step="5"></div>
+            <input type="range" id="ss1-al-r" min="30" max="80" step="5" value="50" aria-label="α (°)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="ss1-be" class="tb">β (°)</label><input type="number" id="ss1-be" value="70" min="30" max="80" step="5"></div>
+            <input type="range" id="ss1-be-r" min="30" max="80" step="5" value="70" aria-label="β (°)">
+          </div>
+          <button class="btn btn-small abl-rnd" type="button" id="ss1-z">🎲 Random values</button>
+        </div>
+        <div><svg class="fig" id="ss1-fig" role="img" aria-label="Triangle with side a and angles α and β given"></svg><div class="sc-steps"><div class="calc-out" id="ss1-out" data-reveal="Which pair do you know completely? Work it out, then compare."></div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Finding an angle</h2>
+      <p>If you are looking for an angle, flip the fractions. That puts the unknown part on <strong>top</strong> again.</p>
+      <div class="formel-row"><span class="formel light"><span class="fr"><span>sin <span class="tb">β</span></span><span><span class="tb">b</span></span></span> = <span class="fr"><span>sin <span class="ta">α</span></span><span><span class="ta">a</span></span></span></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="ta">a</span> = 8 cm, <span class="tb">b</span> = 5 cm, <span class="ta">α</span> = 60°. How big is <span class="tb">β</span>?</p>
+        <ol>
+          <li><span class="m"><span class="fr"><span>sin <span class="tb">β</span></span><span><span class="tb">5</span></span></span> = <span class="fr"><span>sin <span class="ta">60°</span></span><span><span class="ta">8</span></span></span></span><span class="why">Substitute, <span class="ta">a</span> and <span class="ta">α</span> are the complete pair.</span></li>
+          <li><span class="m">sin <span class="tb">β</span> = <span class="fr"><span><span class="tb">5</span> · sin <span class="ta">60°</span></span><span><span class="ta">8</span></span></span> ≈ 0.5413</span><span class="why">Multiply both sides by 5.</span></li>
+          <li><span class="m"><span class="tb">β</span> = sin<sup>−1</sup>(0.5413)</span><span class="why">SHIFT sin on the calculator.</span></li>
+          <li><span class="m"><b>β ≈ 32.8°</b></span><span class="why">Makes sense: b is shorter than a, so β is smaller than α.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ss2-a" class="ta">a (cm)</label><input type="number" id="ss2-a" value="9" min="7" max="12" step="1"></div>
+            <input type="range" id="ss2-a-r" min="7" max="12" step="1" value="9" aria-label="a (cm)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="ss2-b" class="tb">b (cm)</label><input type="number" id="ss2-b" value="6" min="2" max="6" step="0.5"></div>
+            <input type="range" id="ss2-b-r" min="2" max="6" step="0.5" value="6" aria-label="b (cm)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="ss2-al" class="ta">α (°)</label><input type="number" id="ss2-al" value="70" min="30" max="130" step="5"></div>
+            <input type="range" id="ss2-al-r" min="30" max="130" step="5" value="70" aria-label="α (°)">
+          </div>
+          <button class="btn btn-small abl-rnd" type="button" id="ss2-z">🎲 Random values</button>
+        </div>
+        <div><svg class="fig" id="ss2-fig" role="img" aria-label="Triangle with sides a and b and angle α given"></svg><div class="sc-steps"><div class="calc-out" id="ss2-out" data-reveal="Find β. Work it out, then compare."></div></div></div>
+      </div>
+      <p class="hint">Here a is always longer than b, so there is only one solution. You will see next what can happen otherwise.</p>
+    </section>
+
+    <section>
+      <h2>Careful: sometimes there are two triangles</h2>
+      <p>Given are <span class="tb">b</span> = 8, <span class="ta">α</span> = 30° and side <span class="ta">a</span>. Side <span class="ta">a</span> hangs from corner C and swings until it meets the line at the bottom. Make <span class="ta">a</span> shorter and longer.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ss3-a" class="ta">Side a</label><input type="number" id="ss3-a" value="5" min="3" max="10" step="0.5"></div>
+            <input type="range" id="ss3-a-r" min="3" max="10" step="0.5" value="5" aria-label="Side a">
+          </div>
+          <div class="calc-out" id="ss3-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig" id="ss3-fig" role="img" aria-label="Side a swings around C and meets the base line never, once or twice"></svg></div>
+      </div>
+      <p>The calculator only shows you the <strong>smaller</strong> angle. The second one is 180° minus that angle, because both have the same sine.</p>
+      <ol class="mini-list">
+        <li>Work out the first angle with SHIFT sin.</li>
+        <li>Work out the second angle: 180° − first angle.</li>
+        <li>Check: is the second angle plus the given angle <strong>less than 180°</strong>? Then there are two triangles. Otherwise only one.</li>
+      </ol>
+      <p class="hint">Shortcut: if the given angle is opposite the longer of the two sides, there is always only one triangle.</p>
+    </section>
+
+    <section>
+      <h2>Why does the sine rule work?</h2>
+      <p>The height h splits the triangle into two <strong>right</strong> triangles. There, sin = opposite over hypotenuse.</p>
+      <div class="sc-two">
+        <svg class="fig" id="ss-why" role="img" aria-label="Triangle with its height h"></svg>
+        <ol class="mini-list">
+          <li>Left: sin <span class="ta">α</span> = <span class="fr"><span>h</span><span><span class="tb">b</span></span></span>, so h = <span class="tb">b</span> · sin <span class="ta">α</span></li>
+          <li>Right: sin <span class="tb">β</span> = <span class="fr"><span>h</span><span><span class="ta">a</span></span></span>, so h = <span class="ta">a</span> · sin <span class="tb">β</span></li>
+          <li>Both are the same height: <span class="ta">a</span> · sin <span class="tb">β</span> = <span class="tb">b</span> · sin <span class="ta">α</span></li>
+          <li>Divide by sin <span class="ta">α</span> and sin <span class="tb">β</span>: <span class="fr"><span><span class="ta">a</span></span><span>sin <span class="ta">α</span></span></span> = <span class="fr"><span><span class="tb">b</span></span><span>sin <span class="tb">β</span></span></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Problem: the tree across the river</h2>
+      <p>You stand at A and want to know how far away the tree on the other bank is. Along the bank you measure 50 m to B and the two angles <span class="ta">α</span> = 62° and <span class="tb">β</span> = 71°.</p>
+      <div class="sc-two">
+        <svg class="fig" id="ss-river" role="img" aria-label="River with a tree on the other bank, distance AB = 50 m"></svg>
+        <div class="calc-out" data-reveal="Which angle belongs to the 50 m? Work it out, then compare.">
+          <div class="vrow"><span class="tc">γ</span> = 180° − 62° − 71° = 47°<span class="why">The angle opposite the 50 m.</span></div>
+          <div class="vrow"><span class="fr"><span><span class="tb">b</span></span><span>sin <span class="tb">71°</span></span></span> = <span class="fr"><span><span class="tc">50</span></span><span>sin <span class="tc">47°</span></span></span><span class="why">Now you have a complete pair.</span></div>
+          <div class="vrow"><span class="tb">b</span> = <span class="fr"><span><span class="tc">50</span> · sin <span class="tb">71°</span></span><span>sin <span class="tc">47°</span></span></span><span class="why">| · sin 71°</span></div>
+          <div class="vrow res"><b>b ≈ 64.64 m</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Wrong pair: <span class="ta">a</span> belongs with the angle <strong>opposite</strong>, not with one next to the side.</li>
+        <li>Forgetting sin: it is a : sin α, not a : α.</li>
+        <li>Forgetting the second solution when looking for an angle.</li>
+        <li>Calculator in RAD instead of DEG. Check: sin 30 must give 0.5.</li>
+        <li>Rounding too early. Keep all the digits and only round at the end.</li>
+      </ul>
+      <p class="hint">No complete pair? Then <a href="cosinussatz.html">part 5: the cosine rule</a> will help.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> In the 60‑second <strong>mental maths sprint</strong> you practise fractions. How many can you get?</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../handy.js"></script>
+<script src="../reveal.js"></script>
+<script src="../sinus-cosinussatz.js"></script>
+</body>
+</html>
