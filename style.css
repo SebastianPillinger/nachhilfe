@@ -1922,3 +1922,26 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .expo .el-fb.ok, .expo .el-fb.no { border-left: 4px solid var(--ph); padding-left: .8rem; margin-bottom: 1rem; } .expo .el-fb.no { border-color: var(--red); } .expo .el-fb p { margin: 0 0 .3rem; }
 .expo .viz + .task, .expo .mini-list + .task, .expo .viz + .mini-list { margin-top: 1.3rem; }
 @media (max-width: 520px) { .expo .etab.big th, .expo .etab.big td { padding: .45rem .55rem; } .expo .etab.cmp2 th, .expo .etab.cmp2 td { padding: .4rem .45rem; font-size: .92rem; } }
+
+/* Bruchrechnen (nutzt .pyth, .vek, .lin, .zins, .proz): Zähler blau, Nenner orange, Zahl daneben violett, zweiter Bruch grün */
+.bruch .zz { color: var(--pa); font-weight: 800; } .bruch .nn { color: var(--pb); font-weight: 800; } .bruch .kk { color: var(--pv); font-weight: 800; } .bruch .ss { color: var(--ph); font-weight: 800; }
+.bruch .knob-head label.zz { color: var(--pa); } .bruch .knob-head label.nn { color: var(--pb); } .bruch .knob-head label.kk { color: var(--pv); } .bruch .knob-head label.ss { color: var(--ph); }
+.bruch .gg { color: var(--ph); } .bruch .rr { color: var(--red); }
+.bruch .fr { line-height: 1.25; } .bruch .fr > span { white-space: nowrap; }
+.bruch .mix { white-space: nowrap; } .bruch .mix .fr { margin-left: .08em; }
+.bruch .vrow.hint { color: var(--muted); font-size: .92em; } .bruch .vrow.txt { line-height: 1.5; }
+.bruch .calc-out .vrow { overflow-wrap: anywhere; }
+.bruch .fig .pc { stroke: var(--surface); stroke-width: 1.2; }
+.bruch .fig .q0 { fill: color-mix(in srgb, var(--muted) 16%, var(--surface)); }
+.bruch .fig .q1 { fill: var(--pa); } .bruch .fig .q1b { fill: color-mix(in srgb, var(--pa) 62%, var(--surface)); } .bruch .fig .q1l { fill: color-mix(in srgb, var(--pa) 34%, var(--surface)); }
+.bruch .fig .q2 { fill: var(--ph); } .bruch .fig .q2b { fill: color-mix(in srgb, var(--ph) 68%, var(--surface)); } .bruch .fig .q2l { fill: color-mix(in srgb, var(--ph) 34%, var(--surface)); }
+.bruch .fig .qk, .bruch .fig .qx { fill: var(--pv); } .bruch .fig .qg { fill: color-mix(in srgb, var(--red) 22%, var(--surface)); }
+.bruch .fig .whole { fill: none; stroke: var(--text); stroke-width: 1.8; } .bruch .fig .need { fill: none; stroke: var(--ph); stroke-width: 2; stroke-dasharray: 5 4; }
+.bruch .fig .flab { font-size: 15px; } .bruch .fig .pval { font-size: 17px; font-weight: 800; }
+.bruch .fig .glab { font-size: 17px; font-weight: 800; } .bruch .fig .glab.z { fill: var(--pa); } .bruch .fig .glab.s { fill: var(--ph); }
+.bruch .fig .cnt { font-size: 16px; font-weight: 800; fill: var(--surface); }
+.bruch .two-k { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; } .bruch .two-k input[type="number"] { width: 3.6rem; }
+.bruch .pq-q { font-size: 1.5rem; min-height: 2.6em; } .bruch .pq-opts .chip { min-height: 68px; font-size: 1.2rem; }
+.bruch table.cmp td { vertical-align: middle; } .bruch table.cmp td:first-child, .bruch table.cmp td.f { font-size: 1.1rem; line-height: 2.2; }
+.bruch .calc.three { grid-template-columns: 1fr auto 1fr; max-width: 520px; }
+.bruch .viz + p { margin-top: 1.3rem; } .bruch .two-k label { font-size: .88rem; white-space: nowrap; } .bruch .two-k .knob-head { gap: .3rem; } .bruch .two-k input[type="number"] { width: 3.1rem; padding-inline: .3rem; }

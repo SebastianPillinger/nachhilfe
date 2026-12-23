@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruchrechnen einfach erklärt: Zahl mal Bruch, gemischte Zahlen, Kehrwert – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Brüche Schritt für Schritt: Warum eine Zahl neben dem Bruch nach oben gehört, gemischte Zahlen, erweitern und kürzen, plus, mal und durch. Mit Bildern zum Ausprobieren, Übungen und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/bruchrechnen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/bruchrechnen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/bruchrechnen.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin zins proz bruch">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#terme">&larr; Lern-Tools: Terme umformen</a>
+    <h1>Bruchrechnen: einfach erklärt</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Ein Bruch hat zwei Zahlen. <strong>Unten</strong> steht, <strong>wie groß</strong> die Stücke sind. <strong>Oben</strong> steht, <strong>wie viele</strong> du davon hast.</p>
+        <p>Wenn du dir nur das merkst, verstehst du alle Regeln auf dieser Seite. Auch warum eine Zahl, die mit Malpunkt <strong>neben</strong> dem Bruch steht, nach <strong>oben</strong> gehört.</p>
+      </div>
+      <svg viewBox="0 0 330 176" role="img" aria-label="Kreis aus vier Vierteln, drei davon sind blau: drei Viertel">
+        <path d="M75 88L75.0 26.0A62 62 0 0 1 137.0 88.0Z" fill="var(--pa)" stroke="var(--surface)" stroke-width="3"/><path d="M75 88L137.0 88.0A62 62 0 0 1 75.0 150.0Z" fill="var(--pa)" stroke="var(--surface)" stroke-width="3"/><path d="M75 88L75.0 150.0A62 62 0 0 1 13.0 88.0Z" fill="var(--pa)" stroke="var(--surface)" stroke-width="3"/><path d="M75 88L13.0 88.0A62 62 0 0 1 75.0 26.0Z" fill="color-mix(in srgb, var(--muted) 16%, var(--surface))" stroke="var(--surface)" stroke-width="3"/>
+        <text x="186" y="80" font-size="46" font-weight="800" text-anchor="middle" style="fill:var(--pa)">3</text><path d="M164 92H208" stroke="currentColor" stroke-width="4"/><text x="186" y="136" font-size="46" font-weight="800" text-anchor="middle" style="fill:var(--pb)">4</text>
+        <text x="220" y="62" font-size="16" font-weight="800" style="fill:var(--pa)">Zähler</text><text x="220" y="80" font-size="14">wie viele</text>
+        <text x="220" y="118" font-size="16" font-weight="800" style="fill:var(--pb)">Nenner</text><text x="220" y="136" font-size="14">wie groß</text>
+      </svg>
+    </div>
+
+    <section>
+      <h2>Schritt 1: Was ist ein Bruch?</h2>
+      <p>Teile ein Ganzes in <span class="nn">5</span> gleich große Stücke und nimm <span class="zz">2</span> davon. Das sind <span class="fr"><span><span class="zz">2</span></span><span><span class="nn">5</span></span></span>, also zwei Fünftel.</p>
+      <p>Der Bruchstrich heißt außerdem <strong>dividiert</strong>.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="zz">a</span> : <span class="nn">b</span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="b1-a" class="zz">Zähler</label><input type="number" id="b1-a" value="2" min="1" max="12" step="1"></div>
+            <input type="range" id="b1-a-r" min="1" max="12" step="1" value="2" aria-label="Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b1-b" class="nn">Nenner</label><input type="number" id="b1-b" value="5" min="1" max="12" step="1"></div>
+            <input type="range" id="b1-b-r" min="1" max="12" step="1" value="5" aria-label="Nenner">
+          </div>
+          <div class="calc-out" id="b1-out" aria-live="polite"></div>
+          <p class="hint">Mach nur den Nenner größer: Die Stücke werden kleiner. Mach den Zähler größer als den Nenner: Es wird mehr als ein Ganzes.</p>
+        </div>
+        <div><svg class="fig" id="b1-fig" role="img" aria-label="Balken in gleich große Stücke geteilt"></svg></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> Was ist größer, <span class="fr"><span>1</span><span>3</span></span> oder <span class="fr"><span>1</span><span>4</span></span>?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><b><span class="fr"><span>1</span><span>3</span></span></b></div><div class="vrow hint">Bei Dritteln teilst du nur auf 3 auf, darum sind die Stücke größer.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 2: Eine Zahl neben dem Bruch</h2>
+      <p><span class="kk">3</span> · <span class="fr"><span><span class="zz">2</span></span><span>5</span></span> heißt: Du nimmst dreimal zwei Fünftel. Das sind 2 + 2 + 2 = 6 Stücke, und jedes ist noch immer ein Fünftel.</p>
+      <p>Die <strong>Anzahl</strong> steht oben. Darum gehört die Zahl <strong>nach oben zum Zähler</strong>. Der Nenner bleibt gleich.</p>
+      <div class="formel-row"><span class="formel"><span class="kk">k</span> · <span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="kk">k</span> · <span class="zz">a</span></span><span><span class="nn">b</span></span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="b2-k" class="kk">Zahl daneben</label><input type="number" id="b2-k" value="3" min="1" max="5" step="1"></div>
+            <input type="range" id="b2-k-r" min="1" max="5" step="1" value="3" aria-label="Zahl daneben">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b2-a" class="zz">Zähler</label><input type="number" id="b2-a" value="2" min="1" max="5" step="1"></div>
+            <input type="range" id="b2-a-r" min="1" max="5" step="1" value="2" aria-label="Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b2-b" class="nn">Nenner</label><input type="number" id="b2-b" value="5" min="2" max="8" step="1"></div>
+            <input type="range" id="b2-b-r" min="2" max="8" step="1" value="5" aria-label="Nenner">
+          </div>
+          <div class="calc-out" id="b2-out" aria-live="polite"></div>
+          <p class="hint">Zähle die blauen Stücke in beiden Zeilen: Es sind gleich viele.</p>
+        </div>
+        <div><svg class="fig" id="b2-fig" role="img" aria-label="Oben der Bruch mehrmals, unten alle Stücke zusammengeschoben"></svg></div>
+      </div>
+      <p>Es ist egal, ob die Zahl links oder rechts steht. Und mit <strong>x</strong> geht es genauso, da lässt man den Malpunkt meistens weg:</p>
+      <div class="formel-row"><span class="formel light"><span class="fr"><span>2</span><span>5</span></span> · 3 = <span class="fr"><span>2 · 3</span><span>5</span></span></span><span class="formel light"><span class="fr"><span>2</span><span>5</span></span> · x = <span class="fr"><span>2</span><span>5</span></span>x = <span class="fr"><span>2x</span><span>5</span></span></span><span class="formel light"><span class="fr"><span>1</span><span>2</span></span>x = <span class="fr"><span>x</span><span>2</span></span></span></div>
+      <p>Trick, falls du unsicher bist: Schreib die Zahl selbst als Bruch, 3 = <span class="fr"><span>3</span><span>1</span></span>. Dann sieht man, dass sie oben steht.</p>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> a) 4 · <span class="fr"><span>2</span><span>9</span></span> &nbsp; b) <span class="fr"><span>5</span><span>6</span></span> · 3 &nbsp; c) <span class="fr"><span>3</span><span>4</span></span>&nbsp;·&nbsp;x</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">a) <span class="fr"><span>4 · 2</span><span>9</span></span> = <b><span class="fr"><span>8</span><span>9</span></span></b></div><div class="vrow">b) <span class="fr"><span>5 · 3</span><span>6</span></span> = <span class="fr"><span>15</span><span>6</span></span> = <b><span class="fr"><span>5</span><span>2</span></span></b></div><div class="vrow">c) <b><span class="fr"><span>3x</span><span>4</span></span></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 3: Achtung, gemischte Zahl!</h2>
+      <p>Steht zwischen Zahl und Bruch <strong>kein Malpunkt</strong>, ist es eine <strong>gemischte Zahl</strong>. <span class="mix">2<span class="fr"><span>1</span><span>2</span></span></span> heißt „zweieinhalb“, also 2 <strong>plus</strong> <span class="fr"><span>1</span><span>2</span></span>.</p>
+      <p>Auch hier kannst du die Zahl nach oben holen. Vorher musst du sie aber in Stücke schneiden: 2 Ganze sind 2 · 2 = 4 Halbe.</p>
+      <div class="formel-row"><span class="formel"><span class="mix"><span class="kk">k</span><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span></span> = <span class="kk">k</span> + <span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="kk">k</span> · <span class="nn">b</span> + <span class="zz">a</span></span><span><span class="nn">b</span></span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="b3-k" class="kk">Zahl daneben</label><input type="number" id="b3-k" value="2" min="1" max="4" step="1"></div>
+            <input type="range" id="b3-k-r" min="1" max="4" step="1" value="2" aria-label="Zahl daneben">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b3-a" class="zz">Zähler</label><input type="number" id="b3-a" value="1" min="1" max="5" step="1"></div>
+            <input type="range" id="b3-a-r" min="1" max="5" step="1" value="1" aria-label="Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b3-b" class="nn">Nenner</label><input type="number" id="b3-b" value="2" min="2" max="6" step="1"></div>
+            <input type="range" id="b3-b-r" min="2" max="6" step="1" value="2" aria-label="Nenner">
+          </div>
+          <div class="calc-out" id="b3-out" aria-live="polite"></div>
+          <p class="hint">Violett sind die Ganzen. Vergleiche die Zeilen: Der Malpunkt macht einen großen Unterschied.</p>
+        </div>
+        <div><svg class="fig" id="b3-fig" role="img" aria-label="Oben die gemischte Zahl, unten Zahl mal Bruch"></svg></div>
+      </div>
+      <table class="cmp">
+        <tr><th>Da steht</th><th>Es heißt</th><th>Ergebnis</th></tr>
+        <tr><td><span class="mix">2<span class="fr"><span>1</span><span>3</span></span></span></td><td>2 + <span class="fr"><span>1</span><span>3</span></span> &nbsp;(gemischte Zahl)</td><td class="f"><span class="fr"><span>7</span><span>3</span></span></td></tr>
+        <tr><td>2 · <span class="fr"><span>1</span><span>3</span></span></td><td>2 mal <span class="fr"><span>1</span><span>3</span></span></td><td class="f"><span class="fr"><span>2</span><span>3</span></span></td></tr>
+        <tr><td><span class="fr"><span>1</span><span>3</span></span>x</td><td><span class="fr"><span>1</span><span>3</span></span> mal x (bei Buchstaben immer mal)</td><td class="f"><span class="fr"><span>x</span><span>3</span></span></td></tr>
+      </table>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> Schreib als Bruch: a) <span class="mix">3<span class="fr"><span>2</span><span>5</span></span></span> &nbsp; b) 3 · <span class="fr"><span>2</span><span>5</span></span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">a) <span class="fr"><span>3 · 5 + 2</span><span>5</span></span> = <b><span class="fr"><span>17</span><span>5</span></span></b></div><div class="vrow">b) <span class="fr"><span>3 · 2</span><span>5</span></span> = <b><span class="fr"><span>6</span><span>5</span></span></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 4: Erweitern und kürzen</h2>
+      <p>Schneidest du jedes Stück in 2 Teile, hast du doppelt so viele Stücke, aber sie sind halb so groß. Der Bruch bleibt <strong>gleich viel wert</strong>.</p>
+      <p><strong>Erweitern:</strong> oben <strong>und</strong> unten mal dieselbe Zahl. <strong>Kürzen:</strong> oben <strong>und</strong> unten durch dieselbe Zahl.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> · <span class="kk">k</span></span><span><span class="nn">b</span> · <span class="kk">k</span></span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="b4-a" class="zz">Zähler</label><input type="number" id="b4-a" value="2" min="1" max="3" step="1"></div>
+            <input type="range" id="b4-a-r" min="1" max="3" step="1" value="2" aria-label="Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b4-b" class="nn">Nenner</label><input type="number" id="b4-b" value="3" min="2" max="6" step="1"></div>
+            <input type="range" id="b4-b-r" min="2" max="6" step="1" value="3" aria-label="Nenner">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b4-k" class="kk">mal oben und unten</label><input type="number" id="b4-k" value="2" min="2" max="5" step="1"></div>
+            <input type="range" id="b4-k-r" min="2" max="5" step="1" value="2" aria-label="mal oben und unten">
+          </div>
+          <div class="calc-out" id="b4-out" aria-live="polite"></div>
+          <p class="hint">Der blaue Teil ist in beiden Zeilen gleich lang.</p>
+        </div>
+        <div><svg class="fig" id="b4-fig" role="img" aria-label="Zwei gleich lange blaue Balken, unten feiner geteilt"></svg></div>
+      </div>
+      <p><strong>Nicht verwechseln:</strong> Beim Erweitern kommt die Zahl nach oben und unten, der Wert bleibt. Bei <em>Zahl mal Bruch</em> (Schritt 2) kommt sie nur nach oben, der Wert ändert sich.</p>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> Kürze <span class="fr"><span>18</span><span>24</span></span> so weit wie möglich.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><span class="fr"><span>18</span><span>24</span></span> = <span class="fr"><span>18 : 6</span><span>24 : 6</span></span> = <b><span class="fr"><span>3</span><span>4</span></span></b></div><div class="vrow hint">Du siehst die 6 nicht gleich? Kürze zuerst durch 2, dann durch 3.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 5: Plus und minus</h2>
+      <p>Zusammenzählen kannst du nur Stücke, die <strong>gleich groß</strong> sind. Beide Brüche brauchen also denselben Nenner.</p>
+      <p>1. Gemeinsamen Nenner suchen. 2. Beide Brüche darauf erweitern. 3. Nur die <strong>Zähler</strong> plus oder minus rechnen.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> + <span class="fr"><span><span class="ss">c</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> + <span class="ss">c</span></span><span><span class="nn">b</span></span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="b5-op" role="group" aria-label="Auswahl"><button type="button" data-v="p" aria-pressed="true">plus</button><button type="button" data-v="m" aria-pressed="false">minus</button></div>
+          <div class="two-k">
+          <div>
+            <div class="knob-head"><label for="b5-a" class="zz">1. Zähler</label><input type="number" id="b5-a" value="1" min="1" max="6" step="1"></div>
+            <input type="range" id="b5-a-r" min="1" max="6" step="1" value="1" aria-label="1. Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b5-c" class="ss">2. Zähler</label><input type="number" id="b5-c" value="1" min="1" max="6" step="1"></div>
+            <input type="range" id="b5-c-r" min="1" max="6" step="1" value="1" aria-label="2. Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b5-b" class="zz">1. Nenner</label><input type="number" id="b5-b" value="2" min="2" max="6" step="1"></div>
+            <input type="range" id="b5-b-r" min="2" max="6" step="1" value="2" aria-label="1. Nenner">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b5-d" class="ss">2. Nenner</label><input type="number" id="b5-d" value="3" min="2" max="6" step="1"></div>
+            <input type="range" id="b5-d-r" min="2" max="6" step="1" value="3" aria-label="2. Nenner">
+          </div>
+          </div>
+          <div class="calc-out" id="b5-out" aria-live="polite"></div>
+          <p class="hint">Alle Stücke sind schon auf den gemeinsamen Nenner geschnitten. Bei minus ist rosa, was wegkommt.</p>
+        </div>
+        <div><svg class="fig" id="b5-fig" role="img" aria-label="Drei Zeilen: erster Bruch, zweiter Bruch, Ergebnis"></svg></div>
+      </div>
+      <p>Eine ganze Zahl machst du zuerst zum Bruch: 2 + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>6</span><span>3</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>7</span><span>3</span></span>.</p>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> <span class="fr"><span>3</span><span>4</span></span> − <span class="fr"><span>1</span><span>6</span></span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Gemeinsamer Nenner: 12</div><div class="vrow"><span class="fr"><span>9</span><span>12</span></span> − <span class="fr"><span>2</span><span>12</span></span> = <b><span class="fr"><span>7</span><span>12</span></span></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 6: Bruch mal Bruch</h2>
+      <p><span class="fr"><span>1</span><span>2</span></span> · <span class="fr"><span>3</span><span>4</span></span> heißt: die <strong>Hälfte von</strong> drei Vierteln. Du brauchst keinen gemeinsamen Nenner.</p>
+      <p><strong>Oben mal oben, unten mal unten.</strong></p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> · <span class="fr"><span><span class="ss">c</span></span><span><span class="ss">d</span></span></span> = <span class="fr"><span><span class="zz">a</span> · <span class="ss">c</span></span><span><span class="nn">b</span> · <span class="ss">d</span></span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="two-k">
+          <div>
+            <div class="knob-head"><label for="b6-a" class="zz">1. Zähler</label><input type="number" id="b6-a" value="2" min="1" max="6" step="1"></div>
+            <input type="range" id="b6-a-r" min="1" max="6" step="1" value="2" aria-label="1. Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b6-c" class="ss">2. Zähler</label><input type="number" id="b6-c" value="3" min="1" max="6" step="1"></div>
+            <input type="range" id="b6-c-r" min="1" max="6" step="1" value="3" aria-label="2. Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b6-b" class="zz">1. Nenner</label><input type="number" id="b6-b" value="3" min="2" max="6" step="1"></div>
+            <input type="range" id="b6-b-r" min="2" max="6" step="1" value="3" aria-label="1. Nenner">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b6-d" class="ss">2. Nenner</label><input type="number" id="b6-d" value="4" min="2" max="6" step="1"></div>
+            <input type="range" id="b6-d-r" min="2" max="6" step="1" value="4" aria-label="2. Nenner">
+          </div>
+          </div>
+          <div class="calc-out" id="b6-out" aria-live="polite"></div>
+          <p class="hint">Der erste Bruch sind die Spalten, der zweite die Zeilen. Violett ist, was zu beiden gehört.</p>
+        </div>
+        <div><svg class="fig" id="b6-fig" role="img" aria-label="Rechteck mit blauen Spalten und grünen Zeilen, gemeinsam violett"></svg></div>
+      </div>
+      <p>Tipp: Kürze <strong>vor</strong> dem Ausrechnen, dann bleiben die Zahlen klein: <span class="fr"><span>5 · 7</span><span>7 · 9</span></span> = <span class="fr"><span>5</span><span>9</span></span>.</p>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> <span class="fr"><span>4</span><span>9</span></span> · <span class="fr"><span>3</span><span>8</span></span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><span class="fr"><span>4 · 3</span><span>9 · 8</span></span> = <span class="fr"><span>12</span><span>72</span></span> = <b><span class="fr"><span>1</span><span>6</span></span></b></div><div class="vrow hint">Kürzer: 4 mit 8 und 3 mit 9 kürzen.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 7: Bruch durch Zahl</h2>
+      <p>Teilst du <span class="fr"><span>3</span><span>4</span></span> Kuchen auf <span class="kk">2</span> Leute auf, werden die Stücke kleiner. Die <strong>Größe</strong> steht unten, darum kommt die Zahl hier <strong>nach unten</strong>.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> : <span class="kk">k</span> = <span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span> · <span class="kk">k</span></span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="b7-a" class="zz">Zähler</label><input type="number" id="b7-a" value="3" min="1" max="4" step="1"></div>
+            <input type="range" id="b7-a-r" min="1" max="4" step="1" value="3" aria-label="Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b7-b" class="nn">Nenner</label><input type="number" id="b7-b" value="4" min="2" max="6" step="1"></div>
+            <input type="range" id="b7-b-r" min="2" max="6" step="1" value="4" aria-label="Nenner">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b7-k" class="kk">durch</label><input type="number" id="b7-k" value="2" min="2" max="5" step="1"></div>
+            <input type="range" id="b7-k-r" min="2" max="5" step="1" value="2" aria-label="durch">
+          </div>
+          <div class="calc-out" id="b7-out" aria-live="polite"></div>
+          <p class="hint">Merke: <strong>mal</strong> eine Zahl geht nach oben, <strong>durch</strong> eine Zahl geht nach unten.</p>
+        </div>
+        <div><svg class="fig" id="b7-fig" role="img" aria-label="Rechteck mit blauen Spalten, eine Zeile davon ist violett"></svg></div>
+      </div>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> a) <span class="fr"><span>2</span><span>3</span></span> : 5 &nbsp; b) <span class="fr"><span>6</span><span>7</span></span> : 3</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">a) <span class="fr"><span>2</span><span>3 · 5</span></span> = <b><span class="fr"><span>2</span><span>15</span></span></b></div><div class="vrow">b) <span class="fr"><span>6</span><span>7 · 3</span></span> = <span class="fr"><span>6</span><span>21</span></span> = <b><span class="fr"><span>2</span><span>7</span></span></b></div><div class="vrow hint">Bei b) geht es auch schneller: 6 Stücke auf 3 Leute sind 2 Stücke.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 8: Durch einen Bruch</h2>
+      <p><span class="fr"><span>1</span><span>2</span></span> : <span class="fr"><span>1</span><span>4</span></span> fragt: <strong>Wie oft passt</strong> ein Viertel in ein Halbes? Zweimal.</p>
+      <p>Zum Rechnen drehst du den <strong>zweiten</strong> Bruch um (das ist der <strong>Kehrwert</strong>) und rechnest mal.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> : <span class="fr"><span><span class="ss">c</span></span><span><span class="ss">d</span></span></span> = <span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> · <span class="fr"><span><span class="ss">d</span></span><span><span class="ss">c</span></span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div class="two-k">
+          <div>
+            <div class="knob-head"><label for="b8-a" class="zz">1. Zähler</label><input type="number" id="b8-a" value="3" min="1" max="8" step="1"></div>
+            <input type="range" id="b8-a-r" min="1" max="8" step="1" value="3" aria-label="1. Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b8-c" class="ss">2. Zähler</label><input type="number" id="b8-c" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="b8-c-r" min="1" max="8" step="1" value="1" aria-label="2. Zähler">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b8-b" class="zz">1. Nenner</label><input type="number" id="b8-b" value="4" min="2" max="8" step="1"></div>
+            <input type="range" id="b8-b-r" min="2" max="8" step="1" value="4" aria-label="1. Nenner">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b8-d" class="ss">2. Nenner</label><input type="number" id="b8-d" value="4" min="2" max="8" step="1"></div>
+            <input type="range" id="b8-d-r" min="2" max="8" step="1" value="4" aria-label="2. Nenner">
+          </div>
+          </div>
+          <div class="calc-out" id="b8-out" aria-live="polite"></div>
+          <p class="hint">Das Ergebnis kann größer sein als beide Brüche, denn kleine Stücke passen oft hinein.</p>
+        </div>
+        <div><svg class="fig" id="b8-fig" role="img" aria-label="Oben der erste Bruch, darunter wie oft der zweite hineinpasst"></svg></div>
+      </div>
+      <p>Ein <strong>Doppelbruch</strong> ist dasselbe, denn der große Bruchstrich heißt dividiert:</p>
+      <div class="formel-row"><span class="formel light"><span class="fr"><span><span class="fr"><span>2</span><span>3</span></span></span><span><span class="fr"><span>4</span><span>5</span></span></span></span> = <span class="fr"><span>2</span><span>3</span></span> : <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>2</span><span>3</span></span> · <span class="fr"><span>5</span><span>4</span></span> = <span class="fr"><span>10</span><span>12</span></span> = <span class="fr"><span>5</span><span>6</span></span></span></div>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> Wie viele Gläser mit <span class="fr"><span>1</span><span>5</span></span> Liter füllst du aus <span class="fr"><span>3</span><span>2</span></span> Liter Saft?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow"><span class="fr"><span>3</span><span>2</span></span> : <span class="fr"><span>1</span><span>5</span></span> = <span class="fr"><span>3</span><span>2</span></span> · <span class="fr"><span>5</span><span>1</span></span> = <span class="fr"><span>15</span><span>2</span></span> = <b><span class="mix">7<span class="fr"><span>1</span><span>2</span></span></span></b></div><div class="vrow hint">Also 7 volle Gläser und ein halbes.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schritt 9: Der Bruchstrich ist wie eine Klammer</h2>
+      <p>Steht oben eine Summe, wirkt der Bruchstrich wie eine <strong>unsichtbare Klammer</strong>. Kommt eine Zahl von daneben nach oben, schreib die Klammer hin. Die Zahl gilt für <strong>alles</strong> im Zähler.</p>
+      <div class="formel-row"><span class="formel light"><span class="kk">2 · </span><span class="fr"><span>x + 3</span><span>5</span></span> = <span class="fr"><span><span class="kk">2 · </span>(x + 3)</span><span>5</span></span> = <span class="fr"><span>2x + 6</span><span>5</span></span></span><span class="formel light"><span class="kk">−</span><span class="fr"><span>x + 3</span><span>5</span></span> = <span class="fr"><span><span class="kk">−</span>(x + 3)</span><span>5</span></span> = <span class="fr"><span>−x − 3</span><span>5</span></span></span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="b9-k" class="kk">Zahl daneben</label><input type="number" id="b9-k" value="2" min="-4" max="5" step="1"></div>
+            <input type="range" id="b9-k-r" min="-4" max="5" step="1" value="2" aria-label="Zahl daneben">
+          </div>
+          <div>
+            <div class="knob-head"><label for="b9-x" class="">Probe mit x</label><input type="number" id="b9-x" value="4" min="-5" max="10" step="1"></div>
+            <input type="range" id="b9-x-r" min="-5" max="10" step="1" value="4" aria-label="Probe mit x">
+          </div>
+          <p class="hint">Stell die Zahl auf −1: Dann steht nur ein Minus vor dem Bruch. Genau da passieren die meisten Fehler.</p>
+        </div>
+        <div><div class="calc-out" id="b9-out" aria-live="polite"></div></div>
+      </div>
+      <p>Darum darfst du aus einer Summe auch <strong>nicht</strong> einfach kürzen: In <span class="fr"><span>x + 4</span><span>4</span></span> kann man die 4 nicht streichen. In <span class="fr"><span>4x</span><span>4</span></span> = x schon, denn dort steht ein Mal.</p>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> a) 3 · <span class="fr"><span>2x − 1</span><span>7</span></span> &nbsp; b) −<span class="fr"><span>x − 5</span><span>2</span></span></p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">a) <span class="fr"><span>3 · (2x − 1)</span><span>7</span></span> = <b><span class="fr"><span>6x − 3</span><span>7</span></span></b></div><div class="vrow">b) <span class="fr"><span>−(x − 5)</span><span>2</span></span> = <b><span class="fr"><span>−x + 5</span><span>2</span></span></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alles auf einen Blick</h2>
+      <table class="cmp">
+        <tr><th>Da steht</th><th>Was tun?</th><th>Ergebnis</th></tr>
+        <tr><td>3 · <span class="fr"><span>2</span><span>5</span></span></td><td>Zahl nach oben</td><td class="f"><span class="fr"><span>6</span><span>5</span></span></td></tr>
+        <tr><td><span class="fr"><span>2</span><span>5</span></span> : 3</td><td>Zahl nach unten</td><td class="f"><span class="fr"><span>2</span><span>15</span></span></td></tr>
+        <tr><td><span class="mix">3<span class="fr"><span>2</span><span>5</span></span></span></td><td>plus: 3 Ganze sind 15 Fünftel</td><td class="f"><span class="fr"><span>17</span><span>5</span></span></td></tr>
+        <tr><td><span class="fr"><span>2</span><span>5</span></span>x</td><td>Buchstabe nach oben</td><td class="f"><span class="fr"><span>2x</span><span>5</span></span></td></tr>
+        <tr><td><span class="fr"><span>1</span><span>5</span></span> + <span class="fr"><span>2</span><span>5</span></span></td><td>gleicher Nenner, Zähler zusammenzählen</td><td class="f"><span class="fr"><span>3</span><span>5</span></span></td></tr>
+        <tr><td><span class="fr"><span>1</span><span>5</span></span> · <span class="fr"><span>2</span><span>3</span></span></td><td>oben mal oben, unten mal unten</td><td class="f"><span class="fr"><span>2</span><span>15</span></span></td></tr>
+        <tr><td><span class="fr"><span>1</span><span>5</span></span> : <span class="fr"><span>2</span><span>3</span></span></td><td>mal Kehrwert</td><td class="f"><span class="fr"><span>3</span><span>10</span></span></td></tr>
+      </table>
+    </section>
+
+    <section id="uebung">
+      <h2>Übung: Was kommt heraus?</h2>
+      <div class="seg" style="max-width:360px" id="pq-seg" role="group" aria-label="Auswahl"><button type="button" data-v="easy" aria-pressed="true">Leicht</button><button type="button" data-v="hard" aria-pressed="false">Fies gemischt</button></div>
+      <p class="pq-q" id="pq-q" aria-live="polite"></p>
+      <div class="pq-opts" id="pq-opts"></div>
+      <p class="pq-fb" id="pq-fb" aria-live="polite"></p>
+      <div class="pq-foot"><button type="button" class="btn btn-small" id="pq-new">Nächste Aufgabe</button><span class="hint" id="pq-score"></span></div>
+    </section>
+
+    <section>
+      <h2>Rechner mit Rechenweg</h2>
+      <div class="calc three">
+        <div><label for="bc-a">Erste Zahl</label><input type="text" id="bc-a" value="2 1/2" autocomplete="off"></div>
+        <div><label for="bc-op">Rechnung</label><select id="bc-op"><option value="p">+</option><option value="m">−</option><option value="t" selected>·</option><option value="d">:</option></select></div>
+        <div><label for="bc-b">Zweite Zahl</label><input type="text" id="bc-b" value="3/4" autocomplete="off"></div>
+      </div>
+      <div class="calc-steps calc-out" id="bc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Brüche mit / schreiben, zum Beispiel 3/4. Bei gemischten Zahlen mit Leerzeichen: 2&nbsp;1/2. Ganze Zahlen, Kommazahlen und Minus gehen auch.</p>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>3 · <span class="fr"><span>2</span><span>5</span></span> = <span class="fr"><span>6</span><span>15</span></span> rechnen. Die Zahl kommt <strong>nur nach oben</strong>, richtig ist <span class="fr"><span>6</span><span>5</span></span>.</li>
+        <li><span class="mix">2<span class="fr"><span>1</span><span>2</span></span></span> als 2 · <span class="fr"><span>1</span><span>2</span></span> lesen. Ohne Malpunkt ist es <strong>plus</strong>, also <span class="fr"><span>5</span><span>2</span></span>.</li>
+        <li>2 + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>3</span><span>3</span></span> rechnen. Bei plus muss die 2 zuerst in Drittel: <span class="fr"><span>6</span><span>3</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>7</span><span>3</span></span>.</li>
+        <li>Nenner zusammenzählen: <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>3</span></span> ist nicht <span class="fr"><span>2</span><span>5</span></span>, sondern <span class="fr"><span>5</span><span>6</span></span>.</li>
+        <li>Beim Dividieren den ersten statt den <strong>zweiten</strong> Bruch umdrehen.</li>
+        <li>Das Minus vor dem Bruch nur für das Erste nehmen: −<span class="fr"><span>x + 3</span><span>5</span></span> ist <span class="fr"><span>−x − 3</span><span>5</span></span>, nicht <span class="fr"><span>−x + 3</span><span>5</span></span>.</li>
+      </ul>
+      <p class="hint">Weiter geht es mit <a href="gleichungen-brueche.html">Gleichungen mit Brüchen</a>: Dort wirst du alle Brüche auf einmal los.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong> trainierst du Bruchrechnen. Wie viele schaffst du?</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="handy.js"></script>
+<script src="reveal.js"></script>
+<script src="bruchrechnen.js"></script>
+</body>
+</html>
