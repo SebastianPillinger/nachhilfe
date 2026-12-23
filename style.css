@@ -1785,6 +1785,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .abl .abl-f { font-size: 1.35rem; font-weight: 800; text-align: center; padding: .6rem .5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-height: 4.2rem; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 .abl .calc-out .vrow { line-height: 1.8; margin: .45rem 0; } .abl .calc-out .why { display: inline-block; margin-left: .9rem; }
 .abl .calc-out .vrow.res { font-size: 1.15em; } .abl .calc-out .hint { margin: .5rem 0 0; }
+.abl .abl-rnd { justify-self: stretch; }
 .abl .seg4 { grid-template-columns: repeat(4, 1fr); }
 .abl .viz + p { margin-top: 1.3rem; } .abl h3.sub { margin-bottom: .6rem; } .abl .formel-row:not(:has(.formel-box)) { align-items: center; }
 @media (max-width: 600px) {

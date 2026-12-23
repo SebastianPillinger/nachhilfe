@@ -76,19 +76,20 @@
         </ol>
       </div>
       <p>A plain <strong>x</strong> means x<sup>1</sup>. So: (x)′ = 1 · x<sup>0</sup> = 1.</p>
+      <p>The rule also works for <strong>negative exponents</strong> and <strong>decimals</strong>: (x<sup>2.5</sup>)′ = 2.5x<sup>1.5</sup>. Rewrite fractions and roots with an exponent first:</p>
+      <div class="formel-row"><span class="formel light"><span class="fr"><span>1</span><span>x</span></span> = x<sup>−1</sup></span><span class="formel light"><span class="fr"><span>1</span><span>x<sup>2</sup></span></span> = x<sup>−2</sup></span><span class="formel light">√x = x<sup>0.5</sup></span></div>
       <h3 class="sub">Your turn</h3>
       <div class="viz">
         <div class="panel">
           <div class="abl-f" id="a1-f" aria-live="polite"></div>
           <div>
-            <div class="knob-head"><label for="a1-n" class="cn">Exponent n</label><input type="number" id="a1-n" value="5" min="-3" max="9" step="1"></div>
-            <input type="range" id="a1-n-r" min="-3" max="9" step="1" value="5" aria-label="Exponent n">
+            <div class="knob-head"><label for="a1-n" class="cn">Exponent n</label><input type="number" id="a1-n" value="5" min="-3" max="9" step="0.5"></div>
+            <input type="range" id="a1-n-r" min="-3" max="9" step="0.5" value="5" aria-label="Exponent n">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a1-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a1-out" data-reveal="Differentiate f(x) yourself first, then compare."></div></div>
       </div>
-      <p>The rule also works for <strong>fractions and roots</strong>. Rewrite them with an exponent first:</p>
-      <div class="formel-row"><span class="formel light"><span class="fr"><span>1</span><span>x</span></span> = x<sup>−1</sup></span><span class="formel light"><span class="fr"><span>1</span><span>x<sup>2</sup></span></span> = x<sup>−2</sup></span><span class="formel light">√x = x<sup>1/2</sup></span></div>
     </section>
 
     <section>
@@ -111,13 +112,14 @@
           <div class="abl-f" id="a2-f" aria-live="polite"></div>
           <div class="seg " id="a2-s" role="group" aria-label="Choice"><button type="button" data-v="1" aria-pressed="true">u + v</button><button type="button" data-v="-1" aria-pressed="false">u − v</button></div>
           <div>
-            <div class="knob-head"><label for="a2-n" class="ca">Exponent of u</label><input type="number" id="a2-n" value="4" min="1" max="9" step="1"></div>
-            <input type="range" id="a2-n-r" min="1" max="9" step="1" value="4" aria-label="Exponent of u">
+            <div class="knob-head"><label for="a2-n" class="ca">Exponent of u</label><input type="number" id="a2-n" value="4" min="-5" max="9" step="1"></div>
+            <input type="range" id="a2-n-r" min="-5" max="9" step="1" value="4" aria-label="Exponent of u">
           </div>
           <div>
-            <div class="knob-head"><label for="a2-m" class="cb">Exponent of v</label><input type="number" id="a2-m" value="3" min="1" max="9" step="1"></div>
-            <input type="range" id="a2-m-r" min="1" max="9" step="1" value="3" aria-label="Exponent of v">
+            <div class="knob-head"><label for="a2-m" class="cb">Exponent of v</label><input type="number" id="a2-m" value="-2" min="-5" max="9" step="1"></div>
+            <input type="range" id="a2-m-r" min="-5" max="9" step="1" value="-2" aria-label="Exponent of v">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a2-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a2-out" data-reveal="Differentiate both parts yourself, then compare."></div></div>
       </div>
@@ -147,6 +149,7 @@
             <div class="knob-head"><label for="a3-n" class="cn">Exponent n</label><input type="number" id="a3-n" value="3" min="1" max="9" step="1"></div>
             <input type="range" id="a3-n-r" min="1" max="9" step="1" value="3" aria-label="Exponent n">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a3-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a3-out" data-reveal="Differentiate f(x) yourself first, then compare."></div></div>
       </div>
@@ -176,6 +179,7 @@
             <div class="knob-head"><label for="a4-c" class="ck">Number c</label><input type="number" id="a4-c" value="6" min="-9" max="9" step="1"></div>
             <input type="range" id="a4-c-r" min="-9" max="9" step="1" value="6" aria-label="Number c">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a4-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a4-out" data-reveal="What is left of the number c? Work it out, then compare."></div></div>
       </div>
@@ -214,6 +218,7 @@
             <div class="knob-head"><label for="a5-d" class="">Number without x</label><input type="number" id="a5-d" value="5" min="-9" max="9" step="1"></div>
             <input type="range" id="a5-d-r" min="-9" max="9" step="1" value="5" aria-label="Number without x">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a5-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a5-out" data-reveal="Differentiate part by part, then compare."></div></div>
       </div>
@@ -221,7 +226,12 @@
 
     <section>
       <h2>Rule 5: Product rule</h2>
-      <p>Here <strong>two parts with x are multiplied</strong>. First you differentiate only <span class="ca">u</span>, then only <span class="cb">v</span>, and add the two.</p>
+      <p>Here <strong>two parts with x are multiplied</strong>. You multiply twice and add once:</p>
+      <ol class="mini-list">
+        <li><strong><span class="ca">u</span> differentiated, times <span class="cb">v</span></strong>. Leave v as it is.</li>
+        <li><strong><span class="ca">u</span> times <span class="cb">v</span> differentiated</strong>. Leave u as it is.</li>
+        <li><strong>Add</strong> the two results.</li>
+      </ol>
       <div class="formel-row"><span class="formel big">(<span class="ca">u</span> · <span class="cb">v</span>)′ = <span class="ca">u</span>′ · <span class="cb">v</span> + <span class="ca">u</span> · <span class="cb">v</span>′</span></div>
       <div class="abl-ex">
         <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = <span class="ca">x<sup>2</sup></span> · <span class="cb">(x + 5)</span></span></p>
@@ -249,6 +259,7 @@
             <div class="knob-head"><label for="a6-b" class="cb">Number without x in v</label><input type="number" id="a6-b" value="1" min="-9" max="9" step="1"></div>
             <input type="range" id="a6-b-r" min="-9" max="9" step="1" value="1" aria-label="Number without x in v">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a6-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a6-out" data-reveal="Write down u, u′, v and v′ first. Then put them in and compare."></div></div>
       </div>
@@ -280,6 +291,7 @@
             <div class="knob-head"><label for="a7-c" class="cb">Number without x in v</label><input type="number" id="a7-c" value="2" min="-9" max="9" step="1"></div>
             <input type="range" id="a7-c-r" min="-9" max="9" step="1" value="2" aria-label="Number without x in v">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a7-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a7-out" data-reveal="Write down u, u′, v and v′ first. Then put them in and compare."></div></div>
       </div>
@@ -314,6 +326,7 @@
             <div class="knob-head"><label for="a8-b" class="cb">Number without x inside</label><input type="number" id="a8-b" value="-2" min="-9" max="9" step="1"></div>
             <input type="range" id="a8-b-r" min="-9" max="9" step="1" value="-2" aria-label="Number without x inside">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a8-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a8-out" data-reveal="Outside first, then times the inside. Work it out, then compare."></div></div>
       </div>
@@ -347,6 +360,7 @@
             <div class="knob-head"><label for="a9-b" class="cb">Number before x</label><input type="number" id="a9-b" value="5" min="1" max="9" step="1"></div>
             <input type="range" id="a9-b-r" min="1" max="9" step="1" value="5" aria-label="Number before x">
           </div>
+          <button class="btn btn-small abl-rnd" type="button" id="a9-z">🎲 Random values</button>
         </div>
         <div><div class="calc-out" id="a9-out" data-reveal="Differentiate f(x) yourself first, then compare."></div></div>
       </div>
