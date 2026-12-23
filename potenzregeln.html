@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Potenzregeln einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Terme umformen Teil 3: Was ist eine Potenz, eine Basis, ein Exponent? Alle Potenzregeln einfach erklärt, mit negativen Hochzahlen und Wurzeln, Beispielen und Übungen mit Reglern.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/potenzregeln.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/potenzregeln.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/potenzregeln.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin abl pot">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#terme">&larr; Lern-Tools: Terme umformen</a>
+    <nav class="series" aria-label="Terme umformen: alle Teile">
+      <span class="series-title">Terme umformen</span>
+      <a href="herausheben.html">Teil 1: Herausheben</a><a href="binomische-formeln.html">Teil 2: Binomische Formeln</a><a aria-current="page" href="potenzregeln.html">Teil 3: Potenzregeln</a>
+    </nav>
+    <h1>Potenzregeln: einfach erklärt</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Eine <strong>Potenz</strong> ist eine <strong>kurze Schreibweise</strong>: Du multiplizierst eine Zahl mehrmals mit sich selbst.</p>
+        <p>Zuerst klären wir die Begriffe. Dann kommen die Regeln, eine nach der anderen: Formel, Beispiel, und dann bist du dran.</p>
+      </div>
+      <svg class="pot-name" viewBox="0 0 440 200" role="img" aria-label="2 hoch 3 ist 8: 2 ist die Basis, 3 ist der Exponent, 8 ist der Potenzwert">
+          <text x="120" y="130" font-size="92" font-weight="800" class="ca">2</text><text x="176" y="84" font-size="52" font-weight="800" class="cn">3</text>
+          <text x="228" y="130" font-size="60" font-weight="800">=</text><text x="284" y="130" font-size="92" font-weight="800" class="ck">8</text>
+          <g fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M146 142V158" stroke="var(--pa)"/><path d="M212 58L232 42" stroke="var(--pv)"/><path d="M312 142V158" stroke="var(--ph)"/></g>
+          <text x="146" y="180" font-size="19" font-weight="800" text-anchor="middle" class="ca">Basis</text>
+          <text x="238" y="40" font-size="19" font-weight="800" class="cn">Exponent (Hochzahl)</text>
+          <text x="312" y="180" font-size="19" font-weight="800" text-anchor="middle" class="ck">Potenzwert</text>
+        </svg>
+    </div>
+
+    <section>
+      <h2>Was ist eine Potenz?</h2>
+      <p>Die <strong>Hochzahl</strong> sagt dir, <strong>wie oft</strong> du die Basis als Faktor hinschreibst.</p>
+      <div class="formel-row"><span class="formel big"><span class="ca">a</span><sup><span class="cn">n</span></sup> = <span class="ca">a</span> · <span class="ca">a</span> · … · <span class="ca">a</span></span></div>
+      <p class="hint">Rechts steht <span class="ca">a</span> genau <span class="cn">n</span>-mal.</p>
+      <table class="cmp"><tr><th>Begriff</th><th>Was ist das?</th><th>Bei 2<sup>3</sup> = 8</th></tr><tr><td><span class="ca">Basis</span></td><td>Die Zahl unten. Sie wird multipliziert. Auch: Grundzahl.</td><td><span class="ca">2</span></td></tr><tr><td><span class="cn">Exponent</span></td><td>Die kleine Zahl oben. Sie sagt, wie oft. Auch: Hochzahl.</td><td><span class="cn">3</span></td></tr><tr><td>Potenz</td><td>Basis und Exponent zusammen.</td><td><span class="ca">2</span><sup><span class="cn">3</span></sup></td></tr><tr><td><span class="ck">Potenzwert</span></td><td>Das Ergebnis, wenn du ausrechnest.</td><td><span class="ck">8</span></td></tr></table>
+      <p class="hint">Man liest 2<sup>3</sup> als „2 hoch 3“.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m"><span class="ca">2</span><sup><span class="cn">4</span></sup></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">2</span> · <span class="ca">2</span> · <span class="ca">2</span> · <span class="ca">2</span></span><span class="why">Die 2 viermal hinschreiben.</span></li>
+          <li><span class="m"><b>2<sup>4</sup> = 16</b></span><span class="why">Ausrechnen: 2, 4, 8, 16.</span></li>
+        </ol>
+      </div>
+      <p>Aufpassen: 2<sup>4</sup> ist <strong>nicht</strong> 2 · 4. Und steht keine Hochzahl da, ist sie 1: <span class="ca">a</span> = <span class="ca">a</span><sup><span class="cn">1</span></sup>.</p>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p1-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="p1-a" class="ca">Basis a</label><input type="number" id="p1-a" value="3" min="2" max="10" step="1"></div>
+            <input type="range" id="p1-a-r" min="2" max="10" step="1" value="3" aria-label="Basis a">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p1-n" class="cn">Hochzahl n</label><input type="number" id="p1-n" value="4" min="1" max="6" step="1"></div>
+            <input type="range" id="p1-n-r" min="1" max="6" step="1" value="4" aria-label="Hochzahl n">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p1-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p1-out" data-reveal="Rechne zuerst selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Minus in der Basis</h2>
+      <p>Hier zählt, ob das Minus <strong>in der Klammer</strong> steht.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Mit Klammer:</strong> <span class="m"><span class="ca">(−3)</span><sup><span class="cn">2</span></sup></span></p>
+        <ol>
+          <li><span class="m">(−3) · (−3)</span><span class="why">Das Minus gehört zur Basis und kommt zweimal vor.</span></li>
+          <li><span class="m"><b>(−3)<sup>2</sup> = 9</b></span><span class="why">Minus mal minus ist plus.</span></li>
+        </ol>
+      </div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Ohne Klammer:</strong> <span class="m">−<span class="ca">3</span><sup><span class="cn">2</span></sup></span></p>
+        <ol>
+          <li><span class="m">−(3 · 3)</span><span class="why">Nur die 3 ist die Basis. Das Minus wartet davor.</span></li>
+          <li><span class="m"><b>−3<sup>2</sup> = −9</b></span><span class="why">Zuerst hoch rechnen, dann das Minus dazu.</span></li>
+        </ol>
+      </div>
+      <p>Mit Klammer gilt: Hochzahl <strong>gerade</strong> gibt <strong>plus</strong>, Hochzahl <strong>ungerade</strong> gibt <strong>minus</strong>.</p>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p2-f" aria-live="polite"></div>
+          <div class="seg seg2" id="p2-s" role="group" aria-label="Auswahl"><button type="button" data-v="in" aria-pressed="true">mit Klammer</button><button type="button" data-v="out" aria-pressed="false">ohne Klammer</button></div>
+          <div>
+            <div class="knob-head"><label for="p2-a" class="ca">Zahl</label><input type="number" id="p2-a" value="2" min="2" max="9" step="1"></div>
+            <input type="range" id="p2-a-r" min="2" max="9" step="1" value="2" aria-label="Zahl">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p2-n" class="cn">Hochzahl n</label><input type="number" id="p2-n" value="4" min="1" max="6" step="1"></div>
+            <input type="range" id="p2-n-r" min="1" max="6" step="1" value="4" aria-label="Hochzahl n">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p2-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p2-out" data-reveal="Plus oder minus? Rechne zuerst selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regel 1: Potenzen multiplizieren</h2>
+      <p>Gleiche Basis und <strong>mal</strong>: Die Basis bleibt, die Hochzahlen werden <strong>zusammengezählt</strong>.</p>
+      <div class="formel-row"><span class="formel big"><span class="ca">a</span><sup><span class="cb">m</span></sup> · <span class="ca">a</span><sup><span class="cn">n</span></sup> = <span class="ca">a</span><sup><span class="cb">m</span> + <span class="cn">n</span></sup></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m"><span class="ca">x</span><sup><span class="cb">3</span></sup> · <span class="ca">x</span><sup><span class="cn">2</span></sup></span></p>
+        <ol>
+          <li><span class="m">(x · x · x) · (x · x)</span><span class="why">Ausgeschrieben sind das 3 und 2, also 5 x.</span></li>
+          <li><span class="m"><span class="ca">x</span><sup><span class="cb">3</span> + <span class="cn">2</span></sup></span><span class="why">Schneller: Hochzahlen zusammenzählen.</span></li>
+          <li><span class="m"><b>x<sup>3</sup> · x<sup>2</sup> = x<sup>5</sup></b></span><span class="why">Fertig.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p3-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="p3-m" class="cb">Hochzahl m</label><input type="number" id="p3-m" value="4" min="1" max="9" step="1"></div>
+            <input type="range" id="p3-m-r" min="1" max="9" step="1" value="4" aria-label="Hochzahl m">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p3-n" class="cn">Hochzahl n</label><input type="number" id="p3-n" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="p3-n-r" min="1" max="9" step="1" value="3" aria-label="Hochzahl n">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p3-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p3-out" data-reveal="Vereinfache zuerst selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regel 2: Potenzen dividieren</h2>
+      <p>Gleiche Basis und <strong>dividiert</strong>: Die Basis bleibt, die Hochzahlen werden <strong>abgezogen</strong>. Immer oben minus unten.</p>
+      <div class="formel-row"><span class="formel big"><span class="fr"><span><span class="ca">a</span><sup><span class="cb">m</span></sup></span><span><span class="ca">a</span><sup><span class="cn">n</span></sup></span></span> = <span class="ca">a</span><sup><span class="cb">m</span> − <span class="cn">n</span></sup></span></div>
+      <p class="hint">Der Bruchstrich heißt dividiert. <span class="ca">a</span> darf nicht 0 sein.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m"><span class="fr"><span><span class="ca">x</span><sup><span class="cb">5</span></sup></span><span><span class="ca">x</span><sup><span class="cn">2</span></sup></span></span></span></p>
+        <ol>
+          <li><span class="m"><span class="fr"><span>x · x · x · <s>x</s> · <s>x</s></span><span><s>x</s> · <s>x</s></span></span></span><span class="why">Zwei x kürzen sich weg.</span></li>
+          <li><span class="m"><span class="ca">x</span><sup><span class="cb">5</span> − <span class="cn">2</span></sup></span><span class="why">Schneller: Hochzahlen abziehen.</span></li>
+          <li><span class="m"><b><span class="fr"><span>x<sup>5</sup></span><span>x<sup>2</sup></span></span> = x<sup>3</sup></b></span><span class="why">Fertig.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p4-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="p4-m" class="cb">Hochzahl m oben</label><input type="number" id="p4-m" value="8" min="6" max="12" step="1"></div>
+            <input type="range" id="p4-m-r" min="6" max="12" step="1" value="8" aria-label="Hochzahl m oben">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p4-n" class="cn">Hochzahl n unten</label><input type="number" id="p4-n" value="3" min="1" max="5" step="1"></div>
+            <input type="range" id="p4-n-r" min="1" max="5" step="1" value="3" aria-label="Hochzahl n unten">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p4-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p4-out" data-reveal="Vereinfache zuerst selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regel 3: Potenz hoch Zahl</h2>
+      <p>Steht eine Potenz <strong>noch einmal hoch</strong> etwas, werden die Hochzahlen <strong>multipliziert</strong>.</p>
+      <div class="formel-row"><span class="formel big">(<span class="ca">a</span><sup><span class="cb">m</span></sup>)<sup><span class="cn">n</span></sup> = <span class="ca">a</span><sup><span class="cb">m</span> · <span class="cn">n</span></sup></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m">(<span class="ca">x</span><sup><span class="cb">2</span></sup>)<sup><span class="cn">3</span></sup></span></p>
+        <ol>
+          <li><span class="m">x<sup>2</sup> · x<sup>2</sup> · x<sup>2</sup></span><span class="why">Das x² dreimal, das sind 6 x.</span></li>
+          <li><span class="m"><span class="ca">x</span><sup><span class="cb">2</span> · <span class="cn">3</span></sup></span><span class="why">Schneller: Hochzahlen mal rechnen.</span></li>
+          <li><span class="m"><b>(x<sup>2</sup>)<sup>3</sup> = x<sup>6</sup></b></span><span class="why">Fertig.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p5-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="p5-m" class="cb">Hochzahl m innen</label><input type="number" id="p5-m" value="4" min="2" max="9" step="1"></div>
+            <input type="range" id="p5-m-r" min="2" max="9" step="1" value="4" aria-label="Hochzahl m innen">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p5-n" class="cn">Hochzahl n außen</label><input type="number" id="p5-n" value="2" min="2" max="9" step="1"></div>
+            <input type="range" id="p5-n-r" min="2" max="9" step="1" value="2" aria-label="Hochzahl n außen">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p5-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p5-out" data-reveal="Vereinfache zuerst selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regel 4: Produkt hoch Zahl</h2>
+      <p>Steht in der Klammer ein <strong>Mal</strong>, bekommt <strong>jeder Teil</strong> die Hochzahl.</p>
+      <div class="formel-row"><span class="formel big">(<span class="ca">a</span> · <span class="ck">b</span>)<sup><span class="cn">n</span></sup> = <span class="ca">a</span><sup><span class="cn">n</span></sup> · <span class="ck">b</span><sup><span class="cn">n</span></sup></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m">(<span class="ca">2</span><span class="ck">x</span>)<sup><span class="cn">3</span></sup></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">2</span><sup><span class="cn">3</span></sup> · <span class="ck">x</span><sup><span class="cn">3</span></sup></span><span class="why">Die 2 hoch 3 und das x hoch 3.</span></li>
+          <li><span class="m"><b>(2x)<sup>3</sup> = 8x<sup>3</sup></b></span><span class="why">2³ = 8 ausrechnen.</span></li>
+        </ol>
+      </div>
+      <p>Bei <strong>plus und minus</strong> in der Klammer geht das nicht: (x + 3)<sup>2</sup> ist nicht x<sup>2</sup> + 9. Dafür brauchst du die <a href="binomische-formeln.html">binomischen Formeln</a>.</p>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p6-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="p6-c" class="ca">Zahl vor x</label><input type="number" id="p6-c" value="3" min="-5" max="6" step="1"></div>
+            <input type="range" id="p6-c-r" min="-5" max="6" step="1" value="3" aria-label="Zahl vor x">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p6-n" class="cn">Hochzahl n</label><input type="number" id="p6-n" value="2" min="2" max="5" step="1"></div>
+            <input type="range" id="p6-n-r" min="2" max="5" step="1" value="2" aria-label="Hochzahl n">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p6-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p6-out" data-reveal="Vereinfache zuerst selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regel 5: Bruch hoch Zahl</h2>
+      <p>Genauso beim Bruch: <strong>Oben und unten</strong> bekommen die Hochzahl.</p>
+      <div class="formel-row"><span class="formel big">(<span class="fr"><span><span class="ca">a</span></span><span><span class="ck">b</span></span></span>)<sup><span class="cn">n</span></sup> = <span class="fr"><span><span class="ca">a</span><sup><span class="cn">n</span></sup></span><span><span class="ck">b</span><sup><span class="cn">n</span></sup></span></span></span></div>
+      <p class="hint"><span class="ck">b</span> darf nicht 0 sein.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m">(<span class="fr"><span><span class="ca">2</span></span><span><span class="ck">3</span></span></span>)<sup><span class="cn">2</span></sup></span></p>
+        <ol>
+          <li><span class="m"><span class="fr"><span><span class="ca">2</span><sup><span class="cn">2</span></sup></span><span><span class="ck">3</span><sup><span class="cn">2</span></sup></span></span></span><span class="why">Oben hoch 2, unten hoch 2.</span></li>
+          <li><span class="m"><b>(<span class="fr"><span>2</span><span>3</span></span>)<sup>2</sup> = <span class="fr"><span>4</span><span>9</span></span></b></span><span class="why">Ausrechnen.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p7-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="p7-a" class="ca">Zahl oben</label><input type="number" id="p7-a" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="p7-a-r" min="1" max="9" step="1" value="3" aria-label="Zahl oben">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p7-b" class="ck">Zahl unten</label><input type="number" id="p7-b" value="4" min="2" max="9" step="1"></div>
+            <input type="range" id="p7-b-r" min="2" max="9" step="1" value="4" aria-label="Zahl unten">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p7-n" class="cn">Hochzahl n</label><input type="number" id="p7-n" value="2" min="2" max="4" step="1"></div>
+            <input type="range" id="p7-n-r" min="2" max="4" step="1" value="2" aria-label="Hochzahl n">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p7-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p7-out" data-reveal="Rechne zuerst selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regel 6: Hochzahl 0</h2>
+      <p>Jede Zahl <strong>hoch 0</strong> ist <strong>1</strong> (nur 0 selbst ist ausgenommen).</p>
+      <div class="formel-row"><span class="formel big"><span class="ca">a</span><sup><span class="cn">0</span></sup> = 1</span></div>
+      <p>Warum 1 und nicht 0? Wird die Hochzahl um 1 kleiner, dividierst du durch die Basis:</p>
+      <div class="pot-steps"><div><span>2<sup><span class="cn">3</span></sup></span><b>8</b></div><i>: 2</i><div><span>2<sup><span class="cn">2</span></sup></span><b>4</b></div><i>: 2</i><div><span>2<sup><span class="cn">1</span></sup></span><b>2</b></div><i>: 2</i><div class="on"><span>2<sup><span class="cn">0</span></sup></span><b>1</b></div></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m">5x<sup><span class="cn">0</span></sup></span></p>
+        <ol>
+          <li><span class="m">5 · 1</span><span class="why">Nur das x steht hoch 0.</span></li>
+          <li><span class="m"><b>5x<sup>0</sup> = 5</b></span><span class="why">Die 5 bleibt.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p8-f" aria-live="polite"></div>
+          <div class="seg seg3" id="p8-s" role="group" aria-label="Auswahl"><button type="button" data-v="x" aria-pressed="true">ohne Klammer</button><button type="button" data-v="all" aria-pressed="false">mit Klammer</button><button type="button" data-v="plus" aria-pressed="false">mit plus</button></div>
+          <div>
+            <div class="knob-head"><label for="p8-c" class="ca">Zahl</label><input type="number" id="p8-c" value="7" min="2" max="9" step="1"></div>
+            <input type="range" id="p8-c-r" min="2" max="9" step="1" value="7" aria-label="Zahl">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p8-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p8-out" data-reveal="Was genau steht hoch 0? Rechne selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regel 7: Negative Hochzahl</h2>
+      <p>Ein <strong>Minus in der Hochzahl</strong> heißt: <strong>1 durch</strong> die Potenz. Das Minus verschwindet dabei.</p>
+      <div class="formel-row"><span class="formel big"><span class="ca">a</span><sup>−<span class="cn">n</span></sup> = <span class="fr"><span>1</span><span><span class="ca">a</span><sup><span class="cn">n</span></sup></span></span></span></div>
+      <p>Das ist dieselbe Reihe wie vorher, nur weiter nach rechts:</p>
+      <div class="pot-steps"><div><span>2<sup><span class="cn">1</span></sup></span><b>2</b></div><i>: 2</i><div><span>2<sup><span class="cn">0</span></sup></span><b>1</b></div><i>: 2</i><div class="on"><span>2<sup><span class="cn">−1</span></sup></span><b><span class="fr"><span>1</span><span>2</span></span></b></div><i>: 2</i><div class="on"><span>2<sup><span class="cn">−2</span></sup></span><b><span class="fr"><span>1</span><span>4</span></span></b></div></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m"><span class="ca">2</span><sup><span class="cn">−3</span></sup></span></p>
+        <ol>
+          <li><span class="m"><span class="fr"><span>1</span><span><span class="ca">2</span><sup><span class="cn">3</span></sup></span></span></span><span class="why">1 durch die Potenz, Minus weglassen.</span></li>
+          <li><span class="m"><b>2<sup>−3</sup> = <span class="fr"><span>1</span><span>8</span></span></b></span><span class="why">2³ = 8 ausrechnen.</span></li>
+        </ol>
+      </div>
+      <p>Das Ergebnis ist <strong>nicht negativ</strong>, sondern ein Bruch. Bei einem Bruch drehst du ihn einfach um:</p>
+      <div class="formel-row"><span class="formel light">(<span class="fr"><span>a</span><span>b</span></span>)<sup>−n</sup> = (<span class="fr"><span>b</span><span>a</span></span>)<sup>n</sup></span></div>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p9-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="p9-a" class="ca">Basis a</label><input type="number" id="p9-a" value="3" min="2" max="10" step="1"></div>
+            <input type="range" id="p9-a-r" min="2" max="10" step="1" value="3" aria-label="Basis a">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p9-n" class="cn">Hochzahl</label><input type="number" id="p9-n" value="-2" min="-5" max="-1" step="1"></div>
+            <input type="range" id="p9-n-r" min="-5" max="-1" step="1" value="-2" aria-label="Hochzahl">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p9-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p9-out" data-reveal="Schreib zuerst als Bruch, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regeln 1 bis 3 mit negativen Hochzahlen</h2>
+      <p>Die Regeln bleiben <strong>genau gleich</strong>. Setz negative Hochzahlen in Klammern, dann passieren keine Vorzeichenfehler.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m"><span class="fr"><span><span class="ca">x</span><sup><span class="cb">2</span></sup></span><span><span class="ca">x</span><sup><span class="cn">−3</span></sup></span></span></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">x</span><sup><span class="cb">2</span> − <span class="cn">(−3)</span></sup></span><span class="why">Oben minus unten.</span></li>
+          <li><span class="m"><span class="ca">x</span><sup>2 + 3</sup></span><span class="why">Minus minus wird plus.</span></li>
+          <li><span class="m"><b><span class="fr"><span>x<sup>2</sup></span><span>x<sup>−3</sup></span></span> = x<sup>5</sup></b></span><span class="why">Fertig.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p10-f" aria-live="polite"></div>
+          <div class="seg seg3" id="p10-s" role="group" aria-label="Auswahl"><button type="button" data-v="mal" aria-pressed="true">mal</button><button type="button" data-v="div" aria-pressed="false">dividiert</button><button type="button" data-v="hoch" aria-pressed="false">hoch</button></div>
+          <div>
+            <div class="knob-head"><label for="p10-m" class="cb">Hochzahl m</label><input type="number" id="p10-m" value="-2" min="-6" max="6" step="1"></div>
+            <input type="range" id="p10-m-r" min="-6" max="6" step="1" value="-2" aria-label="Hochzahl m">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p10-n" class="cn">Hochzahl n</label><input type="number" id="p10-n" value="5" min="-6" max="6" step="1"></div>
+            <input type="range" id="p10-n-r" min="-6" max="6" step="1" value="5" aria-label="Hochzahl n">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p10-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p10-out" data-reveal="Schreib das Ergebnis ohne negative Hochzahl, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Regel 8: Bruch als Hochzahl</h2>
+      <p>Ein Bruch in der Hochzahl ist eine <strong>Wurzel</strong>. Die Zahl <strong>unten</strong> sagt, welche Wurzel. Die Zahl <strong>oben</strong> bleibt Hochzahl.</p>
+      <div class="formel-row"><span class="formel big"><span class="ca">a</span><sup><span class="cb">m</span>/<span class="cn">n</span></sup> = <span class="rt"><sup class="ri"><span class="cn">n</span></sup><svg class="rw" viewBox="0 0 12 24" preserveAspectRatio="none" role="img" aria-label="√"><path d="M0 14L3 12L6.5 22.5L11.5 .9H12"/></svg><span class="rad"><span class="ca">a</span><sup><span class="cb">m</span></sup></span></span></span></div>
+      <p class="hint">Hier darf <span class="ca">a</span> nicht negativ sein.</p>
+      <p>Am häufigsten brauchst du diese zwei:</p>
+      <div class="formel-row"><span class="formel light">a<sup>1/2</sup> = <span class="rt"><svg class="rw" viewBox="0 0 12 24" preserveAspectRatio="none" role="img" aria-label="√"><path d="M0 14L3 12L6.5 22.5L11.5 .9H12"/></svg><span class="rad">a</span></span></span><span class="formel light">a<sup>1/3</sup> = <span class="rt"><sup class="ri">3</sup><svg class="rw" viewBox="0 0 12 24" preserveAspectRatio="none" role="img" aria-label="√"><path d="M0 14L3 12L6.5 22.5L11.5 .9H12"/></svg><span class="rad">a</span></span></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Beispiel:</strong> <span class="m"><span class="ca">8</span><sup><span class="cb">2</span>/<span class="cn">3</span></sup></span></p>
+        <ol>
+          <li><span class="m"><span class="rt"><sup class="ri"><span class="cn">3</span></sup><svg class="rw" viewBox="0 0 12 24" preserveAspectRatio="none" role="img" aria-label="√"><path d="M0 14L3 12L6.5 22.5L11.5 .9H12"/></svg><span class="rad"><span class="ca">8</span><sup><span class="cb">2</span></sup></span></span></span><span class="why">Unten 3: dritte Wurzel. Oben 2: hoch 2.</span></li>
+          <li><span class="m"><span class="rt"><sup class="ri">3</sup><svg class="rw" viewBox="0 0 12 24" preserveAspectRatio="none" role="img" aria-label="√"><path d="M0 14L3 12L6.5 22.5L11.5 .9H12"/></svg><span class="rad">64</span></span></span><span class="why">8² = 64 ausrechnen.</span></li>
+          <li><span class="m"><b>8<sup>2/3</sup> = 4</b></span><span class="why">Denn 4 · 4 · 4 = 64.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Jetzt du</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="p11-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="p11-m" class="cb">Zahl oben m</label><input type="number" id="p11-m" value="3" min="1" max="6" step="1"></div>
+            <input type="range" id="p11-m-r" min="1" max="6" step="1" value="3" aria-label="Zahl oben m">
+          </div>
+          <div>
+            <div class="knob-head"><label for="p11-n" class="cn">Zahl unten n</label><input type="number" id="p11-n" value="4" min="2" max="6" step="1"></div>
+            <input type="range" id="p11-n-r" min="2" max="6" step="1" value="4" aria-label="Zahl unten n">
+          </div>
+          <button class="btn btn-small pot-rnd" type="button" id="p11-z">🎲 Zufällige Werte</button>
+        </div>
+        <div><div class="calc-out" id="p11-out" data-reveal="Schreib als Wurzel, dann vergleiche. Kann man die Hochzahl vorher kürzen?"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Achtung bei plus und minus</h2>
+      <p>Für <strong>plus und minus</strong> gibt es <strong>keine Potenzregel</strong>. Zusammenfassen geht nur, wenn Basis <strong>und</strong> Hochzahl gleich sind. Dann zählst du nur die Zahlen davor zusammen.</p>
+      <table class="cmp"><tr><th>Aufgabe</th><th>Ergebnis</th></tr><tr><td>2x<sup>3</sup> + 5x<sup>3</sup></td><td>7x<sup>3</sup></td></tr><tr><td>x<sup>3</sup> + x<sup>2</sup></td><td>geht nicht weiter</td></tr><tr><td>x<sup>3</sup> · x<sup>2</sup></td><td>x<sup>5</sup> (Regel 1)</td></tr></table>
+    </section>
+
+    <section>
+      <h2>Alles gemischt: Übungen ohne Ende</h2>
+      <p>Jetzt musst du selbst erkennen, welche Regel passt. Bei „Fies gemischt“ kommen negative Hochzahlen, Wurzeln und Fallen dazu.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="mix-f" aria-live="polite"></div>
+          <div class="seg seg2" id="mix-s" role="group" aria-label="Auswahl"><button type="button" data-v="easy" aria-pressed="true">Leicht</button><button type="button" data-v="hard" aria-pressed="false">Fies gemischt</button></div>
+          <button class="btn btn-small pot-rnd" type="button" id="mix-z">🎲 Neue Aufgabe</button>
+        </div>
+        <div><div class="calc-out" id="mix-out" data-reveal="Welche Regel passt? Vereinfache selbst, dann vergleiche."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <div class="formel-row"><div class="formel-box"><span>Potenz</span><span class="formel"><span class="ca">a</span><sup><span class="cn">n</span></sup> = <span class="ca">a</span> · <span class="ca">a</span> · … · <span class="ca">a</span></span></div><div class="formel-box"><span>1: Multiplizieren</span><span class="formel"><span class="ca">a</span><sup><span class="cb">m</span></sup> · <span class="ca">a</span><sup><span class="cn">n</span></sup> = <span class="ca">a</span><sup><span class="cb">m</span> + <span class="cn">n</span></sup></span></div><div class="formel-box"><span>2: Dividieren</span><span class="formel"><span class="fr"><span><span class="ca">a</span><sup><span class="cb">m</span></sup></span><span><span class="ca">a</span><sup><span class="cn">n</span></sup></span></span> = <span class="ca">a</span><sup><span class="cb">m</span> − <span class="cn">n</span></sup></span></div><div class="formel-box"><span>3: Potenz hoch Zahl</span><span class="formel">(<span class="ca">a</span><sup><span class="cb">m</span></sup>)<sup><span class="cn">n</span></sup> = <span class="ca">a</span><sup><span class="cb">m</span> · <span class="cn">n</span></sup></span></div><div class="formel-box"><span>4: Produkt hoch Zahl</span><span class="formel">(<span class="ca">a</span> · <span class="ck">b</span>)<sup><span class="cn">n</span></sup> = <span class="ca">a</span><sup><span class="cn">n</span></sup> · <span class="ck">b</span><sup><span class="cn">n</span></sup></span></div><div class="formel-box"><span>5: Bruch hoch Zahl</span><span class="formel">(<span class="fr"><span><span class="ca">a</span></span><span><span class="ck">b</span></span></span>)<sup><span class="cn">n</span></sup> = <span class="fr"><span><span class="ca">a</span><sup><span class="cn">n</span></sup></span><span><span class="ck">b</span><sup><span class="cn">n</span></sup></span></span></span></div><div class="formel-box"><span>6: Hochzahl 0</span><span class="formel"><span class="ca">a</span><sup><span class="cn">0</span></sup> = 1</span></div><div class="formel-box"><span>7: Negative Hochzahl</span><span class="formel"><span class="ca">a</span><sup>−<span class="cn">n</span></sup> = <span class="fr"><span>1</span><span><span class="ca">a</span><sup><span class="cn">n</span></sup></span></span></span></div><div class="formel-box"><span>8: Bruch als Hochzahl</span><span class="formel"><span class="ca">a</span><sup><span class="cb">m</span>/<span class="cn">n</span></sup> = <span class="rt"><sup class="ri"><span class="cn">n</span></sup><svg class="rw" viewBox="0 0 12 24" preserveAspectRatio="none" role="img" aria-label="√"><path d="M0 14L3 12L6.5 22.5L11.5 .9H12"/></svg><span class="rad"><span class="ca">a</span><sup><span class="cb">m</span></sup></span></span></span></div></div>
+      <p class="hint">Regel 1 und 2 brauchen die gleiche Basis. Was unten im Bruch steht, darf nie 0 sein.</p>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>Hochzahl mal gerechnet: 2<sup>3</sup> ist 2 · 2 · 2 = 8, nicht 2 · 3 = 6.</li>
+        <li>Regel 1 und 3 verwechselt: x<sup>2</sup> · x<sup>3</sup> = x<sup>5</sup>, aber (x<sup>2</sup>)<sup>3</sup> = x<sup>6</sup>.</li>
+        <li>Auch die Basis multipliziert: 2<sup>3</sup> · 2<sup>4</sup> ist 2<sup>7</sup>, nicht 4<sup>7</sup>.</li>
+        <li>Die Zahl in der Klammer vergessen: (3x)<sup>2</sup> ist 9x<sup>2</sup>, nicht 3x<sup>2</sup>.</li>
+        <li>Hoch 0 als 0 gerechnet: 7<sup>0</sup> ist <strong>1</strong>.</li>
+        <li>Negative Hochzahl als negative Zahl gelesen: 2<sup>−3</sup> ist <span class="fr"><span>1</span><span>8</span></span>, nicht −8.</li>
+        <li>Bei plus eine Regel benutzt: x<sup>2</sup> + x<sup>3</sup> ist nicht x<sup>5</sup>.</li>
+      </ul>
+      <p class="hint">Steht x selbst in der Hochzahl, hilft dir der <a href="gleichungen-logarithmus.html">Logarithmus</a> weiter.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Potenzen erkennst du schneller, wenn du sie im Kopf hast. Trainier sie im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-quadrate">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="handy.js"></script>
+<script src="reveal.js"></script>
+<script src="potenzregeln.js"></script>
+</body>
+</html>
