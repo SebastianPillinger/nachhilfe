@@ -66,34 +66,37 @@
         <div><svg class="fig sfig" id="bv1-fig" role="img" aria-label="Urne mit 10 Kugeln und der gezogenen Kugel daneben"></svg></div>
       </div>
       <p>Die <strong class="n1">Trefferwahrscheinlichkeit</strong> heißt <strong>p</strong>:</p>
-      <div class="formel-row"><span class="formel">p = Treffer-Kugeln : alle Kugeln</span></div>
+      <div class="formel-row"><span class="formel big">p = <span class="fr"><span>M</span><span>N</span></span></span><span class="formel light">p = <span class="fr"><span>Anzahl der orangen Kugeln</span><span>Anzahl aller Kugeln</span></span></span></div>
+      <ul class="mini-list">
+        <li><strong>M</strong>: Anzahl der orangen Kugeln, also der Treffer</li>
+        <li><strong>N</strong>: Anzahl aller Kugeln in der Urne</li>
+      </ul>
       <p>Für die Niete bleibt der Rest: <strong class="n0">1 − p</strong>. Beide zusammen ergeben immer 1, also 100&nbsp;%.</p>
       <div class="task">
         <p><strong>Aufgabe 1:</strong> In einer Urne sind 4 orange und 16 blaue Kugeln. Wie groß sind p und 1&nbsp;−&nbsp;p?</p>
         <div class="calc-out" data-reveal>
-          <div class="vrow">Alle Kugeln: 4 + 16 = 20</div>
-          <div class="vrow">p = 4 : 20 = <b class="n1">0,2</b></div>
+          <div class="vrow">Orange: M = 4, alle Kugeln: N = 4 + 16 = 20</div>
+          <div class="vrow">p = <span class="fr"><span>M</span><span>N</span></span> = <span class="fr"><span>4</span><span>20</span></span> = <b class="n1">0,2</b></div>
           <div class="vrow">1 − p = 1 − 0,2 = <b class="n0">0,8</b></div>
-          <div class="vrow hint">Hast du 4 : 16 gerechnet? Du musst durch alle Kugeln dividieren, nicht nur durch die blauen.</div>
+          <div class="vrow hint">Hast du <span class="fr"><span>4</span><span>16</span></span> gerechnet? Du musst durch alle Kugeln dividieren, nicht nur durch die blauen.</div>
         </div>
       </div>
     </section>
 
     <section>
       <h2>Schritt 2: Mit oder ohne Zurücklegen?</h2>
-      <p>Jetzt ziehst du <strong>mehrmals</strong>. Was passiert mit der gezogenen Kugel? Probier beides aus und schau, was p macht:</p>
+      <p>Jetzt ziehst du <strong>mehrmals</strong>. Was passiert mit der gezogenen Kugel? Probier beides aus und schau, was die Wahrscheinlichkeiten für <strong class="n1">Treffer</strong> und <strong class="n0">Niete</strong> machen. Umrahmt ist, was du gezogen hast:</p>
       <div class="viz">
         <div class="panel">
           <div class="seg" id="bv2-seg"><button type="button" aria-pressed="true">mit Zurücklegen</button><button type="button" aria-pressed="false">ohne</button></div>
           <button type="button" class="chip" id="bv2-go">Nächste Kugel ziehen</button>
           <div class="calc-out" id="bv2-out" aria-live="polite"></div>
         </div>
-        <div><svg class="fig sfig" id="bv2-fig" role="img" aria-label="Urne mit 10 Kugeln, daneben die gezogenen Kugeln mit der Wahrscheinlichkeit für orange bei jedem Zug"></svg></div>
+        <div><svg class="fig sfig" id="bv2-fig" role="img" aria-label="Urne mit 10 Kugeln, daneben die gezogenen Kugeln mit den Wahrscheinlichkeiten für Treffer und Niete bei jedem Zug"></svg></div>
       </div>
-      <p>Die Binomialverteilung gilt nur, wenn <strong>alle vier Punkte</strong> stimmen:</p>
+      <p>Du ziehst also <strong>n-mal</strong>. Die Binomialverteilung gilt, wenn dabei <strong>alle drei Punkte</strong> stimmen:</p>
       <ol class="mini-list">
         <li>Es gibt nur <strong>Treffer oder Niete</strong>.</li>
-        <li>Die Anzahl der Züge <strong>n</strong> steht vorher fest.</li>
         <li><strong>p bleibt gleich</strong>, wie beim Ziehen mit Zurücklegen.</li>
         <li>Die Züge <strong>beeinflussen einander nicht</strong>.</li>
       </ol>
@@ -103,12 +106,12 @@
         <ul class="mini-list">
           <li><strong>A</strong> Du wirfst 10-mal eine Münze und zählst „Kopf“.</li>
           <li><strong>B</strong> Du ziehst 5 Karten auf einmal und zählst die Asse.</li>
-          <li><strong>C</strong> Du würfelst so lange, bis ein Sechser kommt.</li>
+          <li><strong>C</strong> Du würfelst 20-mal und zählst, wie oft jede Zahl von 1 bis 6 kommt.</li>
         </ul>
         <div class="calc-out" data-reveal="Entscheide zuerst selbst, dann vergleiche.">
           <div class="vrow"><b>A passt:</b> n = 10 und p = 0,5 bleiben gleich.</div>
           <div class="vrow"><b>B passt nicht:</b> Das ist Ziehen ohne Zurücklegen, p ändert sich.</div>
-          <div class="vrow"><b>C passt nicht:</b> n steht nicht vorher fest.</div>
+          <div class="vrow"><b>C passt nicht:</b> Es gibt sechs Ausgänge, nicht nur Treffer oder Niete. Zählst du nur die Sechser, dann passt es.</div>
         </div>
       </div>
     </section>
@@ -137,14 +140,24 @@
 
     <section>
       <h2>Schritt 4: Ein Weg durch den Baum</h2>
-      <p>Du ziehst <strong>3-mal</strong> aus der Urne mit p = 0,3. Bei jedem Zug teilt sich der Baum in <strong class="n1">Treffer</strong> und <strong class="n0">Niete</strong>. Tipp rechts auf das Ende eines Weges:</p>
+      <p>Du ziehst <strong>3-mal</strong> aus der Urne. Bei jedem Zug teilt sich der Baum in <strong class="n1">Treffer</strong> (links) und <strong class="n0">Niete</strong> (rechts). An jedem Ast steht seine Wahrscheinlichkeit. Stell die Urne ein und tipp unten auf das Ende eines Weges:</p>
       <div class="viz">
         <div class="panel">
+          <div class="seg" id="bv4-seg"><button type="button" aria-pressed="true">mit Zurücklegen</button><button type="button" aria-pressed="false">ohne</button></div>
+          <div>
+            <div class="knob-head"><label for="bv4-m">Orange Kugeln</label><input type="number" id="bv4-m" value="3" min="2" max="7" step="1"></div>
+            <input type="range" id="bv4-m-r" min="2" max="7" step="1" value="3" aria-label="Orange Kugeln">
+          </div>
+          <div>
+            <div class="knob-head"><label for="bv4-b">Blaue Kugeln</label><input type="number" id="bv4-b" value="7" min="2" max="7" step="1"></div>
+            <input type="range" id="bv4-b-r" min="2" max="7" step="1" value="7" aria-label="Blaue Kugeln">
+          </div>
           <div class="calc-out" id="bv4-out" aria-live="polite"></div>
         </div>
-        <div><svg class="fig sfig" id="bv4-fig" role="group" aria-label="Baumdiagramm mit 3 Zügen und 8 Wegen"></svg></div>
+        <div><svg class="fig sfig" id="bv4-fig" role="group" aria-label="Baumdiagramm von oben nach unten: Urne an der Spitze, 3 Züge, 8 Wege"></svg></div>
       </div>
       <p><strong>Entlang eines Weges wird multipliziert.</strong> Tipp jetzt alle Wege mit genau 1 Treffer an. Was fällt dir auf? Jeder hat <strong>dieselbe</strong> Wahrscheinlichkeit, nur die Reihenfolge ist anders.</p>
+      <p class="hint">Schalte auf „ohne“ um: Jetzt ändern sich die Brüche von Ebene zu Ebene. Für die Binomialverteilung brauchst du „mit Zurücklegen“.</p>
       <div class="task">
         <p><strong>Aufgabe 3:</strong> p = 0,3. Wie wahrscheinlich ist genau diese Reihenfolge: Treffer, Treffer, Niete, Niete?</p>
         <div class="calc-out" data-reveal>
@@ -157,7 +170,7 @@
 
     <section>
       <h2>Schritt 5: Wie viele Wege gibt es?</h2>
-      <p>Die Treffer können an verschiedenen Stellen kommen. Hier siehst du <strong>jede mögliche Reihenfolge</strong>:</p>
+      <p>Du ziehst 4-mal und willst genau 2 Treffer. Die können im 1. und 2. Zug kommen, oder im 1. und 3., und so weiter. <strong>Jede Zeile im Bild ist eine solche Reihenfolge</strong>, also ein Weg durch den Baum: <strong class="n1">T</strong> ist ein Treffer, <strong class="n0">N</strong> eine Niete. Wie viele Zeilen gibt es?</p>
       <div class="viz">
         <div class="panel">
           <div>
@@ -170,7 +183,7 @@
           </div>
           <div class="calc-out" id="bv5-out" aria-live="polite"></div>
         </div>
-        <div><svg class="fig sfig" id="bv5-fig" role="img" aria-label="Alle Reihenfolgen mit k orangen und n minus k blauen Kugeln"></svg></div>
+        <div><svg class="fig sfig" id="bv5-fig" role="img" aria-label="Tabelle aller Reihenfolgen: Spalten sind die Züge, jede Zeile ist ein Weg mit k Treffern"></svg></div>
       </div>
       <p>Zum Glück musst du nicht zählen. Die Anzahl der Wege ist der <strong class="n3">Binomialkoeffizient</strong>, gesprochen <strong>„n über k“</strong>:</p>
       <div class="formel-row"><span class="formel"><span class="cv nk"><span>n</span><span>k</span></span> = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span></span></div>
@@ -390,6 +403,7 @@
       <table class="cmp">
         <thead><tr><th>Gesucht</th><th>Formel</th></tr></thead>
         <tbody>
+          <tr><td>Treffer bei einem Zug</td><td>p = <span class="fr"><span>M</span><span>N</span></span></td></tr>
           <tr><td>Anzahl der Wege</td><td><span class="cv nk"><span>n</span><span>k</span></span> = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span></td></tr>
           <tr><td>genau k Treffer</td><td><span class="cv nk"><span>n</span><span>k</span></span> · p<sup>k</sup> · (1 − p)<sup>n − k</sup></td></tr>
           <tr><td>kein Treffer</td><td>(1 − p)<sup>n</sup></td></tr>
@@ -427,14 +441,14 @@
 
     <section id="bv-ex">
       <h2>Übungen</h2>
-      <p>Wähle eine Stufe, rechne mit dem Taschenrechner und trag dein Ergebnis ein. Runde auf 2 Nachkommastellen.</p>
+      <p>Wähle eine Stufe. Schreib zuerst die Angabe heraus, rechne dann mit dem Taschenrechner und trag dein Ergebnis ein. Runde auf 2 Nachkommastellen.</p>
       <div class="ex-head">
         <div class="seg seg4" id="bv-ex-seg"><button type="button" aria-pressed="true">Genau k</button><button type="button" aria-pressed="false">Höchstens &amp; Co.</button><button type="button" aria-pressed="false">μ und σ</button><button type="button" aria-pressed="false">Fies gemischt</button></div>
         <strong id="bv-ex-score" aria-live="polite"></strong>
       </div>
       <div class="task">
         <p class="bv-q" id="bv-ex-q" aria-live="polite"></p>
-        <div class="ds-fields" id="bv-ex-f"></div>
+        <div id="bv-ex-f"></div>
         <p class="ds-info" id="bv-ex-msg" aria-live="polite"></p>
         <div class="sk-go"><button type="button" class="btn btn-small" id="bv-ex-check">Prüfen</button><button type="button" class="chip" id="bv-ex-show">Lösung zeigen</button><button type="button" class="chip" id="bv-ex-new">Neue Aufgabe</button></div>
         <div class="calc-out" id="bv-ex-sol" aria-live="polite" hidden></div>

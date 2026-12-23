@@ -81,8 +81,13 @@
     }
     return s;
   }
-  // Orange Kugeln gut verteilt statt nebeneinander (7 ist zu allen verwendeten Anzahlen teilerfremd)
-  function spread(N, K) { return function (i) { return i * 7 % N < K; }; }
+  // Orange Kugeln gut verteilt statt nebeneinander; die Schrittweite muss zu N teilerfremd sein
+  function spread(N, K) { var m = N % 7 ? 7 : 5; return function (i) { return i * m % N < K; }; }
+  // Bruch in einer Grafik, Mitte bei (x, y)
+  function svgFrac(x, y, a, c, cls) {
+    var w = 6 * String(c).length + 4;
+    return '<g class="sbruch ' + cls + '">' + text(x, y - 5, a, '') + line(x - w, y, x + w, y, '') + text(x, y + 17, c, '') + '</g>';
+  }
   // Klammer unter/über einem Bereich
   function brace(x1, x2, y, t, cls, up) {
     var d = up ? 9 : -9;
@@ -126,7 +131,7 @@
       svg.innerHTML = urn(20, 14, 230, 214, 10, is, null, pick) + (pick < 0
         ? text(365, 128, tr('Zieh eine Kugel!', 'Draw a ball!'), 'cap')
         : text(365, 52, tr('Gezogen:', 'You drew:'), 'cap') + ball(365, 112, 36, hit) + text(365, 184, hit ? tr('Treffer!', 'Success!') : MISS, 'lab ' + (hit ? 'n1' : 'n0')));
-      $('bv1-out').innerHTML = row(tr('Treffer', 'Success') + ': p = ' + frac(k, 10) + ' = ' + o(num(k / 10))) +
+      $('bv1-out').innerHTML = row(tr('Treffer', 'Success') + ': p = ' + frac('M', 'N') + ' = ' + frac(k, 10) + ' = ' + o(num(k / 10))) +
         row(tr('Niete', 'Failure') + ': 1 − p = 1 − ' + num(k / 10) + ' = ' + b(num(1 - k / 10)));
     }
     $('bv1-go').addEventListener('click', function () { pick = rnd(0, 9); draw(); });
@@ -136,27 +141,29 @@
   // ---------- Schritt 2: mit oder ohne Zurücklegen ----------
   (function step2() {
     var svg = $('bv2-fig'), seg = all('#bv2-seg button'), btn = $('bv2-go'), back = true, drawn = [], is = spread(10, 3), MAX = 5;
-    svg.setAttribute('viewBox', '0 0 480 260');
+    svg.setAttribute('viewBox', '0 0 480 276');
     function state(m) { // Kugeln in der Urne vor dem Zug m + 1
       if (back) return [3, 10];
       return [3 - drawn.slice(0, m).filter(is).length, 10 - m];
     }
     function draw() {
       press(seg, back ? 0 : 1);
-      var s = urn(6, 14, 180, 214, 10, is, function (i) { return !back && drawn.indexOf(i) >= 0; }, back && drawn.length ? drawn[drawn.length - 1] : -1);
-      s += text(348, 24, tr('P(orange) bei jedem Zug', 'P(orange) in each draw'), 'cap');
-      for (var m = 0; m < MAX; m++) {
-        var y = 58 + m * 41, now = m === drawn.length, st = state(m);
-        if (m > drawn.length) break;
-        s += text(222, y + 6, (m + 1) + '.', 'cap', 'start') + (now ? '<circle class="leerk" cx="268" cy="' + y + '" r="15"/>' + text(268, y + 6, '?', 'cap') : ball(268, y, 15, is(drawn[m]))) +
-          text(302, y + 7, st[0] + '/' + st[1], 'lab' + (st[1] === 10 && st[0] === 3 ? ' n1' : ' red'), 'start') + text(360, y + 7, eq(st[0] / st[1] * 100, 0) + PC, 'cap', 'start');
+      var s = urn(6, 24, 190, 220, 10, is, function (i) { return !back && drawn.indexOf(i) >= 0; }, back && drawn.length ? drawn[drawn.length - 1] : -1);
+      s += text(222, 26, tr('Zug', 'Draw'), 'cap', 'start') + text(345, 26, 'P(' + HIT + ')', 'lab kopf n1') + text(433, 26, 'P(' + MISS + ')', 'lab kopf n0');
+      // Eine Zeile pro Zug: gezogene Kugel und beide Wahrscheinlichkeiten vor diesem Zug; was eingetreten ist, wird umrahmt
+      for (var m = 0; m < MAX && m <= drawn.length; m++) {
+        var y = 62 + m * 46, now = m === drawn.length, st = state(m), hit = !now && is(drawn[m]);
+        s += text(224, y + 6, (m + 1) + '.', 'cap', 'start') + (now ? '<circle class="leerk" cx="272" cy="' + y + '" r="16"/>' + text(272, y + 6, '?', 'cap') : ball(272, y, 16, hit));
+        [[st[0], 345, 'n1', hit], [st[1] - st[0], 433, 'n0', !hit]].forEach(function (c) {
+          s += '<g class="zelle ' + c[2] + (now ? '' : c[3] ? ' da' : ' blass') + '"><rect x="' + (c[1] - 37) + '" y="' + (y - 21) + '" width="74" height="42" rx="9"/>' + text(c[1], y - 2, c[0] + '/' + st[1], 'lab') + text(c[1], y + 15, eq(c[0] / st[1] * 100, 0).replace('= ', '') + PC, 'pz') + '</g>';
+        });
       }
       svg.innerHTML = s;
       var full = drawn.length === MAX;
       btn.textContent = full ? tr('Von vorne', 'Start again') : tr('Nächste Kugel ziehen', 'Draw the next ball');
       $('bv2-out').innerHTML = back
-        ? row(tr('Die Kugel kommt jedes Mal zurück.', 'The ball goes back every time.')) + row(tr('p bleibt immer ', 'p always stays ') + o(num(.3)), '') + row('✓ ' + tr('Binomialverteilung', 'Binomial distribution'), 'ok')
-        : row(tr('Die Kugel bleibt draußen.', 'The ball stays out.')) + row(drawn.length ? tr('p ändert sich bei jedem Zug.', 'p changes with every draw.') : tr('Zieh und beobachte p.', 'Draw and watch p.')) + row('✗ ' + tr('keine Binomialverteilung', 'not a binomial distribution'), 'note');
+        ? row(tr('Die Kugel kommt jedes Mal zurück.', 'The ball goes back every time.')) + row(tr('Bei jedem Zug gleich: ', 'The same in every draw: ') + '<br>' + tr('Treffer ', 'success ') + o('30' + PC) + ', ' + MISS + ' ' + b('70' + PC)) + row('✓ ' + tr('Binomialverteilung', 'Binomial distribution'), 'ok')
+        : row(tr('Die Kugel bleibt draußen.', 'The ball stays out.')) + row(drawn.length ? tr('Beide Wahrscheinlichkeiten ändern sich mit jedem Zug.', 'Both probabilities change with every draw.') : tr('Zieh und beobachte die Brüche.', 'Draw and watch the fractions.')) + row('✗ ' + tr('keine Binomialverteilung', 'not a binomial distribution'), 'note');
     }
     seg.forEach(function (e, i) { e.addEventListener('click', function () { back = i === 0; drawn = []; draw(); }); });
     btn.addEventListener('click', function () {
@@ -188,31 +195,41 @@
     show(0);
   })();
 
-  // ---------- Schritt 4: Baumdiagramm, ein Weg ----------
+  // ---------- Schritt 4: Baumdiagramm von oben nach unten, Urne an der Spitze ----------
   (function step4() {
-    var svg = $('bv4-fig'), sel = 2;
-    svg.setAttribute('viewBox', '0 0 480 350');
-    var XS = [28, 150, 280, 400];
-    function yOf(level, i) { var size = 8 >> level; return 26 + (i * size + (size - 1) / 2) * 41; }
+    var svg = $('bv4-fig'), seg = all('#bv4-seg button'), sel = 2, back = true, M = knob('bv4-m', draw), B = knob('bv4-b', draw);
+    svg.setAttribute('viewBox', '0 0 480 500');
+    var YS = [128, 222, 322, 418];
+    function xOf(level, i) { var size = 480 / (1 << level); return (i + .5) * size; }
+    // Weg als Liste (true = Treffer): die obersten l Bits von i
+    function way(l, i) { var a = []; for (var t = l - 1; t >= 0; t--) a.push(!(i >> t & 1)); return a; }
+    // Wahrscheinlichkeit des letzten Zugs auf diesem Weg als [Zähler, Nenner]
+    function branch(w, m, n) {
+      var hit = w[w.length - 1], before = w.slice(0, -1);
+      if (back) return [hit ? m : n - m, n];
+      return [(hit ? m : n - m) - before.filter(function (t) { return t === hit; }).length, n - before.length];
+    }
     function draw() {
-      var lines = '', nodes = '', labels = '';
-      for (var l = 1; l <= 3; l++) for (var i = 0; i < 1 << l; i++) {
-        var hit = i % 2 === 0, on = sel >> (3 - l) === i, x1 = XS[l - 1], y1 = yOf(l - 1, i >> 1), x2 = XS[l], y2 = yOf(l, i), t = l === 3 ? .6 : .55;
-        lines += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="ast ' + (hit ? 'n1' : 'n0') + (on ? ' on' : '') + '"/>';
+      press(seg, back ? 0 : 1);
+      var m = M(), n = m + B(), lines = '', nodes = '', labels = '', l, i;
+      for (l = 1; l <= 3; l++) for (i = 0; i < 1 << l; i++) {
+        var w = way(l, i), hit = w[l - 1], on = sel >> (3 - l) === i, x1 = xOf(l - 1, i >> 1), x2 = xOf(l, i), y1 = YS[l - 1], y2 = YS[l], f = branch(w, m, n), c = hit ? 'n1' : 'n0';
+        lines += line(x1, y1, x2, y2, 'ast ' + c + (on ? ' on' : ''));
         nodes += ball(x2, y2, 14, hit, on ? '' : 'blass');
-        if (on) labels += text(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t + (hit ? -8 : 20), num(hit ? .3 : .7), 'astl ' + (hit ? 'n1' : 'n0'));
+        labels += svgFrac((x1 + x2) / 2 + (hit ? -1 : 1) * [0, 32, 23, 18][l], (y1 + y2) / 2 - (l === 1 ? 8 : 4), f[0], f[1], c + (on ? ' on' : ''));
       }
-      for (i = 0; i < 8; i++) nodes += '<rect class="hit tap" data-i="' + i + '" x="330" y="' + (yOf(3, i) - 20) + '" width="150" height="41" tabindex="0" role="button" aria-label="' + tr('Weg ', 'Path ') + (i + 1) + '"/>' + (i === sel ? text(424, yOf(3, i) + 7, '◀', 'lab') : '');
-      svg.innerHTML = lines + '<circle class="start" cx="28" cy="' + yOf(0, 0) + '" r="7"/>' + nodes + labels;
-      var way = [4, 2, 1].map(function (m) { return !(sel & m); });
-      var h = way.filter(Boolean).length;
-      $('bv4-out').innerHTML = row(tr('Dein Weg: ', 'Your path: ') + way.map(function (t) { return t ? o(tr('Treffer', 'success')) : b(MISS); }).join(', ')) +
-        row(way.map(function (t) { return t ? o(num(.3)) : b(num(.7)); }).join(' · ') + ' = <b>' + num(Math.pow(.3, h) * Math.pow(.7, 3 - h), 4) + '</b>') +
-        row('X = ' + o(h) + ' ' + (h === 1 ? tr('Treffer', 'success') : tr('Treffer', 'successes')), '');
+      for (i = 0; i < 8; i++) nodes += text(xOf(3, i), 460, way(3, i).filter(Boolean).length, 'lab' + (i === sel ? ' n1' : ' zahl')) +
+        '<rect class="hit tap" data-i="' + i + '" x="' + (xOf(3, i) - 30) + '" y="340" width="60" height="130" tabindex="0" role="button" aria-label="' + way(3, i).map(function (t) { return t ? HIT : MISS; }).join(', ') + '"/>';
+      svg.innerHTML = lines + urn(185, 4, 110, 122, n, spread(n, m)) + labels + nodes + text(240, 490, tr('Anzahl der Treffer auf diesem Weg', 'number of successes on this path'), 'cap');
+      var s = way(3, sel), h = s.filter(Boolean).length, p = 1, parts = s.map(function (t, k) { var f = branch(s.slice(0, k + 1), m, n); p *= f[0] / f[1]; return (t ? o : b)(frac(f[0], f[1])); });
+      $('bv4-out').innerHTML = row(tr('Dein Weg: ', 'Your path: ') + s.map(function (t) { return t ? o(HIT) : b(MISS); }).join(', ')) +
+        row(parts.join(' · ') + ' <b>' + eq(p) + '</b>') + row('X = ' + o(h) + ' ' + (h === 1 ? HIT : tr('Treffer', 'successes'))) +
+        row(back ? tr('Mit Zurücklegen: In jeder Ebene stehen dieselben Brüche.', 'With replacement: every level shows the same fractions.') : tr('Ohne Zurücklegen: Bei jedem Zug ist eine Kugel weniger in der Urne. Das ist keine Binomialverteilung.', 'Without replacement: there is one ball fewer in the urn with every draw. This is not a binomial distribution.'), 'hint');
     }
     function pick(ev) { var t = ev.target.closest('.tap'); if (!t) return; sel = +t.getAttribute('data-i'); draw(); if (ev.type === 'keydown') svg.querySelector('[data-i="' + sel + '"]').focus(); }
     svg.addEventListener('click', pick);
     svg.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(ev); } });
+    seg.forEach(function (e, i) { e.addEventListener('click', function () { back = i === 0; draw(); }); });
     draw();
   })();
 
@@ -228,8 +245,7 @@
     return s.slice(0, -2) + (m === 1 || m > 7 ? '' : '= ' + frac(down(n, m), up(m)) + ' ') + c.slice(0, 2) + v(c.slice(2));
   }
   (function step5() {
-    var svg = $('bv5-fig'), N = knob('bv5-n', draw), K = knob('bv5-k', draw);
-    svg.setAttribute('viewBox', '0 0 480 290');
+    var svg = $('bv5-fig'), N = knob('bv5-n', draw), K = knob('bv5-k', draw), T = tr(['N', 'T'], ['F', 'S']);
     function draw() {
       var n = N(), k;
       $('bv5-k').max = $('bv5-k-r').max = n;
@@ -241,13 +257,23 @@
         for (var i = n - 1; i >= 0; i--) { var h = m >> i & 1; a.push(h); c += h; }
         if (c === k) ways.push(a);
       }
-      var cols = ways.length <= 5 ? 1 : ways.length <= 10 ? 2 : 4, rows = Math.ceil(ways.length / cols), cw = 480 / cols;
-      var r = Math.min(16, (cw - 18) / (2.25 * n), 245 / rows / 2.7), dy = r * 2.7, y0 = 24 + (252 - rows * dy) / 2 + dy / 2;
-      svg.innerHTML = ways.map(function (a, w) {
-        var x = (Math.floor(w / rows) + .5) * cw, y = y0 + (w % rows) * dy, d = 2.2 * r;
-        return '<rect class="weg-box" x="' + (x - d * n / 2 - 3) + '" y="' + (y - r - 3) + '" width="' + (d * n + 6) + '" height="' + (2 * r + 6) + '" rx="' + (r + 3) + '"/>' +
-          a.map(function (h, i) { return ball(x + (i - (n - 1) / 2) * d, y, r, h); }).join('');
-      }).join('');
+      // Tabelle: Spalten = Züge, Zeilen = Wege; ab 6 Wegen zwei Tabellen nebeneinander
+      var cols = ways.length <= 5 ? 1 : 2, rows = Math.ceil(ways.length / cols), cw = 480 / cols;
+      var dy = Math.min(42, 242 / rows), r = Math.min(16, dy * .43, (cw - 76) / (2.3 * n)), d = Math.max(2.3 * r, Math.min(38, (cw - 76) / n)), top = 76, lw = 62;
+      var s = text(240, 20, tr(n + '-mal ziehen, genau ' + k + ' Treffer', 'draw ' + n + ' times, exactly ' + k + (k === 1 ? ' success' : ' successes')), 'lab');
+      for (var c0 = 0; c0 < cols; c0++) {
+        var left = (c0 + .5) * cw - (lw + d * n) / 2;
+        s += text(left, 56, tr('Zug', 'Draw'), 'cap', 'start');
+        for (var z = 0; z < n; z++) s += text(left + lw + (z + .5) * d, 56, (z + 1) + '.', 'cap');
+        for (var w = c0 * rows; w < Math.min(ways.length, (c0 + 1) * rows); w++) {
+          var y = top + (w - c0 * rows + .5) * dy;
+          s += '<rect class="weg-box" x="' + (left + lw - 2) + '" y="' + (y - r - 2) + '" width="' + (d * n + 4) + '" height="' + (2 * r + 4) + '" rx="' + (r + 2) + '"/>' + text(left, y + 5, tr('Weg ', 'Path ') + (w + 1), 'wegnr', 'start') +
+            ways[w].map(function (h, i) { return ball(left + lw + (i + .5) * d, y, r, h) + '<text class="kl" x="' + (left + lw + (i + .5) * d) + '" y="' + (y + r * .4) + '" text-anchor="middle" style="font-size:' + r * 1.15 + 'px">' + T[h] + '</text>'; }).join('');
+        }
+      }
+      var end = top + rows * dy + 26;
+      svg.setAttribute('viewBox', '0 0 480 ' + (end + 12));
+      svg.innerHTML = s + text(240, end, ways.length === 1 ? tr('Nur 1 Zeile, also 1 Weg', 'Just 1 row, so 1 path') : tr(ways.length + ' Zeilen, also ' + ways.length + ' Wege', ways.length + ' rows, so ' + ways.length + ' paths'), 'lab n3');
       $('bv5-out').innerHTML = row(tr('Verschiedene Wege', 'Different paths') + ': ' + v(ways.length)) + row(chooseWay(n, k));
     }
     draw();
@@ -467,7 +493,7 @@
         var r = [[k, k], [0, k], [k, n], [0, k - 1], [k + 1, n]][mode], res = between(n, p, r[0], r[1]);
         if (res < .02 || res > .98) continue;
         return { q: s.set(n) + ' ' + ASK + phrase(mode, k, missed ? s.miss : s.hit) + '?',
-          f: (fieldsToo ? [['n', n], ['p', p]] : []).concat([['P', res]]),
+          given: fieldsToo ? [['n', n], ['p', p], ['k', k, mode === 3 ? k - 1 : mode === 4 ? k + 1 : k]] : [], res: [['P', res]],
           way: way(s, n, p, r, mode, k, missed) };
       }
     }
@@ -481,7 +507,7 @@
     function sigmaTask() {
       var s = situation(), n = [20, 30, 50, 60, 100, 120, 200, 300][rnd(0, 7)], m = n * s.p, sd = Math.sqrt(m * (1 - s.p));
       return { q: s.set(n) + ' ' + tr('X zählt diese Treffer: ', 'X counts these successes: ') + '<b>' + s.name[0] + '</b>. ' + tr('Berechne Erwartungswert und Standardabweichung.', 'Work out the expected value and the standard deviation.'),
-        f: [['m', m], ['s', sd]],
+        given: [['n', n], ['p', s.p]], res: [['m', m], ['s', sd]],
         way: row('n = ' + n + ', p = ' + s.pt) + row('μ = n · p = ' + n + ' · ' + s.pt + ' = <b class="n2">' + num(m) + '</b>') + row('σ = √(n · p · (1 − p)) = √(' + n + ' · ' + s.pt + ' · ' + (s.pt === frac(1, 6) ? frac(5, 6) : num(1 - s.p, 4)) + ')') + row('σ <b class="n2">' + eq(sd, 2) + '</b>') };
     }
     function minTask() {
@@ -489,16 +515,17 @@
       do s = situation(); while (s.p > .5);
       var q = 1 - s.p, x = Math.log(1 - t) / Math.log(q), n = Math.ceil(x - 1e-9);
       return { q: s.set('n').replace('n-mal', '<b>n</b>-mal') + ' ' + tr('Wie groß muss <b>n</b> mindestens sein, damit mit mindestens ' + t * 100 + ' % Wahrscheinlichkeit <b>mindestens 1</b> ' + s.hit[0] + '?', 'What is the smallest <b>n</b> so that, with a probability of at least ' + t * 100 + '%, <b>at least 1</b> ' + s.hit[0] + '?'),
-        f: [['n', n]],
+        given: [], res: [['n', n]],
         way: row(tr('Kein Treffer in n Zügen: ', 'No success in n draws: ') + b(num(q, 4) + sup('n'))) + row('1 − ' + num(q, 4) + sup('n') + ' ≥ ' + num(t)) + row(num(q, 4) + sup('n') + ' ≤ ' + num(1 - t)) + row('n ≥ ln(' + num(1 - t) + ') : ln(' + num(q, 4) + ') ' + eq(x, 2)) + row(tr('Aufrunden: ', 'Round up: ') + '<b>n = ' + n + '</b>', 'res') };
     }
     var MAKE = [
       function () { return rangeTask([0], false, true); },
-      function () { return rangeTask([1, 2, 3, 4], false, false); },
+      function () { return rangeTask([1, 2, 3, 4], false, true); },
       sigmaTask,
       function () { var r = rnd(0, 2); return r === 0 ? minTask() : r === 1 ? rangeTask([0, 1, 2], true, false) : rangeTask([3, 4], rnd(0, 1) === 1, false); }
     ];
-    var L = { n: 'n', p: 'p', P: tr('Wahrscheinlichkeit in %', 'Probability in %'), m: 'μ', s: 'σ' };
+    // Bei „weniger als 3“ gilt k = 3 (aus der Angabe) genauso wie k = 2 (größter gezählter Wert), darum hat k zwei erlaubte Werte
+    var L = { n: 'n', p: 'p', k: 'k', P: tr('Wahrscheinlichkeit in %', 'Probability in %'), m: 'μ', s: 'σ' };
     // p darf Bruch, Dezimalzahl oder Prozent sein, die Wahrscheinlichkeit auch Dezimalzahl (0,2668)
     function good(f, t) {
       t = t.trim();
@@ -506,26 +533,34 @@
       if (f[0] === 'p') { var x = readP(t); return Math.abs(x - f[1]) < .00051 || Math.abs(x / 100 - f[1]) < .0051 && x > 1; }
       var hasPct = /%$/.test(t), y = +t.replace(/\s|%/g, '').replace(',', '.');
       if (f[0] === 'P') return Math.abs(y - f[1] * 100) < .0105 || !hasPct && Math.abs(y - f[1]) < .000105;
+      if (f[0] === 'k') return y === f[1] || y === f[2];
       return Math.abs(y - f[1]) < (f[0] === 'n' ? 1e-9 : .0105);
     }
     function score() { $('bv-ex-score').textContent = total ? tr(right + ' von ' + total + ' auf Anhieb richtig', right + ' of ' + total + ' right first time') : ''; }
     function show() { sol.hidden = false; sol.innerHTML = cur.way; $('bv-ex-show').hidden = true; }
+    function group(title, list, from) {
+      return '<div class="bv-group"><span class="bv-gt">' + title + '</span><div class="ds-fields">' + list.map(function (f, i) {
+        return '<label><span>' + L[f[0]] + '</span><input type="text" inputmode="' + (f[0] === 'p' ? 'text' : 'decimal') + '" autocomplete="off" data-i="' + (from + i) + '"></label>';
+      }).join('') + '</div></div>';
+    }
     function next() {
       cur = MAKE[level]();
       counted = false;
       $('bv-ex-q').innerHTML = cur.q;
-      fields.innerHTML = cur.f.map(function (f, i) { return '<label><span>' + L[f[0]] + '</span><input type="text" inputmode="' + (f[0] === 'p' ? 'text' : 'decimal') + '" autocomplete="off" data-i="' + i + '"></label>'; }).join('');
+      cur.f = cur.given.concat(cur.res);
+      fields.innerHTML = (cur.given.length ? group(tr('Angabe', 'Given'), cur.given, 0) : '') + group(tr('Ergebnis', 'Result'), cur.res, cur.given.length);
       msg.textContent = '';
       sol.hidden = true;
       $('bv-ex-show').hidden = false;
       score();
     }
     function check() {
-      var els = all('#bv-ex-f input'), ok = 0;
+      var els = all('#bv-ex-f input'), ok = 0, okGiven = 0;
       if (els.every(function (e) { return e.value.trim() === ''; })) { msg.className = 'ds-info'; msg.textContent = tr('Trag zuerst deine Ergebnisse ein.', 'Enter your results first.'); return; }
       els.forEach(function (e, i) {
         var g = good(cur.f[i], e.value);
         if (g) ok++;
+        if (g && i < cur.given.length) okGiven++;
         e.classList.toggle('is-ok', g);
         e.classList.toggle('is-bad', !g);
         e.setAttribute('aria-invalid', g ? 'false' : 'true');
@@ -533,7 +568,9 @@
       var full = ok === els.length;
       if (!counted && sol.hidden) { counted = true; total++; if (full) right++; score(); }
       msg.className = 'ds-info ' + (full ? 'good' : 'bad');
-      msg.textContent = full ? tr('✓ Richtig!', '✓ Correct!') : els.length === 1 ? tr('Noch nicht richtig. Lies die Angabe noch einmal genau.', 'Not right yet. Read the question again carefully.') : tr(ok + ' von ' + els.length + ' richtig. Schau dir die roten Felder noch einmal an.', ok + ' of ' + els.length + ' correct. Have another look at the red boxes.');
+      msg.textContent = full ? tr('✓ Richtig!', '✓ Correct!') : els.length === 1 ? tr('Noch nicht richtig. Lies die Angabe noch einmal genau.', 'Not right yet. Read the question again carefully.') :
+        cur.given.length && okGiven === cur.given.length ? tr('Die Angabe stimmt. Rechne das Ergebnis noch einmal nach.', 'The given values are right. Check your result again.') :
+        cur.given.length && okGiven < cur.given.length ? tr('Schau zuerst bei der Angabe auf die roten Felder.', 'Look at the red boxes among the given values first.') : tr(ok + ' von ' + els.length + ' richtig. Schau dir die roten Felder noch einmal an.', ok + ' of ' + els.length + ' correct. Have another look at the red boxes.');
       if (full) show();
     }
     $('bv-ex-check').addEventListener('click', check);
