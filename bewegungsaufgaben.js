@@ -152,7 +152,7 @@
   explorer = (function () {
     var dia = $('bw-dia');
     if (!dia) return null;
-    var TMAX = 5, SMAX = 200, U = { t: 'h', s: 'km' }, DEF = { meet: { s: 180, vA: 50, vB: 40 }, 'catch': { s: 60, vA: 60, vB: 20 } };
+    var TMAX = 5, SMAX = 200, U = { t: 'h', s: 'km' }, DEF = { meet: { s: 180, vA: 50, vB: 40, d: 0 }, 'catch': { s: 0, vA: 80, vB: 40, d: -90 } };
     var road = $('bw-road'), slider = $('bw-t'), play = $('bw-play'), delay = $('bw-d'), segs = document.querySelectorAll('#bw-type button');
     var gs = knob('bw-s', reset), ga = knob('bw-a', reset), gb = knob('bw-b', reset);
     var type = 'meet', c, mo, end, t = 0, raf = 0, atEnd = true;
@@ -222,7 +222,7 @@
     segs.forEach(function (b) {
       b.addEventListener('click', function () {
         var n = b.getAttribute('data-v');
-        setType(n); put('bw-s', DEF[n].s); put('bw-a', DEF[n].vA); put('bw-b', DEF[n].vB); delay.value = 0; atEnd = true;
+        setType(n); put('bw-s', DEF[n].s); put('bw-a', DEF[n].vA); put('bw-b', DEF[n].vB); delay.value = DEF[n].d; atEnd = true;
         reset();
       });
     });
