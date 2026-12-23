@@ -120,7 +120,8 @@ window.GLEICH = (function () {
 
   // ---------- Einlesen: Text -> Baum ----------
   // Knoten: n Zahl, x Unbekannte, + Summe [{s, e}], * Produkt, / Quotient, ^ Quadrat, r Wurzel
-  function parse(src) {
+  // loose: auch Zeilen ohne Unbekannte erlauben (Rechenweg-Prüfer)
+  function parse(src, loose) {
     var s = String(src).replace(/[\u2212\u2013\u2014]/g, '-').replace(/[·⋅×]/g, '*').replace(/÷/g, ':').replace(/\s+/g, '')
       .replace(/²/g, '^2').replace(/³/g, '^3').replace(/sqrt|wurzel|root/gi, '√').replace(/(\d),(\d)/g, '$1.$2'), i = 0, letter = null;
     if (!s) throw T.empty;
@@ -173,8 +174,9 @@ window.GLEICH = (function () {
     }
     dec = false;
     var out = parts.map(function (p) { s = p; i = 0; if (!p) throw T.syntax; var e = expr(); if (i < s.length) throw T.syntax; return e; });
-    if (!letter) throw T.noX;
-    X_ = letter;
+    if (!letter && !loose) throw T.noX;
+    X_ = letter || 'x';
+    out.letter = letter;
     var all = parts.join('');
     colon = all.indexOf(':') >= 0 && all.indexOf('/') < 0;
     return out;
@@ -805,5 +807,8 @@ window.GLEICH = (function () {
   };
   practice(GENS[document.body.getAttribute('data-teil')] || []);
 
-  return { solve: solve, practice: practice, segment: segment, fmt: fmt, fr: fr, rt: rt, xs: function () { X_ = 'x'; return xs(); }, Steps: Steps, DIV: DIV, GENS: GENS, showEq: showEq, nz: nz };
+  return { solve: solve, practice: practice, segment: segment, fmt: fmt, fr: fr, rt: rt, xs: function () { X_ = 'x'; return xs(); }, Steps: Steps, DIV: DIV, GENS: GENS, showEq: showEq, nz: nz,
+    // Bausteine für rechenweg-pruefer.js
+    core: { Q: Q, add: add, neg: neg, mul: mul, div: div, val: val, eq: eq, at: at, padd: padd, pscale: pscale, deg: deg, monos: monos, sum: sum, list: list, pstr: pstr, num: num, par: par,
+      opAdd: opAdd, opMul: opMul, opDiv: opDiv, parse: parse, show: show, ratio: ratio, has: has, terms: terms, plain: plain, asDec: asDec, setX: function (l) { X_ = l; } } };
 })();
