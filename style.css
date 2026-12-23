@@ -1284,6 +1284,8 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 
 /* Terme umformen, Teil 2: Binomische Formeln */
 .term #bf-intro { max-width: 260px; }
+.term .bf-all { display: grid; gap: .7rem; justify-items: start; margin-top: 1rem; }
+.term .bf-ex p { margin: .3rem 0; line-height: 1.7; font-size: 1.05rem; }
 .term .hfig .part.hf { fill: color-mix(in srgb, var(--pb) 26%, var(--surface)); stroke: var(--pb); stroke-width: 2.5; }
 .term .hfig .inl.hf { fill: var(--pb); }
 .term .hfig .inl.flip { fill: var(--red); }
@@ -1295,7 +1297,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .term .hfig .turn { transition: transform 1.2s ease-in-out; }
 .term .hfig .st0, .term .hfig .st1 { transition: opacity .4s ease; }
 .term .seg4 { grid-template-columns: repeat(4, 1fr); }
-.term #bf3-text p { margin: 0; min-height: 6.4em; font-size: .97rem; }
+.term #bf3-text p { margin: 0; min-height: 4.8em; font-size: .97rem; }
 .term #bf3-text p[hidden] { display: none; }
 .term .bf-way { align-self: start; }
 .term .mini-list + .viz { margin-top: 1rem; }
