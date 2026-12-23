@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exponential growth and decay simply explained – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Exponential functions part 2: N(t) = N₀ · bᵗ, from percent to b, half-life, doubling time, e and λ. Interactive, with word problems to reveal and a calculator with worked steps.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/exponentialfunktionen-wachstum.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/exponentialfunktionen-wachstum.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../exponentialfunktionen-wachstum.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin abl expo">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#funktionen">&larr; Learning tools: Functions</a>
+    <nav class="series" aria-label="Exponential functions: all parts">
+      <span class="series-title">Exponential functions</span>
+      <a href="exponentialfunktionen.html">Part 1: a and b</a><a aria-current="page" href="exponentialfunktionen-wachstum.html">Part 2: growth and decay</a>
+    </nav>
+    <h1>Exponential functions: growth and decay</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">If something grows or falls by the <strong>same percentage</strong> in equal times, it is an exponential function.</p>
+        <div class="formel-row"><span class="formel big">N(t) = <span class="xa">N<sub>0</sub></span> · <span class="xb">b</span><sup>t</sup></span></div>
+        <p>This is exactly f(x) = a · b<sup>x</sup> from <a href="exponentialfunktionen.html">part 1</a>, just with other letters:</p>
+        <ul class="mini-list">
+          <li><strong class="xa">N<sub>0</sub></strong> is the value at the start, at t = 0.</li>
+          <li><strong class="xb">b</strong> is the factor per time step.</li>
+          <li><strong>t</strong> is the time, <strong>N(t)</strong> the value after that time.</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 320 230" role="img" aria-label="A rising and a falling exponential curve">
+  <line x1="40" y1="190" x2="300" y2="190" stroke="var(--muted)" stroke-width="1.6"/><line x1="50" y1="205" x2="50" y2="15" stroke="var(--muted)" stroke-width="1.6"/>
+  <polygon points="300,190 290,185 290,195" fill="var(--muted)"/><polygon points="50,15 45,25 55,25" fill="var(--muted)"/>
+  <text x="290" y="212" font-size="16" font-style="italic" font-weight="700" fill="var(--muted)">t</text>
+  <polyline points="50.0,110.0 54.6,108.4 59.3,106.7 64.0,105.0 68.6,103.3 73.2,101.5 77.9,99.7 82.5,97.9 87.2,96.0 91.8,94.1 96.5,92.1 101.2,90.2 105.8,88.1 110.5,86.1 115.1,83.9 119.8,81.8 124.4,79.6 129.1,77.3 133.7,75.0 138.3,72.7 143.0,70.3 147.7,67.9 152.3,65.4 156.9,62.9 161.6,60.3 166.2,57.6 170.9,54.9 175.6,52.2 180.2,49.4 184.8,46.5 189.5,43.6 194.2,40.6 198.8,37.6 203.4,34.5 208.1,31.3 212.8,28.1 217.4,24.8 222.1,21.4 226.7,18.0 231.3,14.5 236.0,10.9" fill="none" stroke="var(--pv)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="50.0,110.0 56.0,114.3 62.0,118.4 68.0,122.3 74.0,125.9 80.0,129.4 86.0,132.6 92.0,135.7 98.0,138.7 104.0,141.4 110.0,144.1 116.0,146.5 122.0,148.9 128.0,151.1 134.0,153.2 140.0,155.2 146.0,157.1 152.0,158.8 158.0,160.5 164.0,162.1 170.0,163.6 176.0,165.0 182.0,166.4 188.0,167.7 194.0,168.9 200.0,170.0 206.0,171.1 212.0,172.1 218.0,173.1 224.0,174.0 230.0,174.8 236.0,175.7 242.0,176.4 248.0,177.2 254.0,177.9 260.0,178.5 266.0,179.1 272.0,179.7 278.0,180.3 284.0,180.8 290.0,181.3" fill="none" stroke="var(--pa)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="110" r="6" fill="var(--pb)"/><text x="12" y="115" font-size="18" font-weight="800" style="fill:var(--pb)">N<tspan font-size="12" dy="4">0</tspan></text>
+  <text x="80" y="42" font-size="15" font-weight="800" style="fill:var(--pv)">growth</text><text x="200" y="152" font-size="15" font-weight="800" style="fill:var(--pa)">decay</text>
+</svg>
+    </div>
+
+    <section>
+      <h2>Step 1: From percent to b</h2>
+      <p>You always start at <strong>100 %</strong>. Add 20 % and you have 120 %, so times 1.2. Take 20 % away and 80 % is left, so times 0.8.</p>
+      <div class="formel-row"><div class="formel-box"><span>Growth</span><span class="formel">b = 1 + <span class="fr"><span>p</span><span>100</span></span></span></div><div class="formel-box"><span>Decay</span><span class="formel">b = 1 − <span class="fr"><span>p</span><span>100</span></span></span></div></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="wp-p" class="xb">Change per step in %</label><input type="number" id="wp-p" value="20" min="-60" max="60" step="any"></div>
+            <input type="range" id="wp-p-r" min="-60" max="60" step="5" value="20" aria-label="Change in percent">
+          </div>
+          <div class="calc-out" id="wp-out" aria-live="polite"></div>
+          <p class="hint">The starting value is 100. Move the slider below zero too.</p>
+        </div>
+        <div><svg class="fig vfig" id="wp-fig" role="img" aria-label="Curve of N(t) with one point per time step"></svg></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 2: Set up the function</h2>
+      <p>Always look for two things in the text: the <strong>starting value</strong> and the <strong>percentage per time step</strong>.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> A car costs €30000 and loses 15 % of its value every year. What is it worth after 4 years?</p>
+        <ol>
+          <li><span class="m"><span class="xa">N<sub>0</sub> = 30000</span></span><span class="why">The value at the start.</span></li>
+          <li><span class="m"><span class="xb">b</span> = 1 − <span class="fr"><span>15</span><span>100</span></span> = <span class="xb">0.85</span></span><span class="why">Minus, because it gets smaller.</span></li>
+          <li><span class="m">N(t) = <span class="xa">30000</span> · <span class="xb">0.85</span><sup>t</sup></span><span class="why">t in years, because it says “every year”.</span></li>
+          <li><span class="m"><b>N(4) = 30000 · 0.85<sup>4</sup> ≈ 15660.19 €</b></span><span class="why">Put in t = 4 and calculate.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="task">
+        <p id="wf-q" aria-live="polite"></p>
+        <button class="btn btn-small" type="button" id="wf-z">🎲 New question</button>
+        <div class="calc-out" id="wf-out" data-reveal></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3: Half-life and doubling time</h2>
+      <p>The <strong>half-life</strong> T is the time until only <strong>half</strong> is left. For growth it is called the <strong>doubling time</strong>, when there is twice as much. The special thing: T is always the same, <strong>no matter when you start measuring</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="wh-s" role="group" aria-label="Choice"><button type="button" data-v="half" aria-pressed="true">Halving</button><button type="button" data-v="dbl" aria-pressed="false">Doubling</button></div>
+          <div>
+            <div class="knob-head"><label for="wh-t" class="xt">Start measuring at t</label><input type="number" id="wh-t" value="0" min="0" max="8" step="any"></div>
+            <input type="range" id="wh-t-r" min="0" max="8" step="1" value="0" aria-label="Start of measuring">
+          </div>
+          <div>
+            <div class="knob-head"><label for="wh-p" class="xb">Percent per step</label><input type="number" id="wh-p" value="10" min="5" max="20" step="any"></div>
+            <input type="range" id="wh-p-r" min="5" max="20" step="1" value="10" aria-label="Percent per step">
+          </div>
+          <div class="calc-out" id="wh-now" aria-live="polite"></div>
+          <div class="calc-out" id="wh-out" data-reveal="Read T from the graph, then check it with ln."></div>
+        </div>
+        <div><p class="fx-show" id="wh-fx"></p><svg class="fig vfig" id="wh-fig" role="img" aria-label="Curve with half-life or doubling time marked"></svg></div>
+      </div>
+      <div class="formel-row"><div class="formel-box"><span>Half-life</span><span class="formel light">T = <span class="fr"><span>ln(0.5)</span><span>ln(b)</span></span></span></div><div class="formel-box"><span>Doubling time</span><span class="formel light">T = <span class="fr"><span>ln(2)</span><span>ln(b)</span></span></span></div></div>
+      <p class="hint">Using lg instead of ln gives the same result. How the logarithm brings the exponent down is explained in <a href="gleichungen-logarithmus.html">exponential and logarithmic equations</a>.</p>
+    </section>
+
+    <section>
+      <h2>Step 4: When the half-life is given</h2>
+      <p>Then you do not need to work out b at all. After every half-life the value is halved once. The exponent says <strong>how many times</strong>: time divided by half-life.</p>
+      <div class="formel-row"><span class="formel light">N(t) = N<sub>0</sub> · 0.5<sup>t ÷ T</sup></span></div>
+      <table class="etab big">
+        <tr><th>t</th><td>0</td><td>T</td><td>2 · T</td><td>3 · T</td></tr>
+        <tr><th>left</th><td>100 %</td><td>50 %</td><td>25 %</td><td>12.5 %</td></tr>
+      </table>
+      <div class="task">
+        <p id="wt-q" aria-live="polite"></p>
+        <button class="btn btn-small" type="button" id="wt-z">🎲 New question</button>
+        <div class="calc-out" id="wt-out" data-reveal></div>
+      </div>
+      <p class="hint">It works the same with the doubling time, just with 2 instead of 0.5.</p>
+    </section>
+
+    <section>
+      <h2>Step 5: The same with e and λ</h2>
+      <p>Often you see the number <strong>e ≈ 2.718</strong> instead of b. It is the same function, just written differently. λ (lambda) tells you whether it rises or falls.</p>
+      <div class="formel-row"><span class="formel">N(t) = N<sub>0</sub> · e<sup>λ · t</sup></span><span class="formel light">b = e<sup>λ</sup></span><span class="formel light">λ = ln(b)</span></div>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="we-l">λ</label><input type="number" id="we-l" value="0.3" min="-1" max="1" step="any"></div>
+            <input type="range" id="we-l-r" min="-1" max="1" step="0.1" value="0.3" aria-label="λ">
+          </div>
+          <div class="calc-out" id="we-out" aria-live="polite"></div>
+          <p class="hint">The starting value is 1 here. At the green point (t = 1) you can read b.</p>
+        </div>
+        <div><svg class="fig vfig" id="we-fig" role="img" aria-label="Curve of e to the power λ times t"></svg></div>
+      </div>
+      <div class="task">
+        <p id="wl-q" aria-live="polite"></p>
+        <button class="btn btn-small" type="button" id="wl-z">🎲 New values</button>
+        <div class="calc-out" id="wl-out" data-reveal></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mixed questions</h2>
+      <p>Always write down N(t) = N<sub>0</sub> · b<sup>t</sup> first and put in everything you know. What is left is exactly what you are looking for.</p>
+      <div class="task">
+        <div class="seg" id="wm-s" role="group" aria-label="Difficulty"><button type="button" data-v="easy" aria-pressed="true">Easy</button><button type="button" data-v="hard" aria-pressed="false">Tricky mix</button></div>
+        <p id="wm-q" aria-live="polite"></p>
+        <button class="btn btn-small" type="button" id="wm-z">🎲 New question</button>
+        <div class="calc-out" id="wm-out" data-reveal></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>All formulas at a glance</h2>
+      <div class="formel-row">
+        <div class="formel-box"><span>Growth and decay</span><span class="formel">N(t) = N<sub>0</sub> · b<sup>t</sup></span></div>
+        <div class="formel-box"><span>From percent to b</span><span class="formel">b = 1 ± <span class="fr"><span>p</span><span>100</span></span></span></div>
+        <div class="formel-box"><span>With e</span><span class="formel">N(t) = N<sub>0</sub> · e<sup>λ · t</sup></span></div>
+      </div>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>Half-life</span><span class="formel light">T = <span class="fr"><span>ln(0.5)</span><span>ln(b)</span></span></span></div>
+        <div class="formel-box"><span>Doubling time</span><span class="formel light">T = <span class="fr"><span>ln(2)</span><span>ln(b)</span></span></span></div>
+        <div class="formel-box"><span>b and λ</span><span class="formel light">λ = ln(b)</span></div>
+      </div>
+    </section>
+
+    <section id="wc-calc">
+      <h2>Calculator with worked steps</h2>
+      <div class="calc">
+        <div><label for="wc-mode">What are you looking for?</label>
+          <select id="wc-mode">
+            <option value="N">Value N(t) after time t</option>
+            <option value="N0">Starting value N₀</option>
+            <option value="t">Time t</option>
+            <option value="p">Percent per time step</option>
+            <option value="T">Half-life or doubling time</option>
+          </select></div>
+      </div>
+      <div class="vc-rows">
+        <div data-row><div class="vc-label">Starting value N<sub>0</sub></div><div class="vc-in"><label><input type="text" inputmode="decimal" id="wc-N0" value="500" aria-label="N0"></label></div></div>
+        <div data-row><div class="vc-label">Value N(t)</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="wc-N" value="800" aria-label="N(t)"></label></div></div>
+        <div data-row><div class="vc-label">Change in % (minus for decay)</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="wc-p" value="6" aria-label="p"></label></div></div>
+        <div data-row><div class="vc-label">Time t</div><div class="vc-in"><label><input type="text" inputmode="decimal" id="wc-t" value="10" aria-label="t"></label></div></div>
+      </div>
+      <div class="calc-steps calc-out" id="wc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Results are shown rounded, the calculation uses all decimal places.</p>
+    </section>
+
+    <section>
+      <h2>Typical mistakes</h2>
+      <ul class="mistakes">
+        <li>Wrong b: +3 % means b = 1.03, not 1.3 and not 0.03. And −3 % means b = 0.97.</li>
+        <li>Adding percentages: +10 % twice is not +20 %, but 1.1 · 1.1 = 1.21, so +21 %.</li>
+        <li>Mixed time units: if b is per hour, t must be in hours too. 2 days then means t = 48.</li>
+        <li>Two half-lives do not mean “all gone”: after 2 · T a quarter is still left.</li>
+        <li>Rounding b too early: keep all digits in your calculator and round only at the end.</li>
+      </ul>
+      <p class="hint">Back to <a href="exponentialfunktionen.html">Part 1: a and b</a>. The most important everyday example is <a href="zinseszinsen.html">compound interest</a>.</p>
+    </section>
+
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> In the 60‑second <strong>mental maths sprint</strong> you practise percentages. How many can you get?</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../handy.js"></script>
+<script src="../reveal.js"></script>
+<script src="../vektoren.js"></script>
+<script src="../exponentialfunktionen.js"></script>
+</body>
+</html>

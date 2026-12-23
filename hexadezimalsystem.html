@@ -164,12 +164,25 @@
     <section>
       <h2>Wofür brauchst du das?</h2>
       <p><strong>Farben im Internet</strong> werden als Hex-Code geschrieben, zum Beispiel #FF8800. Je zwei Ziffern sind Rot, Grün und Blau, jeweils von 00 bis FF, also 0 bis 255.</p>
-      <div class="hx-color">
-        <div class="hx-sw" id="hx-col-sw" aria-hidden="true"></div>
-        <div>
-          <div class="vc-in"><label><span>Farbe #</span><input type="text" id="hx-col" value="FF8800" maxlength="7" autocapitalize="characters" spellcheck="false"></label></div>
+      <div class="viz hx-rgb">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="hx-r" class="cr">Rot</label><input type="number" id="hx-r" value="255" min="0" max="255" step="1"></div>
+            <input type="range" id="hx-r-r" min="0" max="255" step="1" value="255" aria-label="Rot">
+          </div>
+          <div>
+            <div class="knob-head"><label for="hx-g" class="cg">Grün</label><input type="number" id="hx-g" value="136" min="0" max="255" step="1"></div>
+            <input type="range" id="hx-g-r" min="0" max="255" step="1" value="136" aria-label="Grün">
+          </div>
+          <div>
+            <div class="knob-head"><label for="hx-b" class="cb">Blau</label><input type="number" id="hx-b" value="0" min="0" max="255" step="1"></div>
+            <input type="range" id="hx-b-r" min="0" max="255" step="1" value="0" aria-label="Blau">
+          </div>
+          <div class="knob-head"><label for="hx-col">Hex-Code #</label><input type="text" id="hx-col" value="FF8800" maxlength="7" autocapitalize="characters" spellcheck="false"></div>
           <div class="calc-out" id="hx-col-out" aria-live="polite"></div>
+          <p class="hint">Schieb die Regler oder tippe einen Hex-Code ein. Probiere 255, 255, 0: Rot und Grün ergeben Gelb.</p>
         </div>
+        <div><svg class="fig hx-colfig" id="hx-col-fig" role="img" aria-label="Farbfeld mit Hex-Code"></svg></div>
       </div>
       <ul class="uses"><li><strong>1 Byte = 2 Hex-Ziffern</strong>8 Bit sind zwei Vierergruppen, also genau zwei Hex-Ziffern: 00 bis FF.</li><li><strong>Programmieren</strong>Speicheradressen und Fehlercodes stehen oft in Hex, meist mit 0x davor: 0x1F.</li><li><strong>Geräte-Adressen</strong>Jede Netzwerkkarte hat eine MAC-Adresse wie 3C:22:FB:9A:10:07.</li></ul>
     </section>
