@@ -1398,6 +1398,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 @media (max-width: 520px) {
   .beweg #bw-ex-seg, .beweg #gs-ex-seg { width: 100%; border-radius: 16px; grid-template-columns: 1fr 1fr; }
   .beweg .bw-ctrl { gap: .7rem; } .beweg .bw-ctrl .btn { min-width: 8.4rem; }
+  .beweg #bw-ex-sol .mixtab { font-size: .85rem; } .beweg #bw-ex-sol .mixtab th, .beweg #bw-ex-sol .mixtab td { font-size: inherit; padding-inline: .15rem; white-space: normal; }
   .beweg .bw-as { display: block; }
 }
 .vek .handle.hS, .vek .hdot.hS { color: var(--muted); }
