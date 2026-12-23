@@ -150,7 +150,7 @@
     prozent: [['zinsen.html', EN ? 'Simple interest' : 'Zinsen: Einfache Zinsen'], ['mischungsaufgaben.html', EN ? 'Mixture problems' : 'Mischungsaufgaben']],
     quadrate: [['gleichungen-quadratisch.html', EN ? 'Quadratic equations' : 'Quadratische Gleichungen'], ['binomische-formeln.html', EN ? 'Binomial formulas' : 'Binomische Formeln'], ['potenzregeln.html', EN ? 'Laws of exponents' : 'Potenzregeln'], ['pythagoras.html', EN ? 'Pythagorean theorem' : 'Satz des Pythagoras'], ['binaersystem.html', EN ? 'Binary system' : 'Binärsystem']],
     plusminus: [['gleichungen.html', EN ? 'Equations' : 'Gleichungen'], ['dezimalsystem.html', EN ? 'Decimal system' : 'Dezimalsystem']],
-    geteilt: [['gleichungen-mal-dividiert.html', EN ? 'Equations: times and divide' : 'Gleichungen: mal und dividiert'], ['bewegungsaufgaben.html', EN ? 'Motion problems' : 'Bewegungsaufgaben']],
+    geteilt: [['gleichungen-mal-dividiert.html', EN ? 'Equations: times and divide' : 'Gleichungen: mal und dividiert'], ['geschwindigkeit.html', EN ? 'Speed' : 'Geschwindigkeit'], ['bewegungsaufgaben.html', EN ? 'Motion problems' : 'Bewegungsaufgaben']],
     brueche: [['gleichungen-brueche.html', EN ? 'Equations with fractions' : 'Gleichungen mit Brüchen']],
     einmaleins: [['herausheben.html', EN ? 'Factoring out' : 'Herausheben'], ['ableitungsregeln.html', EN ? 'Differentiation rules' : 'Ableitungsregeln']]
   };
