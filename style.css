@@ -1349,8 +1349,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) { .misch .marble { transition: none; } }
 
-/* Textaufgaben, Teil 2: Bewegungsaufgaben (nutzt .term und .misch) */
-.beweg #bw-intro { max-width: 340px; }
+/* Textaufgaben, Teil 2 und 3: Geschwindigkeit und Bewegungsaufgaben (nutzen .term und .misch) */
 .beweg .road { fill: color-mix(in srgb, var(--muted) 24%, var(--surface)); }
 .beweg .lane { stroke: var(--surface); stroke-width: 3; stroke-dasharray: 14 10; }
 .beweg .veh .body { fill: currentColor; }
@@ -1374,15 +1373,33 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .beweg .bw-ctrl { display: flex; align-items: center; gap: 1rem; max-width: 640px; margin: .6rem auto 0; }
 .beweg .bw-ctrl .btn { min-width: 9.2rem; flex: none; justify-content: center; }
 .beweg .bw-ctrl label { flex: 1; min-width: 0; display: grid; font-weight: 700; font-variant-numeric: tabular-nums; }
-.beweg .bw-state { max-width: 640px; margin: .2rem auto .4rem; min-height: 1.6em; color: var(--ph); font-weight: 800; }
 .beweg .sol-dia { max-width: 520px; margin: .4rem 0 0; }
 .beweg .mixtab { margin-bottom: .9rem; }
-.beweg #bw-ex-seg button { min-height: 44px; }
-.beweg #bc-first { width: auto; }
-.beweg [hidden] { display: none; }
+.beweg .from { stroke: var(--pb); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.beweg .dl { fill: none; stroke-width: 4; } .beweg .dl.p1 { stroke: var(--pa); } .beweg .dl.hf { stroke: var(--pb); }
+.beweg .dh.p1 { fill: var(--pa); } .beweg .dh.hf { fill: var(--pb); }
+.beweg .hfig .dv { font-size: 15px; font-weight: 700; } .beweg .hfig .dv.p1 { fill: var(--pa); } .beweg .hfig .dv.hf { fill: var(--pb); }
+.beweg .step { stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 5 4; } .beweg .step.up { stroke: var(--ph); stroke-width: 4; stroke-dasharray: none; }
+.beweg #bw-road { margin-top: .4rem; }
+.beweg #bw-a-r, .beweg #gs1-v-r, .beweg #gs2-v-r { accent-color: var(--pa); } .beweg #bw-b-r { accent-color: var(--pb); }
+.beweg .bw-ends { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: baseline; font-size: .85rem; } .beweg .bw-ends b { text-align: center; font-size: .95rem; }
+.beweg .bw-msg { color: var(--ph); font-weight: 800; font-size: 1.15rem; margin: 1.1rem 0 .4rem; } .beweg .bw-msg.no { color: var(--red); }
+.beweg #bw-table .mixtab { min-width: min(100%, 480px); } .beweg #bw-table .mixtab .p1, .beweg #bw-table .mixtab .hf { font-weight: 700; }
+.beweg .bw-as { color: var(--muted); }
+.beweg .bw-steps { max-width: 760px; }
+.beweg #bw-ex-seg button, .beweg #gs-ex-seg button { min-height: 44px; }
+/* Diagramm und Straße gehören zusammen: Abspielen erst darunter, am Handy das Diagramm größer */
+.beweg .stage.two > svg:last-child { order: 0; }
+.beweg .stage + .bw-ctrl { width: 100%; }
+@media (max-width: 860px), (max-width: 950px) and (max-height: 500px) {
+  .tool-page .beweg .stage.two { --figh: clamp(190px, 33vh, 300px); }
+  .tool-page .beweg .stage.two > svg:last-child { --figh: clamp(90px, 17vh, 150px); }
+}
 @media (max-width: 520px) {
-  .beweg #bw-ex-seg { width: 100%; border-radius: 16px; grid-template-columns: 1fr 1fr; }
+  .beweg #bw-ex-seg, .beweg #gs-ex-seg { width: 100%; border-radius: 16px; grid-template-columns: 1fr 1fr; }
   .beweg .bw-ctrl { gap: .7rem; } .beweg .bw-ctrl .btn { min-width: 8.4rem; }
+  .beweg #bw-ex-sol .mixtab { font-size: .85rem; } .beweg #bw-ex-sol .mixtab th, .beweg #bw-ex-sol .mixtab td { font-size: inherit; padding-inline: .15rem; white-space: normal; }
+  .beweg .bw-as { display: block; }
 }
 .vek .handle.hS, .vek .hdot.hS { color: var(--muted); }
 

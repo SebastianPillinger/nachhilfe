@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Motion problems: meeting and catching up explained simply – Sebastian Pillinger, MSc</title>
-  <meta name="description" content="Motion problems step by step: cars driving towards each other or catching up. With animation, table, equation, distance-time graph, random practice tasks and a calculator with full working.">
+  <meta name="description" content="Motion problems to try out: change speeds, distance and starting time with sliders and watch the meeting point move in the distance-time graph. With table, full working and practice tasks.">
   <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/bewegungsaufgaben.html">
   <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/bewegungsaufgaben.html">
   <meta name="theme-color" content="#00528f">
@@ -38,330 +38,173 @@
     <a class="legal-back" href="lern-tools.html#textaufgaben">&larr; Learning tools: Word problems and interest</a>
     <nav class="series" aria-label="Word problems: all parts">
       <span class="series-title">Word problems</span>
-      <a href="mischungsaufgaben.html">Part 1: Mixture problems</a><a aria-current="page" href="bewegungsaufgaben.html">Part 2: Motion problems</a>
+      <a href="mischungsaufgaben.html">Part 1: Mixture problems</a><a href="geschwindigkeit.html">Part 2: Speed</a><a aria-current="page" href="bewegungsaufgaben.html">Part 3: Motion problems</a>
     </nav>
     <h1>Motion problems: explained simply</h1>
+    <p class="lead">A and B drive <strong>towards each other</strong>, or A <strong>catches up</strong> with B. When and where do they meet?</p>
+    <p class="hint">All you need is s = v·t. Not sure? Then start with <a href="geschwindigkeit.html">part 2: speed</a>.</p>
 
-    <div class="intro">
-      <div>
-        <p class="lead">Two drive <strong>towards each other</strong>, or one <strong>catches up</strong> with the other. When and where do they meet?</p>
-        <p>The trick is always the same: write down the <strong>distance</strong> each one covers and think about how the two distances are connected.</p>
-      </div>
-      <svg id="bw-intro" class="fig hfig" viewBox="0 0 340 146" role="img" aria-label="Two cars drive towards each other with the meeting point in between"></svg>
-    </div>
-
-    <section>
-      <h2>Step 1: Distance, speed and time</h2>
-      <p>60 km/h means: <strong>every hour</strong> adds another 60 km. After 3 hours that is 3 pieces of 60 km each.</p>
-      <div class="viz">
+    <section id="bw-try">
+      <h2>Try it out</h2>
+      <p>Move the sliders and watch how the <strong class="p2">meeting point</strong> moves. It is where the two lines cross.</p>
+      <div class="viz bw-viz">
         <div class="panel">
+          <div class="seg" id="bw-type" role="group" aria-label="Type of motion"><button type="button" data-v="meet" aria-pressed="true">Towards each other</button><button type="button" data-v="catch" aria-pressed="false">Catching up</button></div>
           <div>
-            <div class="knob-head"><label for="bw1-v" class="p1">Speed (km/h)</label><input type="number" id="bw1-v" value="60" min="20" max="120" step="10"></div>
-            <input type="range" id="bw1-v-r" min="20" max="120" step="10" value="60" aria-label="Speed (km/h)">
+            <div class="knob-head"><label for="bw-a" class="p1">Speed A (km/h)</label><input type="number" id="bw-a" value="50" min="10" max="120" step="10"></div>
+            <input type="range" id="bw-a-r" min="10" max="120" step="10" value="50" aria-label="Speed A (km/h)">
           </div>
           <div>
-            <div class="knob-head"><label for="bw1-t">Time (h)</label><input type="number" id="bw1-t" value="3" min="1" max="4" step="1"></div>
-            <input type="range" id="bw1-t-r" min="1" max="4" step="1" value="3" aria-label="Time (h)">
-          </div>
-          <div class="calc-out" id="bw1-out" aria-live="polite"></div>
-        </div>
-        <div class="mi-pic"><svg class="fig hfig" id="bw1-fig" role="img" aria-label="Car on a road with one piece of distance for every hour below"></svg></div>
-      </div>
-      <p>So distance is speed times time:</p>
-      <div class="formel-row"><span class="formel big">s = v·t</span></div>
-      <p class="hint">s is the distance, v the speed, t the time.</p>
-      <p>With km/h the time must be in <strong>hours</strong>. Divide minutes by 60 first:</p>
-      <div class="formel-row"><span class="formel light">15 min = 0.25 h</span><span class="formel light">30 min = 0.5 h</span><span class="formel light">45 min = 0.75 h</span></div>
-      <div class="task">
-        <p><strong>Task 1:</strong> A train travels at 120 km/h for 45 minutes. How far does it get?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">t = 45 : 60 = 0.75 h</div>
-          <div class="vrow">s = 120·0.75 = <b>90 km</b></div>
-          <div class="vrow hint">Check: a full hour would be 120 km, so it must be less ✓</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Step 2: Driving towards each other</h2>
-      <p>Two cars start <strong>at the same time</strong> in two towns and drive towards each other. Press “Go” and watch what happens to the gap.</p>
-      <div class="viz">
-        <div class="panel">
-          <div>
-            <div class="knob-head"><label for="bw2-s">Distance (km)</label><input type="number" id="bw2-s" value="180" min="60" max="300" step="10"></div>
-            <input type="range" id="bw2-s-r" min="60" max="300" step="10" value="180" aria-label="Distance (km)">
+            <div class="knob-head"><label for="bw-b" class="hf">Speed B (km/h)</label><input type="number" id="bw-b" value="40" min="10" max="120" step="10"></div>
+            <input type="range" id="bw-b-r" min="10" max="120" step="10" value="40" aria-label="Speed B (km/h)">
           </div>
           <div>
-            <div class="knob-head"><label for="bw2-a" class="p1">A: speed (km/h)</label><input type="number" id="bw2-a" value="50" min="20" max="120" step="10"></div>
-            <input type="range" id="bw2-a-r" min="20" max="120" step="10" value="50" aria-label="A: speed (km/h)">
+            <div class="knob-head"><label for="bw-s">Distance at the start (km)</label><input type="number" id="bw-s" value="180" min="20" max="200" step="10"></div>
+            <input type="range" id="bw-s-r" min="20" max="200" step="10" value="180" aria-label="Distance at the start (km)">
           </div>
           <div>
-            <div class="knob-head"><label for="bw2-b" class="hf">B: speed (km/h)</label><input type="number" id="bw2-b" value="40" min="20" max="120" step="10"></div>
-            <input type="range" id="bw2-b-r" min="20" max="120" step="10" value="40" aria-label="B: speed (km/h)">
+            <div class="knob-head"><label for="bw-d">Who starts later?</label></div>
+            <input type="range" id="bw-d" min="-120" max="120" step="15" value="0">
+            <div class="bw-ends"><span class="p1">A later</span><b id="bw-d-now"></b><span class="hf">B later</span></div>
           </div>
-          <div class="calc-out" id="bw2-out"></div>
         </div>
         <div class="mi-pic">
-          <svg class="fig hfig" id="bw2-road" role="img" aria-label="Two cars drive towards each other on a road with their distances as bars below"></svg>
+          <svg class="fig hfig" id="bw-dia" role="img" aria-label="Distance-time graph with a line for A and one for B, the meeting point and the distances up to it"></svg>
+          <svg class="fig hfig" id="bw-road" role="img" aria-label="The same trip on the road with the distances as bars below"></svg>
           <div class="bw-ctrl">
-            <button type="button" class="btn btn-small" id="bw2-play">▶ Go</button>
-            <label><span>Time: <b id="bw2-now"></b></span><input type="range" id="bw2-t" min="0" max="1000" value="0" aria-label="Time"></label>
+            <button type="button" class="btn btn-small" id="bw-play">▶ Go</button>
+            <label><span>Time: <b id="bw-now"></b></span><input type="range" id="bw-t" min="0" max="1000" value="1000" aria-label="Time"></label>
           </div>
-          <p class="bw-state" id="bw2-state" aria-live="polite"></p>
         </div>
       </div>
-      <p>When they meet, the blue and the orange distance <strong>together</strong> fill exactly the whole way.</p>
-      <div class="formel-row"><span class="formel light">distance A + distance B = whole distance</span></div>
+      <p class="bw-msg" id="bw-msg" aria-live="polite"></p>
+      <div id="bw-table"></div>
+      <p class="hint">Δs (say: delta s) is the distance from the start to the meeting point. In the picture these are the arrows on the right and the bars below the road.</p>
+      <div class="calc-out" id="bw-work" data-reveal="Work out the meeting point for your sliders yourself, then compare."></div>
     </section>
 
     <section>
-      <h2>Step 3: Towards each other with an equation</h2>
-      <p>Take the example from above: 180 km, 50 km/h and 40 km/h. Call the unknown time <span class="cx">t</span>. Both start at the same time, so both have <strong>the same <span class="cx">t</span></strong>.</p>
-      <table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">v (km/h)</th><th scope="col">t (h)</th><th scope="col">distance (km)</th></tr></thead><tbody><tr><th scope="row">Car A</th><td>50</td><td><span class="cx">t</span></td><td>50·<span class="cx">t</span></td></tr><tr><th scope="row">Car B</th><td>40</td><td><span class="cx">t</span></td><td>40·<span class="cx">t</span></td></tr><tr class="sum"><th scope="row">together</th><td></td><td></td><td>180</td></tr></tbody></table>
-      <p>The last column already is the equation:</p>
-      <div class="formel-row"><span class="formel light">50·<span class="cx">t</span> + 40·<span class="cx">t</span> = 180</span></div>
-      <div class="task">
-        <p><strong>Task 2:</strong> Solve the equation. Where do the cars meet?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">90<span class="cx">t</span> = 180 <span class="op">|&nbsp;: 90</span></div>
-          <div class="vrow"><span class="cx">t</span> = 2</div>
-          <div class="vrow">Place: car A has driven 50·2 = 100 km.</div>
-          <div class="vrow"><b>They meet after 2 h, 100 km from where A started.</b></div>
-          <div class="vrow hint">Check: 50·2 + 40·2 = 100 + 80 = 180 ✓</div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Task 3:</strong> Two trains start at the same time in two cities 300 km apart. Train A travels at 80 km/h, train B comes towards it at 120 km/h. When and where do they meet?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">80·<span class="cx">t</span> + 120·<span class="cx">t</span> = 300</div>
-          <div class="vrow">200<span class="cx">t</span> = 300 <span class="op">|&nbsp;: 200</span></div>
-          <div class="vrow"><span class="cx">t</span> = 1.5 h = 1 h 30 min</div>
-          <div class="vrow">Place: 80·1.5 = 120 km</div>
-          <div class="vrow"><b>They meet after 1 h 30 min, 120 km from where train A started.</b></div>
-          <div class="vrow hint">Check: 120 + 120·1.5 = 120 + 180 = 300 ✓</div>
-        </div>
+      <h2>Calculating: towards each other</h2>
+      <p>Example: 180 km apart, A drives 50 km/h, B drives 40 km/h. Both start at the same time, so both have the same time <span class="cx">t</span>.</p>
+      <table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">v (km/h)</th><th scope="col">t (h)</th><th scope="col">distance Δs (km)</th></tr></thead><tbody><tr><th scope="row">A</th><td>50</td><td><span class="cx">t</span></td><td>50·<span class="cx">t</span></td></tr><tr><th scope="row">B</th><td>40</td><td><span class="cx">t</span></td><td>40·<span class="cx">t</span></td></tr><tr class="sum"><th scope="row">together</th><td></td><td></td><td>180</td></tr></tbody></table>
+      <p>When they meet, both distances <strong>together</strong> make up the gap:</p>
+      <div class="formel-row"><span class="formel light"><span class="p1">Δs<sub>A</sub></span> + <span class="hf">Δs<sub>B</sub></span> = distance at the start</span></div>
+      <div class="calc-out bw-steps">
+        <div class="vrow">50<span class="cx">t</span> + 40<span class="cx">t</span> = 180</div>
+        <div class="vrow">90<span class="cx">t</span> = 180 <span class="op">|&nbsp;: 90</span></div>
+        <div class="vrow"><span class="cx">t</span> = 2 h</div>
+        <div class="vrow"><span class="p1">Δs<sub>A</sub></span> = 50·2 = 100 km, &ensp;<span class="hf">Δs<sub>B</sub></span> = 40·2 = 80 km</div>
+        <div class="vrow hint">Check: 100 + 80 = 180 ✓</div>
       </div>
     </section>
 
     <section>
-      <h2>Step 4: The meeting point in the graph</h2>
-      <p><strong>Time</strong> goes to the right, the <strong>position</strong> on the road goes up. A starts at 0 and moves up, B starts at the other end and comes down.</p>
-      <div class="viz">
-        <div class="panel">
-          <div>
-            <div class="knob-head"><label for="bw4-s">Distance (km)</label><input type="number" id="bw4-s" value="180" min="60" max="300" step="10"></div>
-            <input type="range" id="bw4-s-r" min="60" max="300" step="10" value="180" aria-label="Distance (km)">
-          </div>
-          <div>
-            <div class="knob-head"><label for="bw4-a" class="p1">A: speed (km/h)</label><input type="number" id="bw4-a" value="50" min="20" max="120" step="10"></div>
-            <input type="range" id="bw4-a-r" min="20" max="120" step="10" value="50" aria-label="A: speed (km/h)">
-          </div>
-          <div>
-            <div class="knob-head"><label for="bw4-b" class="hf">B: speed (km/h)</label><input type="number" id="bw4-b" value="40" min="20" max="120" step="10"></div>
-            <input type="range" id="bw4-b-r" min="20" max="120" step="10" value="40" aria-label="B: speed (km/h)">
-          </div>
-          <div class="calc-out" id="bw4-out"></div>
-        </div>
-        <div class="mi-pic">
-          <svg class="fig hfig" id="bw4-road" role="img" aria-label="Two cars drive towards each other"></svg>
-          <div class="bw-ctrl">
-            <button type="button" class="btn btn-small" id="bw4-play">▶ Go</button>
-            <label><span>Time: <b id="bw4-now"></b></span><input type="range" id="bw4-t" min="0" max="1000" value="0" aria-label="Time"></label>
-          </div>
-          <p class="bw-state" id="bw4-state" aria-live="polite"></p>
-          <svg class="fig hfig" id="bw4-dia" role="img" aria-label="Distance-time graph with two straight lines"></svg>
-        </div>
-      </div>
-      <p>At the <strong>intersection</strong> both are at the same place at the same time: that is the meeting point. Read the <strong>time</strong> below it and the <strong>position</strong> to the left.</p>
-      <p class="hint">The faster someone drives, the steeper the line. The speed is the slope k, just like with <a href="lineare-funktionen.html">linear functions</a>.</p>
-    </section>
-
-    <section>
-      <h2>Step 5: Catching up</h2>
-      <p>Now both go in <strong>the same direction</strong>. The bike already has a <strong>head start</strong>, the car follows.</p>
-      <div class="viz">
-        <div class="panel">
-          <div>
-            <div class="knob-head"><label for="bw5-s">Head start (km)</label><input type="number" id="bw5-s" value="20" min="5" max="40" step="5"></div>
-            <input type="range" id="bw5-s-r" min="5" max="40" step="5" value="20" aria-label="Head start (km)">
-          </div>
-          <div>
-            <div class="knob-head"><label for="bw5-a" class="p1">Car (km/h)</label><input type="number" id="bw5-a" value="60" min="20" max="100" step="10"></div>
-            <input type="range" id="bw5-a-r" min="20" max="100" step="10" value="60" aria-label="Car (km/h)">
-          </div>
-          <div>
-            <div class="knob-head"><label for="bw5-b" class="hf">Bike (km/h)</label><input type="number" id="bw5-b" value="20" min="10" max="40" step="5"></div>
-            <input type="range" id="bw5-b-r" min="10" max="40" step="5" value="20" aria-label="Bike (km/h)">
-          </div>
-          <div class="calc-out" id="bw5-out"></div>
-        </div>
-        <div class="mi-pic">
-          <svg class="fig hfig" id="bw5-road" role="img" aria-label="A car follows a bike with their distances as bars below"></svg>
-          <div class="bw-ctrl">
-            <button type="button" class="btn btn-small" id="bw5-play">▶ Go</button>
-            <label><span>Time: <b id="bw5-now"></b></span><input type="range" id="bw5-t" min="0" max="1000" value="0" aria-label="Time"></label>
-          </div>
-          <p class="bw-state" id="bw5-state" aria-live="polite"></p>
-        </div>
-      </div>
-      <p>When the car catches up, both bars are <strong>equally long</strong>. The car has to cover the distance of the bike plus the head start.</p>
-      <div class="formel-row"><span class="formel light">distance car = head start + distance bike</span></div>
-      <p class="hint">Try what happens if the car is only as fast as the bike.</p>
-    </section>
-
-    <section>
-      <h2>Step 6: Catching up with an equation</h2>
-      <p>Again the example from above: 20 km head start, car 60 km/h, bike 20 km/h. For the bike the head start is <strong>added</strong> to the distance.</p>
-      <table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">v (km/h)</th><th scope="col">t (h)</th><th scope="col">distance (km)</th></tr></thead><tbody><tr><th scope="row">Car</th><td>60</td><td><span class="cx">t</span></td><td>60·<span class="cx">t</span></td></tr><tr><th scope="row">Bike</th><td>20</td><td><span class="cx">t</span></td><td>20 + 20·<span class="cx">t</span></td></tr></tbody></table>
-      <p>Both are at the same place, so the distances are <strong>equal</strong>:</p>
-      <div class="formel-row"><span class="formel light">60·<span class="cx">t</span> = 20 + 20·<span class="cx">t</span></span></div>
-      <div class="task">
-        <p><strong>Task 4:</strong> Solve the equation. Where does the car catch the bike?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">60<span class="cx">t</span> = 20 + 20<span class="cx">t</span> <span class="op">|&nbsp;− 20<span class="cx">t</span></span></div>
-          <div class="vrow">40<span class="cx">t</span> = 20 <span class="op">|&nbsp;: 40</span></div>
-          <div class="vrow"><span class="cx">t</span> = 0.5 h = 30 min</div>
-          <div class="vrow">Place: 60·0.5 = 30 km</div>
-          <div class="vrow"><b>The car catches the bike after 30 min, 30 km from the start.</b></div>
-          <div class="vrow hint">Check: 20 + 20·0.5 = 20 + 10 = 30 ✓</div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Task 5:</strong> A car drives on the motorway at 100 km/h and has a head start of 6 km. The police follow at 130 km/h. When and where do they catch the car?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">130·<span class="cx">t</span> = 6 + 100·<span class="cx">t</span> <span class="op">|&nbsp;− 100<span class="cx">t</span></span></div>
-          <div class="vrow">30<span class="cx">t</span> = 6 <span class="op">|&nbsp;: 30</span></div>
-          <div class="vrow"><span class="cx">t</span> = 0.2 h</div>
-          <div class="vrow">Convert: 0.2·60 = 12 min</div>
-          <div class="vrow">Place: 130·0.2 = 26 km</div>
-          <div class="vrow"><b>The police catch the car after 12 min, 26 km from where they started.</b></div>
-          <div class="vrow hint">Check: 6 + 100·0.2 = 6 + 20 = 26 ✓</div>
-        </div>
+      <h2>Calculating: catching up</h2>
+      <p>Example: bike B has a head start of 60 km and rides at 20 km/h. Car A follows at 60 km/h.</p>
+      <table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">v (km/h)</th><th scope="col">t (h)</th><th scope="col">distance Δs (km)</th></tr></thead><tbody><tr><th scope="row">A</th><td>60</td><td><span class="cx">t</span></td><td>60·<span class="cx">t</span></td></tr><tr><th scope="row">B</th><td>20</td><td><span class="cx">t</span></td><td>20·<span class="cx">t</span></td></tr><tr class="sum"><th scope="row">head start</th><td></td><td></td><td>60</td></tr></tbody></table>
+      <p>A has to cover the <strong>head start plus</strong> the distance of B:</p>
+      <div class="formel-row"><span class="formel light"><span class="p1">Δs<sub>A</sub></span> = head start + <span class="hf">Δs<sub>B</sub></span></span></div>
+      <div class="calc-out bw-steps">
+        <div class="vrow">60<span class="cx">t</span> = 60 + 20<span class="cx">t</span> <span class="op">|&nbsp;− 20<span class="cx">t</span></span></div>
+        <div class="vrow">40<span class="cx">t</span> = 60 <span class="op">|&nbsp;: 40</span></div>
+        <div class="vrow"><span class="cx">t</span> = 1.5 h</div>
+        <div class="vrow"><span class="p1">Δs<sub>A</sub></span> = 60·1.5 = 90 km, &ensp;<span class="hf">Δs<sub>B</sub></span> = 20·1.5 = 30 km</div>
+        <div class="vrow hint">Check: 60 + 30 = 90 ✓</div>
       </div>
     </section>
 
     <section>
-      <h2>Step 7: Catching up in the graph</h2>
-      <p>Now both lines go <strong>up</strong>. The bike starts higher because it already has a head start. The car is faster, so its line is steeper.</p>
-      <div class="viz">
-        <div class="panel">
-          <div>
-            <div class="knob-head"><label for="bw7-s">Head start (km)</label><input type="number" id="bw7-s" value="20" min="5" max="40" step="5"></div>
-            <input type="range" id="bw7-s-r" min="5" max="40" step="5" value="20" aria-label="Head start (km)">
-          </div>
-          <div>
-            <div class="knob-head"><label for="bw7-a" class="p1">Car (km/h)</label><input type="number" id="bw7-a" value="60" min="20" max="100" step="10"></div>
-            <input type="range" id="bw7-a-r" min="20" max="100" step="10" value="60" aria-label="Car (km/h)">
-          </div>
-          <div>
-            <div class="knob-head"><label for="bw7-b" class="hf">Bike (km/h)</label><input type="number" id="bw7-b" value="20" min="10" max="40" step="5"></div>
-            <input type="range" id="bw7-b-r" min="10" max="40" step="5" value="20" aria-label="Bike (km/h)">
-          </div>
-          <div class="calc-out" id="bw7-out"></div>
-        </div>
-        <div class="mi-pic">
-          <svg class="fig hfig" id="bw7-road" role="img" aria-label="A car follows a bike"></svg>
-          <div class="bw-ctrl">
-            <button type="button" class="btn btn-small" id="bw7-play">▶ Go</button>
-            <label><span>Time: <b id="bw7-now"></b></span><input type="range" id="bw7-t" min="0" max="1000" value="0" aria-label="Time"></label>
-          </div>
-          <p class="bw-state" id="bw7-state" aria-live="polite"></p>
-          <svg class="fig hfig" id="bw7-dia" role="img" aria-label="Distance-time graph with two straight lines"></svg>
-        </div>
+      <h2>One starts later</h2>
+      <p>Whoever starts <strong>earlier</strong> drives <strong>longer</strong>. That time is added:</p>
+      <div class="formel-row"><span class="formel light">starts later: <span class="cx">t</span></span><span class="formel light">starts 1 h earlier: <span class="cx">t</span> + 1</span></div>
+      <p>Example: 180 km apart, A sets off at 60 km/h. B starts 1 h later and comes towards A at 60 km/h.</p>
+      <table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">v (km/h)</th><th scope="col">t (h)</th><th scope="col">distance Δs (km)</th></tr></thead><tbody><tr><th scope="row">A</th><td>60</td><td><span class="cx">t</span> + 1</td><td>60·(<span class="cx">t</span> + 1)</td></tr><tr><th scope="row">B</th><td>60</td><td><span class="cx">t</span></td><td>60·<span class="cx">t</span></td></tr><tr class="sum"><th scope="row">together</th><td></td><td></td><td>180</td></tr></tbody></table>
+      <div class="calc-out bw-steps">
+        <div class="vrow">60·(<span class="cx">t</span> + 1) + 60<span class="cx">t</span> = 180</div>
+        <div class="vrow">60<span class="cx">t</span> + 60 + 60<span class="cx">t</span> = 180 <span class="op">|&nbsp;− 60</span></div>
+        <div class="vrow">120<span class="cx">t</span> = 120 <span class="op">|&nbsp;: 120</span></div>
+        <div class="vrow"><span class="cx">t</span> = 1 h</div>
+        <div class="vrow">B drives for 1 h, A for 2 h.</div>
+        <div class="vrow hint">Check: 60·2 + 60·1 = 120 + 60 = 180 ✓</div>
       </div>
-      <p class="hint">If both are equally fast, the lines are parallel. There is no intersection, so nobody catches up.</p>
+      <p><button type="button" class="btn btn-small bw-show" data-show="meet,180,60,60,0,1">↑ Show in the graph above</button></p>
     </section>
 
     <section>
-      <h2>Step 8: One starts later</h2>
-      <p>Often the text does not give a head start in km but a <strong>time</strong>: “The car sets off 1 hour later.” Then the bike has been on the road for 1 hour longer.</p>
-      <div class="formel-row"><span class="formel light">the one who starts later: <span class="cx">t</span></span><span class="formel light">the one who starts earlier: <span class="cx">t</span> + time ahead</span></div>
-      <table class="mixtab"><thead><tr><th scope="col"></th><th scope="col">v (km/h)</th><th scope="col">t (h)</th><th scope="col">distance (km)</th></tr></thead><tbody><tr><th scope="row">Car</th><td>60</td><td><span class="cx">t</span></td><td>60·<span class="cx">t</span></td></tr><tr><th scope="row">Bike</th><td>20</td><td><span class="cx">t</span> + 1</td><td>20·(<span class="cx">t</span> + 1)</td></tr></tbody></table>
-      <p>Multiplied out, 20·(<span class="cx">t</span> + 1) = 20<span class="cx">t</span> + 20. That is exactly the 20 km head start from before.</p>
-      <div class="task">
-        <p><strong>Task 6:</strong> A moped sets off at 8:00 at 40 km/h. At 8:30 a car follows from the same place at 90 km/h. At what time does the car catch the moped, and where?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">The car starts later: <span class="cx">t</span>. The moped drives 30 min = 0.5 h longer: <span class="cx">t</span> + 0.5</div>
-          <div class="vrow">90·<span class="cx">t</span> = 40·(<span class="cx">t</span> + 0.5)</div>
-          <div class="vrow">90<span class="cx">t</span> = 40<span class="cx">t</span> + 20 <span class="op">|&nbsp;− 40<span class="cx">t</span></span></div>
-          <div class="vrow">50<span class="cx">t</span> = 20 <span class="op">|&nbsp;: 50</span></div>
-          <div class="vrow"><span class="cx">t</span> = 0.4 h</div>
-          <div class="vrow">Convert: 0.4·60 = 24 min</div>
-          <div class="vrow">Place: 90·0.4 = 36 km</div>
-          <div class="vrow"><b>The car catches the moped at 8:54, 36 km from the start.</b></div>
-          <div class="vrow hint">Check: 40·(0.4 + 0.5) = 40·0.9 = 36 ✓</div>
-        </div>
-      </div>
-      <p>It works the same way when they drive towards each other:</p>
-      <div class="task">
-        <p><strong>Task 7:</strong> Two towns are 210 km apart. A sets off at 9:00 at 60 km/h, B sets off at 10:00 in the other town and comes towards A at 90 km/h. At what time do they meet?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">B starts later: <span class="cx">t</span>. A drives 1 h longer: <span class="cx">t</span> + 1</div>
-          <div class="vrow">60·(<span class="cx">t</span> + 1) + 90·<span class="cx">t</span> = 210</div>
-          <div class="vrow">60<span class="cx">t</span> + 60 + 90<span class="cx">t</span> = 210</div>
-          <div class="vrow">150<span class="cx">t</span> + 60 = 210 <span class="op">|&nbsp;− 60</span></div>
-          <div class="vrow">150<span class="cx">t</span> = 150 <span class="op">|&nbsp;: 150</span></div>
-          <div class="vrow"><span class="cx">t</span> = 1</div>
-          <div class="vrow"><b>B has been driving for 1 h, so they meet at 11:00.</b></div>
-          <div class="vrow hint">Check: 60·2 + 90·1 = 120 + 90 = 210 ✓</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Step 9: Other questions, same approach</h2>
-      <p>Sometimes the time is known and a <strong>speed</strong> is wanted. The equation stays the same, only the unknown is now <span class="cx">v</span>.</p>
-      <div class="task">
-        <p><strong>Task 8:</strong> Two cyclists start at the same time 75 km apart, ride towards each other and meet after 1 h 30 min. A rides at 22 km/h. How fast is B?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">22·1.5 + <span class="cx">v</span>·1.5 = 75</div>
-          <div class="vrow">33 + 1.5<span class="cx">v</span> = 75 <span class="op">|&nbsp;− 33</span></div>
-          <div class="vrow">1.5<span class="cx">v</span> = 42 <span class="op">|&nbsp;: 1.5</span></div>
-          <div class="vrow"><span class="cx">v</span> = 28</div>
-          <div class="vrow"><b>B rides at 28 km/h.</b></div>
-          <div class="vrow hint">Check: 22·1.5 + 28·1.5 = 33 + 42 = 75 ✓</div>
-        </div>
-      </div>
-      <p><strong>Lapping</strong> someone is catching up too: whoever laps the other runs exactly one lap more. So the head start is <strong>one lap</strong>.</p>
-      <div class="task">
-        <p><strong>Task 9:</strong> On a 400 m track two people start running at the same time in the same direction, A at 5 m/s and B at 3 m/s. When does A lap B for the first time?</p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">5·<span class="cx">t</span> = 400 + 3·<span class="cx">t</span> <span class="op">|&nbsp;− 3<span class="cx">t</span></span></div>
-          <div class="vrow">2<span class="cx">t</span> = 400 <span class="op">|&nbsp;: 2</span></div>
-          <div class="vrow"><span class="cx">t</span> = 200 s</div>
-          <div class="vrow"><b>After 200 s = 3 min 20 s.</b></div>
-          <div class="vrow hint">Check: A runs 1000 m, B runs 600 m. The difference is 400 m, so one lap ✓</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Everything at a glance</h2>
-      <div class="formel-row">
-        <div class="formel-box"><span>Distance</span><span class="formel ">s = v·t</span></div>
-      </div>
-      <div class="formel-row grouped">
-        <div class="formel-box"><span>Towards each other</span><span class="formel light">distance A + distance B = whole distance</span></div>
-        <div class="formel-box"><span>Catching up</span><span class="formel light">distance A = head start + distance B</span></div>
-        <div class="formel-box"><span>One starts earlier</span><span class="formel light">their time: t + time ahead</span></div>
-      </div>
-      <details class="extra">
-        <summary>Extra: the shortcut without an equation</summary>
-        <p>If both start <strong>at the same time</strong>, you can work it out directly: driving towards each other, the gap shrinks by the sum of the speeds; catching up, by the difference.</p>
-        <div class="formel-row"><span class="formel light">towards each other: t = distance : (v<sub>A</sub> + v<sub>B</sub>)</span><span class="formel light">catching up: t = head start : (v<sub>A</sub> − v<sub>B</sub>)</span></div>
-        <p>Examples from above: 180 : (50 + 40) = 2 h and 20 : (60 − 20) = 0.5 h ✓</p>
-      </details>
-      <details class="extra">
-        <summary>Extra: converting km/h and m/s</summary>
-        <p>1 m/s is 3600 m in one hour, so 3.6 km/h.</p>
-        <div class="formel-row"><span class="formel light">m/s · 3.6 = km/h</span><span class="formel light">km/h : 3.6 = m/s</span></div>
-        <p>Example: 5 m/s = 5·3.6 = 18 km/h and 90 km/h = 90 : 3.6 = 25 m/s.</p>
-      </details>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Converting minutes wrongly: 1 h 30 min is 1.5 h, not 1.3 h.</li>
+        <li>Mixing them up: towards each other you add the distances, catching up you set them equal.</li>
+        <li>Giving the head start to the wrong one: it belongs to the one in front.</li>
+        <li>Forgetting the bracket: 20·(t + 1) = 20t + 20, not 20t + 1.</li>
+      </ul>
     </section>
 
     <section id="bw-ex">
       <h2>Practice</h2>
-      <p>Get as many tasks as you like. Make a sketch and the table first, work it out and then reveal. “Mixed and tricky” also includes clock times, unknown speeds and lapping.</p>
+      <p>Make the table first, then the equation. After revealing you can often look at the task in the graph above.</p>
+      <div class="task">
+        <p><strong>Task 1:</strong> A and B are 200 km apart and drive towards each other at the same time, A at 60 km/h and B at 40 km/h. When and where do they meet?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">60<span class="cx">t</span> + 40<span class="cx">t</span> = 200</div>
+          <div class="vrow">100<span class="cx">t</span> = 200 <span class="op">|&nbsp;: 100</span></div>
+          <div class="vrow"><span class="cx">t</span> = 2 h</div>
+          <div class="vrow"><span class="p1">Δs<sub>A</sub></span> = 60·2 = 120 km</div>
+          <div class="vrow"><b>After 2 h, 120 km from where A started.</b></div>
+          <div class="vrow hint">Check: 120 + 40·2 = 200 ✓</div>
+          <p><button type="button" class="btn btn-small bw-show" data-show="meet,200,60,40,0,0">↑ Show in the graph above</button></p>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Task 2:</strong> A truck has a head start of 30 km and drives at 60 km/h. A car follows at 80 km/h. When and where does it catch the truck?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">80<span class="cx">t</span> = 30 + 60<span class="cx">t</span> <span class="op">|&nbsp;− 60<span class="cx">t</span></span></div>
+          <div class="vrow">20<span class="cx">t</span> = 30 <span class="op">|&nbsp;: 20</span></div>
+          <div class="vrow"><span class="cx">t</span> = 1.5 h</div>
+          <div class="vrow">Car: 80·1.5 = 120 km</div>
+          <div class="vrow"><b>After 1 h 30 min, 120 km from where the car started.</b></div>
+          <div class="vrow hint">Check: 30 + 60·1.5 = 30 + 90 = 120 ✓</div>
+          <p><button type="button" class="btn btn-small bw-show" data-show="catch,30,80,60,0,0">↑ Show in the graph above</button></p>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Task 3:</strong> A bike sets off at 8:00 at 20 km/h. At 9:00 a car follows from the same place at 60 km/h. At what time does it catch the bike?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">Car: <span class="cx">t</span>. The bike rides 1 h longer: <span class="cx">t</span> + 1</div>
+          <div class="vrow">60<span class="cx">t</span> = 20·(<span class="cx">t</span> + 1)</div>
+          <div class="vrow">60<span class="cx">t</span> = 20<span class="cx">t</span> + 20 <span class="op">|&nbsp;− 20<span class="cx">t</span></span></div>
+          <div class="vrow">40<span class="cx">t</span> = 20 <span class="op">|&nbsp;: 40</span></div>
+          <div class="vrow"><span class="cx">t</span> = 0.5 h = 30 min</div>
+          <div class="vrow"><b>At 9:30, 30 km from the start.</b></div>
+          <div class="vrow hint">Check: 60·0.5 = 30 and 20·1.5 = 30 ✓</div>
+          <p><button type="button" class="btn btn-small bw-show" data-show="catch,0,60,20,1,0">↑ Show in the graph above</button></p>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Task 4:</strong> Two towns are 180 km apart. A sets off at 9:00 at 60 km/h, B sets off at 10:00 and comes towards A at 90 km/h. At what time do they meet?</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">B: <span class="cx">t</span>. A drives 1 h longer: <span class="cx">t</span> + 1</div>
+          <div class="vrow">60·(<span class="cx">t</span> + 1) + 90<span class="cx">t</span> = 180</div>
+          <div class="vrow">150<span class="cx">t</span> + 60 = 180 <span class="op">|&nbsp;− 60</span></div>
+          <div class="vrow">150<span class="cx">t</span> = 120 <span class="op">|&nbsp;: 150</span></div>
+          <div class="vrow"><span class="cx">t</span> = 0.8 h</div>
+          <div class="vrow">Convert: 0.8·60 = 48 min</div>
+          <div class="vrow"><b>At 10:48.</b></div>
+          <div class="vrow hint">Check: 60·1.8 + 90·0.8 = 108 + 72 = 180 ✓</div>
+          <p><button type="button" class="btn btn-small bw-show" data-show="meet,180,60,90,0,1">↑ Show in the graph above</button></p>
+        </div>
+      </div>
+      <div class="task">
+        <p><strong>Task 5:</strong> On a 400 m track A runs at 5 m/s and B at 3 m/s, starting together in the same direction. When does A lap B for the first time? Hint: the head start is one lap.</p>
+        <div class="calc-out" data-reveal>
+          <div class="vrow">5<span class="cx">t</span> = 400 + 3<span class="cx">t</span> <span class="op">|&nbsp;− 3<span class="cx">t</span></span></div>
+          <div class="vrow">2<span class="cx">t</span> = 400 <span class="op">|&nbsp;: 2</span></div>
+          <div class="vrow"><span class="cx">t</span> = 200 s</div>
+          <div class="vrow"><b>After 200 s = 3 min 20 s.</b></div>
+          <div class="vrow hint">Check: A runs 1000 m, B runs 600 m. That is a difference of 400 m ✓</div>
+        </div>
+      </div>
+      <h3 class="sub">More tasks, always new</h3>
       <div class="ex-head">
         <div class="seg seg4" id="bw-ex-seg"><button type="button" aria-pressed="true">Towards each other</button><button type="button" aria-pressed="false">Catching up</button><button type="button" aria-pressed="false">Later start</button><button type="button" aria-pressed="false">Mixed and tricky</button></div>
         <button type="button" class="chip" id="bw-ex-new">New task</button>
@@ -370,50 +213,6 @@
         <p class="ex-q" id="bw-ex-q"></p>
         <div class="calc-out" id="bw-ex-sol" data-reveal></div>
       </div>
-    </section>
-
-    <section id="bw-calc">
-      <h2>Calculator with full working</h2>
-      <div class="vc-rows">
-        <div><div class="vc-label"><label for="bc-type">What happens?</label></div>
-          <select id="bc-type"><option value="meet">A and B drive towards each other</option><option value="catch">A catches up with B</option></select></div>
-        <div class="vc-in">
-          <label>Units <select id="bc-unit"><option value="kmh">km, km/h, minutes</option><option value="ms">m, m/s, seconds</option></select></label>
-        </div>
-        <div class="vc-in">
-          <label><span class="pword" id="bc-s-word"></span> <input type="text" inputmode="decimal" id="bc-s" value="240" autocomplete="off"> <span class="us"></span></label>
-        </div>
-        <div class="vc-in">
-          <label><span class="pword p1">Speed A</span> <input type="text" inputmode="decimal" id="bc-a" value="70" autocomplete="off"> <span class="uv"></span></label>
-          <label><span class="pword hf">Speed B</span> <input type="text" inputmode="decimal" id="bc-b" value="50" autocomplete="off"> <span class="uv"></span></label>
-        </div>
-        <div class="vc-in">
-          <label id="bc-first-box"><select id="bc-first" aria-label="Who starts earlier?"><option>A</option><option>B</option></select></label>
-          <label><span class="pword" id="bc-d-word"></span> <input type="text" inputmode="decimal" id="bc-d" value="0" autocomplete="off"> <span id="bc-ud"></span></label>
-        </div>
-        <div class="vc-in" id="bc-clock-box">
-          <label><span class="pword">First start at (optional)</span> <input type="text" id="bc-clock" value="" placeholder="8:30" autocomplete="off"></label>
-        </div>
-      </div>
-      <div class="calc-steps calc-out" id="bc-out" aria-live="polite" data-reveal></div>
-    </section>
-
-    <section>
-      <h2>What do you need it for?</h2>
-      <ul class="uses"><li><strong>Travelling</strong>When do I meet someone who is coming towards me?</li><li><strong>Railways</strong>Drawing timetables: where do two trains pass each other?</li><li><strong>Sport</strong>Chasing in a cycling race, catching up in a relay or lapping.</li><li><strong>Emergency services</strong>How long does it take for help to arrive?</li><li><strong>Work and pumps</strong>Two pumps fill a pool: here too you add up what both manage per hour.</li><li><strong>Comparing costs</strong>When does plan B become cheaper? That is an intersection too, see <a href="lineare-funktionen-nullstelle.html">linear functions</a>.</li></ul>
-    </section>
-
-    <section>
-      <h2>Common mistakes</h2>
-      <ul class="mistakes">
-        <li>Writing minutes as decimals: 1 h 30 min is 1.5 h, not 1.3 h.</li>
-        <li>Reading 0.4 h as 40 minutes: 0.4·60 = 24 minutes.</li>
-        <li>Mixing up the two types: towards each other means adding the distances, catching up means setting them equal.</li>
-        <li>Giving the head start to the wrong one: it belongs to the one in front.</li>
-        <li>Sharing out the time wrongly: whoever starts earlier drives longer, so t + 1 and not t − 1.</li>
-        <li>Forgetting the bracket: 20·(t + 1) = 20t + 20, not 20t + 1.</li>
-        <li>Giving only the time: if the place is asked too, put t into s = v·t.</li>
-      </ul>
     </section>
 
     <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> Every equation ends with a <strong>division</strong>. Practise it in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-geteilt">Play now</a></aside>
@@ -431,6 +230,7 @@
 <script src="../handy.js"></script>
 <script src="../reveal.js"></script>
 <script src="../terme.js"></script>
+<script src="../bewegung.js"></script>
 <script src="../bewegungsaufgaben.js"></script>
 </body>
 </html>
