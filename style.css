@@ -339,7 +339,7 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .lt-search input::placeholder { color: var(--muted); opacity: 1; }
 .rechner-teaser .lt-search { margin: 0 auto 2rem; }
 
-.topic-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+.topic-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 .topic-grid li { display: grid; }
 .topic-card, .lt-item {
   background: var(--surface); color: var(--text); text-decoration: none; overflow: hidden;
@@ -1768,3 +1768,27 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .binom .bv-q { font-size: 1.12rem; line-height: 1.6; }
 .binom table.cmp td:nth-child(2):last-child { white-space: normal; }
 @media (max-width: 520px) { .binom #bv-ex-seg { width: 100%; grid-template-columns: 1fr 1fr; border-radius: 16px; } }
+
+/* Ableitungsregeln (nutzt .pyth, .vek, .lin): u blau, v orange, Hochzahl n lila, Zahl c grün */
+.abl sup { font-size: .68em; line-height: 0; vertical-align: .55em; }
+.abl .cn { color: var(--pv); fill: var(--pv); }
+.pyth.abl .abl-pow text { fill: currentColor; font-family: var(--font); } .pyth.abl .abl-pow text.cn { fill: var(--pv); }
+.abl .abl-pow { display: block; width: 100%; max-width: 430px; height: auto; margin: .4rem 0 .8rem; }
+.abl .knob-head label.ca { color: var(--pa); } .abl .knob-head label.cb { color: var(--pb); }
+.abl .abl-ex { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.2rem 0; max-width: 760px; }
+.abl .abl-ex-h { margin: 0 0 .6rem; font-size: 1.2rem; } .abl .abl-ex-h .m { font-weight: 700; margin-left: .3rem; }
+.abl .abl-ex ol { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.abl .abl-ex li { counter-increment: s; display: grid; grid-template-columns: 1.7rem minmax(0, 1.1fr) minmax(0, 1fr); gap: .2rem .7rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); }
+.abl .abl-ex li::before { content: counter(s); font-size: .85rem; font-weight: 800; line-height: 1.7rem; text-align: center; border-radius: 50%; background: var(--primary); color: var(--on-primary); }
+.abl .abl-ex li .m { font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+.abl .why { color: var(--muted); font-size: .92rem; }
+.abl .abl-f { font-size: 1.35rem; font-weight: 800; text-align: center; padding: .6rem .5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-height: 4.2rem; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.abl .calc-out .vrow { line-height: 1.8; margin: .45rem 0; } .abl .calc-out .why { display: inline-block; margin-left: .9rem; }
+.abl .calc-out .vrow.res { font-size: 1.15em; } .abl .calc-out .hint { margin: .5rem 0 0; }
+.abl .seg4 { grid-template-columns: repeat(4, 1fr); }
+.abl .viz + p { margin-top: 1.3rem; } .abl h3.sub { margin-bottom: .6rem; } .abl .formel-row:not(:has(.formel-box)) { align-items: center; }
+@media (max-width: 600px) {
+  .abl .abl-ex { padding: .85rem .8rem; }
+  .abl .abl-ex li { grid-template-columns: 1.7rem minmax(0, 1fr); } .abl .abl-ex li .why { grid-column: 2; }
+  .abl .calc-out .why { display: block; margin-left: 0; line-height: 1.4; }
+}
