@@ -164,12 +164,25 @@
     <section>
       <h2>What do you need it for?</h2>
       <p><strong>Colours on the web</strong> are written as hex codes, for example #FF8800. Each pair of digits is red, green and blue, each from 00 to FF, so 0 to 255.</p>
-      <div class="hx-color">
-        <div class="hx-sw" id="hx-col-sw" aria-hidden="true"></div>
-        <div>
-          <div class="vc-in"><label><span>Colour #</span><input type="text" id="hx-col" value="FF8800" maxlength="7" autocapitalize="characters" spellcheck="false"></label></div>
+      <div class="viz hx-rgb">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="hx-r" class="cr">Red</label><input type="number" id="hx-r" value="255" min="0" max="255" step="1"></div>
+            <input type="range" id="hx-r-r" min="0" max="255" step="1" value="255" aria-label="Red">
+          </div>
+          <div>
+            <div class="knob-head"><label for="hx-g" class="cg">Green</label><input type="number" id="hx-g" value="136" min="0" max="255" step="1"></div>
+            <input type="range" id="hx-g-r" min="0" max="255" step="1" value="136" aria-label="Green">
+          </div>
+          <div>
+            <div class="knob-head"><label for="hx-b" class="cb">Blue</label><input type="number" id="hx-b" value="0" min="0" max="255" step="1"></div>
+            <input type="range" id="hx-b-r" min="0" max="255" step="1" value="0" aria-label="Blue">
+          </div>
+          <div class="knob-head"><label for="hx-col">Hex code #</label><input type="text" id="hx-col" value="FF8800" maxlength="7" autocapitalize="characters" spellcheck="false"></div>
           <div class="calc-out" id="hx-col-out" aria-live="polite"></div>
+          <p class="hint">Move the sliders or type a hex code. Try 255, 255, 0: red and green make yellow.</p>
         </div>
+        <div><svg class="fig hx-colfig" id="hx-col-fig" role="img" aria-label="Colour swatch with hex code"></svg></div>
       </div>
       <ul class="uses"><li><strong>1 byte = 2 hex digits</strong>8 bits are two groups of four, so exactly two hex digits: 00 to FF.</li><li><strong>Programming</strong>Memory addresses and error codes are often in hex, usually with 0x in front: 0x1F.</li><li><strong>Device addresses</strong>Every network card has a MAC address like 3C:22:FB:9A:10:07.</li></ul>
     </section>
