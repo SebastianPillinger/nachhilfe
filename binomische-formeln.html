@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Binomische Formeln einfach erklärt: (a + b)² = a² + 2ab + b² – Sebastian Pillinger, MSc</title>
-  <meta name="description" content="Terme umformen Teil 2: Die drei binomischen Formeln Schritt für Schritt mit Flächenbildern, rückwärts in Klammern zerlegen, Zufallsübungen zum Aufdecken und Rechner mit Rechenweg.">
+  <meta name="description" content="Terme umformen Teil 2: Die drei binomischen Formeln mit a und b, kurz und übersichtlich. Je ein Bild und ein Beispiel, dazu rückwärts in Klammern zerlegen, Zufallsübungen und Rechner.">
   <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/binomische-formeln.html">
   <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/binomische-formeln.html">
   <meta name="theme-color" content="#00528f">
@@ -40,224 +40,116 @@
       <span class="series-title">Terme umformen</span>
       <a href="herausheben.html">Teil 1: Herausheben</a><a aria-current="page" href="binomische-formeln.html">Teil 2: Binomische Formeln</a><a href="potenzregeln.html">Teil 3: Potenzregeln</a>
     </nav>
-    <h1>Binomische Formeln: einfach erklärt</h1>
+    <h1>Binomische Formeln</h1>
 
     <div class="intro">
       <div>
-        <p class="lead">Die binomischen Formeln sind <strong>Abkürzungen</strong>: Statt jedes Glied mit jedem zu multiplizieren, schreibst du das Ergebnis sofort hin.</p>
-        <div class="formel-row"><span class="formel big">(<span class="p1">a</span> + <span class="p2">b</span>)² = <span class="p1">a</span>² + <span class="hf">2ab</span> + <span class="p2">b</span>²</span></div>
-        <p>Es gibt drei davon. Du brauchst sie in <strong>beide Richtungen</strong>: zum Ausmultiplizieren und um aus einer Summe wieder Klammern zu machen.</p>
+        <p class="lead">Drei Abkürzungen fürs Ausmultiplizieren:</p>
+        <div class="bf-all">
+          <span class="formel">(<span class="p1">a</span> + <span class="p2">b</span>)² = <span class="p1">a</span>² + <span class="hf">2ab</span> + <span class="p2">b</span>²</span>
+          <span class="formel">(<span class="p1">a</span> − <span class="p2">b</span>)² = <span class="p1">a</span>² − <span class="hf">2ab</span> + <span class="p2">b</span>²</span>
+          <span class="formel">(<span class="p1">a</span> + <span class="p2">b</span>)·(<span class="p1">a</span> − <span class="p2">b</span>) = <span class="p1">a</span>² − <span class="p2">b</span>²</span>
+        </div>
       </div>
       <svg id="bf-intro" class="fig hfig" viewBox="0 0 240 212" role="img" aria-label="Quadrat mit Seite a + b, zerlegt in a², zweimal ab und b²"></svg>
     </div>
 
     <section>
-      <h2>Schritt 1: (a + b)² als Quadrat</h2>
-      <p>(a + b)² ist die Fläche eines Quadrats mit der Seite <span class="p1">a</span> + <span class="p2">b</span>. Zerschneide es, und du siehst <strong>vier Teile</strong>: ein großes Quadrat <span class="p1">a</span>², ein kleines Quadrat <span class="p2">b</span>² und <strong>zwei gleiche Rechtecke</strong> <span class="hf">a·b</span>.</p>
-      <div class="formel-row"><span class="formel">(<span class="p1">a</span> + <span class="p2">b</span>)² = <span class="p1">a</span>² + <span class="hf">2ab</span> + <span class="p2">b</span>²</span></div>
+      <h2>1. Formel: (a + b)²</h2>
+      <p>Das Quadrat mit der Seite <span class="p1">a</span> + <span class="p2">b</span> besteht aus <span class="p1">a</span>², <span class="p2">b</span>² und <strong>zwei</strong> Rechtecken <span class="hf">a·b</span>.</p>
       <div class="viz">
         <div class="panel">
           <div>
-            <div class="knob-head"><label for="bf1-a" class="p1">Länge a</label><input type="number" id="bf1-a" value="5" min="1" max="9" step="1"></div>
-            <input type="range" id="bf1-a-r" min="1" max="9" step="1" value="5" aria-label="Länge a">
+            <div class="knob-head"><label for="bf1-a" class="p1">a</label><input type="number" id="bf1-a" value="5" min="1" max="9" step="1"></div>
+            <input type="range" id="bf1-a-r" min="1" max="9" step="1" value="5" aria-label="a">
           </div>
           <div>
-            <div class="knob-head"><label for="bf1-b" class="p2">Länge b</label><input type="number" id="bf1-b" value="3" min="1" max="9" step="1"></div>
-            <input type="range" id="bf1-b-r" min="1" max="9" step="1" value="3" aria-label="Länge b">
+            <div class="knob-head"><label for="bf1-b" class="p2">b</label><input type="number" id="bf1-b" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="bf1-b-r" min="1" max="9" step="1" value="3" aria-label="b">
           </div>
-          <div class="seg" id="bf1-seg"><button type="button" aria-pressed="true">Ganzes Quadrat</button><button type="button" aria-pressed="false">Zerlegt</button></div>
+          <div class="seg" id="bf1-seg"><button type="button" aria-pressed="true">Ganz</button><button type="button" aria-pressed="false">Zerlegt</button></div>
           <div class="calc-out" id="bf1-out" aria-live="polite"></div>
         </div>
         <div class="bf-pic"><svg class="fig hfig" id="bf1-fig" role="img" aria-label="Quadrat mit Seite a + b in vier Teilen"></svg></div>
       </div>
-    </section>
-
-    <section>
-      <h2>Schritt 2: Was ist a, was ist b?</h2>
-      <p>In den Aufgaben steht selten a und b. Schreib dir zuerst heraus, was für a und was für b steht. Dann setzt du in die Formel ein.</p>
-      <p>Setz dabei <strong>Klammern</strong>: Wird 3x quadriert, dann auch die 3.</p>
-      <div class="formel-row"><span class="formel light">(3x)² = 9x²</span></div>
-      <div class="viz">
-        <div class="panel">
-          <div>
-            <label for="bf2-in" class="knob-head">Klammer</label>
-            <input type="text" id="bf2-in" value="(3x + 4)²" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="presets" id="bf2-presets">
-            <button type="button" class="chip">(x + 5)²</button>
-            <button type="button" class="chip">(3x + 4)²</button>
-            <button type="button" class="chip">(2x + 7y)²</button>
-            <button type="button" class="chip">(x² + 3)²</button>
-          </div>
-          <p class="hint">Hochzahl mit ^ oder ² schreiben, zum Beispiel (x + 5)^2.</p>
-        </div>
-        <div class="calc-out bf-way" id="bf2-out" aria-live="polite"></div>
+      <div class="task bf-ex">
+        <p><strong>Beispiel:</strong> <span class="m">(3x + 4)²</span> &ensp; mit <span class="m"><span class="p1">a = 3x</span></span> und <span class="m"><span class="p2">b = 4</span></span></p>
+        <p><span class="m">(3x + 4)²</span> = <span class="m"><span class="p1">(3x)²</span> + <span class="hf">2·3x·4</span> + <span class="p2">4²</span></span> = <b><span class="m">9x² + 24x + 16</span></b></p>
       </div>
     </section>
 
     <section>
-      <h2>Schritt 3: (a − b)² und warum am Ende + b² steht</h2>
-      <p>Jetzt ist die Seite um b <strong>kürzer</strong> als a. Du startest mit a² und schneidest zwei Streifen weg. Klick die vier Bilder der Reihe nach durch.</p>
-      <div class="formel-row"><span class="formel">(<span class="p1">a</span> − <span class="p2">b</span>)² = <span class="p1">a</span>² − <span class="hf">2ab</span> + <span class="p2">b</span>²</span></div>
+      <h2>2. Formel: (a − b)²</h2>
+      <p>Vom Quadrat a² werden zwei Streifen a·b weggeschnitten. Klick dich durch:</p>
       <div class="viz">
         <div class="panel">
           <div class="seg seg4" id="bf3-seg"><button type="button" aria-pressed="true">a²</button><button type="button" aria-pressed="false">− ab</button><button type="button" aria-pressed="false">− ab</button><button type="button" aria-pressed="false">+ b²</button></div>
           <div id="bf3-text" aria-live="polite">
-            <p><strong>1.</strong> Das ganze Quadrat hat die Fläche a².</p>
-            <p hidden><strong>2.</strong> Der rechte Streifen kommt weg. Er ist a hoch und b breit.</p>
-            <p hidden><strong>3.</strong> Der untere Streifen kommt weg, auch a·b. Aber die <span class="flip">rote Ecke</span> war schon weg: Du hast sie <strong>zweimal</strong> abgezogen.</p>
-            <p hidden><strong>4.</strong> Darum zählst du die Ecke b² einmal wieder dazu. Übrig bleibt genau (a − b)².</p>
+            <p>Das ganze Quadrat: a².</p>
+            <p hidden>Rechter Streifen weg: a·b.</p>
+            <p hidden>Unterer Streifen weg: a·b. Die <span class="flip">rote Ecke</span> ist jetzt <strong>zweimal</strong> weg.</p>
+            <p hidden>Also die Ecke b² einmal zurück. Übrig bleibt (a − b)².</p>
           </div>
           <div class="calc-out" id="bf3-out" aria-live="polite"></div>
           <div>
-            <div class="knob-head"><label for="bf3-a" class="p1">Länge a</label><input type="number" id="bf3-a" value="7" min="3" max="10" step="1"></div>
-            <input type="range" id="bf3-a-r" min="3" max="10" step="1" value="7" aria-label="Länge a">
+            <div class="knob-head"><label for="bf3-a" class="p1">a</label><input type="number" id="bf3-a" value="7" min="3" max="10" step="1"></div>
+            <input type="range" id="bf3-a-r" min="3" max="10" step="1" value="7" aria-label="a">
           </div>
           <div>
-            <div class="knob-head"><label for="bf3-b" class="p2">Länge b</label><input type="number" id="bf3-b" value="3" min="1" max="9" step="1"></div>
-            <input type="range" id="bf3-b-r" min="1" max="9" step="1" value="3" aria-label="Länge b">
+            <div class="knob-head"><label for="bf3-b" class="p2">b</label><input type="number" id="bf3-b" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="bf3-b-r" min="1" max="9" step="1" value="3" aria-label="b">
           </div>
         </div>
         <div class="bf-pic"><svg class="fig hfig" id="bf3-fig" role="img" aria-label="Quadrat a², von dem zwei Streifen a mal b weggeschnitten werden"></svg></div>
       </div>
-      <div class="task">
-        <p><strong>Aufgabe 1:</strong> Multipliziere aus: <span class="m">(4x − 3)²</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="p1">a = 4x</span>, &ensp; <span class="p2">b = 3</span></div>
-          <div class="vrow"><span class="p1">a² = (4x)² = 16x²</span></div>
-          <div class="vrow"><span class="hf">2ab = 2·4x·3 = 24x</span></div>
-          <div class="vrow"><span class="p2">b² = 9</span></div>
-          <div class="vrow"><b><span class="m">(4x − 3)²</span> = <span class="m">16x² − 24x + 9</span></b></div>
-          <div class="vrow hint">Das Minus steht nur in der Mitte. b² ist immer plus.</div>
-        </div>
+      <div class="task bf-ex">
+        <p><strong>Beispiel:</strong> <span class="m">(4x − 3)²</span> &ensp; mit <span class="m"><span class="p1">a = 4x</span></span> und <span class="m"><span class="p2">b = 3</span></span></p>
+        <p><span class="m">(4x − 3)²</span> = <span class="m"><span class="p1">(4x)²</span> − <span class="hf">2·4x·3</span> + <span class="p2">3²</span></span> = <b><span class="m">16x² − 24x + 9</span></b></p>
       </div>
     </section>
 
     <section>
-      <h2>Schritt 4: (a + b)·(a − b)</h2>
-      <p>Hier steht einmal plus und einmal minus. Beim Ausmultiplizieren heben sich +ab und −ab auf, die Mitte <strong>fällt weg</strong>.</p>
-      <div class="formel-row"><span class="formel">(<span class="p1">a</span> + <span class="p2">b</span>)·(<span class="p1">a</span> − <span class="p2">b</span>) = <span class="p1">a</span>² − <span class="p2">b</span>²</span></div>
-      <p>Im Bild: Vom Quadrat a² fehlt die Ecke b². Leg den orangen Streifen um, und es wird ein Rechteck mit den Seiten a + b und a − b.</p>
+      <h2>3. Formel: (a + b)·(a − b)</h2>
+      <p>+ab und −ab heben sich auf, die Mitte fällt weg. Im Bild: a² ohne die Ecke b² wird zu einem Rechteck.</p>
       <div class="viz">
         <div class="panel">
           <div>
-            <div class="knob-head"><label for="bf4-a" class="p1">Länge a</label><input type="number" id="bf4-a" value="6" min="2" max="10" step="1"></div>
-            <input type="range" id="bf4-a-r" min="2" max="10" step="1" value="6" aria-label="Länge a">
+            <div class="knob-head"><label for="bf4-a" class="p1">a</label><input type="number" id="bf4-a" value="6" min="2" max="10" step="1"></div>
+            <input type="range" id="bf4-a-r" min="2" max="10" step="1" value="6" aria-label="a">
           </div>
           <div>
-            <div class="knob-head"><label for="bf4-b" class="p2">Länge b</label><input type="number" id="bf4-b" value="2" min="1" max="9" step="1"></div>
-            <input type="range" id="bf4-b-r" min="1" max="9" step="1" value="2" aria-label="Länge b">
+            <div class="knob-head"><label for="bf4-b" class="p2">b</label><input type="number" id="bf4-b" value="2" min="1" max="9" step="1"></div>
+            <input type="range" id="bf4-b-r" min="1" max="9" step="1" value="2" aria-label="b">
           </div>
           <div class="seg" id="bf4-seg"><button type="button" aria-pressed="true">a² − b²</button><button type="button" aria-pressed="false">Umlegen</button></div>
           <div class="calc-out" id="bf4-out" aria-live="polite"></div>
         </div>
         <div class="bf-pic"><svg class="fig hfig" id="bf4-fig" role="img" aria-label="Quadrat a² ohne Ecke b², umgelegt zu einem Rechteck"></svg></div>
       </div>
-      <div class="task">
-        <p><strong>Aufgabe 2:</strong> Multipliziere aus: <span class="m">(5x + 2y)·(5x − 2y)</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">Für a steht <span class="p1">5x</span>, für b steht <span class="p2">2y</span>.</div>
-          <div class="vrow"><span class="p1">(5x)² = 25x²</span>, &ensp; <span class="p2">(2y)² = 4y²</span></div>
-          <div class="vrow"><b><span class="m">(5x + 2y)·(5x − 2y)</span> = <span class="m">25x² − 4y²</span></b></div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Aufgabe 3:</strong> Rechne im Kopf: <span class="m">52 · 48</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="m">52·48</span> = <span class="m">(50 + 2)·(50 − 2)</span></div>
-          <div class="vrow"><b>= <span class="m">50² − 2²</span> = <span class="m">2500 − 4</span> = 2496</b></div>
-        </div>
+      <div class="task bf-ex">
+        <p><strong>Beispiel:</strong> <span class="m">(5x + 2)·(5x − 2)</span> &ensp; mit <span class="m"><span class="p1">a = 5x</span></span> und <span class="m"><span class="p2">b = 2</span></span></p>
+        <p><span class="m">(5x + 2)·(5x − 2)</span> = <span class="m"><span class="p1">(5x)²</span> − <span class="p2">2²</span></span> = <b><span class="m">25x² − 4</span></b></p>
       </div>
     </section>
 
     <section>
-      <h2>Schritt 5: Rückwärts: aus der Summe werden Klammern</h2>
-      <p>Das ist die Richtung, die oft schwerfällt. Geh immer gleich vor:</p>
+      <h2>Rückwärts: Klammern finden</h2>
       <ol class="mini-list">
-        <li>Suche <strong>zwei Quadrate</strong>. Ihre Wurzeln sind a und b.</li>
-        <li>Bei drei Gliedern: Prüfe die <strong>Mitte</strong>. Ist sie genau 2·a·b?</li>
-        <li>Das <strong>Vorzeichen der Mitte</strong> kommt in die Klammer.</li>
-        <li>Bei zwei Gliedern muss ein <strong>Minus</strong> dazwischen stehen, dann ist es (a + b)·(a − b).</li>
+        <li>Zwei Quadrate suchen: Das sind <span class="p1">a</span>² und <span class="p2">b</span>².</li>
+        <li>Drei Glieder: Die Mitte muss genau <span class="hf">2ab</span> sein. Ihr Vorzeichen kommt in die Klammer.</li>
+        <li>Zwei Glieder mit Minus: <span class="m">(a + b)·(a − b)</span>.</li>
       </ol>
-      <div class="viz">
-        <div class="panel">
-          <div>
-            <label for="bf5-in" class="knob-head">Term</label>
-            <input type="text" id="bf5-in" value="x² + 6x + 9" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="presets" id="bf5-presets">
-            <button type="button" class="chip">x² + 6x + 9</button>
-            <button type="button" class="chip">4x² − 20x + 25</button>
-            <button type="button" class="chip">9x² − 16</button>
-            <button type="button" class="chip">x² + 10x + 16</button>
-            <button type="button" class="chip">x² + 9</button>
-          </div>
-          <p class="hint">Zwei Beispiele sind Fallen. Findest du sie, bevor du klickst?</p>
-        </div>
-        <div class="calc-out bf-way" id="bf5-out" aria-live="polite"></div>
+      <div class="task bf-ex">
+        <p><strong>Beispiele:</strong></p>
+        <p><span class="m"><span class="p1">x²</span> + <span class="hf">6x</span> + <span class="p2">9</span></span> = <b><span class="m">(x + 3)²</span></b> &ensp; Mitte: <span class="m"><span class="hf">2·x·3 = 6x</span></span> ✓</p>
+        <p><span class="m"><span class="p1">9x²</span> − <span class="p2">16</span></span> = <b><span class="m">(3x + 4)·(3x − 4)</span></b></p>
+        <p><span class="m">x² + 10x + 16</span> passt nicht, Mitte wäre <span class="m"><span class="hf">2·x·4 = 8x</span></span> ✗</p>
       </div>
-      <div class="task">
-        <p><strong>Aufgabe 4:</strong> Ergänze die Lücken: <span class="m">x² − ▢ + 49 = (x − ▢)²</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="p2">b² = 49 → b = 7</span></div>
-          <div class="vrow"><span class="hf">2ab = 2·x·7 = 14x</span></div>
-          <div class="vrow"><b><span class="m">x² − 14x + 49</span> = <span class="m">(x − 7)²</span></b></div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Aufgabe 5:</strong> Ergänze die Lücken: <span class="m">x² + 12x + ▢ = (x + ▢)²</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">Die Mitte ist 2ab, also ist b die <strong>Hälfte</strong> von 12: <span class="p2">b = 6</span></div>
-          <div class="vrow"><span class="p2">b² = 6² = 36</span></div>
-          <div class="vrow"><b><span class="m">x² + 12x + 36</span> = <span class="m">(x + 6)²</span></b></div>
-          <div class="vrow hint">Dieser Trick heißt quadratische Ergänzung.</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Schritt 6: Zuerst herausheben, dann die Formel</h2>
-      <p>Manchmal versteckt sich die Formel. Schau immer zuerst, ob du einen gemeinsamen Faktor <a href="herausheben.html">herausheben</a> kannst.</p>
-      <div class="formel-row"><span class="formel light">3x² + 12x + 12 = <span class="hf">3</span>·(x² + 4x + 4) = <span class="hf">3</span>·(x + 2)²</span></div>
-      <div class="task">
-        <p><strong>Aufgabe 6:</strong> Zerlege in Klammern: <span class="m">2x² − 50</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">2 und 50 sind keine Quadrate, aber beide durch 2 teilbar:</div>
-          <div class="vrow"><span class="m">2x² − 50</span> = <span class="m"><span class="hf">2</span>·(x² − 25)</span></div>
-          <div class="vrow"><b>= <span class="m"><span class="hf">2</span>·(x + 5)·(x − 5)</span></b></div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Aufgabe 7:</strong> Zerlege in Klammern: <span class="m">−x² + 8x − 16</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">Vor den Quadraten steht minus. Hebe −1 heraus, jedes Vorzeichen dreht sich um:</div>
-          <div class="vrow"><span class="m">−x² + 8x − 16</span> = <span class="m">−(x² − 8x + 16)</span></div>
-          <div class="vrow"><b>= <span class="m">−(x − 4)²</span></b></div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Aufgabe 8 (für Profis):</strong> Zerlege so weit wie möglich: <span class="m">x⁴ − 16</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="p1">x⁴ = (x²)²</span>, &ensp; <span class="p2">16 = 4²</span></div>
-          <div class="vrow"><span class="m">x⁴ − 16</span> = <span class="m">(x² + 4)·(x² − 4)</span></div>
-          <div class="vrow">x² − 4 ist wieder eine Differenz von Quadraten, x² + 4 nicht:</div>
-          <div class="vrow"><b>= <span class="m">(x² + 4)·(x + 2)·(x − 2)</span></b></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Alle Formeln auf einen Blick</h2>
-      <div class="formel-row">
-        <div class="formel-box"><span>1. binomische Formel</span><span class="formel">(a + b)² = a² + 2ab + b²</span></div>
-        <div class="formel-box"><span>2. binomische Formel</span><span class="formel">(a − b)² = a² − 2ab + b²</span></div>
-        <div class="formel-box"><span>3. binomische Formel</span><span class="formel">(a + b)·(a − b) = a² − b²</span></div>
-      </div>
+      <p class="hint">Passt es nicht gleich? Zuerst <a href="herausheben.html">herausheben</a>: <span class="m">2x² − 50 = 2·(x² − 25)</span> = <span class="m">2·(x + 5)·(x − 5)</span>.</p>
     </section>
 
     <section id="bf-ex">
       <h2>Übungen</h2>
-      <p>Hier bekommst du so viele Aufgaben, wie du willst. Bei „Fies gemischt“ musst du manchmal zuerst herausheben, und bei manchen Termen passt gar keine Formel.</p>
       <div class="ex-head">
         <div class="seg seg3" id="bf-ex-seg"><button type="button" aria-pressed="true">Ausmultiplizieren</button><button type="button" aria-pressed="false">Rückwärts</button><button type="button" aria-pressed="false">Fies gemischt</button></div>
         <button type="button" class="chip" id="bf-ex-new">Neue Aufgabe</button>
@@ -269,34 +161,28 @@
     </section>
 
     <section id="bf-calc">
-      <h2>Rechner mit Rechenweg</h2>
-      <p>Der Rechner kann beide Richtungen: Gib Klammern ein, dann multipliziert er aus. Gib eine Summe ein, dann sucht er die Klammern.</p>
+      <h2>Rechner</h2>
+      <p>Klammern eingeben zum Ausmultiplizieren, eine Summe eingeben zum Zerlegen.</p>
       <div class="vc-rows">
-        <div><div class="vc-label"><label for="bc-in">Term</label></div><input type="text" id="bc-in" class="hc-in" value="12x² − 36x + 27" autocomplete="off" spellcheck="false"></div>
-          <div class="presets" id="bc-presets">
-            <button type="button" class="chip">12x² − 36x + 27</button>
-            <button type="button" class="chip">(−2x + 5)²</button>
-            <button type="button" class="chip">3(x + 4)(x − 4)</button>
-            <button type="button" class="chip">49x² − 4y²</button>
-          </div>
+        <div><div class="vc-label"><label for="bc-in">Term</label></div><input type="text" id="bc-in" class="hc-in" value="(2x + 5)²" autocomplete="off" spellcheck="false"></div>
+        <div class="presets" id="bc-presets">
+          <button type="button" class="chip">(2x + 5)²</button>
+          <button type="button" class="chip">(−2x + 5)²</button>
+          <button type="button" class="chip">12x² − 36x + 27</button>
+          <button type="button" class="chip">49x² − 4y²</button>
+        </div>
       </div>
       <div class="calc-steps calc-out" id="bc-out" aria-live="polite" data-reveal></div>
-      <p class="hint">Ganze Zahlen und Buchstaben, Hochzahlen mit ^ oder ². Das Malzeichen kannst du weglassen.</p>
-    </section>
-
-    <section>
-      <h2>Wofür brauchst du das?</h2>
-      <ul class="uses"><li><strong>Gleichungen lösen</strong>x² − 9 = 0 wird zu (x + 3)·(x − 3) = 0. Also x = −3 oder x = 3.</li><li><strong>Scheitelform</strong>Damit kommst du von der Scheitelform zur allgemeinen Form. Siehe <a href="quadratische-funktionen-scheitel.html">Quadratische Funktionen: Scheitelform</a>.</li><li><strong>Brüche kürzen</strong>(x² − 25)/(x + 5) = (x + 5)·(x − 5)/(x + 5) = x − 5, solange x nicht −5 ist.</li><li><strong>Kopfrechnen</strong>31² = (30 + 1)² = 900 + 60 + 1 = 961.</li><li><strong>Satz des Pythagoras</strong>Mit demselben Quadrat (a + b)² kann man a² + b² = c² beweisen. Siehe <a href="pythagoras.html">Satz des Pythagoras</a>.</li></ul>
+      <p class="hint">Hochzahlen mit ^ oder ². Nur ganze Zahlen.</p>
     </section>
 
     <section>
       <h2>Typische Fehler</h2>
       <ul class="mistakes">
-        <li>Die Mitte vergessen: (x + 3)² ist nicht x² + 9, sondern x² + 6x + 9.</li>
-        <li>Nur den Buchstaben quadrieren: (3x)² = 9x², nicht 3x².</li>
-        <li>Minus vor b²: (x − 4)² = x² − 8x + 16, nicht x² − 8x − 16.</li>
-        <li>Die Mitte nicht prüfen: x² + 10x + 16 ist nicht (x + 4)², denn 2·x·4 = 8x.</li>
-        <li>Eine Summe zerlegen: x² + 9 ist nicht (x + 3)·(x − 3). Das wäre x² − 9.</li>
+        <li>Mitte vergessen: <span class="m">(a + b)²</span> ist nicht <span class="m">a² + b²</span>.</li>
+        <li>Falsches Vorzeichen: Bei <span class="m">(a − b)²</span> steht am Ende <span class="m">+ b²</span>.</li>
+        <li>Zahl nicht mitquadriert: <span class="m">(3x)² = 9x²</span>, nicht <span class="m">3x²</span>.</li>
+        <li><span class="m">a² + b²</span> kann man nicht in Klammern zerlegen, nur <span class="m">a² − b²</span>.</li>
       </ul>
     </section>
 

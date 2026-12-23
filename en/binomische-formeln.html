@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Binomial formulas explained simply: (a + b)² = a² + 2ab + b² – Sebastian Pillinger, MSc</title>
-  <meta name="description" content="Rearranging expressions part 2: the three binomial formulas step by step with area pictures, factorising backwards, random practice tasks to reveal and a calculator with full working.">
+  <meta name="description" content="Rearranging expressions part 2: the three binomial formulas with a and b, short and clear. One picture and one example each, plus factorising backwards, random practice tasks and a calculator.">
   <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/binomische-formeln.html">
   <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/binomische-formeln.html">
   <meta name="theme-color" content="#00528f">
@@ -40,224 +40,116 @@
       <span class="series-title">Rearranging expressions</span>
       <a href="herausheben.html">Part 1: Factoring out</a><a aria-current="page" href="binomische-formeln.html">Part 2: Binomial formulas</a><a href="potenzregeln.html">Part 3: Laws of exponents</a>
     </nav>
-    <h1>Binomial formulas: explained simply</h1>
+    <h1>Binomial formulas</h1>
 
     <div class="intro">
       <div>
-        <p class="lead">The binomial formulas are <strong>shortcuts</strong>: instead of multiplying every term by every term, you write down the result straight away.</p>
-        <div class="formel-row"><span class="formel big">(<span class="p1">a</span> + <span class="p2">b</span>)² = <span class="p1">a</span>² + <span class="hf">2ab</span> + <span class="p2">b</span>²</span></div>
-        <p>There are three of them. You need them in <strong>both directions</strong>: to expand brackets and to turn a sum back into brackets.</p>
+        <p class="lead">Three shortcuts for expanding brackets:</p>
+        <div class="bf-all">
+          <span class="formel">(<span class="p1">a</span> + <span class="p2">b</span>)² = <span class="p1">a</span>² + <span class="hf">2ab</span> + <span class="p2">b</span>²</span>
+          <span class="formel">(<span class="p1">a</span> − <span class="p2">b</span>)² = <span class="p1">a</span>² − <span class="hf">2ab</span> + <span class="p2">b</span>²</span>
+          <span class="formel">(<span class="p1">a</span> + <span class="p2">b</span>)·(<span class="p1">a</span> − <span class="p2">b</span>) = <span class="p1">a</span>² − <span class="p2">b</span>²</span>
+        </div>
       </div>
       <svg id="bf-intro" class="fig hfig" viewBox="0 0 240 212" role="img" aria-label="Square with side a + b, split into a², two times ab, and b²"></svg>
     </div>
 
     <section>
-      <h2>Step 1: (a + b)² as a square</h2>
-      <p>(a + b)² is the area of a square with side <span class="p1">a</span> + <span class="p2">b</span>. Cut it up and you see <strong>four parts</strong>: a big square <span class="p1">a</span>², a small square <span class="p2">b</span>² and <strong>two equal rectangles</strong> <span class="hf">a·b</span>.</p>
-      <div class="formel-row"><span class="formel">(<span class="p1">a</span> + <span class="p2">b</span>)² = <span class="p1">a</span>² + <span class="hf">2ab</span> + <span class="p2">b</span>²</span></div>
+      <h2>1. formula: (a + b)²</h2>
+      <p>The square with side <span class="p1">a</span> + <span class="p2">b</span> is made of <span class="p1">a</span>², <span class="p2">b</span>² and <strong>two</strong> rectangles <span class="hf">a·b</span>.</p>
       <div class="viz">
         <div class="panel">
           <div>
-            <div class="knob-head"><label for="bf1-a" class="p1">Length a</label><input type="number" id="bf1-a" value="5" min="1" max="9" step="1"></div>
-            <input type="range" id="bf1-a-r" min="1" max="9" step="1" value="5" aria-label="Length a">
+            <div class="knob-head"><label for="bf1-a" class="p1">a</label><input type="number" id="bf1-a" value="5" min="1" max="9" step="1"></div>
+            <input type="range" id="bf1-a-r" min="1" max="9" step="1" value="5" aria-label="a">
           </div>
           <div>
-            <div class="knob-head"><label for="bf1-b" class="p2">Length b</label><input type="number" id="bf1-b" value="3" min="1" max="9" step="1"></div>
-            <input type="range" id="bf1-b-r" min="1" max="9" step="1" value="3" aria-label="Length b">
+            <div class="knob-head"><label for="bf1-b" class="p2">b</label><input type="number" id="bf1-b" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="bf1-b-r" min="1" max="9" step="1" value="3" aria-label="b">
           </div>
-          <div class="seg" id="bf1-seg"><button type="button" aria-pressed="true">Whole square</button><button type="button" aria-pressed="false">Cut up</button></div>
+          <div class="seg" id="bf1-seg"><button type="button" aria-pressed="true">Whole</button><button type="button" aria-pressed="false">Cut up</button></div>
           <div class="calc-out" id="bf1-out" aria-live="polite"></div>
         </div>
         <div class="bf-pic"><svg class="fig hfig" id="bf1-fig" role="img" aria-label="Square with side a + b in four parts"></svg></div>
       </div>
-    </section>
-
-    <section>
-      <h2>Step 2: What is a, what is b?</h2>
-      <p>Tasks rarely use the letters a and b. First write down what stands for a and what stands for b. Then put them into the formula.</p>
-      <p>Use <strong>brackets</strong> when you do: if you square 3x, the 3 is squared too.</p>
-      <div class="formel-row"><span class="formel light">(3x)² = 9x²</span></div>
-      <div class="viz">
-        <div class="panel">
-          <div>
-            <label for="bf2-in" class="knob-head">Bracket</label>
-            <input type="text" id="bf2-in" value="(3x + 4)²" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="presets" id="bf2-presets">
-            <button type="button" class="chip">(x + 5)²</button>
-            <button type="button" class="chip">(3x + 4)²</button>
-            <button type="button" class="chip">(2x + 7y)²</button>
-            <button type="button" class="chip">(x² + 3)²</button>
-          </div>
-          <p class="hint">Write powers with ^ or ², for example (x + 5)^2.</p>
-        </div>
-        <div class="calc-out bf-way" id="bf2-out" aria-live="polite"></div>
+      <div class="task bf-ex">
+        <p><strong>Example:</strong> <span class="m">(3x + 4)²</span> &ensp; with <span class="m"><span class="p1">a = 3x</span></span> and <span class="m"><span class="p2">b = 4</span></span></p>
+        <p><span class="m">(3x + 4)²</span> = <span class="m"><span class="p1">(3x)²</span> + <span class="hf">2·3x·4</span> + <span class="p2">4²</span></span> = <b><span class="m">9x² + 24x + 16</span></b></p>
       </div>
     </section>
 
     <section>
-      <h2>Step 3: (a − b)² and why it ends with + b²</h2>
-      <p>Now the side is <strong>shorter</strong> than a by b. You start with a² and cut off two strips. Click through the four pictures in order.</p>
-      <div class="formel-row"><span class="formel">(<span class="p1">a</span> − <span class="p2">b</span>)² = <span class="p1">a</span>² − <span class="hf">2ab</span> + <span class="p2">b</span>²</span></div>
+      <h2>2. formula: (a − b)²</h2>
+      <p>Two strips a·b are cut off the square a². Click through:</p>
       <div class="viz">
         <div class="panel">
           <div class="seg seg4" id="bf3-seg"><button type="button" aria-pressed="true">a²</button><button type="button" aria-pressed="false">− ab</button><button type="button" aria-pressed="false">− ab</button><button type="button" aria-pressed="false">+ b²</button></div>
           <div id="bf3-text" aria-live="polite">
-            <p><strong>1.</strong> The whole square has the area a².</p>
-            <p hidden><strong>2.</strong> The right strip goes. It is a high and b wide.</p>
-            <p hidden><strong>3.</strong> The bottom strip goes, also a·b. But the <span class="flip">red corner</span> was already gone: you have subtracted it <strong>twice</strong>.</p>
-            <p hidden><strong>4.</strong> So you add the corner b² back once. What is left is exactly (a − b)².</p>
+            <p>The whole square: a².</p>
+            <p hidden>Right strip off: a·b.</p>
+            <p hidden>Bottom strip off: a·b. The <span class="flip">red corner</span> is now gone <strong>twice</strong>.</p>
+            <p hidden>So put the corner b² back once. (a − b)² is left.</p>
           </div>
           <div class="calc-out" id="bf3-out" aria-live="polite"></div>
           <div>
-            <div class="knob-head"><label for="bf3-a" class="p1">Length a</label><input type="number" id="bf3-a" value="7" min="3" max="10" step="1"></div>
-            <input type="range" id="bf3-a-r" min="3" max="10" step="1" value="7" aria-label="Length a">
+            <div class="knob-head"><label for="bf3-a" class="p1">a</label><input type="number" id="bf3-a" value="7" min="3" max="10" step="1"></div>
+            <input type="range" id="bf3-a-r" min="3" max="10" step="1" value="7" aria-label="a">
           </div>
           <div>
-            <div class="knob-head"><label for="bf3-b" class="p2">Length b</label><input type="number" id="bf3-b" value="3" min="1" max="9" step="1"></div>
-            <input type="range" id="bf3-b-r" min="1" max="9" step="1" value="3" aria-label="Length b">
+            <div class="knob-head"><label for="bf3-b" class="p2">b</label><input type="number" id="bf3-b" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="bf3-b-r" min="1" max="9" step="1" value="3" aria-label="b">
           </div>
         </div>
         <div class="bf-pic"><svg class="fig hfig" id="bf3-fig" role="img" aria-label="Square a² with two strips a times b cut off"></svg></div>
       </div>
-      <div class="task">
-        <p><strong>Task 1:</strong> Expand: <span class="m">(4x − 3)²</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="p1">a = 4x</span>, &ensp; <span class="p2">b = 3</span></div>
-          <div class="vrow"><span class="p1">a² = (4x)² = 16x²</span></div>
-          <div class="vrow"><span class="hf">2ab = 2·4x·3 = 24x</span></div>
-          <div class="vrow"><span class="p2">b² = 9</span></div>
-          <div class="vrow"><b><span class="m">(4x − 3)²</span> = <span class="m">16x² − 24x + 9</span></b></div>
-          <div class="vrow hint">The minus is only in the middle. b² is always plus.</div>
-        </div>
+      <div class="task bf-ex">
+        <p><strong>Example:</strong> <span class="m">(4x − 3)²</span> &ensp; with <span class="m"><span class="p1">a = 4x</span></span> and <span class="m"><span class="p2">b = 3</span></span></p>
+        <p><span class="m">(4x − 3)²</span> = <span class="m"><span class="p1">(4x)²</span> − <span class="hf">2·4x·3</span> + <span class="p2">3²</span></span> = <b><span class="m">16x² − 24x + 9</span></b></p>
       </div>
     </section>
 
     <section>
-      <h2>Step 4: (a + b)·(a − b)</h2>
-      <p>Here you have one plus and one minus. When you expand, +ab and −ab cancel out, so the middle <strong>disappears</strong>.</p>
-      <div class="formel-row"><span class="formel">(<span class="p1">a</span> + <span class="p2">b</span>)·(<span class="p1">a</span> − <span class="p2">b</span>) = <span class="p1">a</span>² − <span class="p2">b</span>²</span></div>
-      <p>In the picture: the corner b² is missing from the square a². Move the orange strip and you get a rectangle with the sides a + b and a − b.</p>
+      <h2>3. formula: (a + b)·(a − b)</h2>
+      <p>+ab and −ab cancel out, so there is no middle term. In the picture: a² without the corner b² becomes a rectangle.</p>
       <div class="viz">
         <div class="panel">
           <div>
-            <div class="knob-head"><label for="bf4-a" class="p1">Length a</label><input type="number" id="bf4-a" value="6" min="2" max="10" step="1"></div>
-            <input type="range" id="bf4-a-r" min="2" max="10" step="1" value="6" aria-label="Length a">
+            <div class="knob-head"><label for="bf4-a" class="p1">a</label><input type="number" id="bf4-a" value="6" min="2" max="10" step="1"></div>
+            <input type="range" id="bf4-a-r" min="2" max="10" step="1" value="6" aria-label="a">
           </div>
           <div>
-            <div class="knob-head"><label for="bf4-b" class="p2">Length b</label><input type="number" id="bf4-b" value="2" min="1" max="9" step="1"></div>
-            <input type="range" id="bf4-b-r" min="1" max="9" step="1" value="2" aria-label="Length b">
+            <div class="knob-head"><label for="bf4-b" class="p2">b</label><input type="number" id="bf4-b" value="2" min="1" max="9" step="1"></div>
+            <input type="range" id="bf4-b-r" min="1" max="9" step="1" value="2" aria-label="b">
           </div>
           <div class="seg" id="bf4-seg"><button type="button" aria-pressed="true">a² − b²</button><button type="button" aria-pressed="false">Move strip</button></div>
           <div class="calc-out" id="bf4-out" aria-live="polite"></div>
         </div>
         <div class="bf-pic"><svg class="fig hfig" id="bf4-fig" role="img" aria-label="Square a² without the corner b², rearranged into a rectangle"></svg></div>
       </div>
-      <div class="task">
-        <p><strong>Task 2:</strong> Expand: <span class="m">(5x + 2y)·(5x − 2y)</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="p1">5x</span> stands for a, <span class="p2">2y</span> stands for b.</div>
-          <div class="vrow"><span class="p1">(5x)² = 25x²</span>, &ensp; <span class="p2">(2y)² = 4y²</span></div>
-          <div class="vrow"><b><span class="m">(5x + 2y)·(5x − 2y)</span> = <span class="m">25x² − 4y²</span></b></div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Task 3:</strong> Work out in your head: <span class="m">52 · 48</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="m">52·48</span> = <span class="m">(50 + 2)·(50 − 2)</span></div>
-          <div class="vrow"><b>= <span class="m">50² − 2²</span> = <span class="m">2500 − 4</span> = 2496</b></div>
-        </div>
+      <div class="task bf-ex">
+        <p><strong>Example:</strong> <span class="m">(5x + 2)·(5x − 2)</span> &ensp; with <span class="m"><span class="p1">a = 5x</span></span> and <span class="m"><span class="p2">b = 2</span></span></p>
+        <p><span class="m">(5x + 2)·(5x − 2)</span> = <span class="m"><span class="p1">(5x)²</span> − <span class="p2">2²</span></span> = <b><span class="m">25x² − 4</span></b></p>
       </div>
     </section>
 
     <section>
-      <h2>Step 5: Backwards: turn the sum into brackets</h2>
-      <p>This is the direction many find hard. Always do it the same way:</p>
+      <h2>Backwards: finding the brackets</h2>
       <ol class="mini-list">
-        <li>Find <strong>two squares</strong>. Their roots are a and b.</li>
-        <li>With three terms: check the <strong>middle</strong>. Is it exactly 2·a·b?</li>
-        <li>The <strong>sign of the middle</strong> goes into the bracket.</li>
-        <li>With two terms there must be a <strong>minus</strong> between them, then it is (a + b)·(a − b).</li>
+        <li>Find two squares: these are <span class="p1">a</span>² and <span class="p2">b</span>².</li>
+        <li>Three terms: the middle must be exactly <span class="hf">2ab</span>. Its sign goes into the bracket.</li>
+        <li>Two terms with a minus: <span class="m">(a + b)·(a − b)</span>.</li>
       </ol>
-      <div class="viz">
-        <div class="panel">
-          <div>
-            <label for="bf5-in" class="knob-head">Expression</label>
-            <input type="text" id="bf5-in" value="x² + 6x + 9" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="presets" id="bf5-presets">
-            <button type="button" class="chip">x² + 6x + 9</button>
-            <button type="button" class="chip">4x² − 20x + 25</button>
-            <button type="button" class="chip">9x² − 16</button>
-            <button type="button" class="chip">x² + 10x + 16</button>
-            <button type="button" class="chip">x² + 9</button>
-          </div>
-          <p class="hint">Two of these are traps. Can you spot them before you click?</p>
-        </div>
-        <div class="calc-out bf-way" id="bf5-out" aria-live="polite"></div>
+      <div class="task bf-ex">
+        <p><strong>Examples:</strong></p>
+        <p><span class="m"><span class="p1">x²</span> + <span class="hf">6x</span> + <span class="p2">9</span></span> = <b><span class="m">(x + 3)²</span></b> &ensp; middle: <span class="m"><span class="hf">2·x·3 = 6x</span></span> ✓</p>
+        <p><span class="m"><span class="p1">9x²</span> − <span class="p2">16</span></span> = <b><span class="m">(3x + 4)·(3x − 4)</span></b></p>
+        <p><span class="m">x² + 10x + 16</span> does not fit, the middle would be <span class="m"><span class="hf">2·x·4 = 8x</span></span> ✗</p>
       </div>
-      <div class="task">
-        <p><strong>Task 4:</strong> Fill in the gaps: <span class="m">x² − ▢ + 49 = (x − ▢)²</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="p2">b² = 49 → b = 7</span></div>
-          <div class="vrow"><span class="hf">2ab = 2·x·7 = 14x</span></div>
-          <div class="vrow"><b><span class="m">x² − 14x + 49</span> = <span class="m">(x − 7)²</span></b></div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Task 5:</strong> Fill in the gaps: <span class="m">x² + 12x + ▢ = (x + ▢)²</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">The middle is 2ab, so b is <strong>half</strong> of 12: <span class="p2">b = 6</span></div>
-          <div class="vrow"><span class="p2">b² = 6² = 36</span></div>
-          <div class="vrow"><b><span class="m">x² + 12x + 36</span> = <span class="m">(x + 6)²</span></b></div>
-          <div class="vrow hint">This trick is called completing the square.</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Step 6: Factor out first, then use the formula</h2>
-      <p>Sometimes the formula is hidden. Always check first whether you can <a href="herausheben.html">factor out</a> something common.</p>
-      <div class="formel-row"><span class="formel light">3x² + 12x + 12 = <span class="hf">3</span>·(x² + 4x + 4) = <span class="hf">3</span>·(x + 2)²</span></div>
-      <div class="task">
-        <p><strong>Task 6:</strong> Factorise: <span class="m">2x² − 50</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">2 and 50 are not squares, but both can be divided by 2:</div>
-          <div class="vrow"><span class="m">2x² − 50</span> = <span class="m"><span class="hf">2</span>·(x² − 25)</span></div>
-          <div class="vrow"><b>= <span class="m"><span class="hf">2</span>·(x + 5)·(x − 5)</span></b></div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Task 7:</strong> Factorise: <span class="m">−x² + 8x − 16</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow">There is a minus in front of the squares. Take out −1, every sign flips:</div>
-          <div class="vrow"><span class="m">−x² + 8x − 16</span> = <span class="m">−(x² − 8x + 16)</span></div>
-          <div class="vrow"><b>= <span class="m">−(x − 4)²</span></b></div>
-        </div>
-      </div>
-      <div class="task">
-        <p><strong>Task 8 (advanced):</strong> Factorise as far as possible: <span class="m">x⁴ − 16</span></p>
-        <div class="calc-out" data-reveal>
-          <div class="vrow"><span class="p1">x⁴ = (x²)²</span>, &ensp; <span class="p2">16 = 4²</span></div>
-          <div class="vrow"><span class="m">x⁴ − 16</span> = <span class="m">(x² + 4)·(x² − 4)</span></div>
-          <div class="vrow">x² − 4 is a difference of squares again, x² + 4 is not:</div>
-          <div class="vrow"><b>= <span class="m">(x² + 4)·(x + 2)·(x − 2)</span></b></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>All formulas at a glance</h2>
-      <div class="formel-row">
-        <div class="formel-box"><span>1st formula: square of a sum</span><span class="formel">(a + b)² = a² + 2ab + b²</span></div>
-        <div class="formel-box"><span>2nd formula: square of a difference</span><span class="formel">(a − b)² = a² − 2ab + b²</span></div>
-        <div class="formel-box"><span>3rd formula: difference of squares</span><span class="formel">(a + b)·(a − b) = a² − b²</span></div>
-      </div>
+      <p class="hint">Doesn’t fit right away? <a href="herausheben.html">Factor out</a> first: <span class="m">2x² − 50 = 2·(x² − 25)</span> = <span class="m">2·(x + 5)·(x − 5)</span>.</p>
     </section>
 
     <section id="bf-ex">
       <h2>Practice</h2>
-      <p>Get as many tasks as you like. In “Tricky mix” you sometimes have to factor out first, and some expressions don’t fit any formula.</p>
       <div class="ex-head">
         <div class="seg seg3" id="bf-ex-seg"><button type="button" aria-pressed="true">Expand</button><button type="button" aria-pressed="false">Backwards</button><button type="button" aria-pressed="false">Tricky mix</button></div>
         <button type="button" class="chip" id="bf-ex-new">New task</button>
@@ -269,34 +161,28 @@
     </section>
 
     <section id="bf-calc">
-      <h2>Calculator with full working</h2>
-      <p>The calculator works in both directions: enter brackets and it expands them. Enter a sum and it looks for the brackets.</p>
+      <h2>Calculator</h2>
+      <p>Enter brackets to expand them, or a sum to turn it into brackets.</p>
       <div class="vc-rows">
-        <div><div class="vc-label"><label for="bc-in">Expression</label></div><input type="text" id="bc-in" class="hc-in" value="12x² − 36x + 27" autocomplete="off" spellcheck="false"></div>
-          <div class="presets" id="bc-presets">
-            <button type="button" class="chip">12x² − 36x + 27</button>
-            <button type="button" class="chip">(−2x + 5)²</button>
-            <button type="button" class="chip">3(x + 4)(x − 4)</button>
-            <button type="button" class="chip">49x² − 4y²</button>
-          </div>
+        <div><div class="vc-label"><label for="bc-in">Expression</label></div><input type="text" id="bc-in" class="hc-in" value="(2x + 5)²" autocomplete="off" spellcheck="false"></div>
+        <div class="presets" id="bc-presets">
+          <button type="button" class="chip">(2x + 5)²</button>
+          <button type="button" class="chip">(−2x + 5)²</button>
+          <button type="button" class="chip">12x² − 36x + 27</button>
+          <button type="button" class="chip">49x² − 4y²</button>
+        </div>
       </div>
       <div class="calc-steps calc-out" id="bc-out" aria-live="polite" data-reveal></div>
-      <p class="hint">Whole numbers and letters, powers with ^ or ². You can leave out the multiplication sign.</p>
-    </section>
-
-    <section>
-      <h2>What do you need it for?</h2>
-      <ul class="uses"><li><strong>Solving equations</strong>x² − 9 = 0 becomes (x + 3)·(x − 3) = 0. So x = −3 or x = 3.</li><li><strong>Vertex form</strong>They take you from vertex form to general form. See <a href="quadratische-funktionen-scheitel.html">Quadratic functions: vertex form</a>.</li><li><strong>Cancelling fractions</strong>(x² − 25)/(x + 5) = (x + 5)·(x − 5)/(x + 5) = x − 5, as long as x is not −5.</li><li><strong>Mental maths</strong>31² = (30 + 1)² = 900 + 60 + 1 = 961.</li><li><strong>Pythagorean theorem</strong>The same square (a + b)² can be used to prove a² + b² = c². See <a href="pythagoras.html">Pythagorean theorem</a>.</li></ul>
+      <p class="hint">Powers with ^ or ². Whole numbers only.</p>
     </section>
 
     <section>
       <h2>Common mistakes</h2>
       <ul class="mistakes">
-        <li>Forgetting the middle: (x + 3)² is not x² + 9 but x² + 6x + 9.</li>
-        <li>Squaring only the letter: (3x)² = 9x², not 3x².</li>
-        <li>A minus in front of b²: (x − 4)² = x² − 8x + 16, not x² − 8x − 16.</li>
-        <li>Not checking the middle: x² + 10x + 16 is not (x + 4)², because 2·x·4 = 8x.</li>
-        <li>Splitting a sum: x² + 9 is not (x + 3)·(x − 3). That would be x² − 9.</li>
+        <li>Forgetting the middle: <span class="m">(a + b)²</span> is not <span class="m">a² + b²</span>.</li>
+        <li>Wrong sign: in <span class="m">(a − b)²</span> the end is <span class="m">+ b²</span>.</li>
+        <li>Not squaring the number: <span class="m">(3x)² = 9x²</span>, not <span class="m">3x²</span>.</li>
+        <li><span class="m">a² + b²</span> can’t be split into brackets, only <span class="m">a² − b²</span> can.</li>
       </ul>
     </section>
 

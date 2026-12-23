@@ -30,9 +30,8 @@
     need2: 'You need two squares with a plus in front (a² and b²). Here that is not the case.',
     midBad: 'but the middle term is ', still: 'You can still factor out: ',
     other: 'This only means that no binomial formula fits. There may be other ways to factorise.',
-    a2: 'a²', ab: 'a·b', whole: 'whole square', gone2: 'gone twice',
-    exp: 'Expand:', back: 'Write as brackets:', tricky: 'Factorise if a binomial formula fits:',
-    missing: 'Only a² + b² would be ', missing2: '. The two orange rectangles are missing: '
+    gone2: 'gone twice',
+    exp: 'Expand:', back: 'Write as brackets:', tricky: 'Factorise if a binomial formula fits:'
   } : {
     form: 'Schreib Klammern so: (2x + 3)², 3(x − 1)² oder (x + 4)(x − 4).',
     bTwo: 'In jeder Klammer müssen genau zwei verschiedene Glieder stehen, z. B. (2x + 3).',
@@ -57,9 +56,8 @@
     need2: 'Es braucht zwei Quadrate mit Plus davor (a² und b²). Das ist hier nicht der Fall.',
     midBad: 'aber in der Mitte steht ', still: 'Herausheben geht trotzdem: ',
     other: 'Das heißt nur, dass keine binomische Formel passt. Vielleicht kann man anders in Klammern zerlegen.',
-    a2: 'a²', ab: 'a·b', whole: 'ganzes Quadrat', gone2: '2× weg',
-    exp: 'Multipliziere aus:', back: 'Schreibe mit Klammern:', tricky: 'Zerlege in Klammern, falls eine binomische Formel passt:',
-    missing: 'Nur a² + b² wäre ', missing2: '. Es fehlen die zwei orangen Rechtecke: '
+    gone2: '2× weg',
+    exp: 'Multipliziere aus:', back: 'Schreibe mit Klammern:', tricky: 'Zerlege in Klammern, falls eine binomische Formel passt:'
   };
 
   // ---------- Rechnen mit Gliedern ----------
@@ -305,7 +303,7 @@
     label(svg, x - 18, y + A / 2 + 7, 'a', 'lab p1'); label(svg, x - 18, y + A + B / 2 + 7, 'b', 'lab p2');
   })();
 
-  // ---------- Schritt 1: (a + b)² ----------
+  // ---------- 1. Formel: (a + b)² ----------
   (function step1() {
     var svg = $('bf1-fig');
     if (!svg) return;
@@ -323,39 +321,24 @@
         var g = el('g', { 'class': 'slide', 'data-x': dx, 'data-y': dy }, svg);
         block(g, x, y, w, h, u, cls);
         inner(g, x, y, w, h, u, s, cls);
-        if (!dy) label(g, x + w * u / 2, y0 - 12, String(w), 'lab ' + (dx ? 'p2' : 'p1'));
-        if (!dx) label(g, x0 - 20, y + h * u / 2 + 7, String(h), 'lab ' + (dy ? 'p2' : 'p1'));
+        if (!dy) label(g, x + w * u / 2, y0 - 12, dx ? 'b' : 'a', 'lab ' + (dx ? 'p2' : 'p1'));
+        if (!dx) label(g, x0 - 20, y + h * u / 2 + 7, dy ? 'b' : 'a', 'lab ' + (dy ? 'p2' : 'p1'));
       }
-      part(0, 0, x0, y0, a, a, 'p1', a + '²');
-      part(1, 0, x0 + a * u, y0, b, a, 'hf', a + '·' + b);
-      part(0, 1, x0, y0 + a * u, a, b, 'hf', a + '·' + b);
-      part(1, 1, x0 + a * u, y0 + a * u, b, b, 'p2', b + '²');
+      part(0, 0, x0, y0, a, a, 'p1', 'a²');
+      part(1, 0, x0 + a * u, y0, b, a, 'hf', 'a·b');
+      part(0, 1, x0, y0 + a * u, a, b, 'hf', 'a·b');
+      part(1, 1, x0 + a * u, y0 + a * u, b, b, 'p2', 'b²');
       place();
       $('bf1-out').innerHTML =
         row('(' + sp('p1', a) + ' + ' + sp('p2', b) + ')² = ' + sp('p1', a + '²') + ' + ' + sp('hf', '2·' + a + '·' + b) + ' + ' + sp('p2', b + '²')) +
-        row('= ' + sp('p1', a * a) + ' + ' + sp('hf', 2 * a * b) + ' + ' + sp('p2', b * b) + ' = <b>' + n * n + '</b>') +
-        row(T.missing + (a * a + b * b) + T.missing2 + sp('hf', 2 * a * b), 'hint');
+        row('= ' + sp('p1', a * a) + ' + ' + sp('hf', 2 * a * b) + ' + ' + sp('p2', b * b) + ' = <b>' + n * n + '</b>');
     }
     segment('#bf1-seg', function (i) { apart = i === 1; place(); });
     window.addEventListener('resize', draw);
     draw();
   })();
 
-  // ---------- Schritte 2 und 5: Term eingeben, Weg zeigen ----------
-  function live(inId, outId, presetId) {
-    var inp = $(inId);
-    if (!inp) return;
-    function run() { $(outId).innerHTML = solve(inp.value); }
-    inp.addEventListener('input', run);
-    document.querySelectorAll('#' + presetId + ' .chip').forEach(function (b) {
-      b.addEventListener('click', function () { inp.value = b.textContent; run(); });
-    });
-    run();
-  }
-  live('bf2-in', 'bf2-out', 'bf2-presets');
-  live('bf5-in', 'bf5-out', 'bf5-presets');
-
-  // ---------- Schritt 3: (a − b)² in vier Bildern ----------
+  // ---------- 2. Formel: (a − b)² in vier Bildern ----------
   (function step3() {
     var svg = $('bf3-fig');
     if (!svg) return;
@@ -376,22 +359,22 @@
       // Streifen a·b, der gerade abgezogen wird
       if (step === 1) el('rect', { x: xd, y: y0, width: b * u, height: a * u, 'class': 'strip' }, svg);
       if (step === 2) el('rect', { x: x0, y: yd, width: a * u, height: b * u, 'class': 'strip' }, svg);
-      if (step === 0) inner(svg, x0, y0, a, a, u, a + '²', 'p1');
-      if (step === 1) inner(svg, xd, y0, b, a, u, M + a + '·' + b, 'hf');
+      if (step === 0) inner(svg, x0, y0, a, a, u, 'a²', 'p1');
+      if (step === 1) inner(svg, xd, y0, b, a, u, M + 'a·b', 'hf');
       if (step === 2) {
-        inner(svg, x0, yd, d, b, u, M + a + '·' + b, 'hf');
+        inner(svg, x0, yd, d, b, u, M + 'a·b', 'hf');
         if (b * u >= 62) label(svg, xd + b * u / 2, yd + b * u / 2 + 6, T.gone2, 'inl flip');
       }
       if (step === 3) {
-        inner(svg, x0, y0, d, d, u, d + '²', 'p1');
-        inner(svg, xd, yd, b, b, u, '+' + b + '²', 'p2');
+        inner(svg, x0, y0, d, d, u, '(a ' + M + ' b)²', 'p1');
+        inner(svg, xd, yd, b, b, u, '+b²', 'p2');
       }
       el('line', { x1: x0, y1: y0 - 9, x2: x0 + a * u, y2: y0 - 9, 'class': 'dim d1' }, svg);
-      label(svg, x0 + a * u / 2, y0 - 18, String(a), 'lab p1');
+      label(svg, x0 + a * u / 2, y0 - 18, 'a', 'lab p1');
       if (step) {
         el('line', { x1: xd, y1: y0 + a * u + 10, x2: x0 + a * u, y2: y0 + a * u + 10, 'class': 'dim d2' }, svg);
-        label(svg, xd + b * u / 2, y0 + a * u + 34, String(b), 'lab p2');
-        label(svg, x0 + d * u / 2, y0 + a * u + 34, a + ' ' + M + ' ' + b + ' = ' + d, 'cap');
+        label(svg, xd + b * u / 2, y0 + a * u + 34, 'b', 'lab p2');
+        label(svg, x0 + d * u / 2, y0 + a * u + 34, 'a ' + M + ' b', 'cap');
       }
       var s1 = a * a, s2 = s1 - a * b, s3 = s2 - a * b;
       $('bf3-out').innerHTML =
@@ -407,7 +390,7 @@
     draw();
   })();
 
-  // ---------- Schritt 4: a² − b² umlegen ----------
+  // ---------- 3. Formel: a² − b² umlegen ----------
   (function step4() {
     var svg = $('bf4-fig');
     if (!svg) return;
@@ -428,13 +411,12 @@
       g.style.transformOrigin = x0 + 'px ' + y1 + 'px';
       block(g, x0, y1, d, b, u, 'hf');
       var s0 = el('g', { 'class': 'st0' }, svg), s1 = el('g', { 'class': 'st1' }, svg);
-      label(s0, x0 + a * u / 2, y0 - 12, 'a = ' + a, 'lab p1');
-      label(s0, x0 - 38, y0 + a * u / 2 + 7, 'a = ' + a, 'lab p1');
-      inner(s0, x0 + d * u, y1, b, b, u, M + b + '²', 'p2');
-      label(s0, x0 + d * u + b * u / 2, y0 + a * u + 26, 'b = ' + b, 'lab p2');
-      label(s1, x0 + (a + b) * u / 2, y0 - 12, 'a + b = ' + (a + b), 'lab');
-      label(s1, x0 - 38, y0 + d * u / 2, 'a ' + M + ' b', 'lab');
-      label(s1, x0 - 38, y0 + d * u / 2 + 22, '= ' + d, 'lab');
+      label(s0, x0 + a * u / 2, y0 - 12, 'a', 'lab p1');
+      label(s0, x0 - 20, y0 + a * u / 2 + 7, 'a', 'lab p1');
+      inner(s0, x0 + d * u, y1, b, b, u, M + 'b²', 'p2');
+      label(s0, x0 + d * u + b * u / 2, y0 + a * u + 26, 'b', 'lab p2');
+      label(s1, x0 + (a + b) * u / 2, y0 - 12, 'a + b', 'lab');
+      label(s1, x0 - 38, y0 + d * u / 2 + 7, 'a ' + M + ' b', 'lab');
       place();
       $('bf4-out').innerHTML =
         row(sp('p1', a + '²') + ' ' + M + ' ' + sp('p2', b + '²') + ' = ' + a * a + ' ' + M + ' ' + b * b + ' = <b>' + (a * a - b * b) + '</b>') +
@@ -497,5 +479,15 @@
   })();
 
   // ---------- Rechner ----------
+  function live(inId, outId, presetId) {
+    var inp = $(inId);
+    if (!inp) return;
+    function run() { $(outId).innerHTML = solve(inp.value); }
+    inp.addEventListener('input', run);
+    document.querySelectorAll('#' + presetId + ' .chip').forEach(function (b) {
+      b.addEventListener('click', function () { inp.value = b.textContent; run(); });
+    });
+    run();
+  }
   live('bc-in', 'bc-out', 'bc-presets');
 })();
