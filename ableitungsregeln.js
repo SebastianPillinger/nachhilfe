@@ -3,7 +3,7 @@
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   function $(id) { return document.getElementById(id); }
   function t(de, en) { return EN ? en : de; }
-  function fmt(x) { return String(x).replace('-', '−'); }
+  function fmt(x) { return String(x).replace('-', '−').replace('.', EN ? '.' : ','); }
   function par(x) { return x < 0 ? '(' + fmt(x) + ')' : fmt(x); }
   function sup(s) { return '<sup>' + s + '</sup>'; }
   function fr(z, n) { return '<span class="fr"><span>' + z + '</span><span>' + n + '</span></span>'; }
@@ -31,7 +31,7 @@
   // Ableitung von x hoch n
   function dx(n) { return poly([[n, n - 1]]); }
 
-  // Regler und Zahlenfeld koppeln, nur ganze Zahlen im erlaubten Bereich
+  // Regler und Zahlenfeld koppeln, nur Werte im erlaubten Bereich (min, max, step des Reglers)
   function knob(id, cb) {
     var n = $(id), r = $(id + '-r');
     r.addEventListener('input', function () { n.value = r.value; cb(); });
@@ -50,6 +50,19 @@
     });
     return function () { return val; };
   }
+  // Alle Regler einer Aufgabe zufällig verschieben (ohne 0, nie dieselben Werte wie vorher).
+  // Das input-Ereignis zeichnet neu und verdeckt die Lösung wieder (reveal.js).
+  function shuffle(ranges) {
+    var old = ranges.map(function (r) { return +r.value; }), now;
+    do {
+      now = ranges.map(function (r) {
+        var lo = +r.min, st = +r.step, n = Math.round((+r.max - lo) / st) + 1, v;
+        do { v = lo + st * Math.floor(Math.random() * n); } while (v === 0);
+        return v;
+      });
+    } while (now.join() === old.join());
+    ranges.forEach(function (r, i) { r.value = now[i]; r.dispatchEvent(new Event('input', { bubbles: true })); });
+  }
   // Aufgabe id mit Reglern; calc liefert [f(x), Rechenweg]
   function task(id, keys, calc, segKey) {
     if (!$(id + '-f')) return;
@@ -62,6 +75,9 @@
       $(id + '-out').innerHTML = r[1];
     }
     keys.forEach(function (k) { get[k] = knob(id + '-' + k, draw); });
+    $(id + '-z').addEventListener('click', function () {
+      shuffle(keys.map(function (k) { return $(id + '-' + k + '-r'); }));
+    });
     if (segKey) get[segKey] = seg(id + '-' + segKey, draw);
     draw();
   }
@@ -74,6 +90,7 @@
     if (n === 1) h += row('= 1 · x' + sup('0'), 'x' + sup('0') + ' = 1');
     h += res(dx(n));
     if (n === 0) h += hint(t('x' + sup('0') + ' ist immer 1, also eine Zahl ohne x. Darum ist die Ableitung 0.', 'x' + sup('0') + ' is always 1, a number without x. That is why the derivative is 0.'));
+    if (n === 0.5) h += hint(t('Als Wurzel geschrieben: ', 'Written as a root: ') + 'f(x) = √x, f′(x) = ' + fr('1', '2√x'));
     if (n < 0) h += hint(t('Aufpassen: ', 'Careful: ') + fmt(n) + ' − 1 = ' + fmt(n - 1) + '. ' + t('Als Bruch geschrieben: ', 'Written as a fraction: ') + 'f(x) = ' + fr('1', pw('x', -n)) + ', f′(x) = −' + fr(fmt(-n), pw('x', 1 - n)));
     return [pw('x', n), h];
   });
@@ -82,8 +99,14 @@
   task('a2', ['n', 'm'], function (v) {
     var s = +v.s, op = s > 0 ? ' + ' : ' − ', u = pw('x', v.n), w = pw('x', v.m);
     var h = row(U('u = ' + u) + TO + U('u′ = ' + dx(v.n))) + row(V('v = ' + w) + TO + V('v′ = ' + dx(v.m)));
-    h += res(U(dx(v.n)) + op + V(dx(v.m)));
-    if (v.n === v.m) h += row('= ' + poly([[v.n + s * v.m, v.n - 1]]), t('zusammenfassen', 'collect like terms'));
+    h += row(U(dx(v.n)) + op + V(v.m < 0 ? '(' + dx(v.m) + ')' : dx(v.m)), t('zusammenhängen', 'join them'));
+    // gleiche Hochzahl oder ein Teil 0: zusammenfassen, sonst bunt lassen; Minus vor v′ mit dem Rechenzeichen verrechnen
+    if (v.n === v.m) h += res(poly([[v.n + s * v.m, v.n - 1]]));
+    else if (!v.n || !v.m) h += res(poly([[v.n, v.n - 1], [s * v.m, v.m - 1]]));
+    else h += res(U(dx(v.n)) + (s * v.m < 0 ? ' − ' : ' + ') + V(poly([[Math.abs(v.m), v.m - 1]])));
+    var neg = Math.min(v.n, v.m);
+    if (neg < 0) h += hint(t('Aufpassen bei negativer Hochzahl: ', 'Careful with a negative exponent: ') + fmt(neg) + ' − 1 = ' + fmt(neg - 1) + '.');
+    if (!v.n || !v.m) h += hint(t('x' + sup('0') + ' = 1 ist eine Zahl ohne x, ihre Ableitung ist 0.', 'x' + sup('0') + ' = 1 is a number without x, its derivative is 0.'));
     return [U(u) + op + V(w), h];
   }, 's');
 
