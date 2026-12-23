@@ -152,7 +152,7 @@
     plusminus: [['gleichungen.html', EN ? 'Equations' : 'Gleichungen'], ['dezimalsystem.html', EN ? 'Decimal system' : 'Dezimalsystem']],
     geteilt: [['gleichungen-mal-dividiert.html', EN ? 'Equations: times and divide' : 'Gleichungen: mal und dividiert'], ['bewegungsaufgaben.html', EN ? 'Motion problems' : 'Bewegungsaufgaben']],
     brueche: [['gleichungen-brueche.html', EN ? 'Equations with fractions' : 'Gleichungen mit Brüchen']],
-    einmaleins: [['herausheben.html', EN ? 'Factoring out' : 'Herausheben']]
+    einmaleins: [['herausheben.html', EN ? 'Factoring out' : 'Herausheben'], ['ableitungsregeln.html', EN ? 'Differentiation rules' : 'Ableitungsregeln']]
   };
 
   // ---------- Highscore ----------

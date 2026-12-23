@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Differentiation rules simply explained – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="All differentiation rules simply explained: power, sum, constant multiple, constant, product, quotient and chain rule. With worked examples and slider exercises.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/ableitungsregeln.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/ableitungsregeln.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../ableitungsregeln.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin abl">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#ableiten">&larr; Learning tools: Differentiation</a>
+    <h1>Differentiation rules</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead"><strong>Differentiating</strong> means: from a function f(x) you work out a new function <strong>f′(x)</strong>. It tells you <strong>how steep</strong> the graph is at every point.</p>
+        <p>You only need a few rules for this. We take them one at a time: first the formula, then an example, then it is your turn.</p>
+        <p class="hint">f′ is read “f prime” or “f dash”. The dash means: differentiated.</p>
+      </div>
+      <svg viewBox="0 0 320 230" role="img" aria-label="Graph of a function with its slope drawn at one point">
+  <line x1="20" y1="190" x2="300" y2="190" stroke="var(--muted)" stroke-width="1.6"/>
+  <line x1="110" y1="215" x2="110" y2="15" stroke="var(--muted)" stroke-width="1.6"/>
+  <polygon points="300,190 290,185 290,195" fill="var(--muted)"/><polygon points="110,15 105,25 115,25" fill="var(--muted)"/>
+  <text x="292" y="212" font-size="16" font-style="italic" font-weight="700" fill="var(--muted)">x</text>
+  <text x="120" y="24" font-size="16" font-style="italic" font-weight="700" fill="var(--muted)">y</text>
+  <path d="M30 126Q110 254 230 30" fill="none" stroke="var(--pv)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="99.5" y1="194.1" x2="206.6" y2="89.1" stroke="var(--pb)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="153.0" cy="141.6" r="6" fill="var(--pb)"/>
+  <text x="238" y="40" font-size="20" font-weight="800" fill="var(--pv)">f</text>
+  <text x="169.0" y="157.6" font-size="15" font-weight="800" style="fill:var(--pb)">slope</text>
+</svg>
+    </div>
+
+    <section>
+      <h2>Rule 1: Power rule</h2>
+      <p>The <strong>exponent</strong> moves <strong>to the front</strong>. Then it gets <strong>smaller by 1</strong>.</p>
+      <div class="formel-row"><span class="formel big">(x<sup><span class="cn">n</span></sup>)′ = <span class="cn">n</span> · x<sup><span class="cn">n</span> − 1</sup></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = x<sup><span class="cn">4</span></sup></span></p>
+        <svg class="abl-pow" viewBox="0 0 430 128" role="img" aria-label="x to the power 4 becomes 4 times x to the power 3">
+          <path d="M58 44C70 4 142 4 158 60" fill="none" stroke="var(--pv)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><polygon points="160,72 150,58 166,57" fill="var(--pv)"/>
+          <g font-size="38" font-weight="800"><text x="14" y="108">(x</text><text x="50" y="86" font-size="25" class="cn">4</text><text x="66" y="108">)′</text><text x="106" y="108">=</text><text x="148" y="108" class="cn">4</text><text x="180" y="108">·</text><text x="202" y="108">x</text><text x="226" y="86" font-size="25" class="cn">4 − 1</text><text x="300" y="108">=</text><text x="338" y="108">4x</text><text x="386" y="86" font-size="25">3</text></g>
+          <text x="172" y="26" font-size="15" font-weight="700" class="cn">1. to the front</text><text x="226" y="58" font-size="15" font-weight="700" class="cn">2. one less</text>
+        </svg>
+        <ol>
+          <li><span class="m"><span class="cn">4</span> · x<sup>…</sup></span><span class="why">Write the exponent 4 in front.</span></li>
+          <li><span class="m"><span class="cn">4</span> · x<sup><span class="cn">4</span> − 1</sup></span><span class="why">Make the exponent smaller by 1.</span></li>
+          <li><span class="m"><b>f′(x) = 4x<sup>3</sup></b></span><span class="why">Done.</span></li>
+        </ol>
+      </div>
+      <p>A plain <strong>x</strong> means x<sup>1</sup>. So: (x)′ = 1 · x<sup>0</sup> = 1.</p>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a1-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="a1-n" class="cn">Exponent n</label><input type="number" id="a1-n" value="5" min="-3" max="9" step="1"></div>
+            <input type="range" id="a1-n-r" min="-3" max="9" step="1" value="5" aria-label="Exponent n">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a1-out" data-reveal="Differentiate f(x) yourself first, then compare."></div></div>
+      </div>
+      <p>The rule also works for <strong>fractions and roots</strong>. Rewrite them with an exponent first:</p>
+      <div class="formel-row"><span class="formel light"><span class="fr"><span>1</span><span>x</span></span> = x<sup>−1</sup></span><span class="formel light"><span class="fr"><span>1</span><span>x<sup>2</sup></span></span> = x<sup>−2</sup></span><span class="formel light">√x = x<sup>1/2</sup></span></div>
+    </section>
+
+    <section>
+      <h2>Rule 2: Sum rule</h2>
+      <p>With a <strong>plus</strong> you differentiate <strong>each part on its own</strong>. <span class="ca">u</span> is the first part, <span class="cb">v</span> the second.</p>
+      <div class="formel-row"><span class="formel big">(<span class="ca">u</span> + <span class="cb">v</span>)′ = <span class="ca">u</span>′ + <span class="cb">v</span>′</span></div>
+      <p class="hint">It works the same way with a minus:</p>
+      <div class="formel-row"><span class="formel light">(<span class="ca">u</span> − <span class="cb">v</span>)′ = <span class="ca">u</span>′ − <span class="cb">v</span>′</span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = <span class="ca">x<sup>3</sup></span> + <span class="cb">x<sup>2</sup></span></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">u = x<sup>3</sup></span> &nbsp;→&nbsp; <span class="ca">u′ = 3x<sup>2</sup></span></span><span class="why">Differentiate the first part.</span></li>
+          <li><span class="m"><span class="cb">v = x<sup>2</sup></span> &nbsp;→&nbsp; <span class="cb">v′ = 2x</span></span><span class="why">Differentiate the second part.</span></li>
+          <li><span class="m"><b>f′(x) = <span class="ca">3x<sup>2</sup></span> + <span class="cb">2x</span></b></span><span class="why">Join them with the plus.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a2-f" aria-live="polite"></div>
+          <div class="seg " id="a2-s" role="group" aria-label="Choice"><button type="button" data-v="1" aria-pressed="true">u + v</button><button type="button" data-v="-1" aria-pressed="false">u − v</button></div>
+          <div>
+            <div class="knob-head"><label for="a2-n" class="ca">Exponent of u</label><input type="number" id="a2-n" value="4" min="1" max="9" step="1"></div>
+            <input type="range" id="a2-n-r" min="1" max="9" step="1" value="4" aria-label="Exponent of u">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a2-m" class="cb">Exponent of v</label><input type="number" id="a2-m" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="a2-m-r" min="1" max="9" step="1" value="3" aria-label="Exponent of v">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a2-out" data-reveal="Differentiate both parts yourself, then compare."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule 3: Constant multiple rule</h2>
+      <p>A number that is <strong>multiplied</strong> simply <strong>stays</strong>. You only differentiate the part with x.</p>
+      <div class="formel-row"><span class="formel big">(<span class="ck">c</span> · <span class="ca">u</span>)′ = <span class="ck">c</span> · <span class="ca">u</span>′</span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = <span class="ck">5</span> · <span class="ca">x<sup>3</sup></span></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">u = x<sup>3</sup></span> &nbsp;→&nbsp; <span class="ca">u′ = 3x<sup>2</sup></span></span><span class="why">Differentiate x³ only.</span></li>
+          <li><span class="m"><span class="ck">5</span> · <span class="ca">3x<sup>2</sup></span></span><span class="why">The 5 stays.</span></li>
+          <li><span class="m"><b>f′(x) = 15x<sup>2</sup></b></span><span class="why">Multiply the numbers: 5 · 3 = 15.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a3-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="a3-c" class="ck">Number c</label><input type="number" id="a3-c" value="4" min="-9" max="9" step="1"></div>
+            <input type="range" id="a3-c-r" min="-9" max="9" step="1" value="4" aria-label="Number c">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a3-n" class="cn">Exponent n</label><input type="number" id="a3-n" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="a3-n-r" min="1" max="9" step="1" value="3" aria-label="Exponent n">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a3-out" data-reveal="Differentiate f(x) yourself first, then compare."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule 4: Constant rule</h2>
+      <p>A number <strong>on its own, without x</strong>, becomes <strong>0</strong>. Its graph is horizontal, so the slope is 0.</p>
+      <div class="formel-row"><span class="formel big">(<span class="ck">c</span>)′ = 0</span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = x<sup>2</sup> + <span class="ck">7</span></span></p>
+        <ol>
+          <li><span class="m">x<sup>2</sup> &nbsp;→&nbsp; 2x</span><span class="why">Power rule.</span></li>
+          <li><span class="m"><span class="ck">7</span> &nbsp;→&nbsp; <span class="ck">0</span></span><span class="why">The 7 stands alone and disappears.</span></li>
+          <li><span class="m"><b>f′(x) = 2x</b></span><span class="why">Done.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a4-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="a4-n" class="cn">Exponent n</label><input type="number" id="a4-n" value="3" min="1" max="9" step="1"></div>
+            <input type="range" id="a4-n-r" min="1" max="9" step="1" value="3" aria-label="Exponent n">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a4-c" class="ck">Number c</label><input type="number" id="a4-c" value="6" min="-9" max="9" step="1"></div>
+            <input type="range" id="a4-c-r" min="-9" max="9" step="1" value="6" aria-label="Number c">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a4-out" data-reveal="What is left of the number c? Work it out, then compare."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rules 1 to 4 together</h2>
+      <p>With these four rules you can already differentiate <strong>every polynomial</strong>. Just go through it part by part.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = 2x<sup>3</sup> − 4x<sup>2</sup> + 5x − 1</span></p>
+        <ol>
+          <li><span class="m">2x<sup>3</sup> &nbsp;→&nbsp; 6x<sup>2</sup></span><span class="why">2 · 3 = 6</span></li>
+          <li><span class="m">−4x<sup>2</sup> &nbsp;→&nbsp; −8x</span><span class="why">−4 · 2 = −8</span></li>
+          <li><span class="m">5x &nbsp;→&nbsp; 5</span><span class="why">x becomes 1.</span></li>
+          <li><span class="m">−1 &nbsp;→&nbsp; 0</span><span class="why">A number on its own disappears.</span></li>
+          <li><span class="m"><b>f′(x) = 6x<sup>2</sup> − 8x + 5</b></span><span class="why">Put everything together.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a5-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="a5-a" class="">Number before x³</label><input type="number" id="a5-a" value="2" min="-6" max="6" step="1"></div>
+            <input type="range" id="a5-a-r" min="-6" max="6" step="1" value="2" aria-label="Number before x³">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a5-b" class="">Number before x²</label><input type="number" id="a5-b" value="3" min="-6" max="6" step="1"></div>
+            <input type="range" id="a5-b-r" min="-6" max="6" step="1" value="3" aria-label="Number before x²">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a5-c" class="">Number before x</label><input type="number" id="a5-c" value="-4" min="-9" max="9" step="1"></div>
+            <input type="range" id="a5-c-r" min="-9" max="9" step="1" value="-4" aria-label="Number before x">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a5-d" class="">Number without x</label><input type="number" id="a5-d" value="5" min="-9" max="9" step="1"></div>
+            <input type="range" id="a5-d-r" min="-9" max="9" step="1" value="5" aria-label="Number without x">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a5-out" data-reveal="Differentiate part by part, then compare."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule 5: Product rule</h2>
+      <p>Here <strong>two parts with x are multiplied</strong>. First you differentiate only <span class="ca">u</span>, then only <span class="cb">v</span>, and add the two.</p>
+      <div class="formel-row"><span class="formel big">(<span class="ca">u</span> · <span class="cb">v</span>)′ = <span class="ca">u</span>′ · <span class="cb">v</span> + <span class="ca">u</span> · <span class="cb">v</span>′</span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = <span class="ca">x<sup>2</sup></span> · <span class="cb">(x + 5)</span></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">u = x<sup>2</sup></span> &nbsp;→&nbsp; <span class="ca">u′ = 2x</span></span><span class="why">Differentiate u.</span></li>
+          <li><span class="m"><span class="cb">v = x + 5</span> &nbsp;→&nbsp; <span class="cb">v′ = 1</span></span><span class="why">Differentiate v.</span></li>
+          <li><span class="m"><span class="ca">2x</span> · <span class="cb">(x + 5)</span> + <span class="ca">x<sup>2</sup></span> · <span class="cb">1</span></span><span class="why">Put them into the formula.</span></li>
+          <li><span class="m">2x<sup>2</sup> + 10x + x<sup>2</sup></span><span class="why">Expand the bracket.</span></li>
+          <li><span class="m"><b>f′(x) = 3x<sup>2</sup> + 10x</b></span><span class="why">Collect like terms.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a6-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="a6-n" class="ca">Exponent of u</label><input type="number" id="a6-n" value="3" min="1" max="6" step="1"></div>
+            <input type="range" id="a6-n-r" min="1" max="6" step="1" value="3" aria-label="Exponent of u">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a6-a" class="cb">Number before x in v</label><input type="number" id="a6-a" value="2" min="1" max="6" step="1"></div>
+            <input type="range" id="a6-a-r" min="1" max="6" step="1" value="2" aria-label="Number before x in v">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a6-b" class="cb">Number without x in v</label><input type="number" id="a6-b" value="1" min="-9" max="9" step="1"></div>
+            <input type="range" id="a6-b-r" min="-9" max="9" step="1" value="1" aria-label="Number without x in v">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a6-out" data-reveal="Write down u, u′, v and v′ first. Then put them in and compare."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule 6: Quotient rule</h2>
+      <p>For <strong>fractions with x in the top and bottom</strong>. <span class="ca">u</span> is the top, <span class="cb">v</span> is the bottom. The top looks like the product rule, but with a <strong>minus</strong>. The bottom is v squared.</p>
+      <div class="formel-row"><span class="formel big">(<span class="fr"><span><span class="ca">u</span></span><span><span class="cb">v</span></span></span>)′ = <span class="fr"><span><span class="ca">u</span>′ · <span class="cb">v</span> − <span class="ca">u</span> · <span class="cb">v</span>′</span><span><span class="cb">v</span><sup>2</sup></span></span></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = <span class="fr"><span><span class="ca">x<sup>2</sup></span></span><span><span class="cb">x + 1</span></span></span></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">u = x<sup>2</sup></span> &nbsp;→&nbsp; <span class="ca">u′ = 2x</span></span><span class="why">Differentiate the top.</span></li>
+          <li><span class="m"><span class="cb">v = x + 1</span> &nbsp;→&nbsp; <span class="cb">v′ = 1</span></span><span class="why">Differentiate the bottom.</span></li>
+          <li><span class="m"><span class="fr"><span><span class="ca">2x</span> · <span class="cb">(x + 1)</span> − <span class="ca">x<sup>2</sup></span> · <span class="cb">1</span></span><span><span class="cb">(x + 1)</span><sup>2</sup></span></span></span><span class="why">Put them into the formula.</span></li>
+          <li><span class="m"><span class="fr"><span>2x<sup>2</sup> + 2x − x<sup>2</sup></span><span>(x + 1)<sup>2</sup></span></span></span><span class="why">Expand the top.</span></li>
+          <li><span class="m"><b>f′(x) = <span class="fr"><span>x<sup>2</sup> + 2x</span><span>(x + 1)<sup>2</sup></span></span></b></span><span class="why">Collect the top. Leave the bracket in the bottom as it is.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a7-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="a7-n" class="ca">Exponent of u</label><input type="number" id="a7-n" value="3" min="1" max="6" step="1"></div>
+            <input type="range" id="a7-n-r" min="1" max="6" step="1" value="3" aria-label="Exponent of u">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a7-c" class="cb">Number without x in v</label><input type="number" id="a7-c" value="2" min="-9" max="9" step="1"></div>
+            <input type="range" id="a7-c-r" min="-9" max="9" step="1" value="2" aria-label="Number without x in v">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a7-out" data-reveal="Write down u, u′, v and v′ first. Then put them in and compare."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule 7: Chain rule</h2>
+      <p>Here one function sits <strong>inside another</strong>, usually in a bracket. <span class="cb">v</span> is the <strong>inside</strong>, <span class="ca">u</span> is the <strong>outside</strong>. Remember: <strong>outer derivative times inner derivative</strong>.</p>
+      <div class="formel-row"><span class="formel big">(<span class="ca">u</span>(<span class="cb">v</span>))′ = <span class="ca">u</span>′(<span class="cb">v</span>) · <span class="cb">v</span>′</span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = <span class="ca">(</span><span class="cb">2x + 1</span><span class="ca">)<sup>3</sup></span></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">(…)<sup>3</sup></span> &nbsp;→&nbsp; <span class="ca">3 · (…)<sup>2</sup></span></span><span class="why">Differentiate the outside. The inside stays unchanged.</span></li>
+          <li><span class="m"><span class="cb">2x + 1</span> &nbsp;→&nbsp; <span class="cb">2</span></span><span class="why">Differentiate the inside.</span></li>
+          <li><span class="m"><span class="ca">3 · (</span><span class="cb">2x + 1</span><span class="ca">)<sup>2</sup></span> · <span class="cb">2</span></span><span class="why">Outer times inner.</span></li>
+          <li><span class="m"><b>f′(x) = 6 · (2x + 1)<sup>2</sup></b></span><span class="why">Multiply the numbers: 3 · 2 = 6.</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a8-f" aria-live="polite"></div>
+          <div>
+            <div class="knob-head"><label for="a8-n" class="ca">Exponent outside</label><input type="number" id="a8-n" value="4" min="2" max="9" step="1"></div>
+            <input type="range" id="a8-n-r" min="2" max="9" step="1" value="4" aria-label="Exponent outside">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a8-a" class="cb">Number before x inside</label><input type="number" id="a8-a" value="3" min="-6" max="6" step="1"></div>
+            <input type="range" id="a8-a-r" min="-6" max="6" step="1" value="3" aria-label="Number before x inside">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a8-b" class="cb">Number without x inside</label><input type="number" id="a8-b" value="-2" min="-9" max="9" step="1"></div>
+            <input type="range" id="a8-b-r" min="-9" max="9" step="1" value="-2" aria-label="Number without x inside">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a8-out" data-reveal="Outside first, then times the inside. Work it out, then compare."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Special functions</h2>
+      <p>It is best to learn these four derivatives <strong>by heart</strong>. Careful: only the cosine gets a <strong>minus</strong>.</p>
+      <div class="formel-row"><span class="formel">(e<sup>x</sup>)′ = e<sup>x</sup></span><span class="formel">(ln x)′ = <span class="fr"><span>1</span><span>x</span></span></span><span class="formel">(sin x)′ = cos x</span><span class="formel">(cos x)′ = −sin x</span></div>
+      <p class="hint">You need these two less often:</p>
+      <div class="formel-row"><span class="formel light">(a<sup>x</sup>)′ = a<sup>x</sup> · ln a</span><span class="formel light">(tan x)′ = <span class="fr"><span>1</span><span>cos² x</span></span></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="m">f(x) = 4 · <span class="ca">sin(</span><span class="cb">3x</span><span class="ca">)</span></span></p>
+        <ol>
+          <li><span class="m"><span class="ca">sin(…)</span> &nbsp;→&nbsp; <span class="ca">cos(…)</span></span><span class="why">Differentiate the outside. The inside stays unchanged.</span></li>
+          <li><span class="m"><span class="cb">3x</span> &nbsp;→&nbsp; <span class="cb">3</span></span><span class="why">Differentiate the inside (chain rule).</span></li>
+          <li><span class="m">4 · <span class="ca">cos(</span><span class="cb">3x</span><span class="ca">)</span> · <span class="cb">3</span></span><span class="why">The 4 stays (constant multiple rule).</span></li>
+          <li><span class="m"><b>f′(x) = 12 · cos(3x)</b></span><span class="why">4 · 3 = 12</span></li>
+        </ol>
+      </div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="a9-f" aria-live="polite"></div>
+          <div class="seg seg4" id="a9-s" role="group" aria-label="Choice"><button type="button" data-v="e" aria-pressed="true">e<sup>x</sup></button><button type="button" data-v="ln" aria-pressed="false">ln</button><button type="button" data-v="sin" aria-pressed="false">sin</button><button type="button" data-v="cos" aria-pressed="false">cos</button></div>
+          <div>
+            <div class="knob-head"><label for="a9-a" class="">Number in front</label><input type="number" id="a9-a" value="2" min="-9" max="9" step="1"></div>
+            <input type="range" id="a9-a-r" min="-9" max="9" step="1" value="2" aria-label="Number in front">
+          </div>
+          <div>
+            <div class="knob-head"><label for="a9-b" class="cb">Number before x</label><input type="number" id="a9-b" value="5" min="1" max="9" step="1"></div>
+            <input type="range" id="a9-b-r" min="1" max="9" step="1" value="5" aria-label="Number before x">
+          </div>
+        </div>
+        <div><div class="calc-out" id="a9-out" data-reveal="Differentiate f(x) yourself first, then compare."></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>All formulas at a glance</h2>
+      <div class="formel-row"><div class="formel-box"><span>Power rule</span><span class="formel">(x<sup><span class="cn">n</span></sup>)′ = <span class="cn">n</span> · x<sup><span class="cn">n</span> − 1</sup></span></div><div class="formel-box"><span>Sum rule</span><span class="formel">(<span class="ca">u</span> + <span class="cb">v</span>)′ = <span class="ca">u</span>′ + <span class="cb">v</span>′</span></div><div class="formel-box"><span>Constant multiple rule</span><span class="formel">(<span class="ck">c</span> · <span class="ca">u</span>)′ = <span class="ck">c</span> · <span class="ca">u</span>′</span></div><div class="formel-box"><span>Constant rule</span><span class="formel">(<span class="ck">c</span>)′ = 0</span></div><div class="formel-box"><span>Product rule</span><span class="formel">(<span class="ca">u</span> · <span class="cb">v</span>)′ = <span class="ca">u</span>′ · <span class="cb">v</span> + <span class="ca">u</span> · <span class="cb">v</span>′</span></div><div class="formel-box"><span>Quotient rule</span><span class="formel">(<span class="fr"><span><span class="ca">u</span></span><span><span class="cb">v</span></span></span>)′ = <span class="fr"><span><span class="ca">u</span>′ · <span class="cb">v</span> − <span class="ca">u</span> · <span class="cb">v</span>′</span><span><span class="cb">v</span><sup>2</sup></span></span></span></div><div class="formel-box"><span>Chain rule</span><span class="formel">(<span class="ca">u</span>(<span class="cb">v</span>))′ = <span class="ca">u</span>′(<span class="cb">v</span>) · <span class="cb">v</span>′</span></div></div>
+      <div class="formel-row"><span class="formel">(e<sup>x</sup>)′ = e<sup>x</sup></span><span class="formel">(ln x)′ = <span class="fr"><span>1</span><span>x</span></span></span><span class="formel">(sin x)′ = cos x</span><span class="formel">(cos x)′ = −sin x</span></div>
+      <h3 class="sub">Which rule do I need?</h3>
+      <ul class="mini-list">
+        <li><strong>Plus or minus</strong> between the parts: each part on its own (sum rule).</li>
+        <li><strong>Number times x-part</strong>, e.g. 5x³: the number stays (constant multiple rule).</li>
+        <li><strong>x-part times x-part</strong>, e.g. x² · sin x: product rule.</li>
+        <li><strong>x in the top and bottom of a fraction</strong>: quotient rule.</li>
+        <li><strong>More than just x in the bracket</strong> or in the exponent, e.g. (2x + 1)³ or e<sup>4x</sup>: chain rule.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Typical mistakes</h2>
+      <ul class="mistakes">
+        <li>Exponent not reduced: (x<sup>5</sup>)′ is 5x<sup>4</sup>, not 5x<sup>5</sup>.</li>
+        <li>Kept a number on its own: (x² + 7)′ is 2x, not 2x + 7.</li>
+        <li>Dropped a number with x: (7x)′ is 7, not 0. Only numbers <strong>without</strong> x disappear.</li>
+        <li>Used u′ · v′ for a product. You always need u′ · v <strong>+</strong> u · v′.</li>
+        <li>Mixed up the order in a quotient: the top starts with <strong>u′ · v</strong>, then minus u · v′.</li>
+        <li>Forgot the inner derivative: ((2x + 1)³)′ is 3 · (2x + 1)² <strong>· 2</strong>.</li>
+        <li>Used the power rule for e<sup>x</sup>: (e<sup>x</sup>)′ is e<sup>x</sup>, not x · e<sup>x − 1</sup>. The power rule only works when x is the <strong>base</strong>.</li>
+      </ul>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> In the 60‑second <strong>mental maths sprint</strong> you practise your times tables. How many can you get?</p><a class="btn btn-small" href="spiele.html#sprint-einmaleins">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../handy.js"></script>
+<script src="../reveal.js"></script>
+<script src="../ableitungsregeln.js"></script>
+</body>
+</html>
