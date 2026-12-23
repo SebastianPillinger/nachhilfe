@@ -170,6 +170,13 @@
     var p, m, g = 200;
     function d() {
       var q = p.get(), k = m(), f = k === 'up' ? 1 + q / 100 : k === 'down' ? 1 - q / 100 : q / 100, h;
+      // Knöpfe zeigen immer den eingestellten Prozentwert
+      var lab = {
+        up: L('um ' + pct(q) + ' erhöhen', 'increase by ' + pct(q)),
+        down: L('um ' + pct(q) + ' senken', 'decrease by ' + pct(q)),
+        to: q === 100 ? L('auf 100' + PC + ' lassen', 'keep at 100' + PC) : q > 100 ? L('auf ' + pct(q) + ' erhöhen', 'increase to ' + pct(q)) : L('auf ' + pct(q) + ' senken', 'decrease to ' + pct(q))
+      };
+      $('p4-seg').querySelectorAll('button').forEach(function (b) { b.textContent = lab[b.getAttribute('data-v')]; });
       if (f < 0) {
         bars($('p4-fig'), [{ name: L('vorher', 'before'), val: num(g), segs: [{ p: 100, cls: 'barK', t: '100' + PC }] }, { name: L('nachher', 'after'), val: '?', segs: [] }], 300);
         $('p4-out').innerHTML = '<p class="warn">' + L('Um mehr als 100 % senken geht nicht: Nach 100 % ist nichts mehr da.', 'You cannot decrease by more than 100 %: after 100 % nothing is left.') + '</p>';
@@ -179,12 +186,10 @@
         { name: L('vorher', 'before'), val: num(g), segs: [{ p: 100, cls: 'barK', t: '100' + PC }] },
         { name: L('nachher', 'after'), val: num(g * f), segs: after(f) }
       ], 300);
-      if (k === 'up') h = row(L('<b>um ' + pct(q) + ' erhöhen</b>', '<b>increase by ' + pct(q) + '</b>')) + row(pct(q) + L(' kommen dazu: ', ' are added: ') + '100' + PC + ' + ' + pct(q) + ' = ' + pct(100 + q));
-      else if (k === 'down') h = row(L('<b>um ' + pct(q) + ' senken</b>', '<b>decrease by ' + pct(q) + '</b>')) + row(pct(q) + L(' kommen weg: ', ' are taken away: ') + '100' + PC + ' − ' + pct(q) + ' = ' + pct(100 - q));
-      else {
-        h = row(q === 100 ? L('<b>auf 100 % lassen</b>', '<b>keep at 100 %</b>') : q > 100 ? L('<b>auf ' + pct(q) + ' erhöhen</b>', '<b>increase to ' + pct(q) + '</b>') : L('<b>auf ' + pct(q) + ' senken</b>', '<b>decrease to ' + pct(q) + '</b>')) +
-          row(L('Am Ende sind es genau ', 'At the end there is exactly ') + pct(q) + '.');
-      }
+      h = row('<b>' + lab[k] + '</b>');
+      if (k === 'up') h += row(pct(q) + L(' kommen dazu: ', ' are added: ') + '100' + PC + ' + ' + pct(q) + ' = ' + pct(100 + q));
+      else if (k === 'down') h += row(pct(q) + L(' kommen weg: ', ' are taken away: ') + '100' + PC + ' − ' + pct(q) + ' = ' + pct(100 - q));
+      else h += row(L('Am Ende sind es genau ', 'At the end there is exactly ') + pct(q) + '.');
       h += '<div class="res">' + row(num(g) + ' · ' + sp('cf', fac(f)) + ' <b>' + eq(g * f) + '</b>');
       if (k === 'to' && q !== 100) h += row(L('Das sind ', 'That is ') + '<b>' + meaning(f) + '</b>.');
       $('p4-out').innerHTML = h + '</div>';
