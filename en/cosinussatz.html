@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosine rule explained simply – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Trigonometry part 5: the cosine rule (law of cosines) explained simply. Find sides and angles in any triangle, with sliders, examples, a calculator and practice: sine rule or cosine rule?">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/cosinussatz.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/cosinussatz.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../cosinussatz.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin trig abl sico">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#dreiecke">&larr; Learning tools: Triangles and angles</a>
+    <nav class="series" aria-label="Trigonometry: all parts">
+      <span class="series-title">Trigonometry</span>
+      <a href="winkelfunktionen.html">Part 1: sin, cos and tan</a><a href="winkelfunktionen-einheitskreis.html">Part 2: unit circle</a><a href="winkelfunktionen-sinusfunktion.html">Part 3: sine function</a><a href="sinussatz.html">Part 4: sine rule</a><a aria-current="page" href="cosinussatz.html">Part 5: cosine rule</a>
+    </nav>
+    <h1>Cosine rule: explained simply</h1>
+    <p class="lead">The cosine rule is <strong>Pythagoras</strong> for every triangle, even <strong>without a right angle</strong>.</p>
+
+    <section>
+      <h2>Pythagoras with a correction</h2>
+      <p>Change the angle <span class="tc">γ</span>. The dashed line shows the right triangle with the same sides <span class="ta">a</span> and <span class="tb">b</span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="cs0-ga" class="tc">γ (°)</label><input type="number" id="cs0-ga" value="60" min="20" max="160" step="5"></div>
+            <input type="range" id="cs0-ga-r" min="20" max="160" step="5" value="60" aria-label="γ (°)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="cs0-a" class="ta">a (cm)</label><input type="number" id="cs0-a" value="5" min="3" max="6" step="1"></div>
+            <input type="range" id="cs0-a-r" min="3" max="6" step="1" value="5" aria-label="a (cm)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="cs0-b" class="tb">b (cm)</label><input type="number" id="cs0-b" value="4" min="3" max="6" step="1"></div>
+            <input type="range" id="cs0-b-r" min="3" max="6" step="1" value="4" aria-label="b (cm)">
+          </div>
+          <div class="calc-out" id="cs0-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig" id="cs0-fig" role="img" aria-label="Triangle with changing angle γ, and the right triangle dashed next to it"></svg></div>
+      </div>
+      <p>Pythagoras comes first, then the correction for the angle:</p>
+      <div class="formel-row"><span class="formel big"><span class="tc">c</span><sup>2</sup> = <span class="ta">a</span><sup>2</sup> + <span class="tb">b</span><sup>2</sup> − 2 · <span class="ta">a</span> · <span class="tb">b</span> · cos <span class="tc">γ</span></span></div>
+    </section>
+
+    <section>
+      <h2>Finding a side</h2>
+      <p>You know <strong>two sides</strong> and the angle <strong>between them</strong>. You want the side opposite that angle.</p>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="ta">a</span> = 5 cm, <span class="tb">b</span> = 7 cm, <span class="tc">γ</span> = 50°. How long is <span class="tc">c</span>?</p>
+        <ol>
+          <li><span class="m"><span class="tc">c</span><sup>2</sup> = <span class="ta">5</span><sup>2</sup> + <span class="tb">7</span><sup>2</sup> − 2 · <span class="ta">5</span> · <span class="tb">7</span> · cos <span class="tc">50°</span></span><span class="why">Substitute.</span></li>
+          <li><span class="m"><span class="tc">c</span><sup>2</sup> ≈ 29</span><span class="why">Type it all into the calculator in one go.</span></li>
+          <li><span class="m"><span class="tc">c</span> ≈ √29</span><span class="why">Don’t forget the square root.</span></li>
+          <li><span class="m"><b>c ≈ 5.39 cm</b></span><span class="why">Done.</span></li>
+        </ol>
+      </div>
+      <p>If the unknown side has a different name, just swap the letters. Remember: <strong>the side on the left and the angle at the end are a pair.</strong></p>
+      <div class="formel-row"><span class="formel light"><span class="ta">a</span><sup>2</sup> = <span class="tb">b</span><sup>2</sup> + <span class="tc">c</span><sup>2</sup> − 2 · <span class="tb">b</span> · <span class="tc">c</span> · cos <span class="ta">α</span></span><span class="formel light"><span class="tb">b</span><sup>2</sup> = <span class="ta">a</span><sup>2</sup> + <span class="tc">c</span><sup>2</sup> − 2 · <span class="ta">a</span> · <span class="tc">c</span> · cos <span class="tb">β</span></span></div>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg3" id="cs1-s" role="group" aria-label="Choice"><button type="button" data-v="c" aria-pressed="true">find c</button><button type="button" data-v="a" aria-pressed="false">find a</button><button type="button" data-v="b" aria-pressed="false">find b</button></div>
+          <div>
+            <div class="knob-head"><label for="cs1-p"><span class="ta">a</span> (cm)</label><input type="number" id="cs1-p" value="6" min="3" max="12" step="1"></div>
+            <input type="range" id="cs1-p-r" min="3" max="12" step="1" value="6" aria-label="a">
+          </div>
+          <div>
+            <div class="knob-head"><label for="cs1-q"><span class="tb">b</span> (cm)</label><input type="number" id="cs1-q" value="8" min="3" max="12" step="1"></div>
+            <input type="range" id="cs1-q-r" min="3" max="12" step="1" value="8" aria-label="b">
+          </div>
+          <div>
+            <div class="knob-head"><label for="cs1-w"><span class="tc">γ</span> (°)</label><input type="number" id="cs1-w" value="40" min="25" max="150" step="5"></div>
+            <input type="range" id="cs1-w-r" min="25" max="150" step="5" value="40" aria-label="γ">
+          </div>
+          <button class="btn btn-small abl-rnd" type="button" id="cs1-z">🎲 Random values</button>
+        </div>
+        <div><svg class="fig" id="cs1-fig" role="img" aria-label="Triangle with two sides and the angle between them given"></svg><div class="sc-steps"><div class="calc-out" id="cs1-out" data-reveal="First write down the formula with the right letters."></div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Finding an angle</h2>
+      <p>You know <strong>all three sides</strong>. Then rearrange the formula for the cos:</p>
+      <div class="formel-row"><span class="formel light">cos <span class="tc">γ</span> = <span class="fr"><span><span class="ta">a</span><sup>2</sup> + <span class="tb">b</span><sup>2</sup> − <span class="tc">c</span><sup>2</sup></span><span>2 · <span class="ta">a</span> · <span class="tb">b</span></span></span></span></div>
+      <div class="abl-ex">
+        <p class="abl-ex-h"><strong>Example:</strong> <span class="ta">a</span> = 6 cm, <span class="tb">b</span> = 5 cm, <span class="tc">c</span> = 7 cm. How big is <span class="tc">γ</span>?</p>
+        <ol>
+          <li><span class="m">cos <span class="tc">γ</span> = <span class="fr"><span><span class="ta">6</span><sup>2</sup> + <span class="tb">5</span><sup>2</sup> − <span class="tc">7</span><sup>2</sup></span><span>2 · <span class="ta">6</span> · <span class="tb">5</span></span></span></span><span class="why">The side opposite <span class="tc">γ</span> is subtracted.</span></li>
+          <li><span class="m">cos <span class="tc">γ</span> = <span class="fr"><span>12</span><span>60</span></span> = 0.2</span><span class="why">Work out top and bottom separately.</span></li>
+          <li><span class="m"><span class="tc">γ</span> = cos<sup>−1</sup>(0.2)</span><span class="why">SHIFT cos on the calculator.</span></li>
+          <li><span class="m"><b>γ ≈ 78.5°</b></span><span class="why">Done.</span></li>
+        </ol>
+      </div>
+      <p>Unlike the sine rule, there is <strong>always only one solution</strong> here. If the cos is negative, the angle is greater than 90°.</p>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg3" id="cs2-s" role="group" aria-label="Choice"><button type="button" data-v="gamma" aria-pressed="true">find γ</button><button type="button" data-v="alpha" aria-pressed="false">find α</button><button type="button" data-v="beta" aria-pressed="false">find β</button></div>
+          <div>
+            <div class="knob-head"><label for="cs2-a" class="ta">a (cm)</label><input type="number" id="cs2-a" value="7" min="5" max="9" step="1"></div>
+            <input type="range" id="cs2-a-r" min="5" max="9" step="1" value="7" aria-label="a (cm)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="cs2-b" class="tb">b (cm)</label><input type="number" id="cs2-b" value="6" min="5" max="9" step="1"></div>
+            <input type="range" id="cs2-b-r" min="5" max="9" step="1" value="6" aria-label="b (cm)">
+          </div>
+          <div>
+            <div class="knob-head"><label for="cs2-c" class="tc">c (cm)</label><input type="number" id="cs2-c" value="9" min="5" max="9" step="1"></div>
+            <input type="range" id="cs2-c-r" min="5" max="9" step="1" value="9" aria-label="c (cm)">
+          </div>
+          <button class="btn btn-small abl-rnd" type="button" id="cs2-z">🎲 Random values</button>
+        </div>
+        <div><svg class="fig" id="cs2-fig" role="img" aria-label="Triangle with three sides given"></svg><div class="sc-steps"><div class="calc-out" id="cs2-out" data-reveal="Which side is subtracted? Work it out, then compare."></div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Problem: two paths</h2>
+      <p>Two straight paths leave a crossing with 70° between them. Anna walks 4 km along one, Ben 3 km along the other. How far apart are they in a straight line?</p>
+      <div class="sc-two">
+        <svg class="fig" id="cs-walk" role="img" aria-label="Crossing with two paths, 3 km and 4 km long, 70° between them"></svg>
+        <div class="calc-out" data-reveal="Two sides and the angle between them. Work it out, then compare.">
+          <div class="vrow"><span class="tc">c</span><sup>2</sup> = <span class="ta">3</span><sup>2</sup> + <span class="tb">4</span><sup>2</sup> − 2 · <span class="ta">3</span> · <span class="tb">4</span> · cos <span class="tc">70°</span></div>
+          <div class="vrow"><span class="tc">c</span><sup>2</sup> ≈ 16.79</div>
+          <div class="vrow"><span class="tc">c</span> ≈ √16.79</div>
+          <div class="vrow res"><b>c ≈ 4.10 km</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sine rule or cosine rule?</h2>
+      <ol class="mini-list">
+        <li>Do you know <strong>two angles</strong>? Then work out the third straight away: 180° minus the two.</li>
+        <li>Do you have a <strong>complete pair</strong>, so a side and the angle opposite? Then use the <a href="sinussatz.html">sine rule</a>.</li>
+        <li>No complete pair? Then use the <strong>cosine rule</strong>.</li>
+      </ol>
+      <table class="cmp"><tr><th>Given</th><th>Rule</th></tr><tr><td>Three sides</td><td>Cosine rule</td></tr><tr><td>Two sides and the angle between them</td><td>Cosine rule</td></tr><tr><td>Two sides and an angle opposite one of them</td><td>Sine rule (possibly two solutions)</td></tr><tr><td>One side and two angles</td><td>Sine rule</td></tr></table>
+      <p class="hint">If there is a right angle, it is easier with <a href="winkelfunktionen.html">sin, cos and tan</a> or <a href="pythagoras.html">Pythagoras</a>.</p>
+      <h3 class="sub">Your turn</h3>
+      <div class="viz">
+        <div class="panel">
+          <div class="abl-f" id="mx-f" aria-live="polite"></div>
+          <div class="mx-btns"><button class="btn btn-small" type="button" id="mx-sin">Sine rule</button><button class="btn btn-small" type="button" id="mx-cos">Cosine rule</button></div>
+          <p class="mx-fb" id="mx-fb" aria-live="polite"></p>
+          <button class="btn btn-small abl-rnd" type="button" id="mx-z">🎲 New problem</button>
+        </div>
+        <div><svg class="fig" id="mx-fig" role="img" aria-label="Triangle with three given parts and one unknown"></svg><div class="sc-steps"><div class="calc-out" id="mx-out" data-reveal="Work out the unknown part, then compare."></div></div></div>
+      </div>
+    </section>
+
+    <section id="sc-calc">
+      <h2>Calculator: three values, whole triangle</h2>
+      <p>For checking your homework. Fill in <strong>exactly three</strong> boxes, at least one of them a side.</p>
+      <div class="sc-in"><label><span class="ta">a</span><input type="text" inputmode="decimal" id="sc-a" value="5" aria-label="Side a"></label><label><span class="tb">b</span><input type="text" inputmode="decimal" id="sc-b" value="7" aria-label="Side b"></label><label><span class="tc">c</span><input type="text" inputmode="decimal" id="sc-c" value="" aria-label="Side c"></label><label><span class="ta">α</span><input type="text" inputmode="decimal" id="sc-wa" value="" aria-label="Angle α in degrees"></label><label><span class="tb">β</span><input type="text" inputmode="decimal" id="sc-wb" value="" aria-label="Angle β in degrees"></label><label><span class="tc">γ</span><input type="text" inputmode="decimal" id="sc-wc" value="50" aria-label="Angle γ in degrees"></label></div>
+      <div class="calc-steps" id="sc-res" data-reveal>
+        <div class="sc-figs"><svg class="fig" id="sc-fig1" role="img" aria-label="Calculated triangle"></svg><svg class="fig" id="sc-fig2" role="img" aria-label="Second possible triangle"></svg></div>
+        <div class="calc-out" id="sc-out" aria-live="polite"></div>
+      </div>
+      <p class="hint">Angles in degrees. Displayed values are rounded, the calculation uses all digits.</p>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Wrong angle: at the end there is always the angle <strong>opposite</strong> the side on the left.</li>
+        <li>Forgetting the square root: the formula gives c<sup>2</sup>, not c.</li>
+        <li>Working out 5<sup>2</sup> + 7<sup>2</sup> − 2 · 5 · 7 first and then multiplying by cos. The cos only belongs to the last part.</li>
+        <li>Losing the minus: above 90° the cos is negative, so − turns into +.</li>
+        <li>Calculator in RAD instead of DEG. Check: cos 60 must give 0.5.</li>
+      </ul>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> In the 60‑second <strong>mental maths sprint</strong> you practise fractions. How many can you get?</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../handy.js"></script>
+<script src="../reveal.js"></script>
+<script src="../sinus-cosinussatz.js"></script>
+</body>
+</html>

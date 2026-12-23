@@ -1827,3 +1827,33 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .pot .pot-steps i::after { content: "→"; display: block; line-height: 1; }
 .pot .calc-out .vrow { overflow-wrap: anywhere; } .pot table.cmp td:first-child { font-size: 1rem; font-weight: 700; }
 @media (max-width: 600px) { .pot .pot-steps div { font-size: 1rem; } .pot .pot-steps div b { font-size: 1.1rem; } .pot .pot-steps i { padding: 0 .12rem; font-size: .8rem; } }
+
+/* Sinussatz und Cosinussatz (nutzt .pyth, .vek, .lin, .trig, .abl): a und α blau, b und β orange, c und γ grün */
+.pyth.sico .ta { color: var(--pa); fill: var(--pa); } .pyth.sico .tb { color: var(--pb); fill: var(--pb); } .pyth.sico .tc { color: var(--ph); fill: var(--ph); }
+.sico .nb { white-space: nowrap; }
+.sico .fig { user-select: none; -webkit-user-select: none; }
+.sico .fig .sc-tri { fill: var(--surface-2); stroke: none; } .sico .fig .sc-tri.two { fill: color-mix(in srgb, var(--pv) 16%, transparent); }
+.sico .sc-edge { stroke-width: 5; stroke-linecap: round; } .sico .sc-edge.open { stroke-dasharray: 9 8; }
+.sico .sc-edge.xa { stroke: var(--pa); } .sico .sc-edge.xb { stroke: var(--pb); } .sico .sc-edge.xc { stroke: var(--ph); }
+.sico .sc-ang { stroke-width: 1.5; }
+.sico .sc-ang.xa { fill: color-mix(in srgb, var(--pa) 30%, transparent); stroke: var(--pa); } .sico .sc-ang.xb { fill: color-mix(in srgb, var(--pb) 30%, transparent); stroke: var(--pb); } .sico .sc-ang.xc { fill: color-mix(in srgb, var(--ph) 30%, transparent); stroke: var(--ph); }
+.pyth.sico .fig .sc-lab { font-size: 16px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.pyth.sico .fig .sc-lab.ta { fill: var(--pa); } .pyth.sico .fig .sc-lab.tb { fill: var(--pb); } .pyth.sico .fig .sc-lab.tc { fill: var(--ph); }
+.sico .handle.hC, .sico .hdot.hC { color: var(--ph); }
+.sico .sc-base { stroke: var(--muted); stroke-width: 2; } .sico .sc-arc { fill: none; stroke: var(--pa); stroke-width: 2; stroke-dasharray: 5 6; }
+.sico .sc-h { stroke: var(--text); stroke-width: 2.5; stroke-dasharray: 7 5; } .sico .sc-ra { fill: none; stroke: var(--text); stroke-width: 1.8; }
+.sico .sc-water { fill: color-mix(in srgb, var(--pa) 16%, transparent); }
+.sico .sc-n { margin: 0 0 .3rem; font-weight: 800; font-size: 1.15rem; } .sico .sc-n.n2 { color: var(--pv); } .sico .sc-n.n0 { color: var(--red); }
+.sico .seg3 { grid-template-columns: repeat(3, 1fr); }
+.sico .sc-steps { margin-top: 1rem; }
+.sico .wf-tasks .fig { max-width: 420px; }
+.sico .sc-two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.sico .mx-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .sico .mx-btns .btn { justify-content: center; padding-inline: .4rem; }
+.sico .abl-f { white-space: normal; line-height: 1.5; font-size: 1.15rem; }
+.sico .mx-fb { margin: 0; color: var(--muted); } .sico .mx-fb.ok, .sico .mx-fb.no { color: var(--text); border-left: 4px solid var(--ph); padding-left: .7rem; } .sico .mx-fb.no { border-color: var(--red); }
+.sico .mx-fb.ok > b { color: var(--ph); } .sico .mx-fb.no > b { color: var(--red); }
+.sico .sc-head { font-weight: 800; margin: 1rem 0 .4rem; } .sico .sc-head:first-child { margin-top: 0; }
+.sico .sc-in { display: grid; grid-template-columns: repeat(3, minmax(0, 9rem)); gap: .7rem 1rem; } .sico .sc-in label { display: flex; align-items: center; gap: .5rem; font-weight: 800; } .sico .sc-in label span { width: 1.1rem; flex: none; }
+.sico .sc-figs { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; } .sico .sc-figs .fig { flex: 0 1 400px; margin: 0; }
+@media (max-width: 860px) { .sico .sc-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .sico .sc-in { gap: .6rem .5rem; } .sico .sc-in input { padding-inline: 6px; } .pyth.sico .formel.big { font-size: 1.32rem; padding: .5rem .7rem; } }
