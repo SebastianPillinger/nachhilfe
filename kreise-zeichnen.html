@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kreise zeichnen dein Bild nach – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Zeichne etwas mit Maus oder Finger, und eine Kette drehender Kreise zeichnet es von selbst nach. Dahinter steckt nur Sinus und Cosinus. Gratis, ohne Anmeldung.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/kreise-zeichnen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/kreise-zeichnen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/kreise-zeichnen.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth kreise">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#dreiecke">&larr; Lern-Tools: Dreiecke und Winkel</a>
+    <h1>Kreise zeichnen dein Bild nach</h1>
+    <p class="lead">Zeichne irgendetwas, und drehende Kreise malen es von selbst nach.</p>
+
+    <section aria-label="Kreise zeichnen dein Bild nach">
+      <div class="kz-stage" id="kz-stage">
+        <canvas id="kz-canvas" role="img"></canvas>
+        <p class="kz-hint" id="kz-hint"></p>
+        <p class="kz-ask" id="kz-ask" hidden><strong></strong><span></span></p>
+      </div>
+      <div class="kz-panel">
+        <div class="kz-row">
+          <label for="kz-n">Anzahl der Kreise: <output id="kz-count" for="kz-n"></output></label>
+          <input type="range" id="kz-n" min="0" max="36" step="1" value="0">
+        </div>
+        <div class="kz-btns"><button class="btn" type="button" id="kz-draw">Selbst zeichnen</button><button class="btn btn-secondary" type="button" id="kz-build">Mit 1 Kreis beginnen</button><button class="btn btn-secondary" type="button" id="kz-pause">Pause</button></div>
+        <p class="kz-msg" id="kz-msg" role="status"></p>
+        <div class="presets" role="group" aria-label="Fertige Bilder"><span class="kz-lbl">Fertige Bilder:</span><button type="button" class="chip" data-shape="baum" aria-pressed="false">Tannenbaum</button><button type="button" class="chip" data-shape="katze" aria-pressed="false">Katze</button><button type="button" class="chip" data-shape="herz" aria-pressed="false">Herz</button><button type="button" class="chip" data-shape="haus" aria-pressed="false">Haus vom Nikolaus</button><button type="button" class="chip" data-shape="pi" aria-pressed="false">Pi</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Was passiert da?</h2>
+      <p>Jeder Kreis dreht sich ganz gleichmäßig. Auf seinem Rand sitzt der Mittelpunkt des nächsten Kreises, und am letzten Kreis hängt der Stift. Wo ein Punkt auf einem Kreis gerade ist, sagen dir Cosinus und Sinus:</p>
+      <div class="formel">P = (r · cos α | r · sin α)</div>
+      <p>Jeder Kreis bekommt einen eigenen Radius, einen Startwinkel und ein Tempo. Mehr ist es nicht. Große Kreise machen die grobe Form, kleine Kreise die Ecken und Details. Zieh den Regler auf 1 und dann langsam nach rechts, dann siehst du es.</p>
+      <p>Die Idee heißt <strong>Fourier-Reihe</strong>. Verwandte Rechnungen mit Cosinus stecken auch in MP3-Musik und JPG-Fotos.</p>
+      <p class="hint">Wie Kreis, Sinus und Cosinus zusammenhängen, erklärt dir der <a href="winkelfunktionen-einheitskreis.html">Einheitskreis</a>. Deine Zeichnung bleibt in deinem Browser und wird nicht gespeichert.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong> trainierst du Bruchrechnen. Wie viele schaffst du?</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="kreise-zeichnen.js"></script>
+</body>
+</html>
