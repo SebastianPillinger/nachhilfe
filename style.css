@@ -2100,3 +2100,35 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 @media (max-width: 520px) { .integ .in-tab th, .integ .in-tab td { padding: .3rem .4rem; font-size: .9rem; } .integ .in-tab td { white-space: normal; } }
 .integ .in-lim { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; } .integ .in-lim small { font-size: .42em; font-weight: 700; white-space: nowrap; }
 .integ .in-p { margin: 0 0 .4rem; }
+
+
+/* Kreise zeichnen dein Bild nach: Bühne ist in beiden Designs dunkel */
+.kreise section:first-of-type { margin-top: 1.2rem; }
+.kreise .kz-stage { position: relative; height: clamp(300px, 58vh, 600px); border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, #12385a 0%, #0a2036 60%, #071625 100%); }
+.kreise canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.kreise .drawing canvas { touch-action: none; }
+.kreise .kz-hint { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100% - 1.5rem); padding: .4rem .95rem; border-radius: 999px; background: rgba(7, 22, 37, .78); color: #dbe7f3; font-size: .9rem; font-weight: 600; text-align: center; pointer-events: none; }
+.kreise .kz-ask { position: absolute; inset: 0; margin: 0; padding: 1rem; display: grid; place-content: center; gap: .3rem; text-align: center; color: #c9d9e8; pointer-events: none; }
+.kreise .kz-ask strong { font-size: clamp(1.3rem, 4vw, 1.9rem); color: #fff; }
+.kreise .kz-ask[hidden], .kreise .kz-hint[hidden] { display: none; }
+.kreise .kz-panel { background: var(--surface); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); padding: 1rem 1.3rem 1.2rem; }
+.kreise .kz-row label { font-weight: 700; } .kreise .kz-row output { color: var(--primary); font-variant-numeric: tabular-nums; }
+.kreise .kz-btns { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 0; }
+.kreise .formel { margin-bottom: 1rem; }
+.kreise .kz-msg { margin: .6rem 0 0; font-weight: 600; } .kreise .kz-msg:empty { display: none; }
+.kreise .presets { align-items: center; margin-top: 1rem; } .kreise .kz-lbl { font-weight: 700; margin-right: .3rem; }
+.kreise .chip { min-height: 40px; } .kreise .chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+@media (max-width: 560px) {
+  .kreise { padding-top: 1.3rem; } .kreise .legal-back { margin-bottom: .7rem; }
+  .kreise .kz-stage { height: clamp(280px, 50svh, 460px); }
+  .kreise .kz-panel { padding: .8rem 1rem 1rem; }
+  .kreise .kz-btns { display: grid; grid-template-columns: 1fr 1fr; } .kreise #kz-draw { grid-column: 1 / -1; }
+  .kreise .kz-btns .btn { padding-left: .5rem; padding-right: .5rem; }
+}
+/* Einladung auf der Startseite */
+.kz-teaser { display: flex; align-items: center; gap: 1.2rem; margin: 0 0 1.4rem; padding: .7rem 1.4rem .7rem 1rem; border-radius: var(--radius); background: linear-gradient(120deg, #071625, #12385a); color: #dbe7f3; text-decoration: none; box-shadow: var(--shadow); }
+.kz-teaser:hover { color: #fff; box-shadow: var(--shadow-lg); }
+.kz-teaser > svg { flex: none; width: 112px; height: auto; }
+.kz-teaser > span:not(.btn) { flex: 1; min-width: 0; } .kz-teaser strong { display: block; color: #fff; font-size: 1.2rem; line-height: 1.3; } .kz-teaser small { font-size: .98rem; }
+.kz-teaser .btn { background: #ffc46b; border-color: #ffc46b; color: #14212e; }
+@media (max-width: 560px) { .kz-teaser { flex-wrap: wrap; gap: .6rem .9rem; padding: .8rem 1rem 1rem; } .kz-teaser > svg { width: 84px; } .kz-teaser .btn { width: 100%; text-align: center; } }
