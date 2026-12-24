@@ -251,7 +251,7 @@ window.PRUEFER = (function () {
   if (!out) return api;
 
   // ---------- Seite ----------
-  var lines, steps, mode = 0, sign = '-', covered = false, offer = null, minimal = 0; // lines[n+1] entsteht aus lines[n] mit steps[n]
+  var lines, steps, mode = 0, sign = '-', chosen = false, covered = false, offer = null, minimal = 0; // lines[n+1] entsteht aus lines[n] mit steps[n]
   function cur() { return lines[lines.length - 1]; }
   function guard(fn) { try { fn(); } catch (e) { if (typeof e !== 'string') throw e; C.setX(xname); say('warn', e); } }
   function button(html, cls, fn) {
@@ -284,7 +284,7 @@ window.PRUEFER = (function () {
     $('rw-choose').hidden = fin || covered || mode !== 0;
     $('rw-free').hidden = fin || covered || mode === 0;
     $('rw-done').hidden = !fin || covered;
-    if (covered) return;
+    if (covered) { $('rw-val').blur(); return; } // damit Enter danach aufdeckt
     if (fin) finish();
     else if (mode === 0) {
       if (!offer) offer = choices(cur());
@@ -316,7 +316,7 @@ window.PRUEFER = (function () {
     allowed(A, st);
     if (lines.length > 25) throw 'Das sind schon sehr viele Schritte. Geh mit „Zurück“ ein Stück zurück oder fang von vorne an.';
     B = readLine(doStep(A, st));
-    steps.push(st); lines.push(B); offer = null; covered = $('rw-hide').checked;
+    steps.push(st); lines.push(B); offer = null; chosen = false; covered = $('rw-hide').checked;
     draw(); verdict();
   }
   function begin(txt) {
@@ -339,7 +339,28 @@ window.PRUEFER = (function () {
   $('rw-go').addEventListener('click', go);
   $('rw-use').addEventListener('click', useOwn);
   document.querySelectorAll('#rw-sign button').forEach(function (b, i, all) {
-    b.addEventListener('click', function () { all.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); sign = b.getAttribute('data-s'); });
+    b.addEventListener('click', function () { all.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); sign = b.getAttribute('data-s'); chosen = true; });
+  });
+  // Am PC einfach lostippen, ohne ins Feld zu klicken: Rechenzeichen, Zahl, Enter
+  document.addEventListener('keydown', function (e) {
+    var val = $('rw-val'), t = e.target, k = e.key, s;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.defaultPrevented || mode !== 1) return;
+    if (t !== val && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && t.type !== 'checkbox') return;
+    if (covered) {
+      if (k === 'Enter' && !e.repeat && !/^(BUTTON|A)$/.test(t.tagName)) { e.preventDefault(); $('rw-open').click(); }
+      return;
+    }
+    if (finished(cur())) return;
+    s = { '+': '+', '-': '-', '\u2212': '-', '*': '*', '·': '*', ':': ':', '÷': ':', '/': ':' }[k];
+    // Im leeren Feld wählt ein Rechenzeichen den Knopf. Nach · oder : gehört ein Minus aber zur Zahl, z. B. : (−3)
+    if (s && !val.value && !(s === '-' && chosen && /[*:]/.test(sign))) {
+      e.preventDefault();
+      document.querySelector('#rw-sign [data-s="' + s + '"]').click();
+      if (t !== val) val.focus();
+    } else if (t !== val) {
+      if (k === 'Enter' && val.value && !e.repeat && !/^(BUTTON|A)$/.test(t.tagName)) { e.preventDefault(); go(); }
+      else if (s || k === 'Backspace' || /^[\d,.()]$/.test(k) || k.toLowerCase() === xname.toLowerCase()) val.focus(); // das Zeichen landet dann im Feld
+    }
   });
   document.querySelectorAll('[data-do]').forEach(function (b) { b.addEventListener('click', function () { guard(function () { take({ t: b.getAttribute('data-do') }); }); }); });
   document.querySelectorAll('[data-k]').forEach(function (b) {
