@@ -200,7 +200,8 @@ window.PRUEFER = (function () {
     return r;
   }
   function choices(A) {
-    var r = pool(A).slice(0, 4);
+    // Klammer auflösen und Zusammenfassen haben eigene, feste Knöpfe
+    var r = pool(A).filter(function (st) { return st.t === 'op'; }).slice(0, 4);
     for (var i = r.length - 1; i > 0; i--) { var j = X.ri(0, i), t = r[i]; r[i] = r[j]; r[j] = t; }
     return r;
   }
@@ -284,13 +285,15 @@ window.PRUEFER = (function () {
     $('rw-choose').hidden = fin || covered || mode !== 0;
     $('rw-free').hidden = fin || covered || mode === 0;
     $('rw-done').hidden = !fin || covered;
+    $('rw-q').classList.toggle('off', fin || covered);
+    document.querySelectorAll('[data-do]').forEach(function (b) { b.disabled = fin || covered; });
     if (covered) { $('rw-val').blur(); return; } // damit Enter danach aufdeckt
     if (fin) finish();
     else if (mode === 0) {
       if (!offer) offer = choices(cur());
       var box = $('rw-four');
       box.innerHTML = '';
-      offer.forEach(function (st) { C.setX(xname); box.appendChild(button(st.t === 'op' ? '| ' + opText(st) : label(st), 'rw-card', function () { guard(function () { take(st); }); })); });
+      offer.forEach(function (st) { C.setX(xname); box.appendChild(button('| ' + opText(st), 'rw-card', function () { guard(function () { take(st); }); })); });
     }
   }
   function finish() {
@@ -316,13 +319,15 @@ window.PRUEFER = (function () {
     allowed(A, st);
     if (lines.length > 25) throw 'Das sind schon sehr viele Schritte. Geh mit „Zurück“ ein Stück zurück oder fang von vorne an.';
     B = readLine(doStep(A, st));
-    steps.push(st); lines.push(B); offer = null; chosen = false; covered = $('rw-hide').checked;
+    var four = choices(B); // meldet zu große Zahlen, bevor sich etwas ändert
+    steps.push(st); lines.push(B); offer = four; chosen = false; covered = $('rw-hide').checked;
     draw(); verdict();
   }
   function begin(txt) {
     var A = start(txt);
     if (finished(A)) throw 'Diese Gleichung ist schon gelöst. Nimm eine schwierigere.';
-    lines = [A]; steps = []; covered = false; offer = null; minimal = best(A);
+    var four = choices(A), least = best(A);
+    lines = [A]; steps = []; covered = false; offer = four; minimal = least;
     $('rw-val').value = '';
     draw(); say('', '');
   }
