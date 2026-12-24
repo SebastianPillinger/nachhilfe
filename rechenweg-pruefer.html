@@ -41,24 +41,23 @@
       <h2>Gleichung lösen</h2>
       <div class="rw-box">
         <div class="seg" id="rw-mode" role="group" aria-label="Wie möchtest du üben?"><button type="button" aria-pressed="true">Aus 4 auswählen</button><button type="button" aria-pressed="false">Schritt eingeben</button></div>
-        <p class="rw-info" data-m="0">Wähle einen von 4 Schritten. Die neue Zeile wird für dich ausgerechnet.</p>
+        <p class="rw-info" data-m="0">Tipp auf einen Schritt. Die neue Zeile wird für dich ausgerechnet.</p>
         <p class="rw-info" data-m="1" hidden>Gib den Schritt selbst ein. Die neue Zeile wird für dich ausgerechnet.</p>
         <div class="eqs rw-lines" id="rw-lines" data-start="3x + 5 = 20"></div>
-        <div class="rw-say" id="rw-say" aria-live="polite"></div>
+        <p class="rw-q" id="rw-q">Was ist dein nächster Schritt?</p>
+        <div class="rw-fix"><button type="button" class="rw-card" data-do="expand">Klammer auflösen</button><button type="button" class="rw-card" data-do="collect">Zusammenfassen</button></div>
         <div id="rw-choose">
-          <p class="rw-q">Was machst du auf beiden Seiten?</p>
           <div class="rw-four" id="rw-four"></div>
         </div>
         <div id="rw-free" hidden>
-          <p class="rw-q">Was machst du auf beiden Seiten?</p>
           <div class="rw-in">
             <div class="rw-sign" id="rw-sign" role="group" aria-label="Rechenzeichen"><button type="button" data-s="+" aria-pressed="false" aria-label="plus">+</button><button type="button" data-s="-" aria-pressed="true" aria-label="minus">−</button><button type="button" data-s="*" aria-pressed="false" aria-label="mal">·</button><button type="button" data-s=":" aria-pressed="false" aria-label="dividiert durch">:</button></div>
             <input type="text" id="rw-val" placeholder="z. B. 5 oder 2x" aria-label="Zahl oder Glied mit x" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" enterkeyhint="go">
             <button type="button" class="btn" id="rw-go">Los</button>
           </div>
-          <div class="presets"><button type="button" class="chip" data-do="expand">Klammer auflösen</button><button type="button" class="chip" data-do="collect">Zusammenfassen</button></div>
           <p class="rw-kbd">Mit Tastatur einfach lostippen, zum Beispiel <kbd>−</kbd> <kbd>5</kbd> <kbd>Enter</kbd></p>
         </div>
+        <div class="rw-say" id="rw-say" aria-live="polite"></div>
         <div class="rw-done" id="rw-done" aria-live="polite" hidden></div>
         <div class="rw-go"><button type="button" class="chip" id="rw-back">Zurück</button><button type="button" class="chip" id="rw-reset">Von vorne</button><button type="button" class="chip" id="rw-tip">Tipp</button></div>
         <label class="rw-switch"><input type="checkbox" id="rw-hide" autocomplete="off"> <span><strong>Am Papier mitrechnen:</strong> neue Zeile erst verdecken</span></label>
