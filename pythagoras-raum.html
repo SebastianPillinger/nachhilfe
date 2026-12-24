@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pythagoras im Raum: Raumdiagonale von Würfel und Quader einfach erklärt – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Pythagoras im Raum Schritt für Schritt aus dem 2D-Pythagoras hergeleitet: Raumdiagonale im Würfel und Quader, drehbares 3D-Bild, Formeln, Übungen und Rechner mit Rechenweg.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/pythagoras-raum.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/pythagoras-raum.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/pythagoras-raum.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin raum">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#dreiecke">&larr; Lern-Tools: Dreiecke und Winkel</a>
+    <nav class="series" aria-label="Pythagoras: alle Teile">
+      <span class="series-title">Pythagoras</span>
+      <a href="pythagoras.html">Teil 1: In der Ebene (2D)</a>
+      <a aria-current="page" href="pythagoras-raum.html">Teil 2: Im Raum (3D)</a>
+    </nav>
+    <h1>Pythagoras im Raum</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Wie lang ist die Strecke von einer Ecke eines Würfels <strong>quer durch</strong> bis zur Ecke gegenüber? Dafür brauchst du nichts Neues, nur den Pythagoras aus 2D, und zwar <strong>zweimal</strong>.</p>
+        <div class="formel-row"><span class="formel big"><span class="xD">D²</span> = <span class="xa">a²</span> + <span class="xb">b²</span> + <span class="xc">c²</span></span></div>
+        <p class="hint">a, b, c sind die Kanten. <span class="xd"><strong>d</strong></span> ist die Diagonale am Boden, <span class="xD"><strong>D</strong></span> die Raumdiagonale.</p>
+      </div>
+      <svg viewBox="0 0 340 270" role="img" aria-label="Quader mit den Kanten a, b und c, Bodendiagonale d und Raumdiagonale D"><polygon points="43.1,211.5 222.8,247.2 292.9,188.7" fill="color-mix(in srgb,var(--pc) 22%,transparent)"/><polygon points="43.1,211.5 292.9,188.7 292.9,64.5" fill="color-mix(in srgb,var(--red) 16%,transparent)"/><line x1="113.2" y1="153.0" x2="43.1" y2="211.5" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/><line x1="113.2" y1="153.0" x2="292.9" y2="188.7" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/><line x1="113.2" y1="153.0" x2="113.2" y2="28.8" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/><line x1="43.1" y1="87.3" x2="222.8" y2="123.0" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/><line x1="222.8" y1="123.0" x2="292.9" y2="64.5" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/><line x1="292.9" y1="64.5" x2="113.2" y2="28.8" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/><line x1="113.2" y1="28.8" x2="43.1" y2="87.3" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/><line x1="43.1" y1="211.5" x2="43.1" y2="87.3" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/><line x1="222.8" y1="247.2" x2="222.8" y2="123.0" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/><line x1="43.1" y1="211.5" x2="222.8" y2="247.2" stroke="var(--pa)" stroke-width="5" stroke-linecap="round"/><line x1="222.8" y1="247.2" x2="292.9" y2="188.7" stroke="var(--pb)" stroke-width="5" stroke-linecap="round"/><line x1="292.9" y1="188.7" x2="292.9" y2="64.5" stroke="var(--ph)" stroke-width="5" stroke-linecap="round"/><line x1="43.1" y1="211.5" x2="292.9" y2="188.7" stroke="var(--pc)" stroke-width="5" stroke-linecap="round"/><line x1="43.1" y1="211.5" x2="292.9" y2="64.5" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><g font-size="21" font-weight="800" text-anchor="middle"><text x="130.9" y="253.5" style="fill:var(--pa)">a</text><text x="272.6" y="234.8" style="fill:var(--pb)">b</text><text x="308.6" y="132.9" style="fill:var(--ph)">c</text><text x="201.6" y="210.6" style="fill:var(--pc)">d</text><text x="159.6" y="128.6" style="fill:var(--red)">D</text></g></svg>
+    </div>
+
+    <section>
+      <h2>Von 2D zu 3D: die Herleitung</h2>
+      <p>Geh die vier Schritte der Reihe nach durch. Bei „Boden“ und „Raum“ kannst du das Dreieck <strong>flach ansehen</strong>. Dann siehst du, dass es wirklich der gewohnte 2D-Pythagoras ist.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="r-kind" role="group" aria-label="Körper"><button type="button">Würfel</button><button type="button">Quader</button></div>
+          <div class="seg r3-four" id="r-steps" role="group" aria-label="Schritt"><button type="button">Frage</button><button type="button">Boden</button><button type="button">Raum</button><button type="button">Formel</button></div>
+          <div class="calc-out k-plain" id="r-derive-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig vfig" id="r-derive" role="img" aria-label="Drehbarer Würfel mit den zwei rechtwinkligen Dreiecken für die Raumdiagonale"></svg>
+          <div class="k3-views" id="r-views" role="group" aria-label="Blickrichtung"><button type="button">Schräg (3D)</button><button type="button">Dreieck flach (2D)</button></div>
+          <p class="k3-say" id="r-say" aria-live="polite"></p>
+          <p class="hint">Zum Drehen im Bild ziehen, am Handy mit einer Bewegung zur Seite beginnen.</p></div>
+      </div>
+      <p class="hint">Der 2D-Pythagoras sitzt noch nicht? <a href="pythagoras.html">Teil 1: Satz des Pythagoras</a></p>
+    </section>
+
+    <section>
+      <h2>Würfel oder Quader: deine Seitenlängen</h2>
+      <p>Beim <strong>Würfel</strong> sind alle Kanten gleich lang. Beim <strong>Quader</strong> stellst du Breite, Tiefe und Höhe einzeln ein.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="r-own-kind" role="group" aria-label="Körper"><button type="button">Würfel</button><button type="button">Quader</button></div>
+          <div id="r-abox"><div class="knob-head"><label for="r-a" class="xa" id="r-alab">Kante a</label><input type="text" inputmode="decimal" id="r-a" value="4"></div><input type="range" id="r-ar" min="1" max="12" step="0.5" value="4" aria-label="Kante a verschieben"></div>
+          <div id="r-bbox"><div class="knob-head"><label for="r-b" class="xb" id="r-blab">Tiefe b</label><input type="text" inputmode="decimal" id="r-b" value="4"></div><input type="range" id="r-br" min="1" max="12" step="0.5" value="4" aria-label="Tiefe b verschieben"></div>
+          <div id="r-cbox"><div class="knob-head"><label for="r-c" class="xc" id="r-clab">Höhe c</label><input type="text" inputmode="decimal" id="r-c" value="4"></div><input type="range" id="r-cr" min="1" max="12" step="0.5" value="4" aria-label="Höhe c verschieben"></div>
+          <div class="checks"><label><input type="checkbox" id="r-tri"> Beide Dreiecke zeigen</label></div>
+          <div><p class="hint" style="margin:0 0 .4rem">Quader, bei denen alles aufgeht:</p>
+            <div class="presets"><button type="button" class="chip" data-box="2,2,1">2 · 2 · 1</button><button type="button" class="chip" data-box="6,3,2">6 · 3 · 2</button><button type="button" class="chip" data-box="7,4,4">7 · 4 · 4</button><button type="button" class="chip" data-box="9,6,2">9 · 6 · 2</button></div></div>
+          <div class="calc-out" id="r-own-out" aria-live="polite" data-reveal="Rechne zuerst selbst: zuerst d² am Boden, dann D² und die Wurzel."></div>
+        </div>
+        <div><svg class="fig vfig" id="r-own" role="img" aria-label="Drehbarer Würfel oder Quader mit einstellbaren Kanten und Raumdiagonale D"></svg>
+          <p class="hint">Zum Drehen im Bild ziehen, am Handy mit einer Bewegung zur Seite beginnen.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Egal, über welche Fläche du gehst</h2>
+      <p>Statt am Boden kannst du auch an der Vorderseite oder an der Seitenwand beginnen. <span class="xd"><strong>d</strong></span> ändert sich, <span class="xD"><strong>D</strong></span> bleibt gleich, denn am Ende addierst du immer dieselben drei Quadrate.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg r3-three" id="r-face-seg" role="group" aria-label="Fläche"><button type="button">Boden</button><button type="button">Vorne</button><button type="button">Seite</button></div>
+          <div class="calc-out k-plain" id="r-face-out" aria-live="polite"></div>
+        </div>
+        <div><svg class="fig vfig" id="r-face" role="img" aria-label="Drehbarer Quader 6 mal 3 mal 2: Weg zur Raumdiagonale über verschiedene Flächen"></svg>
+          <p class="hint">Quader mit 6, 3 und 2. Auf der Fläche liegt das erste Dreieck, darauf steht das zweite.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alle Formeln auf einen Blick</h2>
+      <div class="formel-row grouped">
+        <div class="formel-box"><span>In 2D: Rechteck</span><span class="formel"><span class="xd">d²</span> = <span class="xa">a²</span> + <span class="xb">b²</span></span></div>
+        <div class="formel-box"><span>In 3D: Quader</span><span class="formel"><span class="xD">D²</span> = <span class="xa">a²</span> + <span class="xb">b²</span> + <span class="xc">c²</span></span></div>
+      </div>
+      <div class="formel-row">
+        <div class="formel-box"><span>Raumdiagonale gesucht</span><span class="formel light">D = √(a² + b² + c²)</span></div>
+        <div class="formel-box"><span>Kante gesucht</span><span class="formel light">c = √(D² − a² − b²)</span></div>
+        <div class="formel-box"><span>Würfel: Flächendiagonale</span><span class="formel light">d = a · √2</span></div>
+        <div class="formel-box"><span>Würfel: Raumdiagonale</span><span class="formel light">D = a · √3</span></div>
+      </div>
+      <p class="hint">Leicht zu merken: In 2D sind es zwei Kanten und zwei Quadrate, in 3D drei Kanten und drei Quadrate. Beim Würfel steht unter der Wurzel deshalb 2 für die Fläche und 3 für den Raum.</p>
+    </section>
+
+    <section id="p-calc">
+      <h2>Üben und nachrechnen</h2>
+      <p>Gib deine eigenen Zahlen ein oder hol dir eine neue Aufgabe. Rechne zuerst selbst und deck dann den Rechenweg auf.</p>
+      <div class="calc">
+        <div><label for="rc-mode">Was ist gesucht?</label>
+          <select id="rc-mode">
+            <option value="D">Quader: Raumdiagonale D</option>
+            <option value="c">Quader: Kante c</option>
+            <option value="cubeD">Würfel: Raumdiagonale D</option>
+            <option value="cubea">Würfel: Kante a</option>
+          </select></div>
+        <div><label for="rc-a">a</label><input type="text" inputmode="decimal" id="rc-a" value="8"></div>
+        <div><label for="rc-b">b</label><input type="text" inputmode="decimal" id="rc-b" value="4"></div>
+        <div><label for="rc-c">c</label><input type="text" inputmode="decimal" id="rc-c" value="1"></div>
+        <div><label for="rc-D">D</label><input type="text" inputmode="decimal" id="rc-D" value="9"></div>
+      </div>
+      <p class="r3-new"><button class="chip" type="button" id="rc-new">Neue Aufgabe</button></p>
+      <div class="calc-steps calc-out" id="rc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Dezimalkomma geht auch (z. B. 2,5). Ergebnis auf 2 Nachkommastellen gerundet.</p>
+    </section>
+
+    <section>
+      <h2>Aufgaben aus dem Alltag</h2>
+      <div class="r3-tasks">
+        <div class="task"><p><strong>Passt der Stab hinein?</strong> Eine Schachtel ist innen 40 cm lang, 30 cm breit und 30 cm hoch. Passt ein dünner, 55 cm langer Stab hinein?</p>
+          <div class="calc-out" data-reveal="Welche Strecke in der Schachtel ist die längste?"><div class="vrow">Am Boden: d = √(40² + 30²) = √2500 = 50 cm. Zu kurz.</div><div class="vrow">Quer durch: D = √(40² + 30² + 30²) = √3400 <b>≈ 58,31 cm</b></div><p>Der Stab passt also nur schräg durch den Raum hinein.</p></div></div>
+        <div class="task"><p><strong>Wie hoch ist der Karton?</strong> Ein Karton ist 12 dm lang und 4 dm breit. Seine Raumdiagonale misst 13 dm.</p>
+          <div class="calc-out" data-reveal="Diesmal ist D gegeben. Plus oder minus?"><div class="vrow">c² = 13² − 12² − 4²</div><div class="vrow">c² = 169 − 144 − 16 = 9</div><div class="vrow"><b>c = 3 dm</b></div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Wo brauchst du das?</h2>
+      <ul class="uses"><li><strong>Raumdiagonale</strong>Die längste Strecke, die in einen Würfel oder Quader passt.</li><li><strong>Pyramide und Kegel</strong>Auch hier versteckt sich ein aufrechtes Dreieck: Bei der quadratischen Pyramide sind die Höhe und die halbe Bodendiagonale die Katheten, die Seitenkante ist die Hypotenuse.</li><li><strong>Abstand zweier Punkte im Raum</strong>Die Unterschiede in x, y und z sind die drei Kanten eines Quaders.</li><li><strong>Länge eines Vektors</strong>In 3D gilt |<span class="vec">v</span>| = √(x² + y² + z²). Das ist genau diese Formel. <a href="vektoren-laenge.html">Vektoren Teil 3: Länge</a></li></ul>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li>c verwechselt: In 2D heißt oft die Hypotenuse c. Hier ist c eine <strong>Kante</strong> (die Höhe). Die Hypotenusen heißen d und D.</li>
+        <li>Nach der Bodendiagonale aufgehört: d liegt noch am Boden. Für D fehlt das zweite Dreieck mit der Höhe.</li>
+        <li>Zu früh die Wurzel gezogen und gerundet: Rechne gleich mit <strong>d²</strong> weiter. Im zweiten Schritt brauchst du d gar nicht.</li>
+        <li>Kanten einfach addiert: √(a² + b² + c²) ist <strong>nicht</strong> a + b + c.</li>
+        <li>Eine Kante gesucht, aber plus gerechnet: Dann heißt es D² <strong>minus</strong> die beiden anderen Quadrate.</li>
+      </ul>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong> trainierst du Quadratzahlen, Wurzeln und Potenzen. Wie viele schaffst du?</p><a class="btn btn-small" href="spiele.html#sprint-quadrate">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="handy.js"></script>
+<script src="reveal.js" defer></script>
+<script src="vektoren.js"></script>
+<script src="vektoren-3d.js"></script>
+<script src="pythagoras-raum.js"></script>
+</body>
+</html>
+
