@@ -18,9 +18,9 @@
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // opt: draw(space), radius() = wie weit die Zeichnung vom Ursprung reicht, mid = Höhe des Ursprungs (0 oben, 1 unten),
-  //      axis = Länge der Achsen, onTurn() = wird gerufen, sobald selbst gedreht wird
+  //      axis = Länge der Achsen, bare = ohne Achsen und Bodengitter (z. B. für Körper), start = {az, el} Startansicht, onTurn() = wird gerufen, sobald selbst gedreht wird
   V.Space = function (svg, opt) {
-    var self = this, az = START.az, elv = START.el, turned = false, drag = null, anim = 0;
+    var self = this, home = opt.start || START, az = home.az, elv = home.el, turned = false, drag = null, anim = 0;
     var W, H, cx, cy, u, right, up;
     var ax = opt.axis || 5, mid = opt.mid || 0.5;
 
@@ -99,13 +99,13 @@
       W = Math.round(Math.max(320, Math.min(640, svg.parentNode.clientWidth || 640)));
       H = Math.round(W * 0.8);
       cx = W / 2; cy = H * mid;
-      u = (H * Math.max(mid, 1 - mid) - 30) / Math.max(ax + 0.6, opt.radius ? opt.radius() : 0);
+      u = (H * Math.max(mid, 1 - mid) - 30) / Math.max(opt.bare ? 0 : ax + 0.6, opt.radius ? opt.radius() : 0);
       camera();
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       self.layer = el('g', {}, svg);
       self.top = el('g', {}, svg);
-      axes();
+      if (!opt.bare) axes();
       opt.draw(self);
       if (!turned) el('text', { x: W - 10, y: H - 12, 'class': 'k3-tipp', 'text-anchor': 'end' }, svg, EN ? '↻ Drag to rotate' : '↻ Ziehen zum Drehen');
     };
@@ -114,11 +114,15 @@
     function set(a, e) { az = norm(a); elv = Math.max(-90, Math.min(90, e)); self.render(); }
     // Blick aus Richtung dir (Vektor zum Betrachter), ohne dir zurück zur Startansicht
     this.lookFrom = function (dir) {
-      var to = START;
+      var to = home;
       if (dir) {
         var d = unit(dir), flat = Math.hypot(d[0], d[1]);
         to = { az: flat < 1e-6 ? az : Math.atan2(d[1], d[0]) / RAD, el: Math.asin(Math.max(-1, Math.min(1, d[2]))) / RAD };
       }
+      self.turnTo(to);
+    };
+    // Weich auf eine Ansicht {az, el} drehen
+    this.turnTo = function (to) {
       cancelAnimationFrame(anim);
       if (still) { set(to.az, to.el); return; }
       var a0 = az, e0 = elv, da = norm(to.az - az), de = to.el - elv, t0 = null;

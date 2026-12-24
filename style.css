@@ -499,11 +499,11 @@ p { margin: 0 0 1rem; max-width: 64ch; }
 .vek { --pv: #7048e8; }
 :root[data-theme="dark"] .vek { --pv: #b197fc; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vek { --pv: #b197fc; } }
-.vek .series { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: .2rem 0 1rem; font-size: .92rem; }
-.vek .series-title { font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
-.vek .series a, .vek .series .soon { padding: .3rem .8rem; border-radius: 999px; border: 1.5px solid var(--border); text-decoration: none; }
-.vek .series a[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 700; }
-.vek .series .soon { color: var(--muted); border-style: dashed; }
+.pyth .series { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: .2rem 0 1rem; font-size: .92rem; }
+.pyth .series-title { font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+.pyth .series a, .pyth .series .soon { padding: .3rem .8rem; border-radius: 999px; border: 1.5px solid var(--border); text-decoration: none; }
+.pyth .series a[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 700; }
+.pyth .series .soon { color: var(--muted); border-style: dashed; }
 .vek .vfig { max-width: 680px; user-select: none; -webkit-user-select: none; }
 .vek .vfig .grid line { stroke: var(--border); stroke-width: 1; }
 .vek .vfig .grid line.axis { stroke: var(--muted); stroke-width: 1.6; }
@@ -2040,3 +2040,22 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .vek .k-rnd { align-self: end; }
 @media (max-width: 520px) { .tool-page .vek .formel.k-f { font-size: 1rem; } }
 @media (max-width: 420px) { .tool-page .vek #kc-vec .vc-in, .tool-page .vek #kc-pts .vc-in { flex-wrap: nowrap; } .tool-page .vek #kc-vec input, .tool-page .vek #kc-pts input { width: 100%; min-width: 0; } }
+
+/* Pythagoras im Raum (nutzt .pyth, .vek, .lin und vektoren-3d.js): a blau, b orange, c grün, Flächendiagonale d lila, Raumdiagonale D rot */
+.raum .xa { color: var(--pa); } .raum .xb { color: var(--pb); } .raum .xc { color: var(--ph); } .raum .xd { color: var(--pc); } .raum .xD { color: var(--red); }
+.raum .r3-face { fill: var(--primary); fill-opacity: .045; stroke: none; }
+.raum .r3-edge { stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; } .raum .r3-edge.hid { stroke-dasharray: 4 5; stroke-opacity: .65; }
+.raum .r3-side { stroke: currentColor; stroke-width: 5; stroke-linecap: round; } .raum .r3-side.soft { stroke-width: 3; stroke-dasharray: 8 6; }
+.raum .r3-t1 { fill: color-mix(in srgb, var(--pc) 24%, transparent); } .raum .r3-t2 { fill: color-mix(in srgb, var(--red) 17%, transparent); } .raum .r3-t1.soft { fill: color-mix(in srgb, var(--pc) 11%, transparent); }
+.raum .r3-ra { fill: none; stroke: var(--text); stroke-width: 2; }
+.raum .r3-dot { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
+.pyth.raum .vfig .r3-l { font-size: 20px; font-weight: 800; fill: currentColor; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.raum .formel .nb, .raum .calc-out .nb { white-space: nowrap; }
+.raum .seg.r3-four { grid-template-columns: repeat(4, 1fr); } .raum .seg.r3-three { grid-template-columns: repeat(3, 1fr); }
+.raum .calc-out .vrow { line-height: 1.7; } .raum .calc-out h3 { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--primary); }
+.raum .calc-out.k-plain { border-left-color: var(--primary); }
+.raum .panel [hidden], .raum .calc [hidden] { display: none; }
+.raum .calc { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; } .raum .calc > :first-child { grid-column: 1 / -1; max-width: 420px; }
+.raum .calc input { width: 100%; } .raum .r3-new { margin: 1rem 0 0; }
+.raum .r3-tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; } .raum .r3-tasks .task { max-width: none; margin-top: 0; }
+@media (max-width: 860px) { .raum .calc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; } }
