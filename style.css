@@ -1991,3 +1991,50 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   .rwp .rw-four { grid-template-columns: 1fr 1fr; } .rwp .rw-card { font-size: 1.05rem; }
   .rwp #rw-free .rw-in { grid-template-columns: minmax(0, 1fr) auto; } .rwp .rw-sign { grid-column: 1 / -1; } .rwp .rw-sign button { flex: 1; }
 }
+
+/* Vektoren in 3D (vektoren-3d.js) und Kreuzprodukt: a violett, b orange, n und Fläche grün */
+.vek .k3 { cursor: grab; border-radius: 12px; }
+.vek .k3:active { cursor: grabbing; }
+.vek .k3:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.vek .k3 .grid line { stroke: var(--muted); stroke-opacity: .28; } .vek .k3 .grid line.axis { stroke-opacity: 1; }
+.vek .k3 .grid .k3-neg { stroke: var(--muted); stroke-width: 1; stroke-opacity: .7; stroke-dasharray: 3 4; }
+.vek .k3 .k3-tip { fill: var(--muted); }
+.vek .k3 .k3-tipp { font-size: 13px; font-weight: 600; fill: var(--muted); }
+.vek .k3-plane { fill: color-mix(in srgb, var(--muted) 24%, transparent); stroke: var(--muted); stroke-width: 1; }
+.vek .k3-area { fill: color-mix(in srgb, var(--pg) 30%, transparent); stroke: var(--pg); stroke-width: 1.5; }
+.vek .k3-area.off { fill: none; stroke-dasharray: 5 4; }
+.vek .k3 .k3-A { font-size: 19px; font-weight: 800; fill: var(--pg); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.vek .arrow .k3-end { fill: none; stroke: currentColor; stroke-width: 2.5; } .vek .arrow .k3-dot { fill: currentColor; }
+.vek .k3-turn { fill: none; stroke: var(--red); stroke-width: 3; } .vek .k3-turn-tip { fill: var(--red); }
+.vek .k3-views { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .6rem; }
+.vek .k3-views button { font: 700 .92rem var(--font); min-height: 40px; padding: 0 .9rem; border-radius: 999px; border: 2px solid var(--primary); background: transparent; color: var(--primary); cursor: pointer; }
+.vek .k3-views button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.vek .k3-views button:disabled { opacity: .4; cursor: default; }
+.vek .k3-say { min-height: 3em; margin: .6rem auto 0; max-width: 60ch; text-align: center; font-weight: 600; }
+.vek .k3-pad { display: grid; gap: .4rem; }
+.vek .k3-row { display: grid; grid-template-columns: 1.2rem 1fr 1fr; gap: .7rem; align-items: center; }
+.vek .k3-row.head { font-weight: 800; font-size: 1.15rem; text-align: center; }
+.vek .k3-row.head .a, .vek .k3-cell.a output { color: var(--pv); } .vek .k3-row.head .b, .vek .k3-cell.b output { color: var(--pb); }
+.vek .k3-ax { color: var(--muted); font-weight: 700; font-style: italic; }
+.vek .k3-cell { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.vek .k3-cell button { font: 700 1.2rem var(--font); height: 40px; border: 0; background: var(--primary-soft); color: var(--primary); cursor: pointer; touch-action: manipulation; }
+.vek .k3-cell button:hover { background: var(--primary); color: var(--on-primary); }
+.vek .k3-cell output { text-align: center; font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.vek .seg.k-four { grid-template-columns: 1.7fr 1fr 1fr 1fr; }
+.vek .calc-out .k-red { color: var(--red); } .vek .calc-out p { margin: .2rem 0; }
+.vek .calc-out.k-plain { border-left-color: var(--pg); }
+.vek .kfig { max-width: 440px; }
+.vek .kfig .ks-num { font-size: 24px; font-weight: 800; } .vek .kfig .ks-num.a { fill: var(--pv); } .vek .kfig .ks-num.b { fill: var(--pb); }
+.vek .kfig .ks-num.gone { opacity: .4; } .vek .kfig .ks-num.dim { opacity: .3; }
+.vek .kfig .ks-cut { stroke: var(--red); stroke-width: 2.5; }
+.vek .kfig .ks-box { fill: var(--bg-soft); stroke: var(--border); }
+.vek .kfig .ks-plus { stroke: var(--pg); stroke-width: 3.5; stroke-linecap: round; } .vek .kfig .ks-minus { stroke: var(--red); stroke-width: 3.5; stroke-dasharray: 8 6; }
+.vek .vc-rows[hidden] { display: none; }
+@media (max-width: 860px) {
+  .tool-page .viz .viz-rest > .k3-views { order: 1; margin: .6rem .8rem 0; }
+  .tool-page .viz .viz-rest > .k3-say { order: 1; margin: .5rem .8rem 0; min-height: 0; } .vek .k3-say:empty { display: none; }
+}
+.vek .formel.k-f { font-size: 1.35rem; } .vek .formel.k-f .cv { line-height: 1.5; } .vek .formel.k-f sub { font-size: .65em; }
+.vek .k-rnd { align-self: end; }
+@media (max-width: 520px) { .tool-page .vek .formel.k-f { font-size: 1rem; } }
+@media (max-width: 420px) { .tool-page .vek #kc-vec .vc-in, .tool-page .vek #kc-pts .vc-in { flex-wrap: nowrap; } .tool-page .vek #kc-vec input, .tool-page .vek #kc-pts input { width: 100%; min-width: 0; } }
