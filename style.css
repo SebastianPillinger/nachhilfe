@@ -2059,3 +2059,44 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .raum .calc input { width: 100%; } .raum .r3-new { margin: 1rem 0 0; }
 .raum .r3-tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; } .raum .r3-tasks .task { max-width: none; margin-top: 0; }
 @media (max-width: 860px) { .raum .calc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; } }
+
+/* Bestimmtes Integral, Unter- und Obersumme (nutzt .pyth, .vek, .lin): Untersumme blau, Obersumme orange, Δx grün, f lila, Hoch-/Tiefpunkt rot */
+.integ .vfig .tick { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.integ .mini-list + .viz { margin-top: 1.2rem; }
+.integ .cu, .integ .calc-out .cu, .integ table.cmp th.cu { color: var(--pa); } .integ .co, .integ table.cmp th.co { color: var(--pb); } .integ .cdx { color: var(--ph); } .integ .cf { color: var(--pv); }
+.integ .formel { white-space: nowrap; }
+.integ .in-int { display: inline-flex; align-items: center; vertical-align: middle; margin-right: .1em; }
+.integ .in-s { font-size: 1.7em; line-height: 1; font-weight: 400; } .integ .in-l { font-weight: 700; }
+.integ .in-int .in-l { display: inline-flex; flex-direction: column; justify-content: space-between; font-size: .68em; line-height: 1.1; gap: .9em; }
+.integ .vfig .in-ax, .integ .in-bar .in-ax { stroke: var(--muted); stroke-width: 1.8; }
+.integ .in-f { stroke: var(--pv); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.integ .in-area { fill: color-mix(in srgb, var(--pv) 20%, transparent); }
+.integ .in-cut { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.integ .in-ab { stroke: var(--text); stroke-width: 1.4; stroke-dasharray: 2 4; }
+.integ .in-r { stroke-width: 1.6; } .integ .in-r.thin { stroke-width: .7; } .integ .in-r.now { stroke-width: 3.2; }
+.integ .in-r.u { fill: color-mix(in srgb, var(--pa) 38%, var(--surface)); stroke: var(--pa); } .integ .in-r.u.now { fill: color-mix(in srgb, var(--pa) 62%, var(--surface)); }
+.integ .in-r.o { fill: color-mix(in srgb, var(--pb) 28%, transparent); stroke: var(--pb); } .integ .in-r.o.now { fill: color-mix(in srgb, var(--pb) 50%, transparent); }
+.integ .in-dx { stroke: var(--ph); stroke-width: 3; }
+.integ .in-dot { stroke: var(--surface); stroke-width: 2; } .integ .in-dot.u { fill: var(--pa); } .integ .in-dot.o { fill: var(--pb); }
+.integ .in-ext { fill: var(--red); stroke: var(--surface); stroke-width: 1.5; }
+.pyth.integ .vfig .in-abl { font-size: 17px; font-weight: 800; fill: var(--text); }
+.pyth.integ svg .in-l { font: 800 15px var(--font); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.pyth.integ svg .in-l.u { fill: var(--pa); } .pyth.integ svg .in-l.o { fill: var(--pb); } .pyth.integ svg .in-l.dx { fill: var(--ph); } .pyth.integ svg .in-l.ext { fill: var(--red); } .pyth.integ svg .in-l.f { fill: var(--pv); }
+.integ .in-bar { display: block; width: 100%; max-width: 340px; height: auto; }
+.integ .in-gap { stroke: var(--text); stroke-width: 5; opacity: .35; } .integ .in-ex { stroke: var(--pv); stroke-width: 4; }
+.integ .in-nav { display: grid; grid-template-columns: auto 1fr; gap: .5rem; }
+.integ .in-nav button:disabled { opacity: .4; cursor: default; }
+.integ .calc-out .vrow { line-height: 1.7; margin: .3rem 0; } .integ .calc-out .vrow.sep { margin-top: .55rem; padding-top: .5rem; }
+.integ .calc-out .in-turn, .integ .in-turn { color: var(--red); font-weight: 700; }
+.integ .why { color: var(--muted); font-size: .92rem; }
+.integ .chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.integ .in-scroll { overflow-x: auto; }
+.integ .in-tab { border-collapse: collapse; margin: .5rem 0; font-variant-numeric: tabular-nums; }
+.integ .in-tab th, .integ .in-tab td { border: 1px solid var(--border); padding: .35rem .7rem; text-align: left; white-space: nowrap; }
+.integ .in-tab th { background: var(--bg-soft); } .integ .in-tab small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.3; }
+.integ .in-coef { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .8rem; }
+.integ .in-coef label { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); align-items: center; gap: .3rem; font-weight: 700; } .integ .in-coef input { width: 100%; min-width: 0; }
+.integ .formel-box > span:first-child { max-width: 34ch; }
+@media (max-width: 520px) { .integ .in-tab th, .integ .in-tab td { padding: .3rem .4rem; font-size: .9rem; } .integ .in-tab td { white-space: normal; } }
+.integ .in-lim { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; } .integ .in-lim small { font-size: .42em; font-weight: 700; white-space: nowrap; }
+.integ .in-p { margin: 0 0 .4rem; }
