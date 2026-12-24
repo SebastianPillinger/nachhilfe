@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rechenweg-Prüfer: Finde deinen Fehler beim Umformen – Sebastian Pillinger, MSc</title>
-  <meta name="description" content="Gib deine Umformung Zeile für Zeile ein. Der Rechenweg-Prüfer zeigt dir genau die Zeile, in der der Fehler passiert ist, und erklärt ihn. Für lineare Gleichungen mit Klammern und Brüchen.">
+  <title>Rechenweg-Prüfer: Gleichungen Schritt für Schritt umformen – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Wähle den nächsten Umformungsschritt und sieh sofort, was mit der Gleichung passiert. Aus 4 Schritten auswählen oder frei eingeben, auf Wunsch am Papier mitrechnen und vergleichen.">
   <meta name="theme-color" content="#00528f">
   <link rel="icon" type="image/png" href="bilder/favicon-192.png">
   <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,43 +35,52 @@
   <div class="wrap">
     <a class="legal-back" href="lern-tools.html#gleichungen">&larr; Lern-Tools: Gleichungen</a>
     <h1>Rechenweg-Prüfer für Gleichungen</h1>
-    <p class="lead">Dein Ergebnis stimmt nicht und du weißt nicht, warum? Schreib deinen Rechenweg Zeile für Zeile auf. Der Prüfer zeigt dir <strong>genau die Zeile</strong>, in der der Fehler passiert ist.</p>
+    <p class="lead">Du entscheidest, <strong>welcher Schritt</strong> als Nächstes kommt, und siehst sofort, was dadurch mit der Gleichung passiert. Ziel: x steht allein auf einer Seite.</p>
 
     <section>
-      <h2>Dein Rechenweg</h2>
-      <p>In diesem Beispiel steckt ein Fehler. Findest du ihn, bevor du auf „Prüfen“ drückst?</p>
+      <h2>Gleichung lösen</h2>
       <div class="rw-box">
-        <ol class="rw-rows" id="rw-rows" data-start="5x − 3 = 2x + 9;3x − 3 = 9;3x = 6;x = 2"></ol>
-        <div class="rw-keys" id="rw-keys" role="group" aria-label="Zeichen einfügen"><button type="button" data-k="x">x</button><button type="button" data-k="=">=</button><button type="button" data-k=" + " aria-label="plus">+</button><button type="button" data-k=" − " aria-label="minus">−</button><button type="button" data-k="·" aria-label="mal">·</button><button type="button" data-k=" : " aria-label="dividiert">:</button><button type="button" data-k="/" aria-label="Bruchstrich">/</button><button type="button" data-k="(" aria-label="Klammer auf">(</button><button type="button" data-k=")" aria-label="Klammer zu">)</button><button type="button" data-k=" | " aria-label="Rechenbefehl am Rand">|</button></div>
-        <div class="rw-go">
-          <button type="button" class="btn" id="rw-check">Prüfen</button>
-          <button type="button" class="chip" id="rw-add">+ Zeile</button>
-          <button type="button" class="chip" id="rw-new">Eigene Gleichung</button>
+        <div class="seg" id="rw-mode" role="group" aria-label="Wie möchtest du üben?"><button type="button" aria-pressed="true">Aus 4 auswählen</button><button type="button" aria-pressed="false">Schritt eingeben</button></div>
+        <p class="rw-info" data-m="0">Wähle einen von 4 Schritten. Die neue Zeile wird für dich ausgerechnet.</p>
+        <p class="rw-info" data-m="1" hidden>Gib den Schritt selbst ein. Die neue Zeile wird für dich ausgerechnet.</p>
+        <div class="eqs rw-lines" id="rw-lines" data-start="3x + 5 = 20"></div>
+        <div class="rw-say" id="rw-say" aria-live="polite"></div>
+        <div id="rw-choose">
+          <p class="rw-q">Was machst du auf beiden Seiten?</p>
+          <div class="rw-four" id="rw-four"></div>
         </div>
-        <div class="rw-end" id="rw-end" aria-live="polite"></div>
+        <div id="rw-free" hidden>
+          <p class="rw-q">Was machst du auf beiden Seiten?</p>
+          <div class="rw-in">
+            <div class="rw-sign" id="rw-sign" role="group" aria-label="Rechenzeichen"><button type="button" data-s="+" aria-pressed="false" aria-label="plus">+</button><button type="button" data-s="-" aria-pressed="true" aria-label="minus">−</button><button type="button" data-s="*" aria-pressed="false" aria-label="mal">·</button><button type="button" data-s=":" aria-pressed="false" aria-label="dividiert durch">:</button></div>
+            <input type="text" id="rw-val" placeholder="z. B. 5 oder 2x" aria-label="Zahl oder Glied mit x" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" enterkeyhint="go">
+            <button type="button" class="btn" id="rw-go">Los</button>
+          </div>
+          <div class="presets"><button type="button" class="chip" data-do="expand">Klammer auflösen</button><button type="button" class="chip" data-do="collect">Zusammenfassen</button></div>
+        </div>
+        <div class="rw-done" id="rw-done" aria-live="polite" hidden></div>
+        <div class="rw-go"><button type="button" class="chip" id="rw-back">Zurück</button><button type="button" class="chip" id="rw-reset">Von vorne</button><button type="button" class="chip" id="rw-tip">Tipp</button></div>
+        <label class="rw-switch"><input type="checkbox" id="rw-hide" autocomplete="off"> <span><strong>Am Papier mitrechnen:</strong> neue Zeile erst verdecken</span></label>
       </div>
       <div class="rw-pick">
-        <p><strong>Aufgabe zum Selberlösen:</strong></p>
-        <div class="presets"><button type="button" class="chip" data-level="0">Ohne Klammern</button><button type="button" class="chip" data-level="1">Mit Klammern</button><button type="button" class="chip" data-level="2">Fies gemischt</button></div>
+        <p><strong>Neue Gleichung:</strong></p>
+        <div class="presets"><button type="button" class="chip" data-gen="2,1">Leicht</button><button type="button" class="chip" data-gen="3,0">x auf beiden Seiten</button><button type="button" class="chip" data-gen="3,1">Mit Klammern</button><button type="button" class="chip" data-gen="4,1">Mit Brüchen</button><button type="button" class="chip" data-gen="3,2">Fies gemischt</button></div>
+        <label for="rw-eq">Oder deine eigene Gleichung:</label>
+        <div class="rw-in two"><input type="text" id="rw-eq" placeholder="z. B. 2(x − 3) = 8" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" enterkeyhint="go"><button type="button" class="btn" id="rw-use">Übernehmen</button></div>
+        <div class="rw-keys" data-for="rw-eq" role="group" aria-label="Zeichen einfügen"><button type="button" data-k="x" aria-label="x">x</button><button type="button" data-k=" = " aria-label="ist gleich">=</button><button type="button" data-k=" + " aria-label="plus">+</button><button type="button" data-k=" − " aria-label="minus">−</button><button type="button" data-k="·" aria-label="mal">·</button><button type="button" data-k="/" aria-label="Bruchstrich">/</button><button type="button" data-k="(" aria-label="Klammer auf">(</button><button type="button" data-k=")" aria-label="Klammer zu">)</button></div>
       </div>
     </section>
 
     <section>
-      <h2>So schreibst du es auf</h2>
+      <h2>Gut zu wissen</h2>
       <ul class="mini-list">
-        <li>Oben steht die <strong>Angabe</strong>, darunter jede Zeile deiner Umformung. Mit Enter kommst du in die nächste Zeile.</li>
-        <li>Mach am besten <strong>einen Schritt pro Zeile</strong>. Dann ist die Erklärung am genauesten.</li>
+        <li>Rechts neben jeder Zeile steht der Schritt, genau wie im Heft: <span class="m">3x + 5 = 20 | − 5</span></li>
+        <li>Die graue Zeile zeigt, dass auf <strong>beiden Seiten</strong> dasselbe passiert.</li>
+        <li>Umständliche Schritte sind erlaubt. Dividier bei <span class="m">3x + 5 = 20</span> ruhig einmal zuerst durch 3 und schau, was passiert.</li>
         <li>Brüche schreibst du mit /, zum Beispiel <span class="m">x/2 + 3 = 7</span> oder <span class="m">(x + 1)/2 = 4</span>.</li>
-        <li>Den Rechenbefehl am Rand kannst du dazuschreiben, musst du aber nicht: <span class="m">3x + 5 = 11 | − 5</span></li>
       </ul>
-      <p class="hint">Der Prüfer kann lineare Gleichungen, also x ohne Hochzahl, auch mit Klammern, Brüchen und Kommazahlen. Deine Eingaben bleiben in deinem Browser.</p>
-    </section>
-
-    <section>
-      <h2>Diese Fehler passieren am häufigsten</h2>
-      <p>Tipp auf ein Beispiel, such den Fehler zuerst selbst und drück dann auf „Prüfen“.</p>
-      <div class="presets"><button type="button" class="chip" data-weg="3x + 5 = 11;3x = 16;x = 16/3">Vorzeichen beim Umformen</button><button type="button" class="chip" data-weg="10 − 2(x − 3) = 4x;10 − 2x − 6 = 4x;4 − 2x = 4x;4 = 6x;x = 2/3">Minus vor der Klammer</button><button type="button" class="chip" data-weg="3(x + 2) = 21;3x + 2 = 21;3x = 19;x = 19/3">Klammer ausmultiplizieren</button><button type="button" class="chip" data-weg="4 − 3x = 19;−3x = 15;x = 18">Durch eine negative Zahl</button><button type="button" class="chip" data-weg="x/2 + 3 = 7;x + 3 = 14;x = 11">Bruch loswerden</button><button type="button" class="chip" data-weg="2x + 3 = 20;5x = 20;x = 4">x und Zahlen vermischt</button><button type="button" class="chip" data-weg="2(x + 5) = 6x − 2;2x + 10 = 6x − 2;10 = 4x − 2;12 = 4x;x = 3">Alles richtig</button></div>
       <p>Das Umformen selbst ist hier Schritt für Schritt erklärt: <a href="gleichungen.html">plus und minus</a>, <a href="gleichungen-mal-dividiert.html">mal und dividiert</a>, <a href="gleichungen-klammern.html">Klammern</a> und <a href="gleichungen-brueche.html">Brüche</a>.</p>
+      <p class="hint">Der Rechenweg-Prüfer kann lineare Gleichungen, also x ohne Hochzahl und nicht unter einem Bruchstrich. Deine Eingaben bleiben in deinem Browser.</p>
     </section>
 
     <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Die meisten Fehler passieren bei den <strong>Vorzeichen</strong>. Trainier negative Zahlen im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-negativ">Jetzt spielen</a></aside>
