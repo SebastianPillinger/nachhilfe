@@ -2253,3 +2253,28 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 }
 @media (max-height: 560px) { .bahn .fa-top { position: static; } }
 @media (min-width: 1060px) { .kz-teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Nagelbrett (nutzt die Bühne von .kreise und die Regler von .bahn) */
+.nagel .fa-top { background: var(--surface); }
+.nagel .kz-stage { height: clamp(340px, 51vh, 620px); }
+.nagel .fa-cols { margin: 0 0 1.1rem; padding: 0 0 .6rem; border-top: 0; border-bottom: 1px solid var(--border); }
+.nagel canvas, .nagel canvas:active { cursor: pointer; }
+.nagel .fa-go { right: auto; bottom: auto; left: .8rem; top: .8rem; }
+.nagel .nb-strip { display: grid; grid-template-columns: .7fr 1.4fr 1.4fr; margin: 0; background: var(--surface-2); border: 1px solid var(--border); border-top: 0; font-variant-numeric: tabular-nums; }
+.nagel .nb-strip > div { padding: .5rem 1.3rem; border-left: 1px solid var(--border); } .nagel .nb-strip > div:first-child { border-left: 0; }
+.nagel .nb-strip dt { font-size: .85rem; color: var(--muted); } .nagel .nb-strip dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 1.2rem; } .nagel .nb-strip b { font-weight: 800; } .nagel .nb-strip b.gr { color: var(--c); }
+.nagel .fa-msg { font-weight: 500; min-height: calc(1.45em + 1.4rem); } .nagel .fa-msg sup, .nagel .formel sup { line-height: 0; }
+.nagel .nb-btns { margin: 0 0 1rem; } .nagel .nb-btns .btn { min-height: 44px; }
+.nagel .fa-row label { flex-wrap: wrap; column-gap: .8rem; row-gap: 0; }
+.nagel .kz-panel :is(input, button) { scroll-margin: calc(51vh + 210px) 0 1rem; }
+.nagel .nk { font-size: .82em; padding: .05em .42em; line-height: 1.1; }
+@media (max-width: 760px) {
+  .nagel .kz-stage { height: clamp(260px, 41svh, 400px); }
+  .nagel .fa-cols { margin: 0 0 .9rem; padding: 0 0 .4rem; }
+  .nagel .fa-go { left: .5rem; top: .5rem; padding: 0 .7rem; font-size: .9rem; }
+  .nagel .fa-go svg { display: none; } .nagel .kz-panel :is(input, button) { scroll-margin-top: calc(41svh + 190px); }
+  .nagel .nb-strip > div { padding: .3rem .6rem; } .nagel .nb-strip dt { font-size: .75rem; } .nagel .nb-strip dd { font-size: .8rem; line-height: 1.35; }
+  .nagel .fa-msg { min-height: calc(2.9em + 1rem); font-size: .85rem; } .nagel #nb-one { grid-column: 1 / -1; }
+}
+/* Fünf Einladungen: die erste geht über die ganze Breite */
+@media (min-width: 1060px) { .kz-teasers .kz-teaser:first-child:nth-last-child(odd) { grid-column: 1 / -1; flex-wrap: nowrap; } .kz-teasers .kz-teaser:first-child:nth-last-child(odd) .btn { width: auto; margin: 0; } }
