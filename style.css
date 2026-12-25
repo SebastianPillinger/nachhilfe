@@ -2186,6 +2186,11 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .stimme .st-keytip { margin-top: .8rem; } .stimme .st-off { position: absolute; right: .8rem; top: .8rem; min-height: 44px; padding: .4rem 1rem; border: 0; border-radius: 999px; background: #d62828; color: #fff; font: 700 .95rem Inter, sans-serif; cursor: pointer; }
 .stimme .st-off i { display: inline-block; width: .7em; height: .7em; margin-right: .5em; border-radius: 50%; background: #fff; } .stimme .st-off:hover { background: #b51f1f; } .stimme .st-off:focus-visible { outline: 3px solid #ffc46b; }
 @media (max-width: 560px) { .stimme .st-off { top: 4.7rem; right: auto; left: .8rem; font-size: .85rem; } .stimme .kz-hint { top: 8.2rem; } }
+.stimme .st-waves { display: block; width: 100%; height: 580px; border-radius: 12px; cursor: ew-resize; touch-action: pan-y pinch-zoom; }
+.stimme .st-sum { margin: .6rem 0 .2rem; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 1.6em; } .stimme .st-nrow { margin-top: .8rem; } .stimme .st-nrow input { display: block; width: 100%; max-width: 420px; }
+.stimme .st-saite { display: block; width: 100%; max-width: 560px; height: auto; margin: .4rem 0 1.2rem; }
+.stimme .st-scroll { overflow-x: auto; margin: 0 0 1rem; } .stimme .st-tab { border-collapse: collapse; font-variant-numeric: tabular-nums; } .stimme .st-tab th, .stimme .st-tab td { padding: .4rem .9rem .4rem .6rem; border-bottom: 1px solid var(--border); text-align: left; } .stimme .st-tab td:nth-child(2) { white-space: nowrap; } .stimme .st-tab .dur { background: color-mix(in srgb, #e08a1e 18%, transparent); }
+@media (max-width: 560px) { .stimme .st-waves { height: 460px; } .stimme .st-sum { min-height: 3.2em; } .stimme .st-tab th, .stimme .st-tab td { padding: .35rem .4rem; font-size: .88rem; } }
 .stimme .st-help { margin: 0 0 1.4rem; max-width: 62ch; } .stimme .st-help summary { cursor: pointer; font-weight: 700; color: var(--primary); } .stimme .st-help p { margin: .5rem 0 0; }
 .stimme .st-strip { display: none; }
 @media (max-width: 760px) {
