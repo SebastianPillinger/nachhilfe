@@ -6,10 +6,12 @@
   var T = EN ? {
     types: { g: 'Line', p: 'Parabola', s: 'Sine', v: 'Connector', l: 'Gap' },
     hi: 'Max', lo: 'Min', go: 'Start', stop: 'Stop', again: 'Again', height: 'Height f(x)', slope: 'Slope f′(x)', speed: 'Speed', feel: 'Feels like',
-    piece: 'Piece {n}', width: 'Length of the piece', dock: 'Connect to the previous piece automatically',
-    lk: 'k: slope', ld: 'd: moves it up and down', pa: 'a: opening of the parabola', pp: 'p: x-coordinate of the vertex', pq: 'q: height of the vertex',
-    sa: 'a: height of the waves', sb: 'b: how close together the waves are', sc: 'c: moves the waves sideways', sd: 'd: moves it up and down', ve: 'Height at the end',
-    auto: 'set automatically', fixed: 'This piece is fixed. You can change piece {n}.',
+    piece: 'Piece {n}', width: ['Length of the piece', 'shorter', 'longer'], dock: 'Connect to the previous piece automatically',
+    lk: ['Slope', 'downhill', 'uphill'], ld: ['Move up and down', 'lower', 'higher'], pa: ['Shape', 'hill', 'valley'], pp: ['Vertex left / right', 'left', 'right'], pq: ['Vertex up / down', 'lower', 'higher'],
+    sa: ['Height of the waves', 'flat', 'tall'], sb: ['Number of waves', 'few', 'many'], sc: ['Waves left / right', 'left', 'right'], sd: ['Move up and down', 'lower', 'higher'], ve: ['Height at the end', 'lower', 'higher'], vs: ['Height at the start', 'lower', 'higher'], vm: ['Slope at the start', 'downhill', 'uphill'],
+    less: 'less', more: 'more', pivot: 'The line turns around its starting point, so d changes along with k.', drag: 'You can also drag the white points in the picture.', wave: 'one wave',
+    landing: 'Landing at x = {x}: flight path slope {a}, track slope {b}', lfit: ', fits', lbad: ', crash', ledge: 'The car hits the track from below at x = {x}', lnone: 'The car lands on no track',
+    fixed: 'This piece is fixed. You can change piece {n}.',
     vinfo: 'The connector calculates a cubic function that fits both neighbours in height and slope.',
     linfo: 'No rails here. The car has to fly.', gapf: 'no rails', forx: 'for {a} ≤ x ≤ {b}',
     smooth: 'smooth: same height, same slope {m}', kink: 'Kink: slope {a} on the left, {b} on the right', jump: 'Jump: height {a} on the left, {b} on the right', air: 'The car flies here',
@@ -25,10 +27,12 @@
   } : {
     types: { g: 'Gerade', p: 'Parabel', s: 'Sinus', v: 'Verbindung', l: 'Lücke' },
     hi: 'H', lo: 'T', go: 'Losfahren', stop: 'Stopp', again: 'Nochmal', height: 'Höhe f(x)', slope: 'Steigung f′(x)', speed: 'Tempo', feel: 'Gefühl',
-    piece: 'Stück {n}', width: 'Länge des Stücks', dock: 'Automatisch an das vorige Stück anschließen',
-    lk: 'k: Steigung', ld: 'd: verschiebt hinauf und hinunter', pa: 'a: Öffnung der Parabel', pp: 'p: x-Wert des Scheitels', pq: 'q: Höhe des Scheitels',
-    sa: 'a: Höhe der Wellen', sb: 'b: wie eng die Wellen sind', sc: 'c: verschiebt die Wellen seitlich', sd: 'd: verschiebt hinauf und hinunter', ve: 'Höhe am Ende',
-    auto: 'automatisch', fixed: 'Dieses Stück ist fix. Verändern kannst du Stück {n}.',
+    piece: 'Stück {n}', width: ['Länge des Stücks', 'kürzer', 'länger'], dock: 'Automatisch an das vorige Stück anschließen',
+    lk: ['Steigung', 'bergab', 'bergauf'], ld: ['Hinauf und hinunter', 'tiefer', 'höher'], pa: ['Form', 'Berg', 'Tal'], pp: ['Scheitel links / rechts', 'links', 'rechts'], pq: ['Scheitel hoch / tief', 'tiefer', 'höher'],
+    sa: ['Höhe der Wellen', 'flach', 'hoch'], sb: ['Anzahl der Wellen', 'wenige', 'viele'], sc: ['Wellen links / rechts', 'links', 'rechts'], sd: ['Hinauf und hinunter', 'tiefer', 'höher'], ve: ['Höhe am Ende', 'tiefer', 'höher'], vs: ['Höhe am Anfang', 'tiefer', 'höher'], vm: ['Steigung am Anfang', 'bergab', 'bergauf'],
+    less: 'weniger', more: 'mehr', pivot: 'Die Gerade dreht sich um ihren Anfangspunkt, darum ändert sich d mit k mit.', drag: 'Du kannst auch die weißen Punkte im Bild ziehen.', wave: 'eine Welle',
+    landing: 'Landung bei x = {x}: Flugbahn Steigung {a}, Schiene {b}', lfit: ', passt', lbad: ', Crash', ledge: 'Der Wagen stößt bei x = {x} von unten an die Schiene', lnone: 'Der Wagen landet auf keiner Schiene',
+    fixed: 'Dieses Stück ist fix. Verändern kannst du Stück {n}.',
     vinfo: 'Die Verbindung berechnet selbst eine Funktion 3. Grades, die bei beiden Nachbarn in Höhe und Steigung passt.',
     linfo: 'Hier fehlen die Schienen. Der Wagen muss fliegen.', gapf: 'keine Schienen', forx: 'für {a} ≤ x ≤ {b}',
     smooth: 'glatt: gleiche Höhe, gleiche Steigung {m}', kink: 'Knick: links Steigung {a}, rechts {b}', jump: 'Sprung: links Höhe {a}, rechts {b}', air: 'Hier fliegt der Wagen',
@@ -49,12 +53,12 @@
   var MAXP = 8, WMIN = 4, WMAX = 45;
 
   // ---------- Stücke ----------
-  // w Länge, dock automatisch anschließen, Werte je Art: Gerade k, h (Höhe am Anfang); Parabel a, p (ab Anfang), q; Sinus a, b, c (ab Anfang), d; Verbindung e.
+  // w Länge, dock automatisch anschließen, Werte je Art: Gerade k, h (Höhe am Anfang); Parabel a, p (ab Anfang), q; Sinus a, b, c (ab Anfang), d; Verbindung e (Höhe am Ende), nach einer Lücke auch s und m (Höhe und Steigung am Anfang).
   // free: welche Regler in einer Aufgabe offen sind
   function L(w, k, h, dock, free) { return { t: 'g', w: w, k: k, h: h, dock: dock, free: free }; }
   function P(w, a, p, q, dock, free) { return { t: 'p', w: w, a: a, p: p, q: q, dock: dock, free: free }; }
   function S(w, a, b, c, d, dock) { return { t: 's', w: w, a: a, b: b, c: c, d: d, dock: dock }; }
-  function V(w, e) { return { t: 'v', w: w, e: e }; }
+  function V(w, e, s, m) { return { t: 'v', w: w, e: e, s: s === undefined ? 8 : s, m: m || 0 }; }
   function X(w) { return { t: 'l', w: w }; }
 
   var PRESETS = {
@@ -70,13 +74,13 @@
     { edit: 1, clean: true, make: function () { var b = PRESETS.klassiker(); b[1] = L(5, 0.3, 9, true, ['k']); return b; },
       de: 'Alles hängt zusammen, aber es kracht. Ändere die Steigung <strong>k</strong> von Stück 2, bis der Wagen ohne Rums ins Ziel kommt.', en: 'Everything is connected, but it still crashes. Change the slope <strong>k</strong> of piece 2 until the car reaches the finish without a bump.' },
     { edit: 0, energy: true, make: function () { return [P(10, -0.03, 0, 10, false, ['q']), V(14, 5), P(16, -0.06, 8, 15, false), V(16, 2)]; },
-      de: 'Der Wagen schafft den Berg nicht. Ändere <strong>q</strong>. Wie niedrig darf der Start höchstens sein, damit es gerade noch klappt?', en: 'The car can’t get over the hill. Change <strong>q</strong>. What is the lowest start that still works?' },
+      de: 'Der Wagen schafft den Berg nicht. Ändere <strong>q</strong>. Wie tief kannst du den Start legen, damit es gerade noch klappt?', en: 'The car can’t get over the hill. Change <strong>q</strong>. What is the lowest start that still gets over it?' },
     { edit: 2, stars: [[30, 12]], make: function () { return [P(10, -0.03, 0, 17, false), V(12, 5), P(16, -0.06, 5, 8, false, ['p', 'q']), V(18, 2)]; },
       de: 'Der Stern liegt bei (30 | 12). Mach ihn zum <strong>Hochpunkt</strong> von Stück 3 und fahr ins Ziel.', en: 'The star is at (30 | 12). Make it the <strong>maximum</strong> of piece 3 and ride to the finish.' },
     { edit: 2, stars: [[26, 11], [29, 12.68], [35, 11.72]], make: function () { return [P(10, -0.03, 0, 17, false), V(14, 5), P(14, -0.03, 4, 8, false, ['a', 'p', 'q']), V(18, 2)]; },
       de: 'Drei Sterne, eine Parabel. Finde <strong>a</strong>, <strong>p</strong> und <strong>q</strong>, damit der Wagen alle drei einsammelt.', en: 'Three stars, one parabola. Find <strong>a</strong>, <strong>p</strong> and <strong>q</strong> so that the car collects all three.' },
     { edit: 3, make: function () { return [P(18, 0.05, 18, 4, false), P(10, 0.03, 0, 4, true), X(18), L(8, 0.4, 4, false, ['k', 'h']), V(16, 2)]; },
-      de: 'Der große Sprung. Fahr einmal los, dann siehst du die Flugbahn. Stell Stück 4 mit <strong>k</strong> und <strong>d</strong> so hin, dass die Landung sitzt.', en: 'The big jump. Ride once and you will see the flight path. Use <strong>k</strong> and <strong>d</strong> to place piece 4 so that the landing works.' }
+      de: 'Der große Sprung. Die gestrichelte Linie ist die Flugbahn. Stell Stück 4 mit <strong>k</strong> und <strong>d</strong> so hin, dass der Wagen sanft darauf landet.', en: 'The big jump. The dashed line is the flight path. Use <strong>k</strong> and <strong>d</strong> to place piece 4 so that the car lands on it smoothly.' }
   ];
 
   // ---------- Zahlen und Formeln ----------
@@ -91,7 +95,7 @@
   function shift(p, d) { var s = plus(-p, d); return s ? '(x' + s + ')' : 'x'; }
   function coef(a, d, rest) { var s = num(a, d); if (s === '0') return ''; if (s === '1') return rest; if (s === '−1') return '−' + rest; return s + '·' + rest; }
   function sum(first, tail) { if (first) return first + tail; return tail ? tail.replace(/^ \+ /, '').replace(/^ − /, '−') : '0'; }
-  function parabola(a, p, q, d) { return sum(coef(a, d || 2, shift(p, 1) + '²'), plus(q, 2)); }
+  function parabola(a, p, q, d) { return sum(coef(a, d || 3, shift(p, 1) + '²'), plus(q, 2)); }
   function deg(m) { return Math.atan(m) * 180 / Math.PI; }
 
   // ---------- Bahn berechnen ----------
@@ -121,9 +125,8 @@
     });
     // Funktion 3. Grades: Höhe und Steigung an beiden Enden vorgegeben
     function cubic(i, right) {
-      var s = segs[i], j = i - 1, w = ps[i].w, L0 = s.x0;
-      while (j >= 0 && !segs[j].solid) j--;
-      var yl = j < 0 ? 12 : segs[j].f(segs[j].x1), ml = j < 0 || !segs[i - 1].solid ? 0 : segs[j].d(segs[j].x1);
+      var s = segs[i], q = segs[i - 1], w = ps[i].w, L0 = s.x0;
+      var yl = q.solid ? q.f(L0) : ps[i].s, ml = q.solid ? q.d(L0) : ps[i].m;
       var yr = right && right.f ? right.f(s.x1) : ps[i].e, mr = right && right.f ? right.d(s.x1) : 0, D = yr - yl;
       var a = (ml + mr) / (w * w) - 2 * D / (w * w * w), b = 3 * D / (w * w) - (2 * ml + mr) / w;
       s.ends = !(right && right.f);
@@ -188,6 +191,7 @@
       p.pts.push([r.x, r.y]);
       if (ty - r.y > GAP + 0.02 && ty - fy > GAP) return r.y < 0 && ty > r.y + 1 ? over('ground') : over('edge', { h: num(ty - r.y, 1) });
       m = s.d(r.x); var diff = (r.ang - Math.atan(m)) * 180 / Math.PI;
+      p.land = { x: r.x, a: r.vy / r.vx, b: m, ok: Math.abs(diff) <= SHARP };
       if (Math.abs(diff) > SHARP) return over('land', { a: num(Math.abs(diff), 0) });
       r.v = Math.hypot(r.vx, r.vy) * Math.cos(diff * Math.PI / 180); r.y = ty; r.E = G * ty + r.v * r.v / 2; r.seg = s.i; r.mode = 'track'; r.ang = Math.atan(m);
       if (r.t - p.t > 0.25) r.ev.push(Math.abs(diff) > 12 ? 'bump' : 'land'); else r.ev.push('bump');
@@ -225,7 +229,7 @@
     }
     function fly(X, a) {
       var w = Math.atan(a.d(X)); r.x = X + 1e-6; r.y = a.f(X); r.vx = v * Math.cos(w); r.vy = v * Math.sin(w); r.mode = 'fly';
-      r.flights.push({ t: r.t, pts: [[X, r.y]], a: -G / (2 * r.vx * r.vx), p: X + r.vx * r.vy / G, q: r.y + r.vy * r.vy / (2 * G) }); r.ev.push('fly');
+      r.flights.push({ i: a.i, t: r.t, pts: [[X, r.y]], a: -G / (2 * r.vx * r.vx), p: X + r.vx * r.vy / G, q: r.y + r.vy * r.vy / (2 * G) }); r.ev.push('fly');
     }
     function stuck(x) {
       var h = -1e9, k; for (k = x; k <= tr.end; k += 0.1) { var q = segAt(tr, k); if (!q.solid) break; var y = q.f(k); if (y < h - 0.3 && h > r.E / G) break; h = Math.max(h, y); }
@@ -241,7 +245,8 @@
   var bGo = $('fa-go'), hint = $('fa-hint'), msg = $('fa-msg'), list = $('fa-list'), ed = $('fa-edit'), task = $('fa-task'), bNext = $('fa-next');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pieces, track, plan, sel = 0, level = -1, preset = 'klassiker', solved = {};
-  var r = null, run = false, cx = 0, trace = [], ghost = null, got = {}, bits = [], shake = 0, hintT = 0, starPop = [];
+  var r = null, run = false, cx = 0, got = {}, bits = [], shake = 0, hintT = 0, starPop = [];
+  var act = null, ghost = null, hold = false;    // welcher Regler gerade zählt, Kurve vor dem Ziehen, Bild stillhalten
   var opt = { slow: false, follow: false, slope: false, sound: false };
   var W = 0, H = 0, view = null, cam = 0, raf = 0, last = 0, acc = 0, seen = true, extSeen = 0;
 
@@ -250,13 +255,13 @@
     $('fa-add').disabled = pieces.length >= MAXP; $('fa-del').disabled = pieces.length < 2;
     if (run || r) { run = false; r = null; cx = 0; }
     cx = Math.min(cx, track.end); bits = []; got = {}; shake = 0;
-    if (!keepMsg) say('');
+    if (keepMsg) msg.classList.add('old'); else say('');
     bGo.lastChild.nodeValue = T.go; bGo.classList.remove('stop');
     canvas.setAttribute('aria-label', fill(T.alt, { n: pieces.length }));
     wake();
   }
   function load(ps, lv, name) {
-    pieces = ps; level = lv; preset = name || ''; sel = lv >= 0 ? LEVELS[lv].edit : 0; trace = []; ghost = null; cx = 0;
+    pieces = ps; level = lv; preset = name || ''; sel = lv >= 0 ? LEVELS[lv].edit : 0; act = null; ghost = null; hold = false; cx = 0;
     document.querySelectorAll('[data-track]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-track') === preset); });
     document.querySelectorAll('[data-level]').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-level') === lv); });
     task.hidden = lv < 0; if (lv >= 0) task.firstElementChild.innerHTML = '<strong>' + fill(T.task, { n: lv + 1 }) + '</strong>' + LEVELS[lv][EN ? 'en' : 'de'];
@@ -278,34 +283,57 @@
       var J = track.joints.filter(function (j) { return j.i === i; })[0];
       if (J) {
         var p = document.createElement('p'); p.className = 'fa-joint ' + J.kind;
-        p.textContent = fill(T[J.kind], J.kind === 'jump' ? { a: num(J.yl, 1), b: num(J.yr, 1) } : { a: num(J.ml, 2), b: num(J.mr || 0, 2), m: num(J.ml, 2) });
+        p.textContent = J.kind === 'air' ? landing(i) : fill(T[J.kind], J.kind === 'jump' ? { a: num(J.yl, 1), b: num(J.yr, 1) } : { a: num(J.ml, 2), b: num(J.mr || 0, 2), m: num(J.ml, 2) });
         li.appendChild(p);
       }
       list.appendChild(li);
     });
   }
-  function select(i) { sel = i; drawList(); drawEditor(); wake(); }
+  function landing(i) {
+    var f = (plan.flights || []).filter(function (f) { return f.i === i; })[0], e = plan.end; if (!f) return T.air;
+    if (f.land) return fill(T.landing, { x: num(f.land.x, 1), a: num(f.land.a, 2), b: num(f.land.b, 2) }) + (f.land.ok ? T.lfit : T.lbad);
+    return e && e.kind === 'edge' ? fill(T.ledge, e.o) : T.lnone;
+  }
+  function select(i) { act = null; ghost = null; sel = i; drawList(); drawEditor(); wake(); }
 
+  // Regler je Stück. col: Farbe, gleich in Formel, Regler und Bild. sym: Buchstabe in der Formel.
   function ranges(p, s) {
-    var x0 = s.x0, R = [];
-    function add(key, label, min, max, st, get, set, auto, dec) { R.push({ key: key, label: label, min: min, max: max, st: st, get: get, set: set, auto: auto, dec: dec === undefined ? 2 : dec }); }
+    var x0 = s.x0, R = [], after = sel && !track.segs[sel - 1].solid;
+    function add(key, sym, col, words, min, max, st, get, set) { R.push({ key: key, sym: sym, col: col, words: words, min: min, max: max, st: st, get: get, set: set || function (v) { p[key] = v; } }); }
     function own(key) { return function () { return p[key]; }; }
-    function put(key) { return function (v) { p[key] = v; }; }
+    // Höhe verstellen löst das Stück vom Nachbarn
+    function lift(key) { return function (v) { undock(p, s); p[key] = v; }; }
     if (p.t === 'g') {
-      add('k', T.lk, -2, 2, 0.1, own('k'), put('k'));
-      add('h', T.ld, -3, 30, 0.5, function () { return s.h; }, put('h'), s.docked);
+      add('k', 'k', 'gr', T.lk, -3, 3, 0.05, own('k'));
+      add('h', 'd', 'or', T.ld, -5, 45, 0.1, function () { return s.h; }, lift('h'));
     } else if (p.t === 'p') {
-      add('a', T.pa, -0.2, 0.2, 0.01, own('a'), put('a'));
-      add('p', T.pp, x0 - 10, x0 + p.w + 10, 0.5, function () { return x0 + p.p; }, function (v) { p.p = v - x0; });
-      add('q', T.pq, -5, 30, 0.5, function () { return s.off; }, put('q'), s.docked);
+      add('a', 'a', 'gr', T.pa, -0.2, 0.2, 0.005, own('a'));
+      add('p', 'p', 'bl', T.pp, x0 - 25, x0 + p.w + 25, 0.5, function () { return x0 + p.p; }, function (v) { p.p = v - x0; });
+      add('q', 'q', 'or', T.pq, -15, 45, 0.1, function () { return s.off; }, lift('q'));
     } else if (p.t === 's') {
-      add('a', T.sa, 0.5, 6, 0.5, own('a'), put('a'));
-      add('b', T.sb, 0.1, 0.8, 0.05, own('b'), put('b'));
-      add('c', T.sc, x0, x0 + 30, 0.5, function () { return x0 + p.c; }, function (v) { p.c = v - x0; });
-      add('d', T.sd, -3, 30, 0.5, function () { return s.off; }, put('d'), s.docked);
-    } else if (p.t === 'v' && s.ends) add('e', T.ve, 0, 25, 0.5, own('e'), put('e'));
-    if (level < 0) add('w', T.width, WMIN, WMAX, 1, own('w'), put('w'), false, 0);
+      add('a', 'a', 'gr', T.sa, 0.5, 8, 0.1, own('a'));
+      add('b', 'b', 'vi', T.sb, 0.1, 0.8, 0.01, own('b'));
+      add('c', 'c', 'bl', T.sc, x0, x0 + Math.ceil(2 * Math.PI / p.b), 0.5, function () { return x0 + p.c; }, function (v) { p.c = v - x0; });
+      add('d', 'd', 'or', T.sd, -5, 45, 0.1, function () { return s.off; }, lift('d'));
+    } else if (p.t === 'v') {
+      if (after) { add('s', '', 'or', T.vs, 0, 45, 0.1, own('s')); add('m', '', 'gr', T.vm, -2, 2, 0.05, own('m')); }
+      if (s.ends) add('e', '', 'bl', T.ve, 0, 45, 0.1, own('e'));
+    }
+    if (level < 0) add('w', '', 'gy', T.width, WMIN, WMAX, 1, own('w'));
+    else R = R.filter(function (o) { return p.free && p.free.indexOf(o.key) >= 0; });
     return R;
+  }
+  function undock(p, s) { if (p.dock && s.docked) { if (p.t === 'g') p.h = s.h; if (p.t === 'p') p.q = s.off; if (p.t === 's') p.d = s.off; p.dock = false; } }
+
+  // Formel mit denselben Farben wie die Regler
+  function colored(p, s) {
+    function c(col, x, d) { return '<b class="' + col + '">' + num(x, d) + '</b>'; }
+    function sg(col, x, d) { return (x < 0 ? ' − ' : ' + ') + c(col, Math.abs(x), d); }
+    var x0 = s.x0;
+    if (p.t === 'g') return c('gr', p.k, 2) + '·x' + sg('or', s.off, 2);
+    if (p.t === 'p') return c('gr', p.a, 3) + '·(x' + sg('bl', -(x0 + p.p), 1) + ')²' + sg('or', s.off, 2);
+    if (p.t === 's') return c('gr', p.a, 2) + '·sin(' + c('vi', p.b, 2) + '·(x' + sg('bl', -(x0 + p.c), 1) + '))' + sg('or', s.off, 2);
+    return s.txt;
   }
 
   function drawEditor() {
@@ -324,58 +352,99 @@
         g.appendChild(b);
       });
       ed.appendChild(g);
-      if (p.t === 'v') note(T.vinfo);
-      if (p.t === 'l') note(T.linfo);
-      if (canDock(pieces, sel)) {
-        var l = document.createElement('label'); l.className = 'fa-dock'; l.innerHTML = '<input type="checkbox"> <span></span>'; l.lastChild.textContent = T.dock;
-        l.firstChild.checked = p.dock;
-        l.firstChild.addEventListener('change', function () { freeze(p, s); p.dock = this.checked; own(); });
-        ed.appendChild(l);
-      }
+    }
+    if (p.t === 'v') note(T.vinfo);
+    if (p.t === 'l') note(T.linfo);
+    if ('gps'.indexOf(p.t) >= 0) { var f = document.createElement('p'); f.className = 'fa-big'; f.id = 'fa-big'; ed.appendChild(f); }
+    if (!lv && canDock(pieces, sel)) {
+      var l = document.createElement('label'); l.className = 'fa-dock'; l.innerHTML = '<input type="checkbox" id="fa-dock"> <span></span>'; l.lastChild.textContent = T.dock;
+      l.firstChild.addEventListener('change', function () { if (this.checked) p.dock = true; else undock(p, track.segs[sel]); edited(); });
+      ed.appendChild(l);
     }
     var box = document.createElement('div'); box.className = 'fa-sl'; ed.appendChild(box);
     ranges(p, s).forEach(function (o) {
-      if (lv && p.free.indexOf(o.key) < 0) return;
-      var d = document.createElement('div'); d.className = 'kz-row'; d.setAttribute('data-key', o.key);
-      var id = 'fa-s-' + o.key;
-      d.innerHTML = '<label for="' + id + '">' + o.label + ' = <output></output></label><input type="range" id="' + id + '">';
-      var inp = d.lastChild; inp.min = o.min; inp.max = o.max; inp.step = o.st; inp.disabled = !!o.auto;
-      inp.addEventListener('input', function () { o.set(+(+inp.value).toFixed(3)); mark(); rebuild(); drawList(); refresh(); });
+      var d = document.createElement('div'), id = 'fa-s-' + o.key; d.className = 'fa-row ' + o.col; d.setAttribute('data-key', o.key);
+      d.innerHTML = '<label for="' + id + '"><span>' + o.words[0] + '</span><output></output></label><div><button type="button" aria-label="' + o.words[0] + ': ' + T.less + '">−</button><input type="range" id="' + id + '" step="' + o.st + '"><button type="button" aria-label="' + o.words[0] + ': ' + T.more + '">+</button></div><p aria-hidden="true"><span>' + o.words[1] + '</span><span>' + o.words[2] + '</span></p>';
+      var inp = d.querySelector('input'), bs = d.querySelectorAll('button');
+      function cur() { return ranges(p, track.segs[sel]).filter(function (q) { return q.key === o.key; })[0]; }
+      function to(v) { var c = cur(); act = o.key; c.set(+Math.max(c.min, Math.min(c.max, v)).toFixed(3)); edited(); }
+      inp.addEventListener('pointerdown', function () { grip(o.key); });
+      inp.addEventListener('input', function () { if (!ghost) grip(o.key); to(+inp.value); });
+      ['change', 'pointerup', 'pointercancel', 'blur'].forEach(function (e) { inp.addEventListener(e, loose); });
+      bs[0].addEventListener('click', function () { to(snap(cur(), -1)); }); bs[1].addEventListener('click', function () { to(snap(cur(), 1)); });
+      d.addEventListener('pointerenter', function (e) { if (!hold && e.pointerType === 'mouse') { act = o.key; wake(); } });
+      d.addEventListener('pointerleave', function (e) { if (!hold && e.pointerType === 'mouse') { act = null; wake(); } });
+      inp.addEventListener('focus', function () { act = o.key; wake(); });
       box.appendChild(d);
     });
+    if (p.t === 'g' && s.x0 && ed.querySelector('[data-key="k"]') && ed.querySelector('[data-key="h"]')) note(T.pivot);
+    if (handles().length) note(T.drag);
     refresh();
-    function own() { mark(); rebuild(); drawList(); drawEditor(); }
+    function own() { mark(); rebuild(true); drawList(); drawEditor(); }
     function note(t) { var q = document.createElement('p'); q.className = 'kz-tip'; q.textContent = t; ed.appendChild(q); }
   }
-  function mark() { if (level < 0 && preset) { preset = ''; document.querySelectorAll('[data-track]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); } bNext.hidden = true; }
+  // Ein Schritt weiter, dabei auf dem Raster des Reglers bleiben
+  function snap(o, dir) { var n = o.get() / o.st, r = Math.round(n); return (Math.abs(n - r) < 1e-6 ? r + dir : dir > 0 ? Math.ceil(n) : Math.floor(n)) * o.st; }
+  function grip(key) { act = key; ghost = track.segs[sel]; hold = true; }
+  function loose() { if (hold) { hold = false; ghost = null; wake(); } }
+  function edited() { mark(); rebuild(true); drawList(); refresh(); }
+  function mark() { if (level < 0 && preset) { preset = ''; document.querySelectorAll('[data-track]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); } }
   function refresh() {
-    var p = pieces[sel], s = track.segs[sel];
+    var p = pieces[sel], s = track.segs[sel], f = $('fa-big'), k = $('fa-dock');
+    if (f) f.innerHTML = 'f<sub>' + (sel + 1) + '</sub>(x) = ' + colored(p, s);
+    if (k) k.checked = !!p.dock;
     ranges(p, s).forEach(function (o) {
       var d = ed.querySelector('[data-key="' + o.key + '"]'); if (!d) return;
-      var inp = d.querySelector('input'); if (document.activeElement !== inp || o.auto) inp.value = o.get();
-      d.querySelector('output').textContent = num(o.key === 'h' ? s.off : o.get(), o.dec) + (o.key === 'w' ? ' m' : '') + (o.auto ? ' (' + T.auto + ')' : '');
+      var inp = d.querySelector('input'), v = o.get();
+      inp.min = Math.min(o.min, Math.floor(v)); inp.max = Math.max(o.max, Math.ceil(v)); inp.value = v;
+      var t = (o.sym ? o.sym + ' = ' : '') + num(o.key === 'h' ? s.off : v, o.key === 'a' && p.t === 'p' ? 3 : 2) + (o.key === 'w' || !o.sym && o.key !== 'm' ? ' m' : '');
+      d.querySelector('output').textContent = t; inp.setAttribute('aria-valuetext', t);
     });
   }
+
+  // ---------- Punkte zum Ziehen im Bild ----------
+  function handles() {
+    var p = pieces[sel], s = track.segs[sel], H = [], keys = {};
+    ranges(p, s).forEach(function (o) { keys[o.key] = o; });
+    function put(key, v) { var o = keys[key]; if (o) o.set(+(Math.max(o.min, Math.min(o.max, Math.round(v / o.st) * o.st))).toFixed(3)); }
+    if (p.t === 'g') {
+      if (keys.h) H.push({ x: s.x0, y: s.h, key: 'h', to: function (x, y) { put('h', y); } });
+      if (keys.k) H.push({ x: s.x1, y: s.f(s.x1), key: 'k', to: function (x, y) { put('k', (y - track.segs[sel].h) / p.w); } });
+    } else if (p.t === 'p' && (keys.p || keys.q)) H.push({ x: s.x0 + p.p, y: s.off, key: 'S', to: function (x, y) {
+      var t = track.segs[sel], y0 = t.f(t.x0); put('p', x);
+      // Angeschlossen: Der Anfang bleibt, wo er ist, dafür passt sich die Öffnung an
+      if (t.docked) { if (Math.abs(p.p) >= 1) put('a', (y0 - y) / (p.p * p.p)); } else put('q', y);
+    } });
+    else if (p.t === 's' && keys.d) H.push({ x: s.x0 + p.c + Math.PI / 2 / p.b, y: s.off + p.a, key: 'S', to: function (x, y) { var t = track.segs[sel], per = 2 * Math.PI / p.b, c = x - Math.PI / 2 / p.b - s.x0; put('c', s.x0 + ((c % per) + per) % per); if (!t.docked) put('d', y - p.a); } });
+    else if (p.t === 'v') {
+      if (keys.s) H.push({ x: s.x0, y: p.s, key: 's', to: function (x, y) { put('s', y); } });
+      if (keys.e) H.push({ x: s.x1, y: p.e, key: 'e', to: function (x, y) { put('e', y); } });
+    }
+    return H;
+  }
+
   // Aktuelle Höhe übernehmen, wenn nicht mehr automatisch angeschlossen wird
-  function freeze(p, s) { var c = function (v) { return Math.round(Math.max(-5, Math.min(30, v)) * 2) / 2; }; if (p.t === 'g') p.h = c(s.h); if (p.t === 'p') p.q = c(s.off); if (p.t === 's') p.d = c(s.off); }
+  function freeze(p, s) { var c = function (v) { return Math.round(Math.max(-15, Math.min(45, v)) * 10) / 10; }; if (p.t === 'g') p.h = c(s.h); if (p.t === 'p') p.q = c(s.off); if (p.t === 's') p.d = c(s.off); }
 
   // Neues Stück so anlegen, dass es zuerst einmal glatt anschließt
-  function fresh(t, w, y, m) {
-    y = Math.round(y * 2) / 2;
+  function fresh(t, w, y, m, landing) {
+    y = Math.floor(y * 10) / 10;
     if (t === 'g') return L(w, Math.max(-2, Math.min(2, Math.round(m * 10) / 10)), y, true);
-    if (t === 'p') { var a = m < -0.05 ? 0.05 : -0.04, p = Math.round(Math.max(-10, Math.min(w + 10, -m / (2 * a))) * 2) / 2; if (Math.abs(p) > 0.4) a = Math.round(-m / (2 * p) * 100) / 100 || a; return P(w, Math.max(-0.2, Math.min(0.2, a)), p, y, true); }
-    if (t === 's') return S(w, 2, 0.3, 5, y, true);
-    if (t === 'v') return V(w, 2);
+    if (t === 'p') { var a = m < -0.05 ? 0.05 : -0.04, p = Math.round(Math.max(-10, Math.min(w + 10, -m / (2 * a))) * 2) / 2; if (Math.abs(p) > 0.4) a = Math.round(-m / (2 * p) * 100) / 100 || a; return P(w, Math.max(-0.2, Math.min(0.2, a)), p, Math.round((y - a * p * p) * 10) / 10, true); }
+    if (t === 's') { var c = m < -0.05 ? 15.5 : 5; return S(w, 2, 0.3, c, Math.floor((y + 2 * Math.sin(0.3 * c)) * 10) / 10, true); }
+    if (t === 'v') { m = Math.round(Math.max(-2, Math.min(2, m)) * 20) / 20; return V(w, landing ? Math.max(2, Math.round((y + m * w) * 10) / 10) : 2, y, m); }
     return X(w);
   }
   function change(i, t) {
     var s = track.segs[i], j = i - 1, next = pieces[i + 1];
     while (j > 0 && !track.segs[j].solid) j--;
     var y = i ? track.segs[j].f(track.segs[j].x1) : s.f ? s.f(0) : 12, m = i && track.segs[i - 1].solid ? track.segs[j].d(track.segs[j].x1) : i ? 0 : -0.5;
+    // Nach einer Lücke: gleich dort anfangen, wo der Wagen vorbeifliegt
+    var fl = i && !track.segs[i - 1].solid && (plan.flights || []).filter(function (f) { return f.i === j; })[0];
+    if (fl) { var fy = fl.a * (s.x0 - fl.p) * (s.x0 - fl.p) + fl.q; if (fy > 0.5) { y = fy; m = 2 * fl.a * (s.x0 - fl.p); } }
     if ((t === 'v' || t === 'l') && next && track.segs[i + 1].solid) { freeze(next, track.segs[i + 1]); }
-    var n = fresh(t, pieces[i].w, y, m);
+    var n = fresh(t, pieces[i].w, y, m, !!fl);
     if (!i) { y = Math.round(y * 2) / 2; if (t === 'g') n.h = y; if (t === 'p') { n.a = 0.04; n.p = 12; n.q = Math.round((y - 0.04 * 144) * 2) / 2; } if (t === 's') { n.c = 0; n.d = y; } n.dock = false; }
-    else if (!s.solid || pieces[i - 1].t === 'v') { if (n.t === 'p') n.q = Math.round((y - n.a * n.p * n.p) * 2) / 2; }
     pieces[i] = n;
   }
 
@@ -383,7 +452,7 @@
   function size() {
     var b = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (!b.width) return;
-    W = b.width; H = b.height; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); wake();
+    W = b.width; H = b.height; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); view = null; wake();
   }
   function overview() {
     var top = track.top, low = track.low, small = W < 560, h = stripTop();
@@ -396,6 +465,7 @@
   }
   function stripTop() { return opt.slope ? H * (W < 560 ? 0.58 : 0.68) : H; }
   function lerp(a, b, k) { return a + (b - a) * k; }
+  var moving = false;
   function smoothView(dt) {
     var o = overview(), want = opt.follow ? 1 : 0, p = place();
     cam += (want - cam) * (calm || !view ? 1 : Math.min(1, dt * 4));
@@ -404,6 +474,12 @@
       var sc = Math.max(o.s * 1.4, W / (W < 560 ? 22 : 34)), h = stripTop();
       var f = { s: sc, x: W * (W < 560 ? 0.27 : 0.4) - p.x * sc, y: h * (W < 560 ? 0.74 : 0.56) + p.y * sc };
       o = { s: lerp(o.s, f.s, cam), x: lerp(o.x, f.x, cam), y: lerp(o.y, f.y, cam) };
+    }
+    moving = false;
+    if (hold && view) return;                       // beim Ziehen bleibt der Maßstab gleich, sonst verschiebt sich alles
+    if (view && !cam && !calm) {
+      var far = Math.abs(o.s - view.s) * track.end + Math.abs(o.x - view.x) + Math.abs(o.y - view.y), k = Math.min(1, dt * 7);
+      if (far > 0.5) { moving = true; o = { s: lerp(view.s, o.s, k), x: lerp(view.x, o.x, k), y: lerp(view.y, o.y, k) }; }
     }
     view = o;
   }
@@ -467,12 +543,13 @@
     });
     function path(pt, o) { ctx.beginPath(); pt.forEach(function (a, k) { ctx[k ? 'lineTo' : 'moveTo'](a[0] + a[2] * o, a[1] + a[3] * o); }); }
 
-    // Flugbahn der letzten Fahrt
-    var fl = r ? r.flights : trace;
+    // Flugbahn: vor dem Start als Vorschau, dünn weitergezeichnet bis zum Boden
+    var fl = r && (run || !r.end) ? r.flights : plan.flights;
     fl.forEach(function (f) {
       if (f.pts.length < 6) return;
+      if (!run) { ctx.setLineDash([2, 6]); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1.5; ctx.beginPath(); for (var z = f.pts[0][0], yy = f.pts[0][1]; yy > 0 && z < track.end + 20; z += 0.5) { yy = f.a * (z - f.p) * (z - f.p) + f.q; ctx.lineTo(sx(z), sy(yy)); } ctx.stroke(); }
       ctx.setLineDash([3, 7]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath(); f.pts.forEach(function (a, k) { ctx[k ? 'lineTo' : 'moveTo'](sx(a[0]), sy(a[1])); }); ctx.stroke(); ctx.setLineDash([]);
-      if (!run) { var q = f.pts[Math.floor(f.pts.length / 2)], lab = T.path + ': ' + parabola(f.a, f.p, f.q, 3); ctx.font = '700 ' + (small ? 11 : 14) + 'px Inter, sans-serif'; var tw = ctx.measureText(lab).width / 2 + 8; halo(lab, Math.max(tw, Math.min(W - tw, sx(q[0]))), sy(q[1]) - 14, '#fff', small ? 11 : 14, 'center'); }
+      if (!run && !act) { var q = f.pts[Math.floor(f.pts.length / 2)], lab = T.path + ': ' + parabola(f.a, f.p, f.q, 3); ctx.font = '700 ' + (small ? 11 : 14) + 'px Inter, sans-serif'; var tw = ctx.measureText(lab).width / 2 + 8; halo(lab, Math.max(tw, Math.min(W - tw, sx(q[0]))), sy(q[1]) - 14, '#fff', small ? 11 : 14, 'center'); }
     });
 
     // Übergänge
@@ -493,6 +570,7 @@
     // Sterne
     if (level >= 0) (LEVELS[level].stars || []).forEach(function (s, n) { star(sx(s[0]), sy(s[1]), Math.max(9, view.s * 0.75), got[n]); });
 
+    if (!run) guide(small);
     // Tangente und Wagen
     var cs = Math.max(small ? 9.5 : 10, view.s * 0.95), X = sx(p.x), Y = sy(p.y), broken = r && r.end && 'edge kink land ground'.indexOf(r.end.kind) >= 0;
     if (!broken) {
@@ -500,12 +578,40 @@
       ctx.strokeStyle = tc; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X - c * len, Y + sn * len); ctx.lineTo(X + c * len, Y - sn * len); ctx.stroke();
       cart(X, Y, p.ang, cs, p.g);
     } else cart(X, Y, p.ang + 0.7, cs, 0);
+    if (!run) handles().forEach(function (q) { ctx.beginPath(); ctx.arc(sx(q.x), sy(q.y), small ? 9 : 10, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = COLORS[sel % 8]; ctx.stroke(); });
     bits.forEach(function (b) { ctx.globalAlpha = Math.max(0, Math.min(1, b.life)); ctx.fillStyle = b.c; ctx.fillRect(sx(b.x) - 3, sy(b.y) - 3, 6, 6); }); ctx.globalAlpha = 1;
     ctx.restore();
 
     if (opt.slope) strip(h, p, small);
     ctx.restore();
     hud(p);
+  }
+
+  // Zum gewählten Stück: die ganze Funktion dünn weitergezeichnet und ein Pfeil für den Regler, der gerade zählt
+  var INK = { gr: '#7ee2a4', or: '#ffb454', bl: '#7cc4ff', vi: '#c9b3ff', gy: '#ffffff' };
+  function curve(s, a, b) { ctx.beginPath(); for (var k = 0; k <= 160; k++) { var x = a + (b - a) * k / 160; ctx[k ? 'lineTo' : 'moveTo'](sx(x), sy(s.f(x))); } ctx.stroke(); }
+  function guide(small) {
+    var p = pieces[sel], s = track.segs[sel], x0 = s.x0, a = -view.x / view.s, b = (W - view.x) / view.s;
+    if (s.solid && p.t !== 'v') { ctx.setLineDash([2, 6]); ctx.globalAlpha = 0.75; ctx.strokeStyle = COLORS[sel % 8]; ctx.lineWidth = 2; curve(s, a, b); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+    if (ghost && ghost.solid) { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 5; curve(ghost, ghost.x0, ghost.x1); }
+    var o = act && ranges(p, s).filter(function (q) { return q.key === act; })[0]; if (!o) return;
+    var c = INK[o.col], v = (o.sym ? o.sym + ' = ' : '') + num(act === 'h' ? s.off : o.get(), act === 'a' && p.t === 'p' ? 3 : 2) + (o.sym || act === 'm' ? '' : ' m'), xm = (x0 + s.x1) / 2, S = x0 + p.p;
+    function line(x1, y1, x2, y2, d) { ctx.setLineDash(d || []); ctx.strokeStyle = c; ctx.lineWidth = d ? 2 : 3; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]); }
+    function tip(x, y, dx, dy) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x + dx * 9, y + dy * 9); ctx.lineTo(x - dy * 7, y - dx * 7); ctx.lineTo(x + dy * 7, y + dx * 7); ctx.fill(); }
+    function both(x, y, vert, n) { n = n || 34; if (vert) { line(x, y - n, x, y + n); tip(x, y - n, 0, -1); tip(x, y + n, 0, 1); } else { line(x - n, y, x + n, y); tip(x - n, y, -1, 0); tip(x + n, y, 1, 0); } }
+    function label(x, y, al) { halo(v, Math.max(8, Math.min(W - 8, x)), Math.max(18, y), c, small ? 14 : 17, al); }
+    var X, Y;
+    if (act === 'h') { X = sx(x0); Y = sy(s.h); both(X, Y, true); label(X + 16, Y - 28); }
+    else if (act === 'k' || act === 'm') { var q = act === 'k' ? x0 : x0, w = p.w * (act === 'k' ? 1 : 0.4), y0 = s.f(q), m = o.get(); line(sx(q), sy(y0), sx(q + w), sy(y0)); line(sx(q + w), sy(y0), sx(q + w), sy(y0 + m * w)); if (act === 'm') line(sx(q), sy(y0), sx(q + w), sy(y0 + m * w), [5, 5]); label(sx(q + w) + 12, sy(y0 + m * w / 2) + 5); }
+    else if (p.t === 'p' && act === 'p') { X = sx(S); Y = sy(s.off); line(X, Y, X, sy(0), [5, 5]); both(X, Y, false); label(X + 50, Y + 6); }
+    else if (act === 'q') { X = sx(S); Y = sy(s.off); line(sx(0), Y, X, Y, [5, 5]); both(X, Y, true); label(X + 16, Y - 28); }
+    else if (p.t === 'p' && act === 'a') { X = sx(xm); Y = sy(s.f(xm)); label(X, Y - (small ? 26 : 34), 'center'); }
+    else if (act === 'a') { X = x0 + p.c + Math.PI / 2 / p.b; line(sx(x0), sy(s.off), sx(s.x1), sy(s.off), [5, 5]); line(sx(X), sy(s.off), sx(X), sy(s.off + p.a)); label(sx(X) + 14, sy(s.off + p.a / 2) + 5); }
+    else if (act === 'b') { X = x0 + p.c + Math.PI / 2 / p.b; Y = sy(s.off + p.a) - 14; var X2 = X + 2 * Math.PI / p.b; line(sx(X), Y, sx(X2), Y); tip(sx(X) + 9, Y, -1, 0); tip(sx(X2) - 9, Y, 1, 0); halo(v + ' (' + T.wave + ')', Math.max(80, Math.min(W - 80, sx((X + X2) / 2))), Y - 10, c, small ? 14 : 17, 'center'); }
+    else if (act === 'c') { X = sx(x0 + p.c); Y = sy(s.off); line(X, Y, X, sy(0), [5, 5]); both(X, Y, false); label(X, Y - 20, 'center'); }
+    else if (act === 'd') { Y = sy(s.off); line(sx(0), Y, sx(s.x1), Y, [5, 5]); both(sx(xm), Y, true); label(sx(xm) + 16, Y - 28); }
+    else if (act === 'e' || act === 's') { X = sx(act === 'e' ? s.x1 : x0); Y = sy(o.get()); both(X, Y, true); label(X + (act === 'e' ? -16 : 16), Y - 28, act === 'e' ? 'right' : 'left'); }
+    else if (act === 'w') { Y = s.solid ? Math.min(sy(0) - 6, Math.max(sy(s.f(x0)), sy(s.f(s.x1))) + 26) : sy(track.segs[sel - 1].f ? track.segs[sel - 1].f(x0) : 4); line(sx(x0), Y, sx(s.x1), Y); tip(sx(x0) + 9, Y, -1, 0); tip(sx(s.x1) - 9, Y, 1, 0); label(sx(xm), Y - 10, 'center'); }
   }
 
   // Kurve von f′ direkt unter der Bahn, gleiche x-Achse
@@ -561,6 +667,7 @@
   // ---------- Ablauf ----------
   function start() {
     if (run) { rebuild(); return; }
+    if (r) { r = null; } loose(); act = null;
     r = ride(track); run = true; acc = 0; got = {}; bits = []; extSeen = 0; tell('', 0); say(''); bNext.hidden = true; cx = 0;
     bGo.lastChild.nodeValue = T.stop; bGo.classList.add('stop'); sound.on(); wake();
   }
@@ -575,7 +682,7 @@
     if (r.end) finish();
   }
   function finish() {
-    run = false; trace = r.flights; sound.off();
+    run = false; sound.off();
     bGo.lastChild.nodeValue = T.again; bGo.classList.remove('stop');
     var e = r.end, lv = level >= 0 ? LEVELS[level] : null, ok = e.kind === 'done', n = Object.keys(got).length;
     if (ok) {
@@ -604,7 +711,7 @@
     shake = Math.max(0, shake - dt * 2.5);
     if (hintT > 0) { hintT -= dt; if (hintT <= 0) hint.hidden = true; }
     smoothView(dt); draw(); if (run) sound.speed(Math.abs(r.mode === 'fly' ? 0 : r.v), r.felt);
-    if (seen && (run || bits.length || shake || hintT > 0 || cam !== (opt.follow ? 1 : 0))) raf = requestAnimationFrame(frame);
+    if (seen && (moving || run || bits.length || shake || hintT > 0 || cam !== (opt.follow ? 1 : 0))) raf = requestAnimationFrame(frame);
   }
 
   // ---------- Ton (erst nach Klick) ----------
@@ -627,14 +734,15 @@
   })();
 
   // ---------- Bahn als Link ----------
-  var KEYS = { g: ['k', 'h'], p: ['a', 'p', 'q'], s: ['a', 'b', 'c', 'd'], v: ['e'], l: [] };
-  var LIM = { gk: [-2, 2], gh: [-5, 30], pa: [-0.2, 0.2], pp: [-60, 60], pq: [-5, 30], sa: [0.5, 6], sb: [0.1, 0.8], sc: [0, 50], sd: [-5, 30], ve: [0, 25] };
-  function encode() { return pieces.map(function (p) { return p.t + [p.w, p.dock ? 1 : 0].concat(KEYS[p.t].map(function (k) { return Math.round(p[k] * 100); })).join('.'); }).join('_'); }
+  var KEYS = { g: ['k', 'h'], p: ['a', 'p', 'q'], s: ['a', 'b', 'c', 'd'], v: ['e', 's', 'm'], l: [] };
+  var LIM = { gk: [-3, 3], gh: [-15, 45], pa: [-0.2, 0.2], pp: [-60, 90], pq: [-15, 45], sa: [0.5, 8], sb: [0.1, 0.8], sc: [0, 63], sd: [-15, 45], ve: [0, 45], vs: [0, 45], vm: [-2, 2] };
+  function encode() { return pieces.map(function (p) { return p.t + [p.w, p.dock ? 1 : 0].concat(KEYS[p.t].map(function (k) { return Math.round(p[k] * 1000) / 10; })).join('*'); }).join('_'); }
   function decode(s) {
     var ps = s.split('_'), res = [];
     if (!ps[0] || ps.length > MAXP) return null;
     for (var i = 0; i < ps.length; i++) {
-      var t = ps[i].charAt(0), n = ps[i].slice(1).split('.').map(Number);
+      var t = ps[i].charAt(0), n = ps[i].slice(1).split(ps[i].indexOf('*') < 0 ? '.' : '*').map(Number);
+      if (t === 'v' && n.length === 3) n.push(800, 0);      // Links von früher
       if (!KEYS[t] || n.length !== KEYS[t].length + 2 || n.some(function (v) { return !isFinite(v); })) return null;
       if ((t === 'v' && !i) || (t === 'l' && (!i || i === ps.length - 1))) return null;
       var p = { t: t, w: Math.round(Math.max(WMIN, Math.min(WMAX, n[0]))), dock: !!n[1] };
@@ -654,8 +762,11 @@
   });
   $('fa-add').addEventListener('click', function () {
     if (pieces.length >= MAXP) return;
-    var s = track.segs[pieces.length - 1], m = s.d(s.x1), y = s.f(s.x1);
-    pieces.push(fresh(m < -0.05 || y > 3 ? 'p' : 'g', 12, y, m)); sel = pieces.length - 1; after();
+    var s = track.segs[sel], m = s.solid ? s.d(s.x1) : 0, y = s.solid ? s.f(s.x1) : 8, next = pieces[sel + 1];
+    var n = fresh(m < -0.05 || y > 3 ? 'p' : 'g', 12, y, m);
+    pieces.splice(sel + 1, 0, n); sel++;
+    if (next && 'gps'.indexOf(next.t) >= 0 && s.t !== 'l') next.dock = true;
+    after();
   });
   $('fa-del').addEventListener('click', function () {
     if (pieces.length < 2) return;
@@ -664,7 +775,7 @@
     if (pieces[pieces.length - 1].t === 'l') pieces[pieces.length - 1] = V(12, 2);
     after();
   });
-  function after() { mark(); rebuild(); drawList(); drawEditor(); }
+  function after() { act = null; mark(); rebuild(); drawList(); drawEditor(); }
   $('fa-share').addEventListener('click', function () {
     var url = location.href.split('#')[0] + '#bahn=' + encode();
     function show() { say(T.copy + ' ' + url); }
@@ -675,7 +786,28 @@
   var grab = null;
   function toX(e) { return (e.clientX - canvas.getBoundingClientRect().left - view.x) / view.s; }
   function scrub(x) { if (r) rebuild(true); cx = Math.max(0, Math.min(track.end, x)); var p = place(); cx = p.x; tell(fill(T.here, { m: num(p.m, 2), x: num(p.x, 1) }), 2.5); wake(); }
-  canvas.addEventListener('pointerdown', function (e) { if (run || e.button) return; grab = { x: e.clientX, y: e.clientY, off: place().x - toX(e), moved: false }; if (Math.abs(grab.off) * view.s > 40) grab.off = 0; });
+  function hit(e) {
+    if (run) return null; var b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = null, d = 26;
+    handles().forEach(function (q, i) { var n = Math.hypot(sx(q.x) - x, sy(q.y) - y); if (n < d) { d = n; best = i; } });
+    return best;
+  }
+  var pull = null, px = 0, py = 0;
+  // Am Handy: Auf einem Punkt wird gezogen, sonst scrollt die Seite wie gewohnt
+  canvas.addEventListener('touchstart', function (e) { if (e.touches.length === 1 && hit(e.touches[0]) !== null) e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('pointerdown', function (e) {
+    if (run || e.button) return;
+    var h = hit(e); if (h === null) return;
+    if (r) { r = null; cx = 0; }
+    var b = canvas.getBoundingClientRect(), q = handles()[h]; pull = h; px = sx(q.x) - (e.clientX - b.left); py = sy(q.y) - (e.clientY - b.top); grip(handles()[h].key === 'S' ? null : handles()[h].key); try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (run) return;
+    if (pull === null) { if (!grab) canvas.classList.toggle('grip', hit(e) !== null); return; }
+    var b = canvas.getBoundingClientRect(), q = handles()[pull]; if (!q) return;
+    q.to((e.clientX - b.left + px - view.x) / view.s, (view.y - (e.clientY - b.top + py)) / view.s); edited();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { if (pull !== null) { pull = null; loose(); } }); });
+  canvas.addEventListener('pointerdown', function (e) { if (run || e.button || pull !== null) return; grab = { x: e.clientX, y: e.clientY, off: place().x - toX(e), moved: false }; if (Math.abs(grab.off) * view.s > 40) grab.off = 0; });
   canvas.addEventListener('pointermove', function (e) { if (!grab || run) return; if (!grab.moved && Math.abs(e.clientX - grab.x) < 6) return; if (!grab.moved) { grab.moved = true; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} } if (opt.follow) { scrub(place().x + (e.clientX - grab.x) / view.s); grab.x = e.clientX; } else scrub(toX(e) + grab.off); });
   canvas.addEventListener('pointerup', function (e) { if (grab && !grab.moved && !run) { var x = toX(e); if (x >= 0 && x <= track.end) select(segAt(track, x).i); } grab = null; });
   canvas.addEventListener('pointercancel', function () { grab = null; });
@@ -689,7 +821,7 @@
 
   window.ACHTERBAHN = { compile: compile, simulate: simulate, PRESETS: PRESETS, LEVELS: LEVELS };   // zum Testen
 
-  var mHash = /^#bahn=([\w.\-]+)$/.exec(location.hash), own = mHash && decode(mHash[1]);
+  var mHash = /^#bahn=([\w.*\-]+)$/.exec(location.hash), own = mHash && decode(mHash[1]);
   if (own) load(own, -1); else load(PRESETS.klassiker(), -1, 'klassiker');
   size();
 })();
