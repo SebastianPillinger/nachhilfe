@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stimme sichtbar machen – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Sing oder pfeif ins Mikrofon und sieh live, welche Töne in deiner Stimme stecken. Läuft komplett in deinem Browser. Gratis, ohne Anmeldung.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/stimme-sichtbar-machen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/stimme-sichtbar-machen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/stimme-sichtbar-machen.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth kreise stimme">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#dreiecke">&larr; Lern-Tools: Dreiecke und Winkel</a>
+    <h1>Stimme sichtbar machen</h1>
+    <p class="lead">Sing oder pfeif, und du siehst live, welche Töne darin stecken.</p>
+
+    <section aria-label="Stimme sichtbar machen">
+      <div class="kz-stage" id="st-stage">
+        <canvas id="st-canvas" role="img"></canvas>
+        <p class="st-hud" id="st-hud" hidden><strong id="st-note"></strong><span id="st-hz"></span></p>
+        <p class="kz-hint" id="st-hint" role="status" hidden></p>
+        <div class="st-intro" id="st-intro">
+          <p><strong>Sing, pfeif oder summ</strong></p>
+          <button class="btn" type="button" id="st-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Mikrofon einschalten</button>
+          <p>Nichts wird aufgenommen. Der Ton bleibt auf deinem Gerät.</p>
+        </div>
+      </div>
+      <div class="kz-panel">
+        <div class="kz-btns" id="st-btns" hidden><button class="btn" type="button" id="st-mic">Mikrofon einschalten</button><button class="btn btn-secondary" type="button" id="st-pause" disabled>Bild anhalten</button></div>
+        <p class="kz-msg" id="st-msg" role="status"></p>
+        <div class="presets" role="group" aria-label="Beispielklänge"><span class="kz-lbl">Kein Mikrofon? Beispielklänge:</span><button type="button" class="chip" data-sound="gabel" aria-pressed="false">Stimmgabel</button><button type="button" class="chip" data-sound="pfeifen" aria-pressed="false">Pfeifen</button><button type="button" class="chip" data-sound="geige" aria-pressed="false">Geige</button><button type="button" class="chip" data-sound="aaa" aria-pressed="false">Stimme „Aaa“</button><button type="button" class="chip" data-sound="iii" aria-pressed="false">Stimme „Iii“</button></div>
+        <p class="st-sub">Diese Töne stecken in deinem Klang (längerer Balken = stärker):</p>
+        <ol class="st-list" id="st-list"></ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Probier das aus</h2>
+      <ol class="st-try">
+        <li><strong>Pfeif einen Ton.</strong> Es leuchtet fast nur eine Taste. Pfeifen ist beinahe eine reine Sinusschwingung.</li>
+        <li><strong>Sing ein langes „Aaa“.</strong> Viele Tasten leuchten gleichzeitig, obwohl du nur einen Ton singst.</li>
+        <li><strong>Bleib auf demselben Ton und wechsle von „Aaa“ zu „Iii“.</strong> Die Töne bleiben an denselben Stellen, nur ihre Stärke ändert sich. Daran erkennt dein Ohr die Vokale.</li>
+      </ol>
+      <h2>Was siehst du da?</h2>
+      <p>Die Tonhöhe misst man in Hertz (Hz): So oft schwingt die Luft pro Sekunde. Singst du mit 220 Hz, dann klingen 440 Hz, 660 Hz, 880 Hz und so weiter mit. Diese <strong>Obertöne</strong> sind einfach die Vielfachen vom tiefsten Ton, dem <strong>Grundton</strong>:</p>
+      <div class="formel">f<sub>n</sub> = n · f</div>
+      <p>Im Bild ist der Grundton (1×) orange, die Obertöne (2×, 3×, …) sind blau. Nach oben rücken sie immer enger zusammen, denn die Tastatur zählt nicht in gleichen Schritten: <strong>Jede Oktave verdoppelt die Frequenz.</strong></p>
+      <h2>Wie macht der Computer das?</h2>
+      <p>Das Mikrofon liefert nur eine einzige zackige Kurve. Der Computer zerlegt sie in viele einfache Sinusschwingungen und zeigt, wie stark jede davon ist. Das heißt <strong>Fourier-Analyse</strong>. Mit derselben Idee <a href="kreise-zeichnen.html">zeichnen Kreise dein Bild nach</a>.</p>
+      <p class="hint">Wie eine einzelne Sinusschwingung aussieht und was ihre Tonhöhe ändert, erklärt dir die <a href="winkelfunktionen-sinusfunktion.html">Sinusfunktion</a>. Die Beispielklänge erzeugt der Computer. Wechselst du den Tab, schaltet sich das Mikrofon von selbst aus.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong> trainierst du Bruchrechnen. Wie viele schaffst du?</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="stimme-sichtbar-machen.js"></script>
+</body>
+</html>
