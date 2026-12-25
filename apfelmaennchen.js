@@ -12,8 +12,15 @@
     black: 'You are inside the set, everything is black here. Zoom out and aim for the colourful edge.', none: 'No luck this time. Just press again.', times: 'Magnified {z}', x: '{n} times',
     cmp: 'If the whole picture were as big as the observable universe, this view would now be smaller than {o}.',
     cmp0: 'Imagine the whole picture is as big as the observable universe. Now fly in.', proton: 'one {n}th of a proton', alt: 'Section of the Mandelbrot set, magnified {z}',
-    birdEnd: 'Here it is! The little bird has been sitting on this branch all along.', birdFound: 'You found the little bird, magnified {z}, all by yourself!',
-    tips: ['Tip 1: The bird is at the very top, not on the long spike to the left. From about 100 times on, it glints gold.', 'Tip 2: Start at the large round bud at the top. A branch grows upwards from it and splits. Take the left side.', 'Tip 3: A small copy of the whole set sits on that branch. Just above it, a side branch goes off to the left. Look there.'],
+    birdEnd: 'Here it is! {n}, magnified {z}.', birdFound: 'Found it! {n}, magnified {z}. That makes {a} of 5.', birdAll: 'You found all five birds! Hardly anyone manages that.', birdCount: '{a} of 5 found', birdShown: 'Being shown a bird does not count as finding it. Reload the page and look for it yourself.', shown: 'shown',
+    birds: { leicht: 'The blue tit', mittel: 'The robin', schwer: 'The greenfinch', extrem: 'The raven', unmoeglich: 'The golden bird' },
+    tips: {
+      leicht: ['Tip 1: Look at the long spike on the left. From about 4 times on, it glints gold.', 'Tip 2: The blue tit sits right on top of the spike, a little to the right of its middle.'],
+      mittel: ['Tip 1: The robin is at the very top. From about 100 times on, it glints gold.', 'Tip 2: Start at the large round bud at the top. A branch grows upwards from it and splits. Take the left side.', 'Tip 3: A small copy of the whole set sits on that branch. Just above it, a side branch goes off to the left. Look there.'],
+      schwer: ['Tip 1: Look at the top right, about halfway between the middle and the top edge. The glint only starts at about 65,000 times.', 'Tip 2: A long twig sticks out to the right there. Follow it almost to its last big fork.'],
+      extrem: ['Tip 1: This one is at the very bottom. The glint only starts at about 10⁹ times.', 'Tip 2: Go to the spot that mirrors the robin exactly at the bottom. From there it is a tiny bit to the left.'],
+      unmoeglich: ['Tip 1: This one does not glint at all. It sits on the same twig as the greenfinch, but about 10²⁶ times deeper.', 'Tip 2: Honestly, nobody finds this one without the button. Or do you?']
+    },
     full: 'Full screen', close: 'Leave full screen', dec: ',', error: 'Your browser is too old for this page.'
   } : {
     pause: 'Pause', go: 'Weiterfliegen', again: 'Nochmal fliegen', start: 'Losfliegen',
@@ -22,8 +29,15 @@
     black: 'Du bist mitten im Apfelmännchen, hier ist alles schwarz. Zoom heraus und ziel auf den bunten Rand.', none: 'Diesmal nichts gefunden. Drück einfach nochmal.', times: '{z} vergrößert', x: '{n}-fach',
     cmp: 'Wäre das ganze Bild so groß wie das sichtbare Universum, dann wäre dieser Ausschnitt jetzt kleiner als {o}.',
     cmp0: 'Stell dir vor, das ganze Bild ist so groß wie das sichtbare Universum. Und jetzt flieg hinein.', proton: 'ein {n}stel Proton', alt: 'Ausschnitt aus dem Apfelmännchen, {z} vergrößert',
-    birdEnd: 'Da ist es! Das Vögelchen sitzt schon die ganze Zeit auf diesem Ast.', birdFound: 'Du hast das Vögelchen gefunden! Bei {z}er Vergrößerung, ganz ohne Hilfe.',
-    tips: ['Tipp 1: Das Vögelchen ist ganz oben, nicht auf der langen Spitze links. Ab etwa 100-facher Vergrößerung funkelt es golden.', 'Tipp 2: Starte beim großen runden Knopf ganz oben. Aus ihm wächst ein Ast nach oben, der sich teilt. Nimm die linke Seite.', 'Tipp 3: Auf diesem Ast sitzt ein kleines Apfelmännchen. Knapp darüber zweigt ein Ast nach links ab. Dort musst du suchen.'],
+    birdEnd: 'Da ist es! {n}, {z} vergrößert.', birdFound: 'Gefunden! {n}, {z} vergrößert. Stand: {a} von 5.', birdAll: 'Alle fünf Vögelchen gefunden! Das schafft fast niemand.', birdCount: '{a} von 5 gefunden', birdShown: 'Gezeigt zählt nicht als gefunden. Lade die Seite neu und such es selbst.', shown: 'gezeigt',
+    birds: { leicht: 'Die Blaumeise', mittel: 'Das Rotkehlchen', schwer: 'Der Grünfink', extrem: 'Der Rabe', unmoeglich: 'Der Goldvogel' },
+    tips: {
+      leicht: ['Tipp 1: Schau auf die lange Spitze links. Ab etwa 4-facher Vergrößerung funkelt es golden.', 'Tipp 2: Die Blaumeise sitzt oben auf der Spitze, ein Stück rechts von der Mitte.'],
+      mittel: ['Tipp 1: Das Rotkehlchen ist ganz oben. Ab etwa 100-facher Vergrößerung funkelt es golden.', 'Tipp 2: Starte beim großen runden Knopf ganz oben. Aus ihm wächst ein Ast nach oben, der sich teilt. Nimm die linke Seite.', 'Tipp 3: Auf diesem Ast sitzt ein kleines Apfelmännchen. Knapp darüber zweigt ein Ast nach links ab. Dort musst du suchen.'],
+      schwer: ['Tipp 1: Schau rechts oben, etwa auf halber Höhe zwischen Mitte und oberem Rand. Es funkelt erst ab etwa 65.000-facher Vergrößerung.', 'Tipp 2: Dort ragt ein langer Zweig nach rechts. Folge ihm fast bis zur letzten großen Gabelung.'],
+      extrem: ['Tipp 1: Es ist ganz unten. Es funkelt erst ab etwa 10⁹-facher Vergrößerung.', 'Tipp 2: Geh zu der Stelle, die unten genau spiegelverkehrt zum Rotkehlchen liegt. Von dort ist es ein winziges Stück weiter links.'],
+      unmoeglich: ['Tipp 1: Hier funkelt gar nichts. Es sitzt auf demselben Zweig wie der Grünfink, aber rund 10²⁶-mal tiefer.', 'Tipp 2: Ehrlich, ohne den Knopf findet das niemand. Oder doch du?']
+    },
     full: 'Vollbild', close: 'Vollbild schließen', dec: '.', error: 'Dein Browser ist für diese Seite leider zu alt.'
   };
 
@@ -47,8 +61,15 @@
   // Gegenden, in denen "Überrasch mich" sucht: x, y, Umkreis
   var AREAS = [[-0.7463, 0.1102, 0.01], [0.2822, 0.0105, 0.01], [-0.1592, 1.0338, 0.02], [-1.7687, 0.0017, 0.01], [-0.0879, 0.6545, 0.01], [-1.2561, 0.3803, 0.02], [0.3603, 0.6413, 0.01], [-0.5622, 0.6428, 0.01], [-1.4012, 0.0008, 0.01]];
 
-  // Verstecktes Vögelchen: x, y ist der Punkt auf dem Ast, auf dem es sitzt, h seine Höhe (in Einheiten der Zahlenebene)
-  var BIRD = { x: -0.1803658, y: 1.0543803, h: 8.2e-5 };
+  // Versteckte Vögelchen: x, y ist der Punkt auf dem Ast, h die Höhe (in Einheiten der Zahlenebene), from: ab welcher
+  // Vergrößerung (2^from) es golden funkelt. c: Körper, Brust, Bauch, Flügel, Federn
+  var BIRDS = {
+    leicht: { x: '-1.5811', y: '0.0', h: 0.0055, from: 2, c: ['#3f86cf', '#ffd23f', '#fff6cf', '#24528f', '#a9cdf2'] },
+    mittel: { x: '-0.1803658', y: '1.0543803', h: 8.2e-5, from: 6, c: ['#8a5a3a', '#f0572a', '#fbeedb', '#6a4128', '#a87650'] },
+    schwer: { x: '0.403571231629', y: '0.605433312522', h: 1.18e-07, from: 16, c: ['#4f9a48', '#c6dc4a', '#f3f7cf', '#2f6a36', '#e8d94a'] },
+    extrem: { x: '-0.1814776182978153', y: '-1.0538521086597563', h: 2.88e-11, from: 30, c: ['#3b4052', '#5c6480', '#aab1c6', '#23263a', '#7d86a6'] },
+    unmoeglich: { x: '0.403623828752440381167170334583677933410', y: '0.605570428593655992210741816581681956423', h: 3.81e-34, from: 1e9, c: ['#f0b429', '#ffe58a', '#fffbe0', '#c98612', '#fff0b0'] }
+  };
   var BIRD_BODY = 'M22 70L44 58C48 30 72 16 98 18C126 20 140 38 146 62C152 80 166 92 196 98L200 114L160 122C152 154 128 172 98 172C62 172 40 148 40 116C40 100 42 92 44 80Z';
 
   var KMAX = 830;          // Grenze: 2^830, also rund 10^250
@@ -264,18 +285,26 @@
       list.push([soft ? f.soft : f.canvas, x * dpr, y * dpr, w * dpr, h * dpr]);
     });
     list.forEach(function (i) { ctx.drawImage(i[0], i[1], i[2], i[3], i[4]); });
-    drawBird(dpr);
+    Object.keys(BIRDS).forEach(function (n) { drawBird(dpr, n); });
   }
 
   // Aus der Ferne nur ein goldenes Funkeln, aus der Nähe das ganze Vögelchen
-  var birdSeen = false, birdPath = null;
-  function drawBird(dpr) {
-    if (view.k < 6 || view.k > 22) return;
-    var p = px(view.k), d = diff({ x: fromNum(BIRD.x, 128), y: fromNum(BIRD.y, 128), bits: 128 }, view), h = BIRD.h / p, x = W / 2 + d[0] / p, y = H / 2 - d[1] / p;
+  var birdPath = null, found = {}, shown = {}, chosen = 'leicht';
+  function birdSpot(n) {
+    var b = BIRDS[n];
+    if (!b.spot) { var bits = bitsFor(12 - Math.log2(b.h)); b.spot = { x: parse(b.x, bits), y: parse(b.y, bits), bits: bits }; }
+    return b.spot;
+  }
+  function drawBird(dpr, name) {
+    var b = BIRDS[name], end = -Math.log2(b.h);
+    if (view.k < Math.min(b.from, end - 8) || view.k > end + 9) return;
+    var p = px(view.k), d = diff(birdSpot(name), view), h = b.h / p, x = W / 2 + d[0] / p, y = H / 2 - d[1] / p;
     if (x < -h || x > W + h || y < -h || y - h > H || h > 5 * H) return;
-    if (h < 16) {
-      var q = Math.min(1, (view.k - 6) / 1.5), s = 5 + 4 * q, g = 0.16 * s; y -= h / 2;
-      ctx.setTransform(dpr, 0, 0, dpr, x * dpr, y * dpr); ctx.globalAlpha = 0.35 + 0.65 * q;
+    if (h < 5 && view.k < b.from) return;
+    if (h < 16 && view.k >= b.from) {
+      var q = Math.min(1, (view.k - b.from) / 1.5), s = 7 + 3 * q, g = 0.16 * s; y -= h / 2;
+      ctx.setTransform(dpr, 0, 0, dpr, x * dpr, y * dpr); ctx.globalAlpha = 0.7 + 0.3 * q;
+      ctx.beginPath(); ctx.arc(0, 0, s, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(30, 14, 0, .62)'; ctx.fill();   // dunkler Hof, damit es auch vor Gelb auffällt
       ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(g, -g); ctx.lineTo(s, 0); ctx.lineTo(g, g); ctx.lineTo(0, s); ctx.lineTo(-g, g); ctx.lineTo(-s, 0); ctx.lineTo(-g, -g); ctx.closePath();
       ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a1400'; ctx.stroke(); ctx.fillStyle = '#ffd95e'; ctx.fill();
       ctx.globalAlpha = 1; return;
@@ -289,16 +318,22 @@
     function oval(a, b, u, v, c) { ctx.beginPath(); ctx.ellipse(a, b, u, v, 0, 0, 2 * Math.PI); ctx.fillStyle = c; ctx.fill(); }
     line('M84 168V188M84 188L72 190M84 188L95 190M112 168V188M112 188L100 190M112 188L123 190', 6, '#f0a03c');
     ctx.lineWidth = 15; ctx.strokeStyle = '#fff3d6'; ctx.stroke(birdPath); ctx.lineWidth = 7; ctx.strokeStyle = '#2b1a10'; ctx.stroke(birdPath);
-    ctx.fillStyle = '#8a5a3a'; ctx.fill(birdPath);
-    ctx.save(); ctx.clip(birdPath);                                       // Rotkehlchen: heller Bauch, rote Brust
-    oval(84, 150, 52, 40, '#fbeedb'); oval(58, 90, 40, 46, '#f0572a');
+    ctx.fillStyle = b.c[0]; ctx.fill(birdPath);
+    ctx.save(); ctx.clip(birdPath);                                       // heller Bauch, bunte Brust
+    oval(84, 150, 52, 40, b.c[2]); oval(58, 90, 40, 46, b.c[1]);
     ctx.restore();
     ctx.beginPath(); ctx.moveTo(20, 71); ctx.lineTo(47, 57); ctx.lineTo(45, 80); ctx.closePath(); ctx.fillStyle = '#ffc23c'; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(98, 92); ctx.bezierCurveTo(124, 82, 150, 98, 172, 112); ctx.bezierCurveTo(150, 142, 108, 146, 98, 92); ctx.fillStyle = '#6a4128'; ctx.fill();
-    line('M112 112Q130 124 150 116M118 126Q130 132 142 127', 4, '#a87650');
+    ctx.beginPath(); ctx.moveTo(98, 92); ctx.bezierCurveTo(124, 82, 150, 98, 172, 112); ctx.bezierCurveTo(150, 142, 108, 146, 98, 92); ctx.fillStyle = b.c[3]; ctx.fill();
+    line('M112 112Q130 124 150 116M118 126Q130 132 142 127', 4, b.c[4]);
     oval(74, 56, 9, 10, '#1d120b'); oval(71, 52, 3, 3.4, '#fff');
     ctx.globalAlpha = 1;
-    if (!birdSeen && !flight && h > 55 && x > 0 && x < W && y > 0 && y - h / 2 < H && !(target && target.bird)) { birdSeen = true; say(T.birdFound.replace('{z}', zoomText(view.k))); }
+    if (!found[name] && !shown[name] && !flight && h > 55 && x > 0 && x < W && y > 0 && y - h / 2 < H) {
+      found[name] = 1; saveBirds();
+      var all = birdNames.filter(function (n) { return found[n]; }).length;
+      say(all === 5 ? T.birdAll : T.birdFound.replace('{n}', T.birds[name]).replace('{z}', zoomText(view.k)).replace('{a}', all));
+      if (chosen === name) chosen = birdNames.filter(function (n) { return !found[n]; })[0] || name;
+      birdLabels();
+    }
   }
 
   var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -404,7 +439,7 @@
     setView(flightCentre(k), k);
     if (k === f.end) {
       stopFlight(); ended = true; movedAt = -1e9; buttons();
-      say(target.bird ? T.birdEnd : T.end.replace('{z}', zoomText(k)));
+      say(target.bird ? T.birdEnd.replace('{n}', T.birds[target.bird]).replace('{z}', zoomText(k)) : T.end.replace('{z}', zoomText(k)));
     }
   }
 
@@ -497,14 +532,31 @@
     searching = ++seq; bRandom.disabled = true; say(T.search);
     brain.postMessage({ type: 'find', id: searching, x: a[0], y: a[1], rad: a[2], depth: 60 + 50 * Math.random(), maxPeriod: 900 });
   });
-  var tip = 0;
-  $('ap-tipbtn').addEventListener('click', function () { $('ap-tip').textContent = T.tips[tip]; tip = (tip + 1) % T.tips.length; });
+  // Vögelchen suchen: Auswahl, Tipps, Zähler. Nur selbst gefundene zählen, der Stand bleibt im Browser gespeichert.
+  var birdNames = Object.keys(BIRDS), birdChips = document.querySelectorAll('[data-bird]'), tipNr = {};
+  try { (localStorage.getItem('apfel-voegel') || '').split(',').forEach(function (n) { if (BIRDS[n]) found[n] = 1; }); } catch (e) { }
+  function saveBirds() { try { localStorage.setItem('apfel-voegel', Object.keys(found).join(',')); } catch (e) { } }
+  function birdLabels() {
+    birdChips.forEach(function (c) {
+      var n = c.getAttribute('data-bird');
+      c.setAttribute('aria-pressed', String(n === chosen));
+      c.querySelector('small').textContent = found[n] ? '✓' : shown[n] ? T.shown : '';
+    });
+    var all = Object.keys(found).length;
+    $('ap-count').textContent = T.birdCount.replace('{a}', all); $('ap-reset').hidden = !all;
+  }
+  birdChips.forEach(function (c) { c.addEventListener('click', function () { chosen = c.getAttribute('data-bird'); $('ap-tip').textContent = ''; birdLabels(); }); });
+  $('ap-tipbtn').addEventListener('click', function () { var l = T.tips[chosen], i = tipNr[chosen] || 0; $('ap-tip').textContent = l[i]; tipNr[chosen] = (i + 1) % l.length; });
+  $('ap-reset').addEventListener('click', function () { found = {}; shown = {}; tipNr = {}; chosen = 'leicht'; try { localStorage.removeItem('apfel-voegel'); } catch (e) { } $('ap-tip').textContent = ''; goHome(); birdLabels(); });
   $('ap-find').addEventListener('click', function () {
+    var b = BIRDS[chosen], s = birdSpot(chosen);
     touched = true;
-    setTarget({ x: fromNum(BIRD.x, 192), y: fromNum(BIRD.y + BIRD.h / 2, 192), bits: 192, size: Math.log2(BIRD.h * 1.1), bird: true }, null);
-    goHome(); fly();
+    if (!found[chosen]) { shown[chosen] = 1; $('ap-tip').textContent = T.birdShown; }
+    setTarget({ x: s.x, y: s.y + fromNum(b.h / 2, s.bits), bits: s.bits, size: Math.log2(b.h * 1.1), bird: chosen }, null);
+    goHome(); fly(); birdLabels();
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
   });
+  birdLabels();
   chips.forEach(function (c) { c.addEventListener('click', function () { touched = true; var n = c.getAttribute('data-target'); setTarget(preset(n), n); goHome(); fly(); }); });
   pals.forEach(function (c) {
     c.addEventListener('click', function () {

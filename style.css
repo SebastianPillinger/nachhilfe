@@ -2151,8 +2151,9 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .apfel .ap-speed { display: flex; align-items: center; gap: .9rem; margin-top: 1rem; } .apfel .ap-speed input { flex: 1; max-width: 260px; margin: 0; }
 .apfel .ap-ex { margin: 0 0 1rem; padding-left: 1.2rem; } .apfel .ap-ex li { margin-bottom: .4rem; }
 .apfel .ap-stage.full { position: fixed; inset: 0; z-index: 200; height: auto; border-radius: 0; } .apfel .ap-stage.full canvas { touch-action: none; }
-.apfel .ap-hide { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.1rem; padding: .8rem 1rem; border: 2px dashed #e08a1e; border-radius: 14px; } .apfel .ap-hide p { margin: 0; }
-.apfel .ap-hideb { display: flex; gap: .6rem; } .apfel .ap-hideb .btn { min-height: 44px; } .apfel .ap-tip { flex-basis: 100%; } .apfel .ap-tip:empty { display: none; }
+.apfel .ap-hide { display: grid; gap: .8rem; margin-top: 1.1rem; padding: .9rem 1rem; border: 2px dashed #e08a1e; border-radius: 14px; } .apfel .ap-hide p, .apfel .ap-hide .presets { margin: 0; }
+.apfel .ap-count { font-weight: 700; color: var(--primary); white-space: nowrap; } .apfel .ap-hide .chip small { margin-left: .4em; font-size: .9em; } .apfel .ap-hide .chip small:empty { display: none; }
+.apfel .ap-hideb { display: flex; flex-wrap: wrap; gap: .6rem; } .apfel .ap-hideb .btn { min-height: 44px; } .apfel .ap-hideb [hidden], .apfel .ap-tip:empty { display: none; }
 .ap-lock, .ap-lock body { overflow: hidden; }
 @media (max-width: 560px) { .apfel .ap-cmp { font-size: .95rem; min-height: 4.6em; } .apfel #ap-fly { grid-column: 1 / -1; } .apfel #ap-save { grid-column: 1 / -1; } }
 /* Zwei Einladungen nebeneinander auf der Startseite */
