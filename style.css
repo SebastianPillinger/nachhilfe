@@ -2132,3 +2132,27 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .kz-teaser > span:not(.btn) { flex: 1; min-width: 0; } .kz-teaser strong { display: block; color: #fff; font-size: 1.2rem; line-height: 1.3; } .kz-teaser small { font-size: .98rem; }
 .kz-teaser .btn { background: #ffc46b; border-color: #ffc46b; color: #14212e; }
 @media (max-width: 560px) { .kz-teaser { flex-wrap: wrap; gap: .6rem .9rem; padding: .8rem 1rem 1rem; } .kz-teaser > svg { width: 84px; } .kz-teaser .btn { width: 100%; text-align: center; } }
+
+
+/* Unendlich ins Apfelmännchen zoomen (nutzt die Bühne von .kreise) */
+.apfel .ap-stage { background: #050b14; }
+.apfel canvas { cursor: zoom-in; } .apfel canvas.drag { cursor: grabbing; }
+.apfel canvas:focus-visible { outline: 3px solid #ffc46b; outline-offset: -3px; }
+.apfel .ap-zoom { position: absolute; left: .7rem; top: .7rem; margin: 0; padding: .35rem .8rem; border-radius: 999px; background: rgba(7, 22, 37, .78); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; pointer-events: none; }
+.apfel .ap-tools { position: absolute; right: .7rem; top: .7rem; display: grid; gap: .45rem; }
+.apfel .ap-tools button { width: 44px; height: 44px; padding: 0; display: grid; place-content: center; border: 0; border-radius: 50%; background: rgba(7, 22, 37, .78); color: #fff; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.apfel .ap-tools button:hover { background: #12385a; } .apfel .ap-tools button:focus-visible { outline: 3px solid #ffc46b; }
+.apfel .ap-tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.apfel .ap-cmp { margin: 0 0 .7rem; min-height: 3.2em; }
+.apfel .ap-dot { display: inline-block; width: 1.5em; height: .95em; margin-right: .45em; border-radius: 999px; vertical-align: -.1em; }
+.apfel .ap-ozean { background: linear-gradient(90deg, #040e34, #124ea0, #58b8e2, #ffc44a); } .apfel .ap-feuer { background: linear-gradient(90deg, #700a16, #d6360c, #ffa420, #fff6be); }
+.apfel .ap-wald { background: linear-gradient(90deg, #021824, #085854, #4cba7c, #facc5c); } .apfel .ap-neon { background: linear-gradient(90deg, #6610b0, #f0289e, #80eefa, #1282e2); }
+.apfel .ap-speed { display: flex; align-items: center; gap: .9rem; margin-top: 1rem; } .apfel .ap-speed input { flex: 1; max-width: 260px; margin: 0; }
+.apfel .ap-ex { margin: 0 0 1rem; padding-left: 1.2rem; } .apfel .ap-ex li { margin-bottom: .4rem; }
+.apfel .ap-stage.full { position: fixed; inset: 0; z-index: 200; height: auto; border-radius: 0; } .apfel .ap-stage.full canvas { touch-action: none; }
+.ap-lock, .ap-lock body { overflow: hidden; }
+@media (max-width: 560px) { .apfel .ap-cmp { font-size: .95rem; min-height: 4.6em; } .apfel #ap-fly { grid-column: 1 / -1; } .apfel #ap-save { grid-column: 1 / -1; } }
+/* Zwei Einladungen nebeneinander auf der Startseite */
+.kz-teaser > img { flex: none; width: 112px; height: 104px; object-fit: cover; border-radius: 12px; }
+@media (min-width: 900px) { .kz-teasers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; } .kz-teasers .kz-teaser { flex-wrap: wrap; gap: .7rem 1.1rem; padding: 1rem 1.2rem 1.1rem; } .kz-teasers .kz-teaser .btn { width: 100%; text-align: center; margin-top: auto; } }
+@media (max-width: 560px) { .kz-teaser > img { width: 84px; height: 78px; } }
