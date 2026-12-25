@@ -12,6 +12,8 @@
     black: 'You are inside the set, everything is black here. Zoom out and aim for the colourful edge.', none: 'No luck this time. Just press again.', times: 'Magnified {z}', x: '{n} times',
     cmp: 'If the whole picture were as big as the observable universe, this view would now be smaller than {o}.',
     cmp0: 'Imagine the whole picture is as big as the observable universe. Now fly in.', proton: 'one {n}th of a proton', alt: 'Section of the Mandelbrot set, magnified {z}',
+    birdEnd: 'Here it is! The little bird has been sitting on this branch all along.', birdFound: 'You found the little bird, magnified {z}, all by yourself!',
+    tips: ['Tip 1: The bird is at the very top, not on the long spike to the left. From about 100 times on, it glints gold.', 'Tip 2: Start at the large round bud at the top. A branch grows upwards from it and splits. Take the left side.', 'Tip 3: A small copy of the whole set sits on that branch. Just above it, a side branch goes off to the left. Look there.'],
     full: 'Full screen', close: 'Leave full screen', dec: ',', error: 'Your browser is too old for this page.'
   } : {
     pause: 'Pause', go: 'Weiterfliegen', again: 'Nochmal fliegen', start: 'Losfliegen',
@@ -20,6 +22,8 @@
     black: 'Du bist mitten im Apfelmännchen, hier ist alles schwarz. Zoom heraus und ziel auf den bunten Rand.', none: 'Diesmal nichts gefunden. Drück einfach nochmal.', times: '{z} vergrößert', x: '{n}-fach',
     cmp: 'Wäre das ganze Bild so groß wie das sichtbare Universum, dann wäre dieser Ausschnitt jetzt kleiner als {o}.',
     cmp0: 'Stell dir vor, das ganze Bild ist so groß wie das sichtbare Universum. Und jetzt flieg hinein.', proton: 'ein {n}stel Proton', alt: 'Ausschnitt aus dem Apfelmännchen, {z} vergrößert',
+    birdEnd: 'Da ist es! Das Vögelchen sitzt schon die ganze Zeit auf diesem Ast.', birdFound: 'Du hast das Vögelchen gefunden! Bei {z}er Vergrößerung, ganz ohne Hilfe.',
+    tips: ['Tipp 1: Das Vögelchen ist ganz oben, nicht auf der langen Spitze links. Ab etwa 100-facher Vergrößerung funkelt es golden.', 'Tipp 2: Starte beim großen runden Knopf ganz oben. Aus ihm wächst ein Ast nach oben, der sich teilt. Nimm die linke Seite.', 'Tipp 3: Auf diesem Ast sitzt ein kleines Apfelmännchen. Knapp darüber zweigt ein Ast nach links ab. Dort musst du suchen.'],
     full: 'Vollbild', close: 'Vollbild schließen', dec: '.', error: 'Dein Browser ist für diese Seite leider zu alt.'
   };
 
@@ -42,6 +46,10 @@
   };
   // Gegenden, in denen "Überrasch mich" sucht: x, y, Umkreis
   var AREAS = [[-0.7463, 0.1102, 0.01], [0.2822, 0.0105, 0.01], [-0.1592, 1.0338, 0.02], [-1.7687, 0.0017, 0.01], [-0.0879, 0.6545, 0.01], [-1.2561, 0.3803, 0.02], [0.3603, 0.6413, 0.01], [-0.5622, 0.6428, 0.01], [-1.4012, 0.0008, 0.01]];
+
+  // Verstecktes Vögelchen: x, y ist der Punkt auf dem Ast, auf dem es sitzt, h seine Höhe (in Einheiten der Zahlenebene)
+  var BIRD = { x: -0.1803658, y: 1.0543803, h: 8.2e-5 };
+  var BIRD_BODY = 'M22 70L44 58C48 30 72 16 98 18C126 20 140 38 146 62C152 80 166 92 196 98L200 114L160 122C152 154 128 172 98 172C62 172 40 148 40 116C40 100 42 92 44 80Z';
 
   var KMAX = 830;          // Grenze: 2^830, also rund 10^250
   var SPAN_W = 3.5, SPAN_H = 2.7, HOME_X = -0.65;
@@ -256,6 +264,41 @@
       list.push([soft ? f.soft : f.canvas, x * dpr, y * dpr, w * dpr, h * dpr]);
     });
     list.forEach(function (i) { ctx.drawImage(i[0], i[1], i[2], i[3], i[4]); });
+    drawBird(dpr);
+  }
+
+  // Aus der Ferne nur ein goldenes Funkeln, aus der Nähe das ganze Vögelchen
+  var birdSeen = false, birdPath = null;
+  function drawBird(dpr) {
+    if (view.k < 6 || view.k > 22) return;
+    var p = px(view.k), d = diff({ x: fromNum(BIRD.x, 128), y: fromNum(BIRD.y, 128), bits: 128 }, view), h = BIRD.h / p, x = W / 2 + d[0] / p, y = H / 2 - d[1] / p;
+    if (x < -h || x > W + h || y < -h || y - h > H || h > 5 * H) return;
+    if (h < 16) {
+      var q = Math.min(1, (view.k - 6) / 1.5), s = 5 + 4 * q, g = 0.16 * s; y -= h / 2;
+      ctx.setTransform(dpr, 0, 0, dpr, x * dpr, y * dpr); ctx.globalAlpha = 0.35 + 0.65 * q;
+      ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(g, -g); ctx.lineTo(s, 0); ctx.lineTo(g, g); ctx.lineTo(0, s); ctx.lineTo(-g, g); ctx.lineTo(-s, 0); ctx.lineTo(-g, -g); ctx.closePath();
+      ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a1400'; ctx.stroke(); ctx.fillStyle = '#ffd95e'; ctx.fill();
+      ctx.globalAlpha = 1; return;
+    }
+    var z = h / 176 * dpr;
+    birdPath = birdPath || new Path2D(BIRD_BODY);
+    ctx.setTransform(z, 0, 0, z, x * dpr - 98 * z, y * dpr - 190 * z);
+    ctx.globalAlpha = Math.max(0, Math.min(1, 2.5 - h / (2 * H)));      // wer weiter hineinzoomt, fliegt durch das Vögelchen hindurch
+    ctx.lineJoin = ctx.lineCap = 'round';
+    function line(t, w, c) { ctx.lineWidth = w; ctx.strokeStyle = c; ctx.stroke(new Path2D(t)); }
+    function oval(a, b, u, v, c) { ctx.beginPath(); ctx.ellipse(a, b, u, v, 0, 0, 2 * Math.PI); ctx.fillStyle = c; ctx.fill(); }
+    line('M84 168V188M84 188L72 190M84 188L95 190M112 168V188M112 188L100 190M112 188L123 190', 6, '#f0a03c');
+    ctx.lineWidth = 15; ctx.strokeStyle = '#fff3d6'; ctx.stroke(birdPath); ctx.lineWidth = 7; ctx.strokeStyle = '#2b1a10'; ctx.stroke(birdPath);
+    ctx.fillStyle = '#8a5a3a'; ctx.fill(birdPath);
+    ctx.save(); ctx.clip(birdPath);                                       // Rotkehlchen: heller Bauch, rote Brust
+    oval(84, 150, 52, 40, '#fbeedb'); oval(58, 90, 40, 46, '#f0572a');
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(20, 71); ctx.lineTo(47, 57); ctx.lineTo(45, 80); ctx.closePath(); ctx.fillStyle = '#ffc23c'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(98, 92); ctx.bezierCurveTo(124, 82, 150, 98, 172, 112); ctx.bezierCurveTo(150, 142, 108, 146, 98, 92); ctx.fillStyle = '#6a4128'; ctx.fill();
+    line('M112 112Q130 124 150 116M118 126Q130 132 142 127', 4, '#a87650');
+    oval(74, 56, 9, 10, '#1d120b'); oval(71, 52, 3, 3.4, '#fff');
+    ctx.globalAlpha = 1;
+    if (!birdSeen && !flight && h > 55 && x > 0 && x < W && y > 0 && y - h / 2 < H && !(target && target.bird)) { birdSeen = true; say(T.birdFound.replace('{z}', zoomText(view.k))); }
   }
 
   var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -361,7 +404,7 @@
     setView(flightCentre(k), k);
     if (k === f.end) {
       stopFlight(); ended = true; movedAt = -1e9; buttons();
-      say(T.end.replace('{z}', zoomText(k)));
+      say(target.bird ? T.birdEnd : T.end.replace('{z}', zoomText(k)));
     }
   }
 
@@ -453,6 +496,14 @@
     touched = true; var a = AREAS[Math.floor(Math.random() * AREAS.length)];
     searching = ++seq; bRandom.disabled = true; say(T.search);
     brain.postMessage({ type: 'find', id: searching, x: a[0], y: a[1], rad: a[2], depth: 60 + 50 * Math.random(), maxPeriod: 900 });
+  });
+  var tip = 0;
+  $('ap-tipbtn').addEventListener('click', function () { $('ap-tip').textContent = T.tips[tip]; tip = (tip + 1) % T.tips.length; });
+  $('ap-find').addEventListener('click', function () {
+    touched = true;
+    setTarget({ x: fromNum(BIRD.x, 192), y: fromNum(BIRD.y + BIRD.h / 2, 192), bits: 192, size: Math.log2(BIRD.h * 1.1), bird: true }, null);
+    goHome(); fly();
+    if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
   });
   chips.forEach(function (c) { c.addEventListener('click', function () { touched = true; var n = c.getAttribute('data-target'); setTarget(preset(n), n); goHome(); fly(); }); });
   pals.forEach(function (c) {
