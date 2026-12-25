@@ -13,8 +13,8 @@
     old: 'This browser doesn’t allow microphone access here. Please open the page in an up-to-date browser.',
     lost: 'The connection to the microphone was lost. Turn it on again.',
     noAudio: 'This browser can’t analyse sound.',
-    offKeys: 'The microphone is off while you play the keys.', past: 'last few seconds', sum: 'Together', period: '1 vibration of the lowest tone = {t} ms', at: 'At the line: ', wavesAlt: 'The tones in the sound as separate sine waves, and their sum at the bottom.', full: 'Up to 8 keys at once. Click a glowing key to release it.', keyOn: 'Key ',
-    alt: 'Piano keyboard with the tones in the sound lighting up. The recent past scrolls upwards above it.',
+    offKeys: 'The microphone is off while you play the keys.', past: 'last few seconds', sum: 'together', empty: 'Press a key, sing or whistle', more: 'Press several keys and you will see what they add up to.', period: '1 vibration of the lowest tone = {t} ms', at: 'At the line: ', wavesAlt: 'The tones in the sound as sine waves in one diagram, with their sum in white.', full: 'Up to 8 keys at once. Click a glowing key to release it.', keyOn: 'Key ',
+    alt: 'Piano keyboard. A sine wave rises from every sounding key.',
     names: ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
   } : {
     on: 'Mikrofon einschalten', off: 'Mikrofon ausschalten', wait: 'Bitte das Mikrofon erlauben …', pause: 'Bild anhalten', play: 'Weiter',
@@ -26,8 +26,8 @@
     old: 'Dieser Browser erlaubt hier keinen Zugriff aufs Mikrofon. Öffne die Seite bitte in einem aktuellen Browser.',
     lost: 'Die Verbindung zum Mikrofon ist abgerissen. Schalte es noch einmal ein.',
     noAudio: 'Dieser Browser kann Klänge nicht auswerten.',
-    offKeys: 'Während du auf den Tasten spielst, ist das Mikrofon aus.', past: 'Verlauf der letzten Sekunden', sum: 'Zusammen', period: '1 Schwingung vom Grundton = {t} ms', at: 'An der Linie: ', wavesAlt: 'Die Töne im Klang als einzelne Sinusschwingungen, ganz unten ihre Summe.', full: 'Höchstens 8 Tasten gleichzeitig. Klick auf eine leuchtende Taste, dann lässt du sie wieder los.', keyOn: 'Taste ',
-    alt: 'Klaviertastatur, auf der die Töne im Klang aufleuchten. Darüber läuft der Verlauf der letzten Sekunden nach oben.',
+    offKeys: 'Während du auf den Tasten spielst, ist das Mikrofon aus.', past: 'Verlauf der letzten Sekunden', sum: 'zusammen', empty: 'Drück eine Taste, sing oder pfeif', more: 'Drück mehrere Tasten, dann siehst du in Weiß, was zusammen herauskommt.', period: '1 Schwingung vom Grundton = {t} ms', at: 'An der Linie: ', wavesAlt: 'Die Töne im Klang als Sinusschwingungen in einem Diagramm, ihre Summe in Weiß.', full: 'Höchstens 8 Tasten gleichzeitig. Klick auf eine leuchtende Taste, dann lässt du sie wieder los.', keyOn: 'Taste ',
+    alt: 'Klaviertastatur. Aus jeder klingenden Taste steigt eine Sinuswelle auf.',
     names: ['C', 'Cis', 'D', 'Dis', 'E', 'F', 'Fis', 'G', 'Gis', 'A', 'Ais', 'H']
   };
 
@@ -187,6 +187,10 @@
   }
 
   // ---------- Zeichnen ----------
+  // Ton 1×, 2×, 3×, … oder erste, zweite, dritte gedrückte Taste. Überall auf der Seite dieselben Farben.
+  var COLORS = ['255,180,80', '105,180,245', '105,215,135', '255,130,175', '180,150,255', '80,220,212', '255,122,88', '214,226,90'], PALE = '150,180,210';
+  function tint(c, a) { return 'rgba(' + c + ',' + a + ')'; }
+
   var RAMP = (function () {
     var stops = [[0, 7, 18, 32], [0.22, 14, 46, 78], [0.45, 38, 112, 176], [0.66, 125, 184, 236], [0.82, 255, 196, 107], [1, 255, 250, 235]], res = new Uint8Array(256 * 3);
     for (var i = 0; i < 256; i++) {
@@ -224,15 +228,15 @@
 
   function drawKeys(lit) {
     var y = H - KEYS, s = W / SEMIS, m, c;
-    function glow(v, first) { return first ? 'rgba(255,170,60,' + (0.35 + 0.65 * v) + ')' : 'rgba(60,140,215,' + (0.25 + 0.75 * v) + ')'; }
+    function glow(q) { return tint(q.color, 0.35 + 0.65 * q.v); }
     ctx.fillStyle = '#eef3f8';
     ctx.fillRect(0, y, W, KEYS);
-    for (m in held) lit[m] = { v: 1, first: true };
+    for (m in held) lit[m] = { v: 1, color: held[m].color };
     for (m = LOW; m <= HIGH; m++) {
       c = m % 12;
       if (BLACK[c]) continue;
       var edge = whiteKey(m), left = edge[0], right = edge[1];
-      if (lit[m]) { ctx.fillStyle = glow(lit[m].v, lit[m].first); ctx.fillRect(left, y, right - left, KEYS); }
+      if (lit[m]) { ctx.fillStyle = glow(lit[m]); ctx.fillRect(left, y, right - left, KEYS); }
       ctx.fillStyle = 'rgba(20,33,46,.35)';
       ctx.fillRect(right - 0.5, y, 1, KEYS);
       if (c === 0) {
@@ -243,12 +247,75 @@
     for (m = LOW; m <= HIGH; m++) if (BLACK[m % 12]) {
       ctx.fillStyle = '#14212e';
       ctx.fillRect((m - LOW) * s, y, s, KEYS * 0.6);
-      if (lit[m]) { ctx.fillStyle = glow(lit[m].v, lit[m].first); ctx.fillRect((m - LOW) * s, y, s, KEYS * 0.6); }
+      if (lit[m]) { ctx.fillStyle = glow(lit[m]); ctx.fillRect((m - LOW) * s, y, s, KEYS * 0.6); }
     }
+  }
+
+  // ---------- Schwingungen, die aus den Tasten kommen ----------
+  // Jede klingende Taste schickt ihre Sinuswelle nach oben, stark verlangsamt. Alle Wellen steigen gleich schnell,
+  // deshalb gilt wie in echt: doppelte Frequenz = halbe Wellenlänge.
+  var rising = {};      // { Kennung: { f, a, goal, color, label, main, turn } }
+  var view = 'wellen';  // oder 'verlauf'
+
+  function follow(dt) {
+    var id;
+    for (id in rising) rising[id].goal = 0;
+    if (sound) sound.parts.forEach(function (p) {
+      var m = Math.round(midi(p.f)), v = level(p.db), key = p.m && held[p.m];
+      if (v < 0.12 || m < LOW || m > HIGH || p.k > ROWS) return;
+      id = p.m ? 'taste' + p.m : mode === 'keys' ? 'oberton' + m : 'ton' + p.k;
+      var q = rising[id] || (rising[id] = { a: 0, turn: 0 });
+      q.f = p.f;
+      q.goal = p.m ? 1 : Math.sqrt(Math.pow(10, (p.db - top) / 20)); // Wurzel, damit auch schwache Töne sichtbar bleiben
+      q.main = p.m || (mode !== 'keys' && p.k === 1);
+      q.color = key ? key.color : mode === 'keys' ? PALE : COLORS[p.k - 1];
+      q.label = mode === 'keys' ? (p.m ? name(p.f) : '') : p.k + '×';
+    });
+    for (id in rising) {
+      var r = rising[id];
+      r.a += (r.goal - r.a) * Math.min(1, dt * 9);
+      r.turn = (r.turn + dt * (W < 600 ? 75 : 105) / waveLength(r.f)) % 1;
+      if (!r.goal && r.a < 0.03) delete rising[id];
+    }
+  }
+  function waveLength(f) { return 82 * (H - KEYS) / f; } // Pixel; bei 220 Hz passen knapp drei Wellen ins Bild
+
+  function renderWaves() {
+    var base = H - KEYS, lit = {}, lastX = -100, all = Object.keys(rising).map(function (id) { return rising[id]; });
+    ctx.fillStyle = 'rgb(7,18,32)'; ctx.fillRect(0, 0, W, H);
+    all.sort(function (a, b) { return (a.main ? 1 : 0) - (b.main ? 1 : 0) || a.f - b.f; });
+    all.forEach(function (q) {
+      var m = Math.round(midi(q.f)), x = (m - LOW + 0.5) / SEMIS * W, len = waveLength(q.f), wide = Math.min(W < 600 ? 13 : 30, len * 0.42) * q.a;
+      if (!BLACK[m % 12]) { var e = whiteKey(m); x = (e[0] + e[1]) / 2; }
+      lit[m] = { v: q.main ? 1 : q.a, color: q.color };
+      ctx.beginPath();
+      for (var y = 0; y <= base; y += 1.5) { // y = Höhe über der Taste
+        var px = x + wide * Math.min(1, y / 46) * Math.sin(2 * Math.PI * (q.turn - y / len));
+        if (y) ctx.lineTo(px, base - y); else ctx.moveTo(px, base);
+      }
+      ctx.lineJoin = 'round';
+      if (q.main) { ctx.strokeStyle = tint(q.color, 0.2); ctx.lineWidth = 10; ctx.stroke(); }
+      ctx.strokeStyle = tint(q.color, q.main ? 1 : 0.4 + 0.5 * q.a); ctx.lineWidth = q.main ? 3.4 : 2; ctx.stroke();
+      q.x = x;
+    });
+    var fade = ctx.createLinearGradient(0, 0, 0, base * 0.3);
+    fade.addColorStop(0, 'rgba(7,18,32,1)'); fade.addColorStop(1, 'rgba(7,18,32,0)');
+    ctx.fillStyle = fade; ctx.fillRect(0, 0, W, base * 0.3);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    all.sort(function (a, b) { return a.f - b.f; }).forEach(function (q) {
+      if (!q.label || q.a < 0.1 || q.x - lastX < 27) return;
+      ctx.font = '700 ' + (q.main ? 14 : 12) + 'px Inter, sans-serif';
+      var w = ctx.measureText(q.label).width + 8;
+      ctx.fillStyle = 'rgba(7,18,32,.85)'; ctx.fillRect(q.x - w / 2, base - 22, w, 18);
+      ctx.fillStyle = tint(q.color, 1); ctx.fillText(q.label, Math.max(w / 2, Math.min(W - w / 2, q.x)), base - 12);
+      lastX = q.x;
+    });
+    drawKeys(lit);
   }
 
   function render() {
     if (!W) return;
+    if (view === 'wellen') { renderWaves(); return; }
     var base = H - KEYS, room = SPEC - 30, x;
     // Verlauf: neueste Zeile direkt über der Kurve, ältere wandern nach oben
     ctx.fillStyle = 'rgb(7,18,32)';
@@ -279,16 +346,17 @@
     for (x = 0; x < W; x++) if (x) ctx.lineTo(x, base - curve[x] * room); else ctx.moveTo(x, base - curve[x] * room);
     ctx.strokeStyle = '#a9d2f5'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.stroke();
 
-    // Grundton orange, Obertöne blau, jeweils mit dem Vielfachen beschriftet
+    // Jeder Ton in seiner Farbe, mit dem Vielfachen beschriftet
     var lit = {}, lastX = -100;
     if (sound) sound.parts.forEach(function (p) {
       var v = level(p.db), px = xOf(p.f), m = Math.round(midi(p.f)), first = p.k === 1;
       if (v < 0.12 || m < LOW || m > HIGH || px < 0 || px > W) return;
-      if (!lit[m] || lit[m].v < v) lit[m] = { v: v, first: first };
+      var color = p.m && held[p.m] ? held[p.m].color : mode === 'keys' ? PALE : COLORS[p.k - 1] || PALE;
+      if (!lit[m] || lit[m].v < v) lit[m] = { v: v, color: color };
       var py = base - Math.max(curve[Math.min(W - 1, Math.floor(px))], v) * room;
-      ctx.strokeStyle = first ? 'rgba(255,196,107,.8)' : 'rgba(169,210,245,.45)'; ctx.lineWidth = first ? 2 : 1;
+      ctx.strokeStyle = tint(color, first ? 0.9 : 0.5); ctx.lineWidth = first ? 2 : 1;
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, base); ctx.stroke();
-      ctx.fillStyle = first ? '#ffc46b' : '#dcecfa';
+      ctx.fillStyle = tint(color, 1);
       ctx.beginPath(); ctx.arc(px, py, first ? 5 : 3.2, 0, 2 * Math.PI); ctx.fill();
       if ((p.k || p.m) && px - lastX > (p.m && sound.tones ? 30 : p.k < 10 ? 24 : 32)) {
         ctx.font = '700 ' + (first ? 15 : 13) + 'px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -318,8 +386,9 @@
   function show() {
     hud.classList.toggle('old', !sound);
     list.classList.toggle('old', !sound);
+    if (mode === 'keys') hud.hidden = !heldKeys().length;
     if (!sound) return;
-    updateWaves();
+    if (mode !== 'keys') updateWaves();
     hud.hidden = false;
     hud.classList.toggle('many', !!sound.tones);
     if (sound.tones) { // Akkord: eine Zeile pro Taste
@@ -330,6 +399,7 @@
         r.calc.textContent = t ? T.keyOn + (i + 1) + ': ' + Math.round(t.f) + ' Hz' : '–';
         r.tone.textContent = t ? name(t.f) : '–';
         r.fill.style.width = t ? Math.round(100 * level(t.db)) + '%' : '0';
+        if (t && held[t.m]) r.fill.style.background = tint(held[t.m].color, 1);
       });
       list.classList.add('chord');
       return;
@@ -343,15 +413,16 @@
       r.calc.textContent = k + ' · ' + f + ' Hz = ' + k * f + ' Hz';
       r.tone.textContent = name(k * sound.f);
       r.fill.style.width = Math.round(100 * v) + '%';
+      r.fill.style.background = tint(COLORS[i], 1);
     });
   }
 
   // ---------- Schwingungsbild ----------
-  // Jeder Ton als eigene Sinuskurve, ganz unten die Summe. Alle Kurven im selben Maßstab, damit man die Höhen addieren kann.
+  // Alle Töne in einem Achsenkreuz übereinander, darüber in Weiß die Summe.
   var wc = $('st-waves'), wx = wc.getContext('2d'), sumText = $('st-sum'), more = $('st-n'), moreOut = $('st-nout'), moreRow = $('st-nrow');
-  var VW = 0, VH = 0, LEFT = 0, cursor = 0.13;
+  var VW = 0, VH = 0, LEFT = 10, cursor = 0.13;
   // Startbild: ein erfundener Klang auf A3 mit schwächer werdenden Obertönen
-  var tones = { f: 220, chord: false, list: [1, 0.55, 0.4, 0.28, 0.2, 0.15, 0.1, 0.08].map(function (a, i) { return { f: 220 * (i + 1), re: a, im: 0 }; }) };
+  var tones = { f: 220, keys: false, list: [1, 0.55, 0.4, 0.28, 0.2, 0.15, 0.1, 0.08].map(function (a, i) { return { f: 220 * (i + 1), re: a, im: 0, color: COLORS[i] }; }) };
 
   // Stärke und Startlage (Phase) der Schwingung mit Frequenz f, gemessen am echten Signal
   function measure(f) {
@@ -365,17 +436,16 @@
 
   function updateWaves() {
     var res = [], k;
-    if (sound.tones) sound.tones.forEach(function (t) { res.push({ f: t.f, re: 1, im: 0 }); });
-    else if (mode === 'keys') for (k = 1; k <= ROWS; k++) res.push({ f: k * sound.f, re: KEY_TONE[k] || 0, im: 0 });
+    if (mode === 'keys') heldKeys().forEach(function (m) { res.push({ f: hertz(m), re: 1, im: 0, color: held[m].color }); });
     else {
       var m = [], max = 0;
       for (k = 1; k <= ROWS; k++) { m.push(measure(k * sound.f)); max = Math.max(max, m[k - 1].a); }
       if (!max) return;
       // Zeit so verschieben, dass der Grundton bei 0 beginnt. Sonst würde das Bild ständig durchlaufen.
-      m.forEach(function (q, i) { var p = q.p - (i + 1) * m[0].p, a = q.a / max; res.push({ f: (i + 1) * sound.f, re: a * Math.cos(p), im: a * Math.sin(p) }); });
-      if (tones.live && Math.abs(tones.f / sound.f - 1) < 0.04) res.forEach(function (q, i) { q.re = (q.re + tones.list[i].re) / 2; q.im = (q.im + tones.list[i].im) / 2; });
+      m.forEach(function (q, i) { var p = q.p - (i + 1) * m[0].p, a = q.a / max; res.push({ f: (i + 1) * sound.f, re: a * Math.cos(p), im: a * Math.sin(p), color: COLORS[i] }); });
+      if (tones.live && tones.list.length === ROWS && Math.abs(tones.f / sound.f - 1) < 0.04) res.forEach(function (q, i) { q.re = (q.re + tones.list[i].re) / 2; q.im = (q.im + tones.list[i].im) / 2; });
     }
-    tones = { f: sound.tones ? sound.tones[0].f : sound.f, chord: !!sound.tones, live: mode !== 'keys', list: res };
+    tones = { f: mode === 'keys' ? (res.length ? res[0].f : 0) : sound.f, keys: mode === 'keys', live: mode !== 'keys', list: res };
     drawWaves();
   }
 
@@ -383,56 +453,71 @@
 
   function drawWaves() {
     if (!VW) return;
-    var list = tones.chord ? tones.list : tones.list.slice(0, +more.value), n = list.length;
-    moreRow.hidden = tones.chord;
-    $('st-only').hidden = !tones.chord;
+    var list = tones.keys ? tones.list : tones.list.slice(0, +more.value), n = list.length, small = VW < 600;
+    moreRow.hidden = tones.keys;
+    $('st-only').hidden = !tones.keys;
     moreOut.textContent = more.value;
-    var x0 = LEFT, width = VW - LEFT - 12, foot = 30, sumH = Math.round((VH - foot) * 0.34), rowH = (VH - foot - sumH) / n;
-    var span = (tones.chord ? 3 : 2) / tones.f, x, i, small = VW < 600;
-    function value(q, u) { var a = 2 * Math.PI * q.f * u * span; return q.re * Math.sin(a) + q.im * Math.cos(a); }
-    var sums = [], maxSum = 0, maxAmp = 0;
-    for (x = 0; x <= width; x++) { var t = 0; for (i = 0; i < n; i++) t += value(list[i], x / width); sums.push(t); maxSum = Math.max(maxSum, Math.abs(t)); }
-    list.forEach(function (q) { maxAmp = Math.max(maxAmp, Math.hypot(q.re, q.im)); });
-    var unit = Math.min(Math.min(rowH * 0.47, 46) / (maxAmp || 1), sumH * 0.42 / (maxSum || 1));
-
-    wx.clearRect(0, 0, VW, VH);
-    wx.fillStyle = '#071220'; wx.fillRect(0, 0, VW, VH);
-    wx.fillStyle = '#0d2540'; wx.fillRect(0, VH - foot - sumH, VW, sumH);
-    // Eine Schwingung vom Grundton: genau dort fangen auch alle Obertöne wieder von vorne an
-    if (!tones.chord) for (i = 0; i <= 2; i++) {
-      wx.strokeStyle = 'rgba(255,196,107,.4)'; wx.lineWidth = 1; wx.setLineDash([4, 5]);
-      wx.beginPath(); wx.moveTo(x0 + i * width / 2, 6); wx.lineTo(x0 + i * width / 2, VH - foot); wx.stroke(); wx.setLineDash([]);
+    wx.fillStyle = '#0a1c30'; wx.fillRect(0, 0, VW, VH);
+    if (!n) {
+      wx.fillStyle = '#c9d9e8'; wx.font = '600 ' + (small ? 14 : 16) + 'px Inter, sans-serif'; wx.textAlign = 'center'; wx.textBaseline = 'middle';
+      wx.fillText(T.empty, VW / 2, VH / 2);
+      sumText.textContent = T.more;
+      return;
     }
-    function curveAt(mid, get, color, thick) {
-      wx.strokeStyle = 'rgba(200,222,243,.22)'; wx.lineWidth = 1;
-      wx.beginPath(); wx.moveTo(x0, mid); wx.lineTo(x0 + width, mid); wx.stroke();
+
+    // Legende oben, bricht am Handy in mehrere Zeilen um
+    var lx = 12, ly = 17;
+    function legend(text, color, thick) {
+      wx.font = '700 ' + (small ? 12 : 14) + 'px Inter, sans-serif';
+      var w = wx.measureText(text).width + 24;
+      if (lx + w > VW - 8) { lx = 12; ly += 19; }
+      wx.strokeStyle = color; wx.lineWidth = thick; wx.lineCap = 'round';
+      wx.beginPath(); wx.moveTo(lx, ly); wx.lineTo(lx + 14, ly); wx.stroke(); wx.lineCap = 'butt';
+      wx.fillStyle = color; wx.textAlign = 'left'; wx.textBaseline = 'middle'; wx.fillText(text, lx + 20, ly + 1);
+      lx += w + (small ? 8 : 14);
+    }
+    list.forEach(function (q, j) { legend((tones.keys ? '' : (j + 1) + '× ') + name(q.f) + (small && n > 4 ? '' : ' ' + Math.round(tones.keys ? q.f : (j + 1) * Math.round(tones.f)) + ' Hz'), tint(q.color, 1), 3); });
+    if (n > 1) legend(T.sum, '#fff', 5);
+
+    var foot = tones.keys ? 10 : 30, head = ly + 14, x0 = LEFT, width = VW - LEFT - 10, mid = (head + VH - foot) / 2, half = (VH - foot - head) / 2 - 3;
+    var span = (tones.keys && n > 1 ? 3 : 2) / tones.f, x, i;
+    function value(q, u) { var a = 2 * Math.PI * q.f * u * span; return q.re * Math.sin(a) + q.im * Math.cos(a); }
+    function total(u) { var t = 0; for (var j = 0; j < n; j++) t += value(list[j], u); return t; }
+    var max = 0;
+    list.forEach(function (q) { max = Math.max(max, Math.hypot(q.re, q.im)); });
+    for (x = 0; x <= width; x++) max = Math.max(max, Math.abs(total(x / width)));
+    var unit = half / (max || 1);
+
+    // Eine Schwingung vom Grundton: danach wiederholt sich alles
+    if (!tones.keys) for (i = 0; i <= 2; i++) {
+      wx.strokeStyle = 'rgba(255,196,107,.45)'; wx.lineWidth = 1; wx.setLineDash([4, 5]);
+      wx.beginPath(); wx.moveTo(x0 + i * width / 2, head); wx.lineTo(x0 + i * width / 2, VH - foot); wx.stroke(); wx.setLineDash([]);
+    }
+    wx.strokeStyle = 'rgba(200,222,243,.35)'; wx.lineWidth = 1;
+    wx.beginPath(); wx.moveTo(x0, mid); wx.lineTo(x0 + width, mid); wx.stroke();
+    function curveAt(get, color, thick) {
       wx.beginPath();
-      for (var px = 0; px <= width; px += 0.5) { var y = mid - get(px) * unit; if (px) wx.lineTo(x0 + px, y); else wx.moveTo(x0, y); }
+      for (var px = 0; px <= width; px += 0.5) { var y = mid - get(px / width) * unit; if (px) wx.lineTo(x0 + px, y); else wx.moveTo(x0, y); }
       wx.strokeStyle = color; wx.lineWidth = thick; wx.lineJoin = 'round'; wx.stroke();
     }
-    function label(mid, big, sub, color) {
-      wx.textAlign = 'left'; wx.textBaseline = 'middle';
-      wx.fillStyle = color; wx.font = '700 ' + (small ? 13 : 16) + 'px Inter, sans-serif'; wx.fillText(big, 10, sub ? mid - 8 : mid);
-      if (sub) { wx.fillStyle = '#c9d9e8'; wx.font = '600 ' + (small ? 11 : 13) + 'px Inter, sans-serif'; wx.fillText(sub, 10, mid + 9); }
-    }
-    var cx = Math.round(cursor * width), terms = [], total = 0, dots = [];
-    list.forEach(function (q, j) {
-      var mid = rowH * (j + 0.5), main = tones.chord || j === 0, color = main ? '#ffc46b' : '#7db8ec', v = value(q, cx / width);
-      curveAt(mid, function (px) { return value(q, px / width); }, color, 2.2);
-      label(mid, (tones.chord ? '' : (j + 1) + '×  ') + name(q.f), Math.round(tones.chord ? q.f : (j + 1) * Math.round(tones.f)) + ' Hz', color);
-      dots.push([mid - v * unit, color]);
-      v = Math.round(v * 100) / 100; terms.push(v); total += v;
+    var cx = Math.round(cursor * width), terms = [], sum = 0, dots = [];
+    list.forEach(function (q) {
+      var v = value(q, cx / width);
+      curveAt(function (u) { return value(q, u); }, tint(q.color, 0.95), 2.2);
+      dots.push([mid - v * unit, tint(q.color, 1)]);
+      v = Math.round(v * 100) / 100; terms.push(v); sum += v;
     });
-    var smid = VH - foot - sumH / 2;
-    curveAt(smid, function (px) { var a = Math.floor(px); return a >= width ? sums[sums.length - 1] : sums[a] + (sums[Math.min(a + 1, sums.length - 1)] - sums[a]) * (px - a); }, '#fff', 3.2);
-    label(smid, T.sum, '', '#fff');
-    dots.push([smid - sums[Math.min(cx, sums.length - 1)] * unit, '#fff']);
+    if (n > 1) {
+      curveAt(total, 'rgba(10,28,48,.8)', 8); // dunkler Rand, damit die Summe obenauf liegt
+      curveAt(total, '#fff', 4);
+      dots.push([mid - total(cx / width) * unit, '#fff']);
+    }
 
     // Verschiebbare Linie
-    wx.strokeStyle = 'rgba(255,255,255,.75)'; wx.lineWidth = 1.5;
-    wx.beginPath(); wx.moveTo(x0 + cx, 4); wx.lineTo(x0 + cx, VH - foot); wx.stroke();
-    dots.forEach(function (d) { wx.beginPath(); wx.arc(x0 + cx, d[0], 5, 0, 2 * Math.PI); wx.fillStyle = d[1]; wx.fill(); wx.strokeStyle = '#071220'; wx.lineWidth = 1.5; wx.stroke(); });
-    if (!tones.chord) {
+    wx.strokeStyle = 'rgba(255,255,255,.7)'; wx.lineWidth = 1.5;
+    wx.beginPath(); wx.moveTo(x0 + cx, head); wx.lineTo(x0 + cx, VH - foot); wx.stroke();
+    dots.forEach(function (d) { wx.beginPath(); wx.arc(x0 + cx, d[0], 5.5, 0, 2 * Math.PI); wx.fillStyle = d[1]; wx.fill(); wx.strokeStyle = '#071220'; wx.lineWidth = 1.5; wx.stroke(); });
+    if (!tones.keys) {
       var ms = (1000 / tones.f).toFixed(1);
       wx.strokeStyle = '#ffc46b'; wx.fillStyle = '#ffc46b'; wx.lineWidth = 1.5;
       wx.beginPath(); wx.moveTo(x0, VH - foot + 7); wx.lineTo(x0 + width / 2, VH - foot + 7); wx.stroke();
@@ -440,20 +525,30 @@
       wx.font = '600 ' + (small ? 11 : 13) + 'px Inter, sans-serif'; wx.textAlign = 'left'; wx.textBaseline = 'alphabetic';
       wx.fillText(T.period.replace('{t}', EN ? ms : ms.replace('.', ',')), x0, VH - 6);
     }
-    sumText.textContent = T.at + terms.map(function (v, j) { return (j ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + number(v); }).join('') + ' = ' + (total < -0.004 ? '−' : '') + number(total);
+    // Rechnung in den Farben der Kurven
+    sumText.textContent = n > 1 ? T.at : tones.keys ? T.more : '';
+    if (n > 1) {
+      terms.forEach(function (v, j) {
+        var s = document.createElement('span'), sign = v < 0 ? '−' : j ? '+' : '';
+        s.textContent = (j ? ' ' : '') + sign + (j ? ' ' : '') + number(v);
+        s.style.setProperty('--c', tint(list[j].color, 1));
+        sumText.appendChild(s);
+      });
+      sumText.appendChild(document.createTextNode(' = ' + (sum < -0.004 ? '−' : '') + number(sum)));
+    }
   }
 
   function sizeWaves() {
     var b = wc.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(b.width), h = Math.round(b.height);
     if (!w || (w === VW && h === VH)) return;
-    VW = w; VH = h; LEFT = w < 600 ? 72 : 118;
+    VW = w; VH = h;
     wc.width = Math.round(w * d); wc.height = Math.round(h * d);
     wx.setTransform(d, 0, 0, d, 0, 0);
     drawWaves();
   }
   function moveLine(ev) {
     var b = wc.getBoundingClientRect();
-    cursor = Math.max(0, Math.min(1, (ev.clientX - b.left - LEFT) / (VW - LEFT - 12)));
+    cursor = Math.max(0, Math.min(1, (ev.clientX - b.left - LEFT) / (VW - LEFT - 10)));
     drawWaves();
   }
   wc.addEventListener('pointermove', moveLine);
@@ -471,6 +566,7 @@
     last = now;
     analyse(dt);
     for (x = 0; x < W; x++) curve[x] = Math.max(cols[x], curve[x] - 2.2 * dt);
+    follow(dt);
     due += dt * SPEED;
     while (due >= 1) { push(); due--; }
     render();
@@ -500,7 +596,7 @@
     bMic.disabled = bGo.disabled = mode === 'wait';
     bPause.disabled = mode === 'idle' || mode === 'wait';
     bFree.hidden = !heldKeys().length;
-    strip.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', held[b.getAttribute('data-key')] ? 'true' : 'false'); });
+    strip.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', held[b.getAttribute('data-key')] ? 'true' : 'false'); if (held[b.getAttribute('data-key')]) b.style.setProperty('--c', tint(held[b.getAttribute('data-key')].color, 1)); });
     bPause.textContent = paused ? T.play : T.pause;
     chips.forEach(function (b) { b.setAttribute('aria-pressed', mode === 'demo' && demo && demo.id === b.getAttribute('data-sound') ? 'true' : 'false'); });
   }
@@ -546,7 +642,7 @@
     if (!started) { started = true; clear(); }
     mode = m;
     paused = false;
-    top = -60; noise = 0.002; recent = []; sound = null; silent = 0; frames = 0; heardOnce = false;
+    top = -60; noise = 0.002; recent = []; sound = null; rising = {}; silent = 0; frames = 0; heardOnce = false;
     curve.fill(0);
     ui();
     kick();
@@ -638,7 +734,8 @@
     osc.connect(gain); gain.connect(bus);
     osc.onended = function () { gain.disconnect(); };
     osc.start(now);
-    held[m] = { osc: osc, gain: gain };
+    var used = heldKeys().map(function (k) { return held[k].color; });
+    held[m] = { osc: osc, gain: gain, color: COLORS.filter(function (c) { return used.indexOf(c) < 0; })[0] };
     after();
   }
   function release(m) {
@@ -652,6 +749,7 @@
   function after() {
     bus.gain.setTargetAtTime(0.15 / Math.sqrt(Math.max(1, heldKeys().length)), audio.currentTime, 0.02);
     ui();
+    updateWaves();
     render();
     kick();
   }
@@ -664,22 +762,11 @@
   function stopDemo() { stop(); ui(); }
 
   // ---------- Startbild ----------
-  // Bis zum ersten Start liegt eine erfundene Melodie im Verlauf, damit man sieht, was kommt
+  // Bis zum ersten Start stehen vier erfundene Töne im Bild, damit man sieht, was kommt
   function clear() { row = 0; fctx.fillStyle = 'rgb(7,18,32)'; fctx.fillRect(0, 0, fall.width, fall.height); cols.fill(0); curve.fill(0); }
   function preview() {
     clear();
-    var tune = [57, 60, 64, 62, 60, 59, 57, 60];
-    for (var y = 0; y < fall.height; y++) {
-      var u = y / 62, i = Math.floor(u), part = u - i, m = tune[i % tune.length], loud = part < 0.06 || part > 0.88 ? 0 : 1;
-      m += 0.18 * Math.sin(y / 3);
-      cols.fill(0);
-      for (var k = 1; k <= 12 && loud; k++) {
-        var c = (m + 12 * Math.log(k) / Math.LN2 - LOW + 0.5) / SEMIS * W, w = Math.max(2.2, W / SEMIS * (k < 3 ? 0.8 : 0.45)), amp = 1 - 0.055 * k - (k % 3 === 0 ? 0.12 : 0);
-        for (var x = Math.max(0, Math.floor(c - 3 * w)); x < Math.min(W, c + 3 * w); x++) cols[x] = Math.max(cols[x], amp * Math.exp(-Math.pow((x - c) / w, 2) / 2));
-      }
-      push();
-    }
-    curve.set(cols);
+    [1, 0.75, 0.62, 0.52].forEach(function (a, i) { rising['ton' + (i + 1)] = { f: 220 * (i + 1), a: a, goal: a, color: COLORS[i], label: '', main: !i, turn: 0 }; });
   }
 
   function size() {
@@ -754,6 +841,13 @@
     strip.firstElementChild.style.setProperty('--n', white);
     strip.scrollLeft = 14 * 44; // Start bei C4
   })();
+  document.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      view = b.getAttribute('data-view');
+      document.querySelectorAll('[data-view]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      render();
+    });
+  });
   // Wer die Seite verlässt oder den Tab wechselt, soll kein offenes Mikrofon zurücklassen
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) return;
