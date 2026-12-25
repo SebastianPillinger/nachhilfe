@@ -43,6 +43,7 @@
         <canvas id="st-canvas" role="img"></canvas>
         <p class="st-hud" id="st-hud" hidden><strong id="st-note"></strong><span id="st-hz"></span></p>
         <p class="kz-hint" id="st-hint" role="status" hidden></p>
+        <button class="st-off" type="button" id="st-off" hidden><i></i>Mikrofon ausschalten</button>
         <div class="st-intro" id="st-intro">
           <p><strong>Sing, pfeif oder summ</strong></p>
           <button class="btn" type="button" id="st-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Mikrofon einschalten</button>
@@ -50,7 +51,9 @@
         </div>
       </div>
       <div class="kz-panel">
-        <div class="kz-btns" id="st-btns" hidden><button class="btn" type="button" id="st-mic">Mikrofon einschalten</button><button class="btn btn-secondary" type="button" id="st-pause" disabled>Bild anhalten</button></div>
+        <div class="kz-btns" id="st-btns" hidden><button class="btn" type="button" id="st-mic">Mikrofon einschalten</button><button class="btn btn-secondary" type="button" id="st-pause" disabled>Bild anhalten</button><button class="btn btn-secondary" type="button" id="st-free" hidden>Alle Tasten loslassen</button></div>
+        <div class="st-strip" id="st-strip" role="group" aria-label="Tasten zum Spielen"><div></div></div>
+        <p class="kz-tip st-keytip">Die Tasten kannst du auch selbst spielen: Klick sie an, auch mehrere gleichzeitig. Noch ein Klick lässt die Taste wieder los.</p>
         <p class="kz-msg" id="st-msg" role="status"></p>
         <div class="presets" role="group" aria-label="Beispielklänge"><span class="kz-lbl">Kein Mikrofon? Beispielklänge:</span><button type="button" class="chip" data-sound="gabel" aria-pressed="false">Stimmgabel</button><button type="button" class="chip" data-sound="pfeifen" aria-pressed="false">Pfeifen</button><button type="button" class="chip" data-sound="geige" aria-pressed="false">Geige</button><button type="button" class="chip" data-sound="aaa" aria-pressed="false">Stimme „Aaa“</button><button type="button" class="chip" data-sound="iii" aria-pressed="false">Stimme „Iii“</button></div>
         <p class="st-sub">Diese Töne stecken in deinem Klang (längerer Balken = stärker):</p>
@@ -64,14 +67,18 @@
         <li><strong>Pfeif einen Ton.</strong> Es leuchtet fast nur eine Taste. Pfeifen ist beinahe eine reine Sinusschwingung.</li>
         <li><strong>Sing ein langes „Aaa“.</strong> Viele Tasten leuchten gleichzeitig, obwohl du nur einen Ton singst.</li>
         <li><strong>Bleib auf demselben Ton und wechsle von „Aaa“ zu „Iii“.</strong> Die Töne bleiben an denselben Stellen, nur ihre Stärke ändert sich. Daran erkennt dein Ohr die Vokale.</li>
+        <li><strong>Drück C4, E4 und G4.</strong> Das ist ein C-Dur-Akkord. Die drei Tasten leuchten orange, ihre Obertöne blau.</li>
       </ol>
+      <details class="st-help"><summary>Dein Pfeifen wird nicht angezeigt?</summary>
+        <p>Viele Geräte halten Pfeifen für ein Störgeräusch und filtern es weg, bevor es hier ankommt. Die Seite bittet den Browser, das abzuschalten, aber Windows, Headsets und Mikrofon-Programme haben oft eigene Filter. In Windows 11 findest du sie unter <strong>Einstellungen → System → Sound → dein Mikrofon → Audioverbesserungen</strong>. Stell sie auf „Aus“ und schalte das Mikrofon hier neu ein. Oder probier es am Handy.</p>
+      </details>
       <h2>Was siehst du da?</h2>
       <p>Die Tonhöhe misst man in Hertz (Hz): So oft schwingt die Luft pro Sekunde. Singst du mit 220 Hz, dann klingen 440 Hz, 660 Hz, 880 Hz und so weiter mit. Diese <strong>Obertöne</strong> sind einfach die Vielfachen vom tiefsten Ton, dem <strong>Grundton</strong>:</p>
       <div class="formel">f<sub>n</sub> = n · f</div>
       <p>Im Bild ist der Grundton (1×) orange, die Obertöne (2×, 3×, …) sind blau. Nach oben rücken sie immer enger zusammen, denn die Tastatur zählt nicht in gleichen Schritten: <strong>Jede Oktave verdoppelt die Frequenz.</strong></p>
       <h2>Wie macht der Computer das?</h2>
       <p>Das Mikrofon liefert nur eine einzige zackige Kurve. Der Computer zerlegt sie in viele einfache Sinusschwingungen und zeigt, wie stark jede davon ist. Das heißt <strong>Fourier-Analyse</strong>. Mit derselben Idee <a href="kreise-zeichnen.html">zeichnen Kreise dein Bild nach</a>.</p>
-      <p class="hint">Wie eine einzelne Sinusschwingung aussieht und was ihre Tonhöhe ändert, erklärt dir die <a href="winkelfunktionen-sinusfunktion.html">Sinusfunktion</a>. Die Beispielklänge erzeugt der Computer. Wechselst du den Tab, schaltet sich das Mikrofon von selbst aus.</p>
+      <p class="hint">Wie eine einzelne Sinusschwingung aussieht und was ihre Tonhöhe ändert, erklärt dir die <a href="winkelfunktionen-sinusfunktion.html">Sinusfunktion</a>. Die Beispielklänge und die Tasten erzeugt der Computer. Wechselst du den Tab, schaltet sich das Mikrofon von selbst aus.</p>
     </section>
 
     <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong> trainierst du Bruchrechnen. Wie viele schaffst du?</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Jetzt spielen</a></aside>

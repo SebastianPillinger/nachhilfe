@@ -5,7 +5,7 @@
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var T = EN ? {
     on: 'Turn on microphone', off: 'Turn off microphone', wait: 'Please allow the microphone …', pause: 'Pause picture', play: 'Resume',
-    listen: 'Sing, whistle or hum now', quiet: 'I can’t hear a clear tone yet. Move closer to the microphone and hold one tone.',
+    listen: 'Sing, whistle or hum now', quiet: 'I can’t hear a clear tone yet. Move closer to the microphone and hold one tone. If only whistling is missing, see the tip below.',
     offMsg: 'The microphone is off. The picture stays until you start again.',
     denied: 'The microphone is blocked. Allow it for this page in your browser settings, or try one of the example sounds.',
     none: 'I can’t find a microphone. You can still try the example sounds.',
@@ -13,11 +13,12 @@
     old: 'This browser doesn’t allow microphone access here. Please open the page in an up-to-date browser.',
     lost: 'The connection to the microphone was lost. Turn it on again.',
     noAudio: 'This browser can’t analyse sound.',
+    offKeys: 'The microphone is off while you play the keys.', full: 'Up to 8 keys at once. Click a glowing key to release it.', keyOn: 'Key ',
     alt: 'Piano keyboard with the tones in the sound lighting up. The recent past scrolls upwards above it.',
     names: ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
   } : {
     on: 'Mikrofon einschalten', off: 'Mikrofon ausschalten', wait: 'Bitte das Mikrofon erlauben …', pause: 'Bild anhalten', play: 'Weiter',
-    listen: 'Jetzt singen, pfeifen oder summen', quiet: 'Ich höre noch keinen klaren Ton. Geh näher ans Mikrofon und halte einen Ton.',
+    listen: 'Jetzt singen, pfeifen oder summen', quiet: 'Ich höre noch keinen klaren Ton. Geh näher ans Mikrofon und halte einen Ton. Fehlt nur das Pfeifen, hilft dir der Tipp weiter unten.',
     offMsg: 'Das Mikrofon ist aus. Das Bild bleibt stehen, bis du wieder startest.',
     denied: 'Das Mikrofon ist blockiert. Erlaube es für diese Seite in den Browser-Einstellungen oder probier einen der Beispielklänge.',
     none: 'Ich finde kein Mikrofon. Die Beispielklänge kannst du trotzdem ausprobieren.',
@@ -25,6 +26,7 @@
     old: 'Dieser Browser erlaubt hier keinen Zugriff aufs Mikrofon. Öffne die Seite bitte in einem aktuellen Browser.',
     lost: 'Die Verbindung zum Mikrofon ist abgerissen. Schalte es noch einmal ein.',
     noAudio: 'Dieser Browser kann Klänge nicht auswerten.',
+    offKeys: 'Während du auf den Tasten spielst, ist das Mikrofon aus.', full: 'Höchstens 8 Tasten gleichzeitig. Klick auf eine leuchtende Taste, dann lässt du sie wieder los.', keyOn: 'Taste ',
     alt: 'Klaviertastatur, auf der die Töne im Klang aufleuchten. Darüber läuft der Verlauf der letzten Sekunden nach oben.',
     names: ['C', 'Cis', 'D', 'Dis', 'E', 'F', 'Fis', 'G', 'Gis', 'A', 'Ais', 'H']
   };
@@ -35,21 +37,23 @@
   var RANGE = 52;                    // so viele Dezibel unter dem lautesten Ton sind noch sichtbar
   var SPEED = 70;                    // Verlauf: Pixel pro Sekunde
   var ROWS = 8;                      // Zeilen in der Liste
+  var MAX_KEYS = 8;                  // so viele Tasten gleichzeitig
   var DEMO = 5;                      // Dauer eines Beispielklangs in Sekunden
   var BLACK = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0];
 
   var $ = function (id) { return document.getElementById(id); };
   var canvas = $('st-canvas'), ctx = canvas.getContext('2d');
   var intro = $('st-intro'), hud = $('st-hud'), hudNote = $('st-note'), hudHz = $('st-hz'), hint = $('st-hint'), msg = $('st-msg');
-  var bGo = $('st-go'), bMic = $('st-mic'), bPause = $('st-pause'), list = $('st-list');
+  var bGo = $('st-go'), bMic = $('st-mic'), bPause = $('st-pause'), bFree = $('st-free'), bOff = $('st-off'), strip = $('st-strip'), list = $('st-list');
   var chips = document.querySelectorAll('[data-sound]'), goText = bGo.lastChild;
 
   var W = 0, H = 0, KEYS = 0, SPEC = 0, FALL = 0;   // Höhen: Tastatur, Kurve, Verlauf
   var fall = document.createElement('canvas'), fctx = fall.getContext('2d'), row = 0; // Ringspeicher, row = neueste Zeile
   var cols = null, curve = null;
   var audio = null, analyser = null, freq = null, wave = null;
-  var mode = 'idle';                 // idle, wait, mic, demo
+  var mode = 'idle';                 // idle, wait, mic, demo, keys
   var stream = null, source = null, demo = null, ticket = 0;
+  var held = {}, bus = null;         // gedrückte Tasten: { MIDI-Nummer: { osc, gain } }
   var paused = false, raf = 0, last = 0, due = 0;
   var top = -60, noise = 0.002, recent = [], sound = null, silent = 0, frames = 0, listed = 0;
 
@@ -92,15 +96,31 @@
   }
 
   // Spitzen im Spektrum: { f, db }
-  function peaks(hz) {
+  function peaks(hz, least) {
     var res = [], from = Math.max(3, Math.floor(55 / hz)), to = Math.min(freq.length - 4, Math.ceil(hertz(HIGH + 0.5) / hz));
     for (var i = from; i <= to; i++) {
       var d = freq[i];
-      if (d < top - RANGE + 6 || d < freq[i - 1] || d <= freq[i + 1] || d < freq[i - 2] || d < freq[i + 2] || d < freq[i - 3] || d < freq[i + 3]) continue;
+      if (d < least || d < freq[i - 1] || d <= freq[i + 1] || d < freq[i - 2] || d < freq[i + 2] || d < freq[i - 3] || d < freq[i + 3]) continue;
       var a = freq[i - 1], c = freq[i + 1], bend = a - 2 * d + c, off = bend ? (a - c) / (2 * bend) : 0;
       res.push({ f: (i + off) * hz, db: d - (a - c) * off / 4 });
     }
     return res;
+  }
+
+  // Pfeifen: ein einzelner heller Ton, der weit aus dem Rauschen ragt. Das geht auch, wenn Atem und
+  // Raumbrummen den Vergleich in pitch() stören oder das Pfeifen leiser ist als das Brummen.
+  function whistle(hz) {
+    var from = Math.floor(450 / hz), to = Math.min(freq.length - 4, Math.ceil(F_MAX / hz)), best = null;
+    var floor = Array.prototype.slice.call(freq, from, to).sort(function (a, b) { return a - b; })[(to - from) >> 1];
+    var all = peaks(hz, Math.max(floor + 12, -90));
+    all.forEach(function (p) { if (p.f > 450 && p.f < F_MAX && (!best || p.db > best.db)) best = p; });
+    if (!best || best.db < -80 || best.db < floor + 25) return 0;
+    // Andere kräftige Töne daneben: dann ist es eine Stimme oder ein Instrument.
+    // Unter 450 Hz zählt nur ein passender Grundton, sonst stört jedes Raumbrummen.
+    return all.some(function (p) {
+      var k = best.f / p.f, near = Math.round(k);
+      return p.db > best.db - 18 && (p.f > 450 ? Math.abs(k - 1) > 0.08 : p.f > 120 && near < 4 && Math.abs(k - near) < 0.02 * near);
+    }) ? 0 : best.f;
   }
 
   // Zu jedem Vielfachen k · f0 die stärkste passende Spitze
@@ -113,6 +133,24 @@
     });
     return res;
   }
+
+  // Gespielte Tasten sind bekannt, da muss nichts gesucht werden. Übrige Spitzen sind Obertöne.
+  function chord(hz) {
+    var keys = heldKeys();
+    if (!keys.length) return null;
+    var tones = keys.map(function (m) { var f = hertz(m), i = Math.round(f / hz); return { m: m, k: 1, f: f, db: Math.max(freq[i - 1], freq[i], freq[i + 1]) }; });
+    if (keys.length === 1) {
+      var one = partials(tones[0].f, peaks(hz, top - RANGE + 6));
+      one[1] = tones[0];
+      return { f: tones[0].f, parts: one };
+    }
+    var over = peaks(hz, top - RANGE + 6).filter(function (p) {
+      return tones.every(function (t) { return Math.abs(p.f - t.f) > 0.03 * t.f; }) &&
+        tones.some(function (t) { var k = Math.round(p.f / t.f); return k > 1 && Math.abs(p.f - k * t.f) < Math.max(hz, 0.01 * p.f); });
+    }).map(function (p) { return { k: 0, f: p.f, db: p.db }; });
+    return { tones: tones, parts: over.concat(tones).sort(function (a, b) { return a.f - b.f; }) };
+  }
+  function heldKeys() { return Object.keys(held).map(Number).sort(function (a, b) { return a - b; }); }
 
   function level(db) { return Math.max(0, Math.min(1, (db - top + RANGE) / RANGE)); }
 
@@ -133,14 +171,15 @@
       cols[x] = isFinite(d) ? level(d) : 0;
     }
 
+    if (mode === 'keys') { sound = chord(hz); return; }
     // Den Grundton jedes zweite Mal suchen, das reicht und spart Akku
     if (frames++ % 2) return;
-    var f = rms > Math.max(0.0015, 3 * noise) ? pitch(wave, audio.sampleRate) : 0;
+    var f = whistle(hz) || (rms > Math.max(0.0015, 3 * noise) ? pitch(wave, audio.sampleRate) : 0);
     recent.push(f);
     if (recent.length > 5) recent.shift();
     var heard = recent.filter(Boolean).sort(function (p, q) { return p - q; });
     if (heard.length < 3) { sound = null; return; }
-    var f0 = heard[heard.length >> 1], parts = partials(f0, peaks(hz)), num = 0, den = 0;
+    var f0 = heard[heard.length >> 1], parts = partials(f0, peaks(hz, top - RANGE + 6)), num = 0, den = 0;
     parts.forEach(function (p) { if (p.k <= 6) { var w = Math.pow(10, (p.db - top) / 20); num += w * p.f / p.k; den += w; } });
     if (!den) { sound = null; return; }
     sound = { f: num / den, parts: parts };
@@ -168,15 +207,30 @@
     fctx.putImageData(line, 0, row);
   }
 
+  // Linker und rechter Rand einer weißen Taste
+  function whiteKey(m) {
+    var i = m - LOW, c = m % 12, s = W / SEMIS;
+    return [(m > LOW && BLACK[(c + 11) % 12] ? i - 0.5 : i) * s, (m < HIGH && BLACK[(c + 1) % 12] ? i + 1.5 : i + 1) * s];
+  }
+  // Welche Taste liegt an dieser Stelle? 0 = keine
+  function keyAt(x, y) {
+    if (y < H - KEYS || y > H || x < 0 || x >= W) return 0;
+    var m = LOW + Math.floor(x / W * SEMIS);
+    if (BLACK[m % 12] && y < H - KEYS * 0.4) return m;
+    for (m = LOW; m <= HIGH; m++) if (!BLACK[m % 12] && x < whiteKey(m)[1]) return m;
+    return HIGH;
+  }
+
   function drawKeys(lit) {
-    var y = H - KEYS, s = W / SEMIS, m, i, c;
+    var y = H - KEYS, s = W / SEMIS, m, c;
     function glow(v, first) { return first ? 'rgba(255,170,60,' + (0.35 + 0.65 * v) + ')' : 'rgba(60,140,215,' + (0.25 + 0.75 * v) + ')'; }
     ctx.fillStyle = '#eef3f8';
     ctx.fillRect(0, y, W, KEYS);
+    for (m in held) lit[m] = { v: 1, first: true };
     for (m = LOW; m <= HIGH; m++) {
-      i = m - LOW; c = m % 12;
+      c = m % 12;
       if (BLACK[c]) continue;
-      var left = (m > LOW && BLACK[(c + 11) % 12] ? i - 0.5 : i) * s, right = (m < HIGH && BLACK[(c + 1) % 12] ? i + 1.5 : i + 1) * s;
+      var edge = whiteKey(m), left = edge[0], right = edge[1];
       if (lit[m]) { ctx.fillStyle = glow(lit[m].v, lit[m].first); ctx.fillRect(left, y, right - left, KEYS); }
       ctx.fillStyle = 'rgba(20,33,46,.35)';
       ctx.fillRect(right - 0.5, y, 1, KEYS);
@@ -232,9 +286,9 @@
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, base); ctx.stroke();
       ctx.fillStyle = first ? '#ffc46b' : '#dcecfa';
       ctx.beginPath(); ctx.arc(px, py, first ? 5 : 3.2, 0, 2 * Math.PI); ctx.fill();
-      if (px - lastX > (p.k < 10 ? 24 : 32)) {
+      if ((p.k || p.m) && px - lastX > (p.m && sound.tones ? 30 : p.k < 10 ? 24 : 32)) {
         ctx.font = '700 ' + (first ? 15 : 13) + 'px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-        ctx.fillText(p.k + '×', Math.max(12, Math.min(W - 12, px)), py - 9);
+        ctx.fillText(sound.tones ? name(p.f) : p.k + '×', Math.max(12, Math.min(W - 12, px)), py - 9);
         lastX = px;
       }
     });
@@ -261,8 +315,22 @@
     hud.classList.toggle('old', !sound);
     list.classList.toggle('old', !sound);
     if (!sound) return;
-    var f = Math.round(sound.f);
     hud.hidden = false;
+    hud.classList.toggle('many', !!sound.tones);
+    if (sound.tones) { // Akkord: eine Zeile pro Taste
+      hudNote.textContent = sound.tones.map(function (t) { return name(t.f); }).join(' ');
+      hudHz.textContent = '';
+      cells.forEach(function (r, i) {
+        var t = sound.tones[i];
+        r.calc.textContent = t ? T.keyOn + (i + 1) + ': ' + Math.round(t.f) + ' Hz' : '–';
+        r.tone.textContent = t ? name(t.f) : '–';
+        r.fill.style.width = t ? Math.round(100 * level(t.db)) + '%' : '0';
+      });
+      list.classList.add('chord');
+      return;
+    }
+    list.classList.remove('chord');
+    var f = Math.round(sound.f);
     hudNote.textContent = name(sound.f);
     hudHz.textContent = f + ' Hz';
     cells.forEach(function (r, i) {
@@ -292,10 +360,15 @@
       if (sound) heardOnce = true;
       setHint(silent > 5 ? T.quiet : heardOnce ? '' : T.listen);
     }
+    // Alle Tasten losgelassen: kurz ausklingen lassen, dann bleibt das Bild stehen
+    if (mode === 'keys') {
+      silent = heldKeys().length ? 0 : silent + dt;
+      if (silent > 0.8) { stop(); ui(); return; }
+    }
     raf = requestAnimationFrame(frame);
   }
   var heardOnce = false;
-  function moving() { return !paused && (mode === 'mic' || mode === 'demo'); }
+  function moving() { return !paused && (mode === 'mic' || mode === 'demo' || mode === 'keys'); }
   function kick() { last = 0; if (moving() && !raf) raf = requestAnimationFrame(frame); }
 
   function ui() {
@@ -303,8 +376,11 @@
     $('st-btns').hidden = !started;
     goText.textContent = mode === 'wait' ? T.wait : T.on;
     bMic.textContent = mode === 'mic' ? T.off : mode === 'wait' ? T.wait : T.on;
+    bOff.hidden = mode !== 'mic';
     bMic.disabled = bGo.disabled = mode === 'wait';
-    bPause.disabled = !(mode === 'mic' || mode === 'demo');
+    bPause.disabled = mode === 'idle' || mode === 'wait';
+    bFree.hidden = !heldKeys().length;
+    strip.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', held[b.getAttribute('data-key')] ? 'true' : 'false'); });
     bPause.textContent = paused ? T.play : T.pause;
     chips.forEach(function (b) { b.setAttribute('aria-pressed', mode === 'demo' && demo && demo.id === b.getAttribute('data-sound') ? 'true' : 'false'); });
   }
@@ -338,6 +414,7 @@
       demo.osc.stop(now + 0.08);
       demo = null;
     }
+    heldKeys().forEach(release);
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     mode = 'idle';
     paused = false;
@@ -364,11 +441,14 @@
     mode = 'wait';
     ui();
     // Die Filter fürs Telefonieren würden Pfeifen und Obertöne wegrechnen
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, voiceIsolation: false } }).then(function (s) {
       if (mine !== ticket) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
       stream = s;
       source = audio.createMediaStreamSource(s);
-      source.connect(analyser);
+      // Brummen und Trittschall unter der tiefsten Stimme wegfiltern
+      var low = audio.createBiquadFilter(), low2 = audio.createBiquadFilter();
+      low.type = low2.type = 'highpass'; low.frequency.value = low2.frequency.value = 70;
+      source.connect(low); low.connect(low2); low2.connect(analyser);
       s.getAudioTracks()[0].onended = function () { stop(); msg.textContent = T.lost; ui(); };
       if (audio.state !== 'running') audio.resume();
       begin('mic');
@@ -416,6 +496,47 @@
     wait(DEMO);
     begin('demo');
   }
+  // ---------- Tasten spielen ----------
+  // Ein Klick drückt die Taste, der nächste lässt sie los. So klingen auch mit der Maus mehrere zugleich.
+  function toggle(m) {
+    if (held[m]) { if (paused) resume(); release(m); after(); return; }
+    if (heldKeys().length >= MAX_KEYS) { msg.textContent = T.full; return; }
+    if (!prepare()) return;
+    if (mode !== 'keys') {
+      var hadMic = mode === 'mic' || mode === 'wait';
+      stop();
+      msg.textContent = hadMic ? T.offKeys : '';
+      begin('keys');
+    } else msg.textContent = '';
+    if (paused) resume();
+    if (!bus) { bus = audio.createGain(); bus.gain.value = 0.15; bus.connect(analyser); bus.connect(audio.destination); }
+    var osc = audio.createOscillator(), gain = audio.createGain(), now = audio.currentTime;
+    osc.setPeriodicWave(audio.createPeriodicWave(new Float32Array(6), new Float32Array([0, 1, 0.3, 0.14, 0.07, 0.03])));
+    osc.frequency.value = hertz(m);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(1, now + 0.02);
+    osc.connect(gain); gain.connect(bus);
+    osc.onended = function () { gain.disconnect(); };
+    osc.start(now);
+    held[m] = { osc: osc, gain: gain };
+    after();
+  }
+  function release(m) {
+    var h = held[m], now = audio.currentTime;
+    delete held[m];
+    h.gain.gain.cancelScheduledValues(now);
+    h.gain.gain.setTargetAtTime(0, now, 0.04);
+    h.osc.stop(now + 0.4);
+  }
+  // Je mehr Tasten, desto leiser jede einzelne, sonst übersteuert es
+  function after() {
+    bus.gain.setTargetAtTime(0.15 / Math.sqrt(Math.max(1, heldKeys().length)), audio.currentTime, 0.02);
+    ui();
+    render();
+    kick();
+  }
+  function resume() { paused = false; audio.resume(); }
+
   function wait(sec) {
     demo.end = audio.currentTime + sec;
     demo.timer = setTimeout(function () { show(); stopDemo(); }, sec * 1000);
@@ -470,8 +591,10 @@
   // ---------- Bedienung ----------
   bGo.addEventListener('click', function () { micOn(); });
   bMic.addEventListener('click', function () { if (mode === 'mic') micOff(); else micOn(); });
+  bOff.addEventListener('click', micOff);
   bPause.addEventListener('click', function () {
     paused = !paused;
+    if (mode === 'keys') { if (paused) audio.suspend(); else audio.resume(); }
     if (mode === 'demo') { // Beispielklang mit anhalten
       if (paused) { clearTimeout(demo.timer); demo.left = Math.max(0.1, demo.end - audio.currentTime); audio.suspend(); }
       else { audio.resume(); wait(demo.left); }
@@ -485,10 +608,36 @@
       if (mode === 'demo' && demo.id === id) stopDemo(); else play(id);
     });
   });
+  canvas.addEventListener('click', function (ev) {
+    var r = canvas.getBoundingClientRect(), m = keyAt(ev.clientX - r.left, ev.clientY - r.top);
+    if (m) toggle(m);
+  });
+  canvas.addEventListener('mousemove', function (ev) {
+    var r = canvas.getBoundingClientRect();
+    canvas.style.cursor = keyAt(ev.clientX - r.left, ev.clientY - r.top) ? 'pointer' : '';
+  });
+  bFree.addEventListener('click', function () { if (paused) resume(); heldKeys().forEach(release); msg.textContent = ''; after(); });
+  // Große Tasten fürs Handy, seitlich verschiebbar
+  (function () {
+    var white = 0;
+    for (var m = LOW; m <= HIGH; m++) {
+      var b = document.createElement('button'), black = BLACK[m % 12];
+      b.type = 'button';
+      b.className = black ? 'black' : 'white';
+      b.setAttribute('data-key', m);
+      b.setAttribute('aria-label', name(hertz(m)));
+      b.style.setProperty('--i', white);
+      if (!black) { white++; b.textContent = name(hertz(m)); }
+      b.addEventListener('click', function () { toggle(+this.getAttribute('data-key')); });
+      strip.firstElementChild.appendChild(b);
+    }
+    strip.firstElementChild.style.setProperty('--n', white);
+    strip.scrollLeft = 14 * 44; // Start bei C4
+  })();
   // Wer die Seite verlässt oder den Tab wechselt, soll kein offenes Mikrofon zurücklassen
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) return;
-    if (mode === 'mic') micOff(); else if (mode === 'demo') stopDemo();
+    if (mode === 'mic') micOff(); else if (mode === 'demo' || mode === 'keys') stopDemo();
   });
   window.addEventListener('pagehide', function () { if (mode !== 'idle') { stop(); ui(); } });
 
