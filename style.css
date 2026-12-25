@@ -2156,7 +2156,29 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .apfel .ap-hideb { display: flex; flex-wrap: wrap; gap: .6rem; } .apfel .ap-hideb .btn { min-height: 44px; } .apfel .ap-hideb [hidden], .apfel .ap-tip:empty { display: none; }
 .ap-lock, .ap-lock body { overflow: hidden; }
 @media (max-width: 560px) { .apfel .ap-cmp { font-size: .95rem; min-height: 4.6em; } .apfel #ap-fly { grid-column: 1 / -1; } .apfel #ap-save { grid-column: 1 / -1; } }
-/* Zwei Einladungen nebeneinander auf der Startseite */
+/* Einladungen nebeneinander auf der Startseite */
 .kz-teaser > img { flex: none; width: 112px; height: 104px; object-fit: cover; border-radius: 12px; }
-@media (min-width: 900px) { .kz-teasers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; } .kz-teasers .kz-teaser { flex-wrap: wrap; gap: .7rem 1.1rem; padding: 1rem 1.2rem 1.1rem; } .kz-teasers .kz-teaser .btn { width: 100%; text-align: center; margin-top: auto; } }
+@media (min-width: 1060px) { .kz-teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; } .kz-teasers .kz-teaser { flex-wrap: wrap; gap: .7rem 1.1rem; padding: 1rem 1.2rem 1.1rem; } .kz-teasers .kz-teaser .btn { width: 100%; text-align: center; margin-top: auto; } }
 @media (max-width: 560px) { .kz-teaser > img { width: 84px; height: 78px; } }
+
+/* Stimme sichtbar machen (nutzt die Bühne von .kreise) */
+.stimme .kz-stage { height: clamp(360px, 62vh, 620px); background: #071220; }
+.stimme canvas { cursor: default; }
+.stimme .st-hud { position: absolute; left: .8rem; top: .8rem; margin: 0; padding: .3rem .95rem .4rem; border-radius: 14px; background: rgba(7, 22, 37, .82); color: #dbe7f3; display: flex; align-items: baseline; gap: .6rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+.stimme .st-hud strong { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; color: #ffc46b; } .stimme .st-hud span { font-size: 1.15rem; font-weight: 700; }
+.stimme .st-hud.old, .stimme .st-list.old { opacity: .55; } .stimme .st-hud[hidden], .stimme .st-intro[hidden] { display: none; }
+.stimme .kz-hint { bottom: auto; top: 6.2rem; }
+.stimme .st-intro { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem; padding: 1rem 1rem 4.5rem; text-align: center; color: #dbe7f3; background: rgba(7, 18, 32, .62); }
+.stimme .st-intro p { margin: 0; max-width: 34ch; } .stimme .st-intro strong { font-size: clamp(1.35rem, 4vw, 1.9rem); color: #fff; }
+.stimme .st-intro .btn { background: #ffc46b; border-color: #ffc46b; color: #14212e; }
+.stimme .st-intro .btn svg { width: 1.25em; height: 1.25em; margin-right: .5em; vertical-align: -.25em; }
+.stimme .kz-btns[hidden] { display: none; }
+.stimme .btn:disabled { opacity: .55; cursor: default; }
+.stimme .st-sub { margin: 1.3rem 0 .5rem; font-weight: 700; }
+.stimme .st-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: .35rem 2rem; font-variant-numeric: tabular-nums; }
+.stimme .st-list li { display: grid; grid-template-columns: 12.5rem 3rem minmax(0, 1fr); align-items: center; gap: .6rem; min-width: 0; margin: 0; }
+.stimme .st-tone { font-weight: 700; } .stimme .st-bar { height: .7rem; border-radius: 999px; background: var(--border); overflow: hidden; }
+.stimme .st-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: #2f7fc1; } .stimme .st-list li:first-child i { background: #e08a1e; } .stimme .st-list li:first-child { font-weight: 700; }
+.stimme .st-try { margin: 0 0 1rem; padding-left: 1.3rem; } .stimme .st-try li { margin-bottom: .45rem; }
+@media (max-width: 760px) { .stimme .st-list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } .stimme .st-list li { grid-template-columns: 11.6rem 2.8rem minmax(0, 1fr); font-size: .95rem; } }
+@media (max-width: 560px) { .stimme .kz-stage { height: clamp(340px, 58svh, 500px); } .stimme #st-mic { grid-column: 1 / -1; } .stimme #st-pause { grid-column: 1 / -1; } }
