@@ -47,9 +47,10 @@
       <div class="kz-panel">
         <div class="kz-row">
           <label for="kz-n">Number of circles: <output id="kz-count" for="kz-n"></output></label>
-          <input type="range" id="kz-n" min="0" max="36" step="1" value="0">
+          <input type="range" id="kz-n" min="0" max="36" step="1" value="0" autocomplete="off">
+          <p class="kz-tip">Move the slider to the right: the more circles, the closer the picture gets.</p>
         </div>
-        <div class="kz-btns"><button class="btn" type="button" id="kz-draw">Draw your own</button><button class="btn btn-secondary" type="button" id="kz-build">Start from 1 circle</button><button class="btn btn-secondary" type="button" id="kz-pause">Pause</button></div>
+        <div class="kz-btns"><button class="btn" type="button" id="kz-draw">Draw your own</button><button class="btn btn-secondary" type="button" id="kz-build">Add circles automatically</button><button class="btn btn-secondary" type="button" id="kz-pause">Pause</button></div>
         <p class="kz-msg" id="kz-msg" role="status"></p>
         <div class="presets" role="group" aria-label="Ready-made pictures"><span class="kz-lbl">Ready-made pictures:</span><button type="button" class="chip" data-shape="baum" aria-pressed="false">Christmas tree</button><button type="button" class="chip" data-shape="katze" aria-pressed="false">Cat</button><button type="button" class="chip" data-shape="herz" aria-pressed="false">Heart</button><button type="button" class="chip" data-shape="haus" aria-pressed="false">One-line house</button><button type="button" class="chip" data-shape="pi" aria-pressed="false">Pi</button></div>
       </div>
@@ -59,7 +60,7 @@
       <h2>What is going on here?</h2>
       <p>Every circle turns at a steady speed. The centre of the next circle sits on its edge, and the pen hangs on the last one. Cosine and sine tell you where a point on a circle is:</p>
       <div class="formel">P = (r · cos α | r · sin α)</div>
-      <p>Each circle gets its own radius, starting angle and speed. That is all. Large circles make the rough shape, small circles add corners and details. Pull the slider to 1 and then slowly to the right to see it happen.</p>
+      <p>Each circle gets its own radius, starting angle and speed. That is all. Large circles make the rough shape, small circles add corners and details. Move the slider slowly to the right to see it happen.</p>
       <p>The idea is called a <strong>Fourier series</strong>. Related calculations with cosine are also used in MP3 music and JPG photos.</p>
       <p class="hint">The <a href="winkelfunktionen-einheitskreis.html">unit circle</a> explains how circles, sine and cosine belong together. Your drawing stays in your browser and is not saved.</p>
     </section>

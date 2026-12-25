@@ -47,9 +47,10 @@
       <div class="kz-panel">
         <div class="kz-row">
           <label for="kz-n">Anzahl der Kreise: <output id="kz-count" for="kz-n"></output></label>
-          <input type="range" id="kz-n" min="0" max="36" step="1" value="0">
+          <input type="range" id="kz-n" min="0" max="36" step="1" value="0" autocomplete="off">
+          <p class="kz-tip">Schieb den Regler nach rechts: Mit mehr Kreisen wird das Bild immer genauer.</p>
         </div>
-        <div class="kz-btns"><button class="btn" type="button" id="kz-draw">Selbst zeichnen</button><button class="btn btn-secondary" type="button" id="kz-build">Mit 1 Kreis beginnen</button><button class="btn btn-secondary" type="button" id="kz-pause">Pause</button></div>
+        <div class="kz-btns"><button class="btn" type="button" id="kz-draw">Selbst zeichnen</button><button class="btn btn-secondary" type="button" id="kz-build">Automatisch mehr Kreise</button><button class="btn btn-secondary" type="button" id="kz-pause">Pause</button></div>
         <p class="kz-msg" id="kz-msg" role="status"></p>
         <div class="presets" role="group" aria-label="Fertige Bilder"><span class="kz-lbl">Fertige Bilder:</span><button type="button" class="chip" data-shape="baum" aria-pressed="false">Tannenbaum</button><button type="button" class="chip" data-shape="katze" aria-pressed="false">Katze</button><button type="button" class="chip" data-shape="herz" aria-pressed="false">Herz</button><button type="button" class="chip" data-shape="haus" aria-pressed="false">Haus vom Nikolaus</button><button type="button" class="chip" data-shape="pi" aria-pressed="false">Pi</button></div>
       </div>
@@ -59,7 +60,7 @@
       <h2>Was passiert da?</h2>
       <p>Jeder Kreis dreht sich ganz gleichmäßig. Auf seinem Rand sitzt der Mittelpunkt des nächsten Kreises, und am letzten Kreis hängt der Stift. Wo ein Punkt auf einem Kreis gerade ist, sagen dir Cosinus und Sinus:</p>
       <div class="formel">P = (r · cos α | r · sin α)</div>
-      <p>Jeder Kreis bekommt einen eigenen Radius, einen Startwinkel und ein Tempo. Mehr ist es nicht. Große Kreise machen die grobe Form, kleine Kreise die Ecken und Details. Zieh den Regler auf 1 und dann langsam nach rechts, dann siehst du es.</p>
+      <p>Jeder Kreis bekommt einen eigenen Radius, einen Startwinkel und ein Tempo. Mehr ist es nicht. Große Kreise machen die grobe Form, kleine Kreise die Ecken und Details. Schieb den Regler langsam nach rechts, dann siehst du es.</p>
       <p>Die Idee heißt <strong>Fourier-Reihe</strong>. Verwandte Rechnungen mit Cosinus stecken auch in MP3-Musik und JPG-Fotos.</p>
       <p class="hint">Wie Kreis, Sinus und Cosinus zusammenhängen, erklärt dir der <a href="winkelfunktionen-einheitskreis.html">Einheitskreis</a>. Deine Zeichnung bleibt in deinem Browser und wird nicht gespeichert.</p>
     </section>

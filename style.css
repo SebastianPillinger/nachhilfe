@@ -2113,6 +2113,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .kreise .kz-ask[hidden], .kreise .kz-hint[hidden] { display: none; }
 .kreise .kz-panel { background: var(--surface); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); padding: 1rem 1.3rem 1.2rem; }
 .kreise .kz-row label { font-weight: 700; } .kreise .kz-row output { color: var(--primary); font-variant-numeric: tabular-nums; }
+.kreise .kz-tip { margin: 0; color: var(--muted); font-size: .95rem; }
 .kreise .kz-btns { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 0; }
 .kreise .formel { margin-bottom: 1rem; }
 .kreise .kz-msg { margin: .6rem 0 0; font-weight: 600; } .kreise .kz-msg:empty { display: none; }

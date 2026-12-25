@@ -3,13 +3,13 @@
 (function () {
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var T = EN ? {
-    draw: 'Draw your own', cancel: 'Cancel', pause: 'Pause', play: 'Play', build: 'Start from 1 circle', stop: 'Stop',
+    draw: 'Draw your own', cancel: 'Cancel', pause: 'Pause', play: 'Play', build: 'Add circles automatically', stop: 'Stop',
     mouse: 'Draw your own: hold the mouse button and draw right here', touch: 'Draw your own: tap here first',
     now: 'Draw something in one stroke', nowSub: 'As soon as you let go, the circles start.',
     short: 'That was a bit short. Keep holding and draw a whole shape.',
     one: '1 circle', many: '{n} circles', own: 'your drawing', alt: 'Rotating circles tracing: '
   } : {
-    draw: 'Selbst zeichnen', cancel: 'Abbrechen', pause: 'Pause', play: 'Weiter', build: 'Mit 1 Kreis beginnen', stop: 'Stopp',
+    draw: 'Selbst zeichnen', cancel: 'Abbrechen', pause: 'Pause', play: 'Weiter', build: 'Automatisch mehr Kreise', stop: 'Stopp',
     mouse: 'Selbst zeichnen: Maustaste halten und direkt hier losmalen', touch: 'Selbst zeichnen: zuerst hier antippen',
     now: 'Zeichne etwas in einem Zug', nowSub: 'Sobald du loslässt, legen die Kreise los.',
     short: 'Das war etwas kurz. Halte gedrückt und zeichne eine ganze Figur.',
@@ -36,7 +36,6 @@
     for (n = 70; n <= 100; n += 10) COUNTS.push(n);
     COUNTS.push(125, 150, 200, 250, 2 * KMAX);
   })();
-  var START = COUNTS.indexOf(200);
 
   var COS = new Float64Array(M), SIN = new Float64Array(M);
   for (var i = 0; i < M; i++) { COS[i] = Math.cos(2 * Math.PI * i / M); SIN[i] = Math.sin(2 * Math.PI * i / M); }
@@ -227,7 +226,7 @@
   function setBuilding(on) {
     building = on;
     bBuild.textContent = on ? T.stop : T.build;
-    if (on) { range.value = 0; whole = true; unfold = 1; changed(); buildWait = pauseFor(); render(); }
+    if (on) { if (+range.value >= COUNTS.length - 1) range.value = 0; whole = true; unfold = 1; changed(); buildWait = pauseFor(); render(); }
     kick();
   }
   function setDrawing(on) {
@@ -248,7 +247,6 @@
     whole = calm;
     unfold = calm ? 1 : 0;
     setBuilding(false);
-    range.value = START;
     changed();
     msg.textContent = '';
     canvas.setAttribute('aria-label', T.alt + name);
@@ -352,6 +350,7 @@
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; kick(); }).observe(canvas);
 
   range.max = COUNTS.length - 1;
+  range.value = 0; // beim Öffnen nur 1 Kreis, danach bleibt die gewählte Anzahl auch bei neuen Bildern
   hint.textContent = window.matchMedia && window.matchMedia('(hover: none)').matches ? T.touch : T.mouse;
   ask.querySelector('strong').textContent = T.now;
   ask.querySelector('span').textContent = T.nowSub;
