@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funktionen-Achterbahn – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Bau eine Achterbahn aus Geraden, Parabeln und Sinus und fahr sie ab. So spürst du Steigung, Hochpunkte, Knicke und Sprünge. Gratis, ohne Anmeldung.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/funktionen-achterbahn.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/funktionen-achterbahn.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/funktionen-achterbahn.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth kreise bahn">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#ableiten">&larr; Lern-Tools: Ableiten und Integrieren</a>
+    <h1>Funktionen-Achterbahn</h1>
+    <p class="lead">Bau eine Bahn aus Funktionen und fahr sie ab. Stimmt die Steigung nicht, kracht es.</p>
+
+    <section aria-label="Funktionen-Achterbahn">
+      <div class="fa-top">
+      <div class="kz-stage" id="fa-stage">
+        <canvas id="fa-canvas" role="img" tabindex="0"></canvas>
+        <dl class="fa-hud"><dt class="big">Steigung f′(x)</dt><dd class="big" id="fa-m"></dd><dt class="fa-ht">Höhe f(x)</dt><dd class="fa-ht" id="fa-h"></dd><dt>Tempo</dt><dd id="fa-v"></dd><dt>Gefühl</dt><dd id="fa-g"></dd><dd class="fa-gt" id="fa-gt"></dd></dl>
+        <p class="kz-hint" id="fa-hint" hidden></p>
+        <button class="btn fa-go" type="button" id="fa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Losfahren</button>
+      </div>
+      <p class="fa-msg" id="fa-msg" role="status"></p>
+      <button class="btn fa-next" type="button" id="fa-next" hidden>Nächste Aufgabe</button>
+      </div>
+      <div class="kz-panel">
+        <div class="presets" role="group" aria-label="Ansicht"><span class="kz-lbl">Ansicht:</span><button type="button" class="chip" data-opt="follow" aria-pressed="false">Mitfahren</button><button type="button" class="chip" data-opt="slow" aria-pressed="false">Zeitlupe</button><button type="button" class="chip" data-opt="slope" aria-pressed="false">Steigungskurve f′</button><button type="button" class="chip" data-opt="sound" aria-pressed="false">Ton</button></div>
+        <div class="presets" role="group" aria-label="Bahnen"><span class="kz-lbl">Bahnen:</span><button type="button" class="chip" data-track="klassiker" aria-pressed="true">Klassiker</button><button type="button" class="chip" data-track="wellen" aria-pressed="false">Sinus-Wellen</button><button type="button" class="chip" data-track="sprung" aria-pressed="false">Weiter Sprung</button><button type="button" class="chip" data-track="knick" aria-pressed="false">Lauter Knicke</button></div>
+        <div class="presets" role="group" aria-label="Aufgaben"><span class="kz-lbl">Aufgaben:</span><button type="button" class="chip" data-level="0" aria-pressed="false">1 Lücke schließen</button><button type="button" class="chip" data-level="1" aria-pressed="false">2 Ohne Rums</button><button type="button" class="chip" data-level="2" aria-pressed="false">3 Über den Berg</button><button type="button" class="chip" data-level="3" aria-pressed="false">4 Stern am Gipfel</button><button type="button" class="chip" data-level="4" aria-pressed="false">5 Drei Sterne</button><button type="button" class="chip" data-level="5" aria-pressed="false">6 Großer Sprung</button></div>
+        <div class="fa-task" id="fa-task" hidden><p></p></div>
+        <div class="fa-cols">
+          <div>
+            <ol class="fa-list" id="fa-list"></ol>
+            <div class="fa-build" id="fa-build"><button class="btn btn-small" type="button" id="fa-add">Stück anhängen</button><button class="btn btn-small btn-secondary" type="button" id="fa-del">Stück löschen</button><button class="btn btn-small btn-secondary" type="button" id="fa-share">Bahn als Link teilen</button></div>
+          </div>
+          <div class="fa-edit" id="fa-edit"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Was spürst du da?</h2>
+      <ul class="fa-ex">
+        <li><strong>Steigung:</strong> Die Linie am Wagen ist die Tangente. Geht sie bergab, ist die Steigung negativ und du wirst schneller. Geht sie bergauf, ist sie positiv und du wirst langsamer.</li>
+        <li><strong>Hochpunkt und Tiefpunkt:</strong> Ganz oben und ganz unten liegt die Tangente waagrecht. Oben wirst du leicht, unten schwer.</li>
+      </ul>
+      <div class="formel">Hochpunkt oder Tiefpunkt: f′(x) = 0</div>
+      <p>Schalte die <strong>Steigungskurve f′</strong> dazu: Genau unter jedem Hoch- und Tiefpunkt geht sie durch die Nulllinie.</p>
+      <h2>Wann fährt es sich glatt?</h2>
+      <p>Wo zwei Stücke zusammenstoßen, muss zweierlei passen: die Höhe, sonst gibt es einen Sprung, und die Steigung, sonst gibt es einen Knick.</p>
+      <div class="formel">f₁(x) = f₂(x) &nbsp;und&nbsp; f₁′(x) = f₂′(x)</div>
+      <p>Mit genau diesen zwei Bedingungen berechnet das Stück „Verbindung“ seine Funktion selbst. In der Schule heißt das <strong>Umkehraufgabe</strong>.</p>
+      <h2>Wie hoch kommt der Wagen?</h2>
+      <p>Nur so hoch, wie er gestartet ist, plus ein kleines Stück vom Schubs am Start. Kein Berg darf höher sein. Reibung rechnet die Seite nicht mit, eine echte Bahn verliert unterwegs etwas Höhe.</p>
+      <h2>Warum gibt es keinen Looping?</h2>
+      <p>Eine Funktion hat zu jedem x nur <strong>einen</strong> y-Wert. Im Looping wäre die Bahn an derselben Stelle x aber oben und unten zugleich. Ein Looping ist also kein Funktionsgraph.</p>
+      <p class="hint">Mehr dazu: <a href="ableitungsregeln.html">Ableitungsregeln</a>, <a href="lineare-funktionen.html">lineare Funktionen</a>, <a href="quadratische-funktionen-scheitel.html">Scheitelform der Parabel</a> und <a href="winkelfunktionen-sinusfunktion.html">Sinusfunktion</a>.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong> trainierst du Quadratzahlen. Wie viele schaffst du?</p><a class="btn btn-small" href="spiele.html#sprint-quadrate">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="funktionen-achterbahn.js"></script>
+</body>
+</html>
