@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Galton board: chance becomes a bell curve – Sebastian Pillinger, MSc</title>
-  <meta name="description" content="Thousands of balls fall through a peg board and a bell appears all by itself. Watch the binomial and normal distribution emerge. Free, no sign-up.">
+  <meta name="description" content="Balls fall through a peg board and form a bell. Four short steps show you why. Free, no sign-up.">
   <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/nagelbrett.html">
   <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/nagelbrett.html">
   <meta name="theme-color" content="#00528f">
@@ -32,59 +32,42 @@
   </div>
 </header>
 
-<main class="pyth kreise bahn nagel">
+<main class="pyth kreise nagel">
   <div class="wrap">
     <a class="legal-back" href="lern-tools.html#statistik">&larr; Learning tools: Statistics</a>
     <h1>Chance becomes a bell</h1>
-    <p class="lead">At every peg, each ball bounces left or right at random. Watch what thousands of them turn into.</p>
 
-    <section aria-label="Galton board">
-      <div class="fa-top" id="nb-top">
-        <div class="kz-stage" id="nb-stage">
-          <canvas id="nb-canvas" role="img" tabindex="0"></canvas>
-          <button class="btn fa-go" type="button" id="nb-go"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Drop</button>
-        </div>
-        <dl class="nb-strip"><div><dt>Balls</dt><dd><b id="nb-N"></b></dd></div><div><dt>Mean</dt><dd><span>counted <b id="nb-m"></b></span> <span>calculated <b class="gr">μ = <span id="nb-mu"></span></b></span></dd></div><div><dt>Spread</dt><dd><span>counted <b id="nb-s"></b></span> <span>calculated <b class="gr">σ = <span id="nb-sg"></span></b></span></dd></div></dl>
-        <p class="fa-msg" id="nb-msg"></p>
-        <button class="btn fa-next" type="button" id="nb-next" hidden>Next challenge</button>
-      </div>
+    <section aria-label="Peg board">
+      <div class="nb-steps" id="nb-steps" role="group" aria-label="Steps"><button type="button" data-step="0" aria-pressed="true"><b>1</b> One ball</button><button type="button" data-step="1" aria-pressed="false"><b>2</b> Many balls</button><button type="button" data-step="2" aria-pressed="false"><b>3</b> Why?</button><button type="button" data-step="3" aria-pressed="false"><b>4</b> Lopsided</button></div>
+      <p class="nb-say" id="nb-say" aria-live="polite"></p>
+      <div class="kz-stage" id="nb-stage"><canvas id="nb-canvas" role="img" tabindex="0"></canvas></div>
       <div class="kz-panel">
-        <div class="kz-btns nb-btns"><button class="btn btn-small" type="button" id="nb-one">Follow one ball</button><button class="btn btn-small" type="button" id="nb-many">10,000 balls</button><button class="btn btn-small btn-secondary" type="button" id="nb-clear">Empty the bins</button></div>
-        <div class="fa-task" id="nb-task" hidden><p></p></div>
-        <div class="fa-cols">
-          <div class="fa-edit" id="nb-sl"></div>
-          <div>
-            <p class="fa-big" id="nb-fm"></p>
-            <p class="fa-big" id="nb-fs"></p>
-            <p class="kz-tip" id="nb-fit"></p>
-          </div>
+        <p class="nb-msg" id="nb-msg"></p>
+        <div class="nb-row" data-for="3" hidden><label for="nb-p">How often to the right? <output id="nb-out" for="nb-p"></output></label><input type="range" id="nb-p" min="10" max="90" step="10" value="50"></div>
+        <div class="nb-btns">
+          <span data-for="0"><button class="btn" type="button" id="nb-one"></button></span>
+          <span data-for="1" hidden><button class="btn" type="button" id="nb-100">100 balls</button><button class="btn" type="button" id="nb-1000">1000 balls</button></span>
+          <span data-for="2" hidden><button class="btn" type="button" id="nb-all">Show all bins</button></span>
+          <button class="btn btn-secondary" type="button" id="nb-next"></button>
         </div>
-        <div class="presets" role="group" aria-label="Show"><span class="kz-lbl">Show:</span><button type="button" class="chip" data-opt="bell" aria-pressed="false">Bell curve</button><button type="button" class="chip" data-opt="exact" aria-pressed="false">Binomial distribution</button><button type="button" class="chip" data-opt="range" aria-pressed="false">Range μ ± σ</button><button type="button" class="chip" data-opt="ways" aria-pressed="false">Number of paths</button><button type="button" class="chip" data-opt="zoom" aria-pressed="false">Zoom to the bell</button></div>
-        <div class="presets" role="group" aria-label="Boards"><span class="kz-lbl">Boards:</span><button type="button" class="chip" data-board="fair" aria-pressed="true">Fair</button><button type="button" class="chip" data-board="fein" aria-pressed="false">100 rows</button><button type="button" class="chip" data-board="schief" aria-pressed="false">Lopsided</button><button type="button" class="chip" data-board="wurf" aria-pressed="false">20 free throws, 75% hits</button></div>
-        <div class="presets" role="group" aria-label="Challenges"><span class="kz-lbl">Challenges:</span><button type="button" class="chip" data-level="0" aria-pressed="false">1 Move it</button><button type="button" class="chip" data-level="1" aria-pressed="false">2 Twice as wide</button><button type="button" class="chip" data-level="2" aria-pressed="false">3 Rarely right</button><button type="button" class="chip" data-level="3" aria-pressed="false">4 Both at once</button></div>
       </div>
     </section>
 
     <section>
-      <h2>Why do most of them land in the middle?</h2>
-      <p>The bin number tells you how often the ball bounced to the <strong>right</strong>. It only ends up at the far left if it goes left every single time. There is <strong>just one</strong> path for that.</p>
-      <p>Many paths lead to the middle. With 12 rows, exactly <strong>924</strong> lead to bin 6. Switch on <strong>Number of paths</strong> to see them all.</p>
-      <h2>What is the formula behind it?</h2>
-      <p>Right is a success, left is a failure. Every row is one trial. That is exactly the <strong>binomial distribution</strong>:</p>
-      <div class="formel">P(X = k) = <span class="cv nk"><span>n</span><span>k</span></span> · p<sup>k</sup> · (1 − p)<sup>n − k</sup></div>
-      <ul class="fa-ex">
-        <li><strong>n choose k</strong>: this many paths lead to bin k</li>
-        <li><strong>p<sup>k</sup> · (1 − p)<sup>n − k</sup></strong>: this is how likely each one of them is</li>
+      <h2>In short</h2>
+      <ul class="nb-ex">
+        <li>Nobody can predict where <strong>one</strong> ball will land.</li>
+        <li>But you can predict what the pile of <strong>many</strong> balls will look like.</li>
+        <li>Most paths lead to the middle. That is why a bell appears.</li>
       </ul>
-      <h2>Where is the bell and how wide is it?</h2>
-      <div class="formel">μ = n · p &nbsp;&nbsp;and&nbsp;&nbsp; σ = √(n · p · (1 − p))</div>
-      <p><strong>μ</strong> is the centre, <strong>σ</strong> the width. Because n is under the root, twice the width takes four times as many rows.</p>
-      <h2>What does this have to do with the normal distribution?</h2>
-      <p>The more rows there are, the finer the steps become. They approach a smooth curve, the <strong>normal distribution</strong>. Rule of thumb: if σ is greater than 3, you can use it instead of the binomial distribution.</p>
-      <p>That is why the bell turns up so often: measurement errors and body heights also come from many small influences that add up at random.</p>
-      <h2>Can you predict where a ball will land?</h2>
-      <p>No. For <strong>one</strong> ball, nobody knows. But for <strong>10,000</strong> balls you know quite precisely in advance what the pile will look like. That is the <strong>law of large numbers</strong>.</p>
-      <p class="hint">The computer rolls the dice anew for every ball at every peg. A real wooden board is never quite this exact. More: <a href="binomialverteilung.html">Binomial distribution with the urn model</a> and <a href="deskriptive-statistik.html">mean and standard deviation</a>.</p>
+      <details class="extra">
+        <summary>For upper school: the formulas</summary>
+        <p>Right is a success, every row is a trial. This is the <strong>binomial distribution</strong> with n rows and probability p of going right:</p>
+        <div class="formel">P(X = k) = <span class="cv nk"><span>n</span><span>k</span></span> · p<sup>k</sup> · (1 − p)<sup>n − k</sup></div>
+        <p>The bracket with n and k is the number of paths from step 3. The middle of the pile is at:</p>
+        <div class="formel">μ = n · p</div>
+        <p>With very many rows it turns into the smooth bell curve, the <strong>normal distribution</strong>. <a href="binomialverteilung.html">The binomial distribution step by step</a></p>
+      </details>
     </section>
 
     <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> Statistics is full of proportions. Practise <strong>percentages</strong> in the 60‑second <strong>mental maths sprint</strong>.</p><a class="btn btn-small" href="spiele.html#sprint-prozent">Play now</a></aside>
