@@ -2302,7 +2302,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .bd .bd-part { display: flex; align-items: center; gap: .7rem; margin: 3.2rem 0 -1rem; font-size: 1.25rem; font-weight: 800; }
 .bd .bd-part i { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-style: normal; }
 .bd .viz > div > .calc-out { max-width: 640px; margin: 1rem auto 0; } .bd .viz > div > .calc-out:first-child { margin-top: 0; }
-.bd .viz + .task { margin-top: 1.4rem; }
+.bd .viz + .task { margin-top: 1.4rem; } .bd .task + p { margin-top: 1.2rem; }
 .bd .seg3 { grid-template-columns: repeat(3, 1fr); } .bd .seg4 { grid-template-columns: repeat(4, 1fr); } .bd .panel .seg4 button { font-size: .84rem; padding: 0 .1rem; }
 .bd .fig { user-select: none; -webkit-user-select: none; }
 .bd .fig .tap { cursor: pointer; } .bd .fig .tap:hover { opacity: .8; }
@@ -2330,7 +2330,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .bd .nb { white-space: nowrap; }
 .bd .bd-know { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .8rem 0 1rem; } .bd .bd-know li { border: 1px solid var(--border); border-radius: 10px; padding: .3rem .8rem; font-weight: 700; background: var(--surface); }
 .bd .bd-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; } .bd .bd-tasks .task { margin: 0; max-width: none; }
-.bd .ub-top { grid-template-columns: repeat(7, auto); max-width: 900px; border-radius: 14px; }
+.bd .ub-top { grid-template-columns: repeat(4, 1fr); max-width: 760px; border-radius: 14px; }
 .bd .ub-form { display: flex; gap: .6rem; max-width: 420px; } .bd .ub-form input { font-size: 1.2rem; } .bd .ub-form .btn { flex: none; } .bd .ub-form .btn:disabled { opacity: .45; }
 @media (max-width: 1000px) { .bd .bd-plan { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } .bd .ub-top { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 860px) { .bd .bd-tasks { grid-template-columns: minmax(0, 1fr); } .bd .bd-part { margin: 2.2rem .2rem -.7rem; } .bd .bd-plan a { padding: .45rem 0; }

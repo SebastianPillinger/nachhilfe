@@ -340,7 +340,27 @@
     txt(svg, x0 - 8, y0 + c * h / rws / 2 + 5, lc, 'glab s', 'end');
   }
 
-  // ---------- Schritt 7: mal ----------
+  // ---------- Schritt 7: Zahl mal Bruch, die Zahl gehört nach oben ----------
+  (function () {
+    var k, a, b;
+    function d() {
+      var svg = $('zk-fig'), W = start(svg), q = b.get(); a.max(q);
+      var m = k.get(), z = a.get(), gap = 7, u = Math.min(300, (W - 8 - gap * (m - 1)) / m);
+      box(svg, W, 160);
+      txt(svg, 4, 18, m + L('-mal ', ' times ') + z + '/' + q, 'flab', 'start');
+      txt(svg, 4, 98, L('zusammengeschoben: ', 'pushed together: ') + m * z + '/' + q, 'pval', 'start');
+      for (var w = 0; w < m; w++) (function (w) {
+        var x = 4 + w * (u + gap);
+        bar(svg, x, 26, u, 42, q, function (c) { return c < z ? (w % 2 ? 'q1b' : 'q1') : 'q0'; });
+        bar(svg, x, 106, u, 42, q, function (c) { var i = w * q + c; return i < m * z ? (Math.floor(i / z) % 2 ? 'q1b' : 'q1') : 'q0'; });
+      })(w);
+      $('zk-out').innerHTML = row(sp('kk', m) + ' · ' + fr(sp('zz', z), sp('nn', q)) + ' = ' + fr(sp('kk', m) + ' · ' + sp('zz', z), sp('nn', q)) + ' = <b>' + fr(m * z, q) + '</b>' + tail(m * z, q)) +
+        row(L('Oben: ' + m + ' · ' + z + ' = ' + m * z + ' Stücke. Unten bleibt ' + q + ', weil die Stücke gleich groß bleiben.', 'Top: ' + m + ' · ' + z + ' = ' + m * z + ' pieces. The bottom stays ' + q + ', because the pieces stay the same size.'), 'hint txt');
+    }
+    k = knob('zk-k', d); a = knob('zk-a', d); b = knob('zk-b', d); run(d);
+  })();
+
+  // ---------- Schritt 8: Bruch mal Bruch ----------
   (function () {
     var a, b, c, e;
     function d() {
@@ -376,7 +396,7 @@
     el('line', { x1: 4 + a * f, x2: 4 + a * f, y1: 24, y2: 162, 'class': 'line100' }, svg);
   }
 
-  // ---------- Schritt 8: dividieren ----------
+  // ---------- Schritt 9: dividieren ----------
   (function () {
     var a, b, c, e;
     function d() {
@@ -389,7 +409,7 @@
     a = knob('z8-a', d); b = knob('z8-b', d); c = knob('z8-c', d); e = knob('z8-d', d); run(d);
   })();
 
-  // ---------- Schritt 9: Dezimalzahl → Bruch, Hunderterfeld ----------
+  // ---------- Schritt 10: Dezimalzahl → Bruch, Hunderterfeld ----------
   (function () {
     var v;
     function d() {
@@ -406,7 +426,7 @@
     v = dknob('z9-v', 2, d); run(d);
   })();
 
-  // ---------- Schritt 10: Bruch → Dezimalzahl ----------
+  // ---------- Schritt 11: Bruch → Dezimalzahl ----------
   function divLine(s, q) { return s.r * 10 + ' ' + DIV + ' ' + q + ' = ' + '<b>' + s.d + '</b>' + sp('op', L('Rest ', 'remainder ') + s.nr); }
   (function () {
     var a, b, k = 0, key = '';
@@ -433,7 +453,7 @@
     d();
   })();
 
-  // ---------- Schritt 11: Komma verschieben ----------
+  // ---------- Schritt 12: Komma verschieben ----------
   (function () {
     var num = [375, 2], op, how;
     function d() {
@@ -527,7 +547,7 @@
       (c.carry ? row(L('Kleine 1: Übertrag in die nächste Stelle.', plus ? 'Small 1: carried to the next column.' : 'Small 1: borrowed, so subtract one more in that column.'), 'hint') : '');
   }
 
-  // ---------- Schritt 12: Dezimalzahlen plus und minus ----------
+  // ---------- Schritt 13: Dezimalzahlen plus und minus ----------
   (function () {
     var op, ia = $('z12-a'), ib = $('z12-b');
     function d() {
@@ -539,7 +559,7 @@
     d();
   })();
 
-  // ---------- Schritt 13: Dezimalzahlen mal ----------
+  // ---------- Schritt 14: Dezimalzahlen mal ----------
   (function () {
     var a, b;
     function d() {
@@ -553,7 +573,7 @@
     a = dknob('z13-a', 1, d); b = dknob('z13-b', 1, d); run(d);
   })();
 
-  // ---------- Schritt 14: Dezimalzahlen dividieren ----------
+  // ---------- Schritt 15: Dezimalzahlen dividieren ----------
   (function () {
     var a, b;
     function d() {
@@ -565,7 +585,7 @@
     a = dknob('z14-a', 1, d); b = dknob('z14-b', 1, d); run(d);
   })();
 
-  // ---------- Schritt 15: Bruchteil von einer Zahl ----------
+  // ---------- Schritt 16: Bruchteil von einer Zahl ----------
   (function () {
     var g, a, b;
     function d() {
@@ -608,9 +628,14 @@
         var o = plus ? ' + ' : ' − ', A = f[0] * h / f[1], B = g[0] * h / g[1];
         return { t: fr(f[0], f[1]) + o + fr(g[0], g[1]), z: r, d: h, h: L('Gemeinsamer Nenner: ', 'Common denominator: ') + h, s: fr(A, h) + o + fr(B, h) + ' = ' + fr(r, h) + tail(r, h) };
       },
+      zahl: function () {
+        var f = redFr(2, 11), a = f[0], b = f[1], k = ri(2, 9), t = ri(0, 3), up = L('Die ' + k + ' neben dem Bruch steht eigentlich oben.', 'The ' + k + ' next to the fraction really belongs on top.');
+        if (t === 0) return { t: k + ' · ' + fr(a, b) + ' = ' + fr('?', b) + L(' &nbsp; Welche Zahl gehört nach oben?', ' &nbsp; Which number goes on top?'), z: k * a, d: 1, form: 'int', noeq: true, h: up, s: k + ' · ' + fr(a, b) + ' = ' + fr(k + ' · ' + a, b) + ' = ' + fr(k * a, b) };
+        if (t === 1) return { t: fr(a, b) + ' · ' + k, z: a * k, d: b, h: up, s: fr(a + ' · ' + k, b) + ' = ' + fr(a * k, b) + tail(a * k, b) };
+        return { t: k + ' · ' + fr(a, b), z: k * a, d: b, h: up, s: fr(k + ' · ' + a, b) + ' = ' + fr(k * a, b) + tail(k * a, b) };
+      },
       md: function () {
-        var f = redFr(2, 7), g = redFr(2, 7), k = ri(2, 6), t = ri(0, 3);
-        if (t === 0) return { t: k + ' · ' + fr(f[0], f[1]), z: k * f[0], d: f[1], h: L('Die Zahl gehört nach oben.', 'The number belongs on top.'), s: fr(k + ' · ' + f[0], f[1]) + ' = ' + fr(k * f[0], f[1]) + tail(k * f[0], f[1]) };
+        var f = redFr(2, 7), g = redFr(2, 7), k = ri(2, 6), t = ri(1, 3);
         if (t === 1) return { t: fr(f[0], f[1]) + ' · ' + fr(g[0], g[1]), z: f[0] * g[0], d: f[1] * g[1], h: L('Oben mal oben, unten mal unten.', 'Top times top, bottom times bottom.'), s: fr(f[0] + ' · ' + g[0], f[1] + ' · ' + g[1]) + ' = ' + fr(f[0] * g[0], f[1] * g[1]) + tail(f[0] * g[0], f[1] * g[1]) };
         if (t === 2) return { t: fr(f[0], f[1]) + ' ' + DIV + ' ' + fr(g[0], g[1]), z: f[0] * g[1], d: f[1] * g[0], h: L('Den zweiten Bruch umdrehen, dann mal.', 'Flip the second fraction, then multiply.'), s: fr(f[0], f[1]) + ' · ' + fr(g[1], g[0]) + ' = ' + fr(f[0] * g[1], f[1] * g[0]) + tail(f[0] * g[1], f[1] * g[0]) };
         return { t: fr(f[0], f[1]) + ' ' + DIV + ' ' + k, z: f[0], d: f[1] * k, h: L('Durch eine Zahl: Sie kommt nach unten.', 'Divided by a number: it goes to the bottom.'), s: fr(f[0], f[1] + ' · ' + k) + ' = ' + fr(f[0], f[1] * k) + tail(f[0], f[1] * k) };
@@ -645,7 +670,7 @@
       var t = topic(), k;
       do { k = t === 'mix' ? pick(Object.keys(G)) : t; q = G[k](); } while (q.t === last);
       last = q.t; tries = 0; done = false;
-      $('ub-q').innerHTML = q.t + (k === 'pm' || k === 'md' || k === 'dez' ? ' = ?' : '');
+      $('ub-q').innerHTML = q.t + (!q.noeq && (k === 'pm' || k === 'zahl' || k === 'md' || k === 'dez') ? ' = ?' : '');
       inp.value = ''; inp.disabled = false; inp.placeholder = PH[q.form] || L('z. B. 5/6 oder 1 1/6', 'e.g. 5/6 or 1 1/6');
       fb.className = 'pq-fb'; fb.innerHTML = '&nbsp;';
       $('ub-ok').disabled = false;
