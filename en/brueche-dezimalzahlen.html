@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fractions and decimals made simple: expand, simplify, convert, calculate – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Fractions and decimals step by step: number line, expanding, simplifying, common denominator, all four operations and converting. With pictures to try out, exercises and calculators.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/brueche-dezimalzahlen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/brueche-dezimalzahlen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../brueche-dezimalzahlen.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin zins proz bruch bd">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#terme">&larr; Learning tools: Rearranging expressions</a>
+    <nav class="series" aria-label="Fractions: all parts">
+      <span class="series-title">Fractions</span>
+      <a aria-current="page" href="brueche-dezimalzahlen.html">Part 1: Fractions and decimals</a><a href="bruchrechnen.html">Part 2: Number next to a fraction</a>
+    </nav>
+    <h1>Fractions and decimals made simple</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">A fraction and a decimal can be <strong>the same number</strong>, just written differently.</p>
+        <p>Here you learn both from the beginning. Go through the steps in order, or jump straight to what you need.</p>
+      </div>
+      <svg viewBox="0 0 340 150" role="img" aria-label="Three quarters equals 0.75">
+        <g stroke="var(--surface)" stroke-width="3"><path d="M66 75V15A60 60 0 0 1 126 75Z" fill="var(--pa)"/><path d="M66 75H126A60 60 0 0 1 66 135Z" fill="var(--pa)"/><path d="M66 75V135A60 60 0 0 1 6 75Z" fill="var(--pa)"/><path d="M66 75H6A60 60 0 0 1 66 15Z" fill="color-mix(in srgb, var(--muted) 16%, var(--surface))"/></g>
+        <text x="168" y="66" font-size="40" font-weight="800" text-anchor="middle" style="fill:var(--pa)">3</text><path d="M148 77H188" stroke="currentColor" stroke-width="4"/><text x="168" y="116" font-size="40" font-weight="800" text-anchor="middle" style="fill:var(--pb)">4</text>
+        <text x="212" y="90" font-size="36" font-weight="800" text-anchor="middle">=</text><text x="282" y="91" font-size="42" font-weight="800" text-anchor="middle">0.75</text>
+      </svg>
+    </div>
+
+    <ol class="bd-plan"><li><strong>A Showing fractions</strong><a href="#s1">1. Shapes and lines</a><a href="#s2">2. Number line</a></li><li><strong>B Calculating with fractions</strong><a href="#s3">3. Expanding</a><a href="#s4">4. Simplifying</a><a href="#s5">5. Common denominator</a><a href="#s6">6. Add and subtract</a><a href="#s7">7. Whole number as fraction</a><a href="#s8">8. Number times fraction</a><a href="#s9">9. Fraction times fraction</a><a href="#s10">10. Mixed numbers times</a><a href="#s11">11. Divide</a></li><li><strong>C Converting</strong><a href="#s12">12. Decimal → fraction</a><a href="#s13">13. Fraction → decimal</a></li><li><strong>D Calculating with decimals</strong><a href="#s14">14. Times and by 10, 100</a><a href="#s15">15. Add and subtract</a><a href="#s16">16. Multiply</a><a href="#s17">17. Divide</a></li><li><strong>E Use it and practise</strong><a href="#s18">18. Word problems</a><a href="#uebung">Practice</a><a href="#rechner">Calculators</a><a href="#blick">Everything at a glance</a></li></ol>
+
+    <div class="bd-part"><i aria-hidden="true">A</i>Showing fractions</div>
+
+    <section id="s1">
+      <h2>Step 1: Parts of shapes and lines</h2>
+      <p>Split a whole into <span class="nn">8</span> <strong>equal</strong> parts and colour <span class="zz">3</span> of them. That is <span class="fr"><span><span class="zz">3</span></span><span><span class="nn">8</span></span></span>, or three eighths.</p>
+      <p>The whole can be a circle, a rectangle, a square or a line. The fraction is always the same.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg4" id="z1-form" role="group" aria-label="Choice"><button type="button" data-v="c" aria-pressed="true">Circle</button><button type="button" data-v="r" aria-pressed="false">Rectangle</button><button type="button" data-v="q" aria-pressed="false">Square</button><button type="button" data-v="l" aria-pressed="false">Line</button></div><div>
+            <div class="knob-head"><label for="z1-a" class="zz">Numerator</label><input type="number" id="z1-a" value="3" min="1" max="12" step="1"></div>
+            <input type="range" id="z1-a-r" min="1" max="12" step="1" value="3" aria-label="Numerator">
+          </div><div>
+            <div class="knob-head"><label for="z1-b" class="nn">Denominator</label><input type="number" id="z1-b" value="8" min="2" max="12" step="1"></div>
+            <input type="range" id="z1-b-r" min="2" max="12" step="1" value="8" aria-label="Denominator">
+          </div>
+          <p class="hint">Tap the parts in the picture to colour them. It does not matter which ones you pick.</p>
+        </div>
+        <div><svg class="fig" id="z1-fig" role="img" aria-label="Shape split into equal parts"></svg><div class="calc-out" id="z1-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> A rectangle has 2 rows of 5 boxes. 7 boxes are blue. What fraction is blue, and what fraction is not?</p>
+        <div class="calc-out" data-reveal><div class="vrow">Total: 2 · 5 = 10 boxes</div><div class="vrow">Blue: <b><span class="fr"><span>7</span><span>10</span></span></b>, not blue: <b><span class="fr"><span>3</span><span>10</span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2>Step 2: Fractions on the number line</h2>
+      <p>Split the line from 0 to 1 into <span class="nn">5</span> equal steps. Then go <span class="zz">3</span> steps from 0. That is where <span class="fr"><span><span class="zz">3</span></span><span><span class="nn">5</span></span></span> is.</p>
+      <p>If the numerator is bigger than the denominator, you land beyond 1: <span class="fr"><span>5</span><span>4</span></span> = <span class="mix">1<span class="fr"><span>1</span><span>4</span></span></span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <p class="bd-aim" id="z2-aim" aria-live="polite"></p>
+          <div>
+            <div class="knob-head"><label for="z2-b" class="nn">Denominator (steps to 1)</label><input type="number" id="z2-b" value="4" min="2" max="10" step="1"></div>
+            <input type="range" id="z2-b-r" min="2" max="10" step="1" value="4" aria-label="Denominator (steps to 1)">
+          </div>
+          <div class="bd-btns"><button type="button" class="chip" id="z2-new">New target</button></div>
+          <p class="hint">Set the denominator first, then drag the point.</p>
+        </div>
+        <div><svg class="fig" id="z2-fig" role="img" aria-label="Number line from 0 to 2 with a point to drag"></svg><div class="calc-out" id="z2-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> Between which whole numbers is <span class="fr"><span>11</span><span>4</span></span>?</p>
+        <div class="calc-out" data-reveal><div class="vrow"><span class="fr"><span>11</span><span>4</span></span> = 11 ÷ 4 = 2, remainder 3</div><div class="vrow"><span class="fr"><span>11</span><span>4</span></span> = <b><span class="mix">2<span class="fr"><span>3</span><span>4</span></span></span></b>, so between <b>2 and 3</b></div></div>
+      </div>
+    </section>
+
+    <div class="bd-part"><i aria-hidden="true">B</i>Calculating with fractions</div>
+
+    <section id="s3">
+      <h2>Step 3: Expanding</h2>
+      <p>Cut every part into <span class="kk">2</span> pieces. Now there are twice as many parts, and twice as many are blue. The blue area stays <strong>the same</strong>.</p>
+      <p><strong>Expanding</strong> means: multiply top and bottom by the same number.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> · <span class="kk">k</span></span><span><span class="nn">b</span> · <span class="kk">k</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z3-a" class="zz">Numerator</label><input type="number" id="z3-a" value="2" min="1" max="6" step="1"></div>
+            <input type="range" id="z3-a-r" min="1" max="6" step="1" value="2" aria-label="Numerator">
+          </div><div>
+            <div class="knob-head"><label for="z3-b" class="nn">Denominator</label><input type="number" id="z3-b" value="3" min="2" max="6" step="1"></div>
+            <input type="range" id="z3-b-r" min="2" max="6" step="1" value="3" aria-label="Denominator">
+          </div><div>
+            <div class="knob-head"><label for="z3-k" class="kk">Cuts: times</label><input type="number" id="z3-k" value="2" min="1" max="5" step="1"></div>
+            <input type="range" id="z3-k-r" min="1" max="5" step="1" value="2" aria-label="Cuts: times">
+          </div>
+        </div>
+        <div><svg class="fig" id="z3-fig" role="img" aria-label="Two equal rectangles, the right one cut finer"></svg><div class="calc-out" id="z3-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> Expand <span class="fr"><span>3</span><span>7</span></span> by 4. And: <span class="fr"><span>2</span><span>5</span></span> = <span class="fr"><span>?</span><span>20</span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow"><span class="fr"><span>3 · 4</span><span>7 · 4</span></span> = <b><span class="fr"><span>12</span><span>28</span></span></b></div><div class="vrow">5 becomes 20 by times 4, so do the same on top: <span class="fr"><span>2 · 4</span><span>5 · 4</span></span> = <b><span class="fr"><span>8</span><span>20</span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>Step 4: Simplifying</h2>
+      <p><strong>Simplifying</strong> is the way back: <strong>divide</strong> top and bottom by the same number. The value stays the same, the numbers get smaller.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> ÷ <span class="kk">k</span></span><span><span class="nn">b</span> ÷ <span class="kk">k</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <strong>Divide top and bottom by:</strong>
+          <div class="bd-btns" id="z4-btns"><button type="button" class="chip" data-k="2">÷ 2</button><button type="button" class="chip" data-k="3">÷ 3</button><button type="button" class="chip" data-k="5">÷ 5</button><button type="button" class="chip" data-k="7">÷ 7</button></div>
+          <div class="bd-btns"><button type="button" class="chip" id="z4-back">Start over</button><button type="button" class="chip" id="z4-new">New fraction</button></div>
+        </div>
+        <div><svg class="fig" id="z4-fig" role="img" aria-label="Two blue bars of equal length, the lower one with fewer parts"></svg><div class="calc-out" id="z4-out" aria-live="polite"></div></div>
+      </div><table class="cmp"><tr><th>Divisible by</th><th>How to tell</th></tr><tr><td>2</td><td>The last digit is even.</td></tr><tr><td>3</td><td>The digit sum is divisible by 3: 72 → 7 + 2 = 9.</td></tr><tr><td>5</td><td>The last digit is 0 or 5.</td></tr><tr><td>10</td><td>The last digit is 0.</td></tr></table><div class="task">
+        <p><strong>Task:</strong> Simplify as far as possible: <span class="nb">a) <span class="fr"><span>15</span><span>25</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>48</span><span>72</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>15 ÷ 5</span><span>25 ÷ 5</span></span> = <b><span class="fr"><span>3</span><span>5</span></span></b></div><div class="vrow">b) <span class="fr"><span>48 ÷ 24</span><span>72 ÷ 24</span></span> = <b><span class="fr"><span>2</span><span>3</span></span></b></div><div class="vrow hint">You do not see the 24? Simplify by 2, by 2 again, by 2 again and then by 3.</div></div>
+      </div>
+    </section>
+
+    <section id="s5">
+      <h2>Step 5: Finding a common denominator</h2>
+      <p>Two fractions with different denominators can be expanded to <strong>the same denominator</strong>. Look for a number that appears in both lists.</p>
+      <p>The smallest such number is the <strong>lowest common denominator</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z5-b" class="zz">1st denominator</label><input type="number" id="z5-b" value="4" min="2" max="10" step="1"></div>
+            <input type="range" id="z5-b-r" min="2" max="10" step="1" value="4" aria-label="1st denominator">
+          </div><div>
+            <div class="knob-head"><label for="z5-d" class="ss">2nd denominator</label><input type="number" id="z5-d" value="6" min="2" max="10" step="1"></div>
+            <input type="range" id="z5-d-r" min="2" max="10" step="1" value="6" aria-label="2nd denominator">
+          </div>
+          <p class="hint">Where both rows are the same length for the first time, you have the common denominator.</p>
+        </div>
+        <div><svg class="fig" id="z5-fig" role="img" aria-label="Two rows of equal pieces that meet at the common number"></svg><div class="calc-out" id="z5-out" aria-live="polite"></div></div>
+      </div><p><strong>Quick trick:</strong> take the bigger denominator and go through its multiples until the smaller one fits. If you find nothing, multiply the denominators. That always works, you just simplify more at the end.</p>
+      <div class="task">
+        <p><strong>Task:</strong> Which is bigger, <span class="fr"><span>3</span><span>4</span></span> or <span class="fr"><span>5</span><span>7</span></span>?</p>
+        <div class="calc-out" data-reveal><div class="vrow">Common denominator: 28</div><div class="vrow"><span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>21</span><span>28</span></span> and <span class="fr"><span>5</span><span>7</span></span> = <span class="fr"><span>20</span><span>28</span></span></div><div class="vrow">So <b><span class="fr"><span>3</span><span>4</span></span></b> is bigger.</div></div>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>Step 6: Adding and subtracting</h2>
+      <p>You can only add parts of the <strong>same size</strong>. So: first a common denominator, then only work with the <strong>numerators</strong>. The denominator stays.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> + <span class="fr"><span><span class="ss">c</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> + <span class="ss">c</span></span><span><span class="nn">b</span></span></span></span><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> − <span class="fr"><span><span class="ss">c</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> − <span class="ss">c</span></span><span><span class="nn">b</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div class="seg seg3" id="z6-st" role="group" aria-label="Choice"><button type="button" data-v="1" aria-pressed="true">1 Start</button><button type="button" data-v="2" aria-pressed="false">2 Same bottom</button><button type="button" data-v="3" aria-pressed="false">3 Calculate</button></div><div class="seg" id="z6-op" role="group" aria-label="Choice"><button type="button" data-v="p" aria-pressed="true">plus</button><button type="button" data-v="m" aria-pressed="false">minus</button></div><div class="two-k"><div>
+            <div class="knob-head"><label for="z6-a" class="zz">1st top</label><input type="number" id="z6-a" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="z6-a-r" min="1" max="8" step="1" value="1" aria-label="1st top">
+          </div><div>
+            <div class="knob-head"><label for="z6-c" class="ss">2nd top</label><input type="number" id="z6-c" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="z6-c-r" min="1" max="8" step="1" value="1" aria-label="2nd top">
+          </div><div>
+            <div class="knob-head"><label for="z6-b" class="zz">1st bottom</label><input type="number" id="z6-b" value="2" min="2" max="8" step="1"></div>
+            <input type="range" id="z6-b-r" min="2" max="8" step="1" value="2" aria-label="1st bottom">
+          </div><div>
+            <div class="knob-head"><label for="z6-d" class="ss">2nd bottom</label><input type="number" id="z6-d" value="3" min="2" max="8" step="1"></div>
+            <input type="range" id="z6-d-r" min="2" max="8" step="1" value="3" aria-label="2nd bottom">
+          </div></div>
+          <p class="hint">Go from 1 to 3 at the top. With minus, pink is what gets taken away.</p>
+        </div>
+        <div><svg class="fig" id="z6-fig" role="img" aria-label="Bars for both fractions and the result"></svg><div class="calc-out" id="z6-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) <span class="fr"><span>2</span><span>3</span></span> + <span class="fr"><span>1</span><span>4</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>5</span><span>6</span></span> − <span class="fr"><span>3</span><span>8</span></span></span> &nbsp; <span class="nb">c) 2 − <span class="fr"><span>3</span><span>5</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>8</span><span>12</span></span> + <span class="fr"><span>3</span><span>12</span></span> = <b><span class="fr"><span>11</span><span>12</span></span></b></div><div class="vrow">b) <span class="fr"><span>20</span><span>24</span></span> − <span class="fr"><span>9</span><span>24</span></span> = <b><span class="fr"><span>11</span><span>24</span></span></b></div><div class="vrow">c) 2 = <span class="fr"><span>10</span><span>5</span></span>, so <span class="fr"><span>10</span><span>5</span></span> − <span class="fr"><span>3</span><span>5</span></span> = <b><span class="fr"><span>7</span><span>5</span></span></b> = <b><span class="mix">1<span class="fr"><span>2</span><span>5</span></span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s7">
+      <h2>Step 7: Whole number as a fraction</h2>
+      <p>Sometimes you see <span class="fr"><span><span class="kk">2</span></span><span><span class="nn">1</span></span></span> instead of <span class="kk">2</span>. It is <strong>the same number</strong>, because <span class="fr"><span><span class="kk">2</span></span><span><span class="nn">1</span></span></span> means 2 ÷ 1, and that is 2.</p>
+      <p>Think of pizza: cut each one into <span class="nn">1</span> piece, so not at all. Take <span class="kk">2</span> of those pieces. Then you have 2 whole pizzas.</p>
+      <div class="formel-row"><span class="formel"><span class="kk">k</span> = <span class="fr"><span><span class="kk">k</span></span><span><span class="nn">1</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ze-k" class="kk">Wholes</label><input type="number" id="ze-k" value="2" min="1" max="4" step="1"></div>
+            <input type="range" id="ze-k-r" min="1" max="4" step="1" value="2" aria-label="Wholes">
+          </div><div>
+            <div class="knob-head"><label for="ze-b" class="nn">Each whole in … parts</label><input type="number" id="ze-b" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="ze-b-r" min="1" max="8" step="1" value="1" aria-label="Each whole in … parts">
+          </div>
+          <p class="hint">Cut into more parts. The number of pizzas stays the same, it is just written differently.</p>
+        </div>
+        <div><svg class="fig" id="ze-fig" role="img" aria-label="Whole circles cut into equal parts"></svg><div class="calc-out" id="ze-out" aria-live="polite"></div></div>
+      </div><p><strong>Remember:</strong> under every whole number there is an <strong>invisible one</strong>. You only need to write it when it helps you calculate. It will in the next steps.</p>
+      <div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) Write 5 as a fraction.</span> &nbsp; <span class="nb">b) How many quarters are 3 wholes?</span> &nbsp; <span class="nb">c) 2 + <span class="fr"><span>3</span><span>5</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <b><span class="fr"><span>5</span><span>1</span></span></b></div><div class="vrow">b) <span class="fr"><span>3</span><span>1</span></span> = <span class="fr"><span>3 · 4</span><span>1 · 4</span></span> = <b><span class="fr"><span>12</span><span>4</span></span></b></div><div class="vrow">c) <span class="fr"><span>2</span><span>1</span></span> + <span class="fr"><span>3</span><span>5</span></span> = <span class="fr"><span>10</span><span>5</span></span> + <span class="fr"><span>3</span><span>5</span></span> = <b><span class="fr"><span>13</span><span>5</span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s8">
+      <h2>Step 8: Number times fraction</h2>
+      <p><span class="kk">3</span> · <span class="fr"><span><span class="zz">2</span></span><span><span class="nn">7</span></span></span> means: three times two sevenths. That is 2 + 2 + 2 = 6 pieces, and each one is still a seventh.</p>
+      <p>The top says <strong>how many</strong> pieces there are. So the number next to the fraction <strong>really belongs on top</strong>. The denominator stays the same.</p>
+      <div class="formel-row"><span class="formel"><span class="kk">k</span> · <span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="kk">k</span> · <span class="zz">a</span></span><span><span class="nn">b</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="zk-k" class="kk">Number next to it</label><input type="number" id="zk-k" value="3" min="1" max="5" step="1"></div>
+            <input type="range" id="zk-k-r" min="1" max="5" step="1" value="3" aria-label="Number next to it">
+          </div><div>
+            <div class="knob-head"><label for="zk-a" class="zz">Numerator</label><input type="number" id="zk-a" value="2" min="1" max="7" step="1"></div>
+            <input type="range" id="zk-a-r" min="1" max="7" step="1" value="2" aria-label="Numerator">
+          </div><div>
+            <div class="knob-head"><label for="zk-b" class="nn">Denominator</label><input type="number" id="zk-b" value="7" min="2" max="8" step="1"></div>
+            <input type="range" id="zk-b-r" min="2" max="8" step="1" value="7" aria-label="Denominator">
+          </div>
+          <p class="hint">Count the blue pieces: there are equally many in both rows.</p>
+        </div>
+        <div><svg class="fig" id="zk-fig" role="img" aria-label="The fraction several times on top, all pieces pushed together below"></svg><div class="calc-out" id="zk-out" aria-live="polite"></div></div>
+      </div><p><strong>Three examples</strong></p><table class="cmp"><tr><th>You see</th><th>Number on top</th><th>Result</th></tr><tr><td><span class="kk">4</span> · <span class="fr"><span>2</span><span>9</span></span></td><td><span class="fr"><span><span class="kk">4</span> · 2</span><span>9</span></span></td><td class="f"><span class="fr"><span>8</span><span>9</span></span></td></tr><tr><td><span class="fr"><span>3</span><span>5</span></span> · <span class="kk">2</span></td><td><span class="fr"><span>3 · <span class="kk">2</span></span><span>5</span></span></td><td class="f"><span class="fr"><span>6</span><span>5</span></span> = <span class="mix">1<span class="fr"><span>1</span><span>5</span></span></span></td></tr><tr><td><span class="kk">6</span> · <span class="fr"><span>2</span><span>3</span></span></td><td><span class="fr"><span><span class="kk">6</span> · 2</span><span>3</span></span> = <span class="fr"><span>12</span><span>3</span></span></td><td class="f">4</td></tr></table><p><strong>Trick:</strong> write the invisible one: 3 = <span class="fr"><span>3</span><span>1</span></span>. Then you can see that the 3 is on top: <span class="fr"><span>3</span><span>1</span></span> · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span>6</span><span>7</span></span>.</p>
+      <p><strong>Careful:</strong> without a dot it is a mixed number, and that means <strong>plus</strong>: <span class="mix">2<span class="fr"><span>1</span><span>3</span></span></span> = 2 + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>7</span><span>3</span></span>, but 2 · <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>2</span><span>3</span></span>.</p>
+      <div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) 5 · <span class="fr"><span>2</span><span>11</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>3</span><span>8</span></span> · 4</span> &nbsp; <span class="nb">c) 10 · <span class="fr"><span>3</span><span>5</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>5 · 2</span><span>11</span></span> = <b><span class="fr"><span>10</span><span>11</span></span></b></div><div class="vrow">b) <span class="fr"><span>3 · 4</span><span>8</span></span> = <span class="fr"><span>12</span><span>8</span></span> = <b><span class="fr"><span>3</span><span>2</span></span></b> = <b><span class="mix">1<span class="fr"><span>1</span><span>2</span></span></span></b></div><div class="vrow">c) <span class="fr"><span>10 · 3</span><span>5</span></span> = <span class="fr"><span>30</span><span>5</span></span> = <b>6</b></div></div>
+      </div><p>For x, minus signs and brackets, continue with <a href="bruchrechnen.html">part 2</a>.</p>
+      
+    </section>
+
+    <section id="s9">
+      <h2>Step 9: Fraction times fraction</h2>
+      <p>Here you do <strong>not</strong> need a common denominator: <strong>top times top, bottom times bottom</strong>.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> · <span class="fr"><span><span class="ss">c</span></span><span><span class="ss">d</span></span></span> = <span class="fr"><span><span class="zz">a</span> · <span class="ss">c</span></span><span><span class="zz">b</span> · <span class="ss">d</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div class="two-k"><div>
+            <div class="knob-head"><label for="z7-a" class="zz">1st top</label><input type="number" id="z7-a" value="2" min="1" max="8" step="1"></div>
+            <input type="range" id="z7-a-r" min="1" max="8" step="1" value="2" aria-label="1st top">
+          </div><div>
+            <div class="knob-head"><label for="z7-c" class="ss">2nd top</label><input type="number" id="z7-c" value="3" min="1" max="8" step="1"></div>
+            <input type="range" id="z7-c-r" min="1" max="8" step="1" value="3" aria-label="2nd top">
+          </div><div>
+            <div class="knob-head"><label for="z7-b" class="zz">1st bottom</label><input type="number" id="z7-b" value="3" min="2" max="8" step="1"></div>
+            <input type="range" id="z7-b-r" min="2" max="8" step="1" value="3" aria-label="1st bottom">
+          </div><div>
+            <div class="knob-head"><label for="z7-d" class="ss">2nd bottom</label><input type="number" id="z7-d" value="4" min="2" max="8" step="1"></div>
+            <input type="range" id="z7-d-r" min="2" max="8" step="1" value="4" aria-label="2nd bottom">
+          </div></div>
+          <p class="hint">The first fraction is columns, the second is rows. Purple belongs to both.</p>
+        </div>
+        <div><svg class="fig" id="z7-fig" role="img" aria-label="Rectangle with blue columns and green rows, purple where they overlap"></svg><div class="calc-out" id="z7-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) <span class="fr"><span>3</span><span>5</span></span> · <span class="fr"><span>2</span><span>7</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>5</span><span>6</span></span> · <span class="fr"><span>3</span><span>10</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>3 · 2</span><span>5 · 7</span></span> = <b><span class="fr"><span>6</span><span>35</span></span></b></div><div class="vrow">b) simplify 5 with 10 and 3 with 6: <span class="fr"><span>1 · 1</span><span>2 · 2</span></span> = <b><span class="fr"><span>1</span><span>4</span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s10">
+      <h2>Step 10: Mixed number times mixed number</h2>
+      <p>In <span class="mix">1<span class="fr"><span>3</span><span>4</span></span></span> · <span class="mix">2<span class="fr"><span>2</span><span>3</span></span></span> there are <strong>two kinds of signs</strong>, and you can only see one of them:</p>
+      <table class="cmp"><tr><th>Where?</th><th>What is there?</th><th>Meaning</th></tr><tr><td>inside the mixed number</td><td><span class="mix">1<span class="fr"><span>3</span><span>4</span></span></span></td><td>invisible <strong>plus</strong>: 1 + <span class="fr"><span>3</span><span>4</span></span></td></tr><tr><td>between the two numbers</td><td>·</td><td><strong>times</strong>: (1 + <span class="fr"><span>3</span><span>4</span></span>) · (2 + <span class="fr"><span>2</span><span>3</span></span>)</td></tr></table><p>So: <strong>first</strong> turn both numbers into fractions, <strong>then</strong> top times top, bottom times bottom.</p>
+      <div class="formel-row"><span class="formel"><span class="mix"><span class="kk">k</span><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span></span> = <span class="fr"><span><span class="kk">k</span> · <span class="nn">b</span> + <span class="zz">a</span></span><span><span class="nn">b</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div class="seg" id="zm-m" role="group" aria-label="Choice"><button type="button" data-v="ok" aria-pressed="true">right</button><button type="button" data-v="no" aria-pressed="false">common mistake</button></div><div class="two-k"><div>
+            <div class="knob-head"><label for="zm-w" class="zz">1st whole</label><input type="number" id="zm-w" value="1" min="1" max="3" step="1"></div>
+            <input type="range" id="zm-w-r" min="1" max="3" step="1" value="1" aria-label="1st whole">
+          </div><div>
+            <div class="knob-head"><label for="zm-x" class="ss">2nd whole</label><input type="number" id="zm-x" value="2" min="1" max="3" step="1"></div>
+            <input type="range" id="zm-x-r" min="1" max="3" step="1" value="2" aria-label="2nd whole">
+          </div><div>
+            <div class="knob-head"><label for="zm-a" class="zz">1st top</label><input type="number" id="zm-a" value="3" min="1" max="5" step="1"></div>
+            <input type="range" id="zm-a-r" min="1" max="5" step="1" value="3" aria-label="1st top">
+          </div><div>
+            <div class="knob-head"><label for="zm-c" class="ss">2nd top</label><input type="number" id="zm-c" value="2" min="1" max="5" step="1"></div>
+            <input type="range" id="zm-c-r" min="1" max="5" step="1" value="2" aria-label="2nd top">
+          </div><div>
+            <div class="knob-head"><label for="zm-b" class="zz">1st bottom</label><input type="number" id="zm-b" value="4" min="2" max="6" step="1"></div>
+            <input type="range" id="zm-b-r" min="2" max="6" step="1" value="4" aria-label="1st bottom">
+          </div><div>
+            <div class="knob-head"><label for="zm-d" class="ss">2nd bottom</label><input type="number" id="zm-d" value="3" min="2" max="6" step="1"></div>
+            <input type="range" id="zm-d-r" min="2" max="6" step="1" value="3" aria-label="2nd bottom">
+          </div></div>
+          <p class="hint">The whole area is the answer. With the common mistake, look at which areas are forgotten.</p>
+        </div>
+        <div><svg class="fig" id="zm-fig" role="img" aria-label="Rectangle made of four areas: wholes and fractions of both numbers"></svg><div class="calc-out" id="zm-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) <span class="mix">2<span class="fr"><span>1</span><span>2</span></span></span> · <span class="mix">1<span class="fr"><span>3</span><span>5</span></span></span></span> &nbsp; <span class="nb">b) <span class="mix">1<span class="fr"><span>1</span><span>6</span></span></span> · 3</span> &nbsp; <span class="nb">c) <span class="mix">3<span class="fr"><span>1</span><span>3</span></span></span> · <span class="mix">2<span class="fr"><span>1</span><span>4</span></span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>5</span><span>2</span></span> · <span class="fr"><span>8</span><span>5</span></span> = <span class="fr"><span>40</span><span>10</span></span> = <b>4</b></div><div class="vrow">b) <span class="fr"><span>7</span><span>6</span></span> · <span class="fr"><span>3</span><span>1</span></span> = <span class="fr"><span>21</span><span>6</span></span> = <span class="fr"><span>7</span><span>2</span></span> = <b><span class="mix">3<span class="fr"><span>1</span><span>2</span></span></span></b></div><div class="vrow">c) <span class="fr"><span>10</span><span>3</span></span> · <span class="fr"><span>9</span><span>4</span></span> = <span class="fr"><span>90</span><span>12</span></span> = <span class="fr"><span>15</span><span>2</span></span> = <b><span class="mix">7<span class="fr"><span>1</span><span>2</span></span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s11">
+      <h2>Step 11: Dividing</h2>
+      <p><span class="fr"><span>3</span><span>4</span></span> ÷ <span class="fr"><span>1</span><span>8</span></span> asks: <strong>how often does</strong> <span class="fr"><span>1</span><span>8</span></span> <strong>fit</strong> into <span class="fr"><span>3</span><span>4</span></span>?</p>
+      <p>To calculate, flip the <strong>second</strong> fraction. That is the <strong>reciprocal</strong>. Then multiply.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> ÷ <span class="fr"><span><span class="ss">c</span></span><span><span class="ss">d</span></span></span> = <span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> · <span class="fr"><span><span class="ss">d</span></span><span><span class="ss">c</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div class="two-k"><div>
+            <div class="knob-head"><label for="z8-a" class="zz">1st top</label><input type="number" id="z8-a" value="3" min="1" max="8" step="1"></div>
+            <input type="range" id="z8-a-r" min="1" max="8" step="1" value="3" aria-label="1st top">
+          </div><div>
+            <div class="knob-head"><label for="z8-c" class="ss">2nd top</label><input type="number" id="z8-c" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="z8-c-r" min="1" max="8" step="1" value="1" aria-label="2nd top">
+          </div><div>
+            <div class="knob-head"><label for="z8-b" class="zz">1st bottom</label><input type="number" id="z8-b" value="4" min="2" max="8" step="1"></div>
+            <input type="range" id="z8-b-r" min="2" max="8" step="1" value="4" aria-label="1st bottom">
+          </div><div>
+            <div class="knob-head"><label for="z8-d" class="ss">2nd bottom</label><input type="number" id="z8-d" value="8" min="2" max="8" step="1"></div>
+            <input type="range" id="z8-d-r" min="2" max="8" step="1" value="8" aria-label="2nd bottom">
+          </div></div>
+        </div>
+        <div><svg class="fig" id="z8-fig" role="img" aria-label="The first fraction on top, below how often the second one fits"></svg><div class="calc-out" id="z8-out" aria-live="polite"></div></div>
+      </div><p><strong>By a whole number:</strong> write the invisible one, then you can see the reciprocal straight away: <span class="fr"><span>3</span><span>5</span></span> ÷ 2 = <span class="fr"><span>3</span><span>5</span></span> ÷ <span class="fr"><span>2</span><span>1</span></span> = <span class="fr"><span>3</span><span>5</span></span> · <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>3</span><span>10</span></span>.</p>
+      <div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) <span class="fr"><span>2</span><span>5</span></span> ÷ <span class="fr"><span>3</span><span>4</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>4</span><span>5</span></span> ÷ 2</span> &nbsp; <span class="nb">c) 6 ÷ <span class="fr"><span>2</span><span>3</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>2</span><span>5</span></span> · <span class="fr"><span>4</span><span>3</span></span> = <b><span class="fr"><span>8</span><span>15</span></span></b></div><div class="vrow">b) <span class="fr"><span>4</span><span>5</span></span> · <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>4</span><span>10</span></span> = <b><span class="fr"><span>2</span><span>5</span></span></b></div><div class="vrow">c) 6 · <span class="fr"><span>3</span><span>2</span></span> = <span class="fr"><span>18</span><span>2</span></span> = <b>9</b></div></div>
+      </div>
+    </section>
+
+    <div class="bd-part"><i aria-hidden="true">C</i>Converting</div>
+
+    <section id="s12">
+      <h2>Step 12: Turning a decimal into a fraction</h2>
+      <p>After the point come <strong class="t1">tenths</strong>, then <strong class="t2">hundredths</strong>, then thousandths. So a decimal is a fraction with 10, 100 or 1000 at the bottom.</p>
+      <p><strong>As many digits after the point, as many zeros at the bottom.</strong> Then simplify.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z9-v-r" class="kk">Decimal</label><output id="z9-v" for="z9-v-r"></output></div>
+            <input type="range" id="z9-v-r" min="1" max="99" step="1" value="35">
+          </div>
+          <p class="hint">The whole square is 1. A column is one tenth, a box is one hundredth.</p>
+        </div>
+        <div><svg class="fig" id="z9-fig" role="img" aria-label="Square of 100 boxes, partly coloured"></svg><div class="calc-out" id="z9-out" aria-live="polite"></div></div>
+      </div><table class="cmp"><tr><th>Decimal</th><th>Fraction</th><th>Simplified</th></tr><tr><td>0.7</td><td><span class="fr"><span>7</span><span>10</span></span></td><td class="f">not possible</td></tr><tr><td>0.37</td><td><span class="fr"><span>37</span><span>100</span></span></td><td class="f">not possible</td></tr><tr><td>0.375</td><td><span class="fr"><span>375</span><span>1000</span></span></td><td class="f"><span class="fr"><span>3</span><span>8</span></span></td></tr><tr><td>1.25</td><td><span class="fr"><span>125</span><span>100</span></span></td><td class="f"><span class="fr"><span>5</span><span>4</span></span> = <span class="mix">1<span class="fr"><span>1</span><span>4</span></span></span></td></tr></table><div class="task">
+        <p><strong>Task:</strong> Write as a fraction and simplify: <span class="nb">a) 0.6</span> &nbsp; <span class="nb">b) 0.45</span> &nbsp; <span class="nb">c) 2.125</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>6</span><span>10</span></span> = <b><span class="fr"><span>3</span><span>5</span></span></b></div><div class="vrow">b) <span class="fr"><span>45</span><span>100</span></span> = <b><span class="fr"><span>9</span><span>20</span></span></b></div><div class="vrow">c) <span class="fr"><span>2125</span><span>1000</span></span> = <b><span class="fr"><span>17</span><span>8</span></span></b> = <b><span class="mix">2<span class="fr"><span>1</span><span>8</span></span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s13">
+      <h2>Step 13: Turning a fraction into a decimal</h2>
+      <p><strong>Way 1:</strong> expand so that the bottom is 10, 100 or 1000. That is quick, but not always possible.</p>
+      <p><strong>Way 2:</strong> the fraction bar means divided by. Divide top by bottom. That always works.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="zz">a</span> ÷ <span class="nn">b</span></span></div><div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z10-a" class="zz">Numerator</label><input type="number" id="z10-a" value="3" min="1" max="12" step="1"></div>
+            <input type="range" id="z10-a-r" min="1" max="12" step="1" value="3" aria-label="Numerator">
+          </div><div>
+            <div class="knob-head"><label for="z10-b" class="nn">Denominator</label><input type="number" id="z10-b" value="8" min="2" max="12" step="1"></div>
+            <input type="range" id="z10-b-r" min="2" max="12" step="1" value="8" aria-label="Denominator">
+          </div>
+          <div class="bd-btns"><button type="button" class="chip" id="z10-next">Next digit</button><button type="button" class="chip" id="z10-all">Show all</button></div>
+          <p class="hint">Try <span class="fr"><span>1</span><span>3</span></span> and <span class="fr"><span>5</span><span>6</span></span> too: those decimals never end. The bar over the digits marks the <strong>recurring</strong> part. Some write a dot instead.</p>
+        </div>
+        <div><div class="calc-out" id="z10-out" aria-live="polite"></div></div>
+      </div><p><strong>You should know these by heart:</strong></p><ul class="bd-know"><li><span class="fr"><span>1</span><span>2</span></span> = 0.5</li><li><span class="fr"><span>1</span><span>4</span></span> = 0.25</li><li><span class="fr"><span>3</span><span>4</span></span> = 0.75</li><li><span class="fr"><span>1</span><span>5</span></span> = 0.2</li><li><span class="fr"><span>1</span><span>8</span></span> = 0.125</li><li><span class="fr"><span>1</span><span>10</span></span> = 0.1</li><li><span class="fr"><span>1</span><span>100</span></span> = 0.01</li><li><span class="fr"><span>1</span><span>3</span></span> = 0.<span class="per">3</span></li><li><span class="fr"><span>2</span><span>3</span></span> = 0.<span class="per">6</span></li></ul><div class="task">
+        <p><strong>Task:</strong> As a decimal: <span class="nb">a) <span class="fr"><span>7</span><span>20</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>5</span><span>8</span></span></span> &nbsp; <span class="nb">c) <span class="fr"><span>4</span><span>9</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>7 · 5</span><span>20 · 5</span></span> = <span class="fr"><span>35</span><span>100</span></span> = <b>0.35</b></div><div class="vrow">b) 5 ÷ 8 = <b>0.625</b></div><div class="vrow">c) 4 ÷ 9 = 0.444… = <b>0.<span class="per">4</span></b></div></div>
+      </div>
+    </section>
+
+    <div class="bd-part"><i aria-hidden="true">D</i>Calculating with decimals</div>
+
+    <section id="s14">
+      <h2>Step 14: Times and divided by 10, 100, 1000</h2>
+      <p>No calculating here, just <strong>move the point</strong>. The zeros tell you how many places.</p>
+      <p><strong>Times</strong>: the number gets bigger, the point moves to the <strong>right</strong>. <strong>Divided</strong>: the number gets smaller, the point moves to the <strong>left</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <strong>Number</strong>
+          <div class="bd-btns" id="z11-num"><button type="button" class="chip" data-n="375|2" aria-pressed="true">3.75</button><button type="button" class="chip" data-n="6|1" aria-pressed="false">0.6</button><button type="button" class="chip" data-n="12|0" aria-pressed="false">12</button><button type="button" class="chip" data-n="48|3" aria-pressed="false">0.048</button></div>
+          <div class="seg" id="z11-op" role="group" aria-label="Choice"><button type="button" data-v="t" aria-pressed="true">times</button><button type="button" data-v="d" aria-pressed="false">divided by</button></div><div class="seg seg3" id="z11-k" role="group" aria-label="Choice"><button type="button" data-v="1" aria-pressed="true">10</button><button type="button" data-v="2" aria-pressed="false">100</button><button type="button" data-v="3" aria-pressed="false">1000</button></div>
+        </div>
+        <div><svg class="fig" id="z11-fig" role="img" aria-label="Digits with old and new decimal point"></svg><div class="calc-out" id="z11-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) 0.52 · 100</span> &nbsp; <span class="nb">b) 7.4 ÷ 10</span> &nbsp; <span class="nb">c) 3.1 · 1000</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <b>52</b></div><div class="vrow">b) <b>0.74</b></div><div class="vrow">c) <b>3100</b></div></div>
+      </div>
+    </section>
+
+    <section id="s15">
+      <h2>Step 15: Adding and subtracting decimals</h2>
+      <p>Write <strong>point under point</strong>. Then tenths are under tenths and hundredths under hundredths. Fill empty places at the end with <span class="nn">0</span>.</p>
+      <p>It is the same idea as the common denominator: 0.5 = 0.50 means <span class="fr"><span>5</span><span>10</span></span> = <span class="fr"><span>50</span><span>100</span></span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="z12-op" role="group" aria-label="Choice"><button type="button" data-v="p" aria-pressed="true">plus</button><button type="button" data-v="m" aria-pressed="false">minus</button></div><div><label for="z12-a">First number</label><input type="text" id="z12-a" value="12.5" autocomplete="off" inputmode="decimal"></div><div><label for="z12-b">Second number</label><input type="text" id="z12-b" value="3.78" autocomplete="off" inputmode="decimal"></div>
+        </div>
+        <div><div class="calc-out" id="z12-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) 4.08 + 0.9</span> &nbsp; <span class="nb">b) 10 − 2.35</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) 4.08 + 0.90 = <b>4.98</b></div><div class="vrow">b) 10.00 − 2.35 = <b>7.65</b></div></div>
+      </div>
+    </section>
+
+    <section id="s16">
+      <h2>Step 16: Multiplying decimals</h2>
+      <p>First calculate <strong>without the point</strong>. Then count the digits after the point in <strong>both</strong> numbers together. The answer has that many.</p>
+      <p>Why? 0.3 · 0.4 is <span class="fr"><span>3</span><span>10</span></span> · <span class="fr"><span>4</span><span>10</span></span> = <span class="fr"><span>12</span><span>100</span></span>, so 0.12.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z13-a-r" class="zz">First number (columns)</label><output id="z13-a" for="z13-a-r"></output></div>
+            <input type="range" id="z13-a-r" min="1" max="10" step="1" value="3">
+          </div><div>
+            <div class="knob-head"><label for="z13-b-r" class="ss">Second number (rows)</label><output id="z13-b" for="z13-b-r"></output></div>
+            <input type="range" id="z13-b-r" min="1" max="10" step="1" value="4">
+          </div>
+          <p class="hint">Multiplying by a number below 1 makes the result <strong>smaller</strong>.</p>
+        </div>
+        <div><svg class="fig" id="z13-fig" role="img" aria-label="Square of 100 boxes, overlap in purple"></svg><div class="calc-out" id="z13-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) 1.2 · 0.7</span> &nbsp; <span class="nb">b) 2.5 · 0.04</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) 12 · 7 = 84, 2 digits in total: <b>0.84</b></div><div class="vrow">b) 25 · 4 = 100, 3 digits in total: 0.100 = <b>0.1</b></div></div>
+      </div>
+    </section>
+
+    <section id="s17">
+      <h2>Step 17: Dividing decimals</h2>
+      <p>The <strong>second</strong> number must not have a point. So multiply <strong>both</strong> numbers by 10, 100 or 1000. The answer does not change.</p>
+      <p>That is just expanding: <span class="fr"><span>1.2</span><span>0.3</span></span> = <span class="fr"><span>1.2 · 10</span><span>0.3 · 10</span></span> = <span class="fr"><span>12</span><span>3</span></span> = 4.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z14-a-r" class="zz">You have</label><output id="z14-a" for="z14-a-r"></output></div>
+            <input type="range" id="z14-a-r" min="1" max="30" step="1" value="12">
+          </div><div>
+            <div class="knob-head"><label for="z14-b-r" class="ss">divided by</label><output id="z14-b" for="z14-b-r"></output></div>
+            <input type="range" id="z14-b-r" min="1" max="20" step="1" value="3">
+          </div>
+        </div>
+        <div><svg class="fig" id="z14-fig" role="img" aria-label="Bar and how often the second piece fits"></svg><div class="calc-out" id="z14-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> <span class="nb">a) 3.6 ÷ 0.4</span> &nbsp; <span class="nb">b) 4.5 ÷ 0.05</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) both times 10: 36 ÷ 4 = <b>9</b></div><div class="vrow">b) both times 100: 450 ÷ 5 = <b>90</b></div></div>
+      </div>
+    </section>
+
+    <div class="bd-part"><i aria-hidden="true">E</i>Use it and practise</div>
+
+    <section id="s18">
+      <h2>Step 18: Word problems</h2>
+      <p>With fractions, the word <strong>“of”</strong> means <strong>times</strong>: <span class="fr"><span>3</span><span>8</span></span> of 24 children is <span class="fr"><span>3</span><span>8</span></span> · 24.</p>
+      <p>Two steps make it easy: first work out <strong>one</strong> part, then <strong>times</strong> the number of parts.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z15-g" class="">The whole</label><input type="number" id="z15-g" value="24" min="2" max="100" step="1"></div>
+            <input type="range" id="z15-g-r" min="2" max="100" step="1" value="24" aria-label="The whole">
+          </div><div>
+            <div class="knob-head"><label for="z15-a" class="zz">Numerator</label><input type="number" id="z15-a" value="3" min="1" max="10" step="1"></div>
+            <input type="range" id="z15-a-r" min="1" max="10" step="1" value="3" aria-label="Numerator">
+          </div><div>
+            <div class="knob-head"><label for="z15-b" class="nn">Denominator</label><input type="number" id="z15-b" value="8" min="2" max="10" step="1"></div>
+            <input type="range" id="z15-b-r" min="2" max="10" step="1" value="8" aria-label="Denominator">
+          </div>
+        </div>
+        <div><svg class="fig" id="z15-fig" role="img" aria-label="Bar split into equal parts, each with its value"></svg><div class="calc-out" id="z15-out" aria-live="polite"></div></div>
+      </div><div class="bd-tasks"><div class="task">
+        <p><strong>Task:</strong> Lena eats <span class="fr"><span>1</span><span>4</span></span> of the pizza, Max <span class="fr"><span>3</span><span>8</span></span>. How much is left?</p>
+        <div class="calc-out" data-reveal><div class="vrow">Eaten: <span class="fr"><span>2</span><span>8</span></span> + <span class="fr"><span>3</span><span>8</span></span> = <span class="fr"><span>5</span><span>8</span></span></div><div class="vrow">Left: <span class="fr"><span>8</span><span>8</span></span> − <span class="fr"><span>5</span><span>8</span></span> = <b><span class="fr"><span>3</span><span>8</span></span></b></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> A bottle holds <span class="fr"><span>3</span><span>4</span></span> litre of juice. How many <span class="fr"><span>1</span><span>8</span></span> litre glasses can you fill?</p>
+        <div class="calc-out" data-reveal><div class="vrow"><span class="fr"><span>3</span><span>4</span></span> ÷ <span class="fr"><span>1</span><span>8</span></span> = <span class="fr"><span>3</span><span>4</span></span> · <span class="fr"><span>8</span><span>1</span></span> = <span class="fr"><span>24</span><span>4</span></span> = <b>6</b> glasses</div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> You buy 3 notebooks at €1.45 each and a pen for €0.90. You pay with €10. How much change do you get?</p>
+        <div class="calc-out" data-reveal><div class="vrow">3 · 1.45 = 4.35</div><div class="vrow">4.35 + 0.90 = 5.25</div><div class="vrow">10.00 − 5.25 = <b>4.75 €</b></div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> Ben runs 0.6 km, Mia runs <span class="fr"><span>5</span><span>8</span></span> km. Who runs further, and by how many metres?</p>
+        <div class="calc-out" data-reveal><div class="vrow"><span class="fr"><span>5</span><span>8</span></span> = 5 ÷ 8 = 0.625</div><div class="vrow">0.625 − 0.600 = 0.025 km</div><div class="vrow"><b>Mia</b> runs <b>25 m</b> further.</div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> A rope is 4.5 m long. You cut pieces of 0.75 m. How many do you get?</p>
+        <div class="calc-out" data-reveal><div class="vrow">4.5 ÷ 0.75 = 450 ÷ 75 = <b>6</b> pieces</div></div>
+      </div><div class="task">
+        <p><strong>Task:</strong> <span class="fr"><span>2</span><span>3</span></span> of the pocket money is €18. How much is all of it?</p>
+        <div class="calc-out" data-reveal><div class="vrow">2 parts are €18, so 1 part is 18 ÷ 2 = €9.</div><div class="vrow">3 parts: 3 · 9 = <b>€27</b></div></div>
+      </div></div>
+    </section>
+
+    <section id="uebung">
+      <h2>Practice: your turn!</h2>
+      <div class="seg ub-top" id="ub-top" role="group" aria-label="Topic"><button type="button" data-v="mix" aria-pressed="true">Mixed</button><button type="button" data-v="kuerz" aria-pressed="false">Simplify</button><button type="button" data-v="nenner" aria-pressed="false">Denominators</button><button type="button" data-v="pm" aria-pressed="false">Plus, minus</button><button type="button" data-v="zahl" aria-pressed="false">Number × fraction</button><button type="button" data-v="gem" aria-pressed="false">Mixed numbers</button><button type="button" data-v="md" aria-pressed="false">Times, divide</button><button type="button" data-v="um" aria-pressed="false">Convert</button><button type="button" data-v="dez" aria-pressed="false">Decimals</button></div>
+      <p class="pq-q" id="ub-q" aria-live="polite"></p>
+      <form class="ub-form" id="ub-form"><input type="text" id="ub-in" aria-label="Your answer" autocomplete="off" autocapitalize="off"><button type="submit" class="btn btn-small" id="ub-ok">Check</button></form>
+      <p class="pq-fb" id="ub-fb" aria-live="polite"></p>
+      <div class="pq-foot"><button type="button" class="btn btn-small" id="ub-new">Next question</button><span class="hint" id="ub-score"></span></div>
+      <p class="hint">Write fractions with /: 3/4. Mixed numbers with a space: 1&nbsp;3/4. After your first mistake you get a hint.</p>
+    </section>
+
+    <section id="rechner">
+      <h2>Fraction calculator with working</h2>
+      <div class="calc three">
+        <div><label for="bc-a">First number</label><input type="text" id="bc-a" value="1 3/4" autocomplete="off"></div>
+        <div><label for="bc-op">Operation</label><select id="bc-op"><option value="p">+</option><option value="m">−</option><option value="t" selected>·</option><option value="d">÷</option></select></div>
+        <div><label for="bc-b">Second number</label><input type="text" id="bc-b" value="2 2/3" autocomplete="off"></div>
+      </div>
+      <div class="calc-steps calc-out" id="bc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Write fractions with /: 3/4. Mixed numbers with a space: 1&nbsp;3/4. Whole numbers work too, the calculator then writes the invisible one.</p>
+    </section>
+
+    <section>
+      <h2>Calculator: convert fractions and decimals</h2>
+      <div class="calc"><div><label for="ur-in">Fraction or decimal</label><input type="text" id="ur-in" value="0.35" autocomplete="off"></div></div>
+      <div class="calc-steps calc-out" id="ur-out" aria-live="polite" data-reveal></div>
+    </section>
+
+    <section>
+      <h2>Calculator: working with decimals</h2>
+      <div class="calc three">
+        <div><label for="dr-a">First number</label><input type="text" id="dr-a" value="4.5" autocomplete="off" inputmode="decimal"></div>
+        <div><label for="dr-op">Operation</label><select id="dr-op"><option value="p">+</option><option value="m">−</option><option value="t">·</option><option value="d" selected>÷</option></select></div>
+        <div><label for="dr-b">Second number</label><input type="text" id="dr-b" value="0.75" autocomplete="off" inputmode="decimal"></div>
+      </div>
+      <div class="calc-steps calc-out" id="dr-out" aria-live="polite" data-reveal></div>
+    </section>
+
+    <section id="blick">
+      <h2>Everything at a glance</h2>
+      <table class="cmp"><tr><th>Example</th><th>How it works</th></tr><tr><td><span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>2</span><span>8</span></span></td><td>Expand: top and bottom times the same number</td></tr><tr><td><span class="fr"><span>6</span><span>8</span></span> = <span class="fr"><span>3</span><span>4</span></span></td><td>Simplify: top and bottom divided by the same number</td></tr><tr><td><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>5</span><span>6</span></span></td><td>Plus and minus: common denominator, then only the numerators</td></tr><tr><td>2 = <span class="fr"><span>2</span><span>1</span></span></td><td>Under every whole number there is an invisible one</td></tr><tr><td>3 · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span>6</span><span>7</span></span></td><td>Number times fraction: the number belongs on top</td></tr><tr><td><span class="fr"><span>2</span><span>3</span></span> · <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>8</span><span>15</span></span></td><td>Fraction times fraction: top times top, bottom times bottom</td></tr><tr><td><span class="mix">1<span class="fr"><span>1</span><span>2</span></span></span> · <span class="mix">1<span class="fr"><span>1</span><span>3</span></span></span> = <span class="fr"><span>3</span><span>2</span></span> · <span class="fr"><span>4</span><span>3</span></span> = 2</td><td>Mixed numbers: first turn into fractions, then times</td></tr><tr><td><span class="fr"><span>2</span><span>3</span></span> ÷ <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>10</span><span>12</span></span> = <span class="fr"><span>5</span><span>6</span></span></td><td>Divide: flip the second fraction, then multiply</td></tr><tr><td>0.35 = <span class="fr"><span>35</span><span>100</span></span></td><td>As many digits after the point, as many zeros at the bottom</td></tr><tr><td><span class="fr"><span>3</span><span>8</span></span> = 3 ÷ 8 = 0.375</td><td>Top divided by bottom</td></tr><tr><td>1.5 + 0.25 = 1.75</td><td>Point under point</td></tr><tr><td>0.3 · 0.4 = 0.12</td><td>Calculate without the point, then count the digits</td></tr><tr><td>1.2 ÷ 0.3 = 12 ÷ 3</td><td>Multiply both by 10 until the second one has no point</td></tr></table>
+    </section>
+
+    <section>
+      <h2>Common mistakes</h2>
+      <ul class="mistakes">
+        <li>Calculating <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>2</span><span>5</span></span>. Denominators are <strong>never</strong> added, correct is <span class="fr"><span>5</span><span>6</span></span>.</li>
+        <li>Calculating 3 · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span>6</span><span>21</span></span>. The number <strong>only goes on top</strong>, correct is <span class="fr"><span>6</span><span>7</span></span>.</li>
+        <li>Calculating <span class="mix">1<span class="fr"><span>1</span><span>2</span></span></span> · <span class="mix">2<span class="fr"><span>1</span><span>3</span></span></span> = <span class="mix">2<span class="fr"><span>1</span><span>6</span></span></span>, so whole times whole and fraction times fraction. Correct: <span class="fr"><span>3</span><span>2</span></span> · <span class="fr"><span>7</span><span>3</span></span> = <span class="fr"><span>7</span><span>2</span></span> = <span class="mix">3<span class="fr"><span>1</span><span>2</span></span></span>.</li>
+        <li>Looking for a common denominator when multiplying. You only need it for plus and minus.</li>
+        <li>Writing <span class="fr"><span>1</span><span>4</span></span> = 1.4. The fraction bar is not a decimal point, correct is 1 ÷ 4 = 0.25.</li>
+        <li>Thinking 0.35 is bigger than 0.4 because 35 is bigger than 4. Fill up: 0.35 and 0.<strong>40</strong>.</li>
+        <li>Lining up 2.5 + 0.13 on the right. Always <strong>point under point</strong>.</li>
+        <li>Calculating 0.3 · 0.4 = 1.2. There are 2 digits in total, so 0.12.</li>
+        <li>Moving the point in only <strong>one</strong> number when dividing. It has to be both.</li>
+      </ul>
+      <p class="hint">Continue with <a href="bruchrechnen.html">part 2: numbers next to a fraction, mixed numbers and brackets</a> or with <a href="prozentrechnen.html">percentages</a>.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> In the 60‑second <strong>mental maths sprint</strong> you practise fractions. How many can you get?</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../handy.js"></script>
+<script src="../reveal.js"></script>
+<script src="../brueche-dezimalzahlen.js"></script>
+<script src="../bruch-rechner.js"></script>
+</body>
+</html>
