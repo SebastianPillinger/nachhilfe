@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoom into the Newton fractal – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Fly into the Newton fractal: colourful, intertwined chains, magnified up to 10²⁵⁰ times. Move the solutions and watch the picture change live. Free, no sign-up.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/newton-fraktal.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/newton-fraktal.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../newton-fraktal.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth kreise apfel newton">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#funktionen">&larr; Learning tools: Functions</a>
+    <h1>Zoom into the Newton fractal</h1>
+    <p class="lead">Colourful chains made of ever smaller chains. They appear when you solve an equation by guessing.</p>
+
+    <section aria-label="Zoom into the Newton fractal">
+      <div class="kz-stage ap-stage" id="nf-stage">
+        <canvas id="nf-canvas" role="img" tabindex="0"></canvas>
+        <canvas id="nf-over" aria-hidden="true"></canvas>
+        <p class="ap-zoom" id="nf-zoom"></p>
+        <div class="ap-tools">
+          <button type="button" id="nf-full" aria-pressed="false" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+          <button type="button" id="nf-in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" id="nf-out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        </div>
+        <p class="kz-hint" id="nf-hint" role="status" hidden></p>
+      </div>
+      <div class="kz-panel">
+        <p class="ap-cmp" id="nf-info"></p>
+        <div class="kz-btns"><button class="btn" type="button" id="nf-fly">Take off</button><button class="btn btn-secondary" type="button" id="nf-home">Whole picture</button><button class="btn btn-secondary" type="button" id="nf-path" aria-pressed="false">Show the path</button><button class="btn btn-secondary" type="button" id="nf-save">Save picture</button></div>
+        <div class="presets" role="group" aria-label="Shape"><span class="kz-lbl">Shape:</span><button type="button" class="chip" data-shape="drei" aria-pressed="true">3 colours</button><button type="button" class="chip" data-shape="vier" aria-pressed="false">4 colours</button><button type="button" class="chip" data-shape="fuenf" aria-pressed="false">5 colours</button><button type="button" class="chip" data-shape="loch" aria-pressed="false">Black holes</button><span class="nf-eq" id="nf-eq" role="status"></span></div>
+        <div class="presets" role="group" aria-label="Destinations"><span class="kz-lbl">Destinations:</span><button type="button" class="chip" data-goal="dreh" aria-pressed="true">Spinning flight</button><button type="button" class="chip" data-goal="kette" aria-pressed="false">Strings of pearls</button><button type="button" class="chip" data-goal="zufall" aria-pressed="false">Surprise me</button></div>
+        <div class="presets" role="group" aria-label="Colours"><span class="kz-lbl">Colours:</span><button type="button" class="chip" data-pal="bunt" aria-pressed="true"><i class="ap-dot nf-bunt"></i>Colourful</button><button type="button" class="chip" data-pal="ozean" aria-pressed="false"><i class="ap-dot nf-ozean"></i>Ocean</button><button type="button" class="chip" data-pal="feuer" aria-pressed="false"><i class="ap-dot nf-feuer"></i>Fire</button><button type="button" class="chip" data-pal="neon" aria-pressed="false"><i class="ap-dot nf-neon"></i>Neon</button></div>
+        <div class="kz-row ap-speed"><label for="nf-speed">Speed</label><input type="range" id="nf-speed" min="0" max="4" step="1" value="1"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What are you looking at?</h2>
+      <p>Many equations cannot simply be rearranged. That is where <strong>Newton's method</strong> helps: you guess a solution and the formula turns it into a better one. Repeat until it fits.</p>
+      <div class="formel">new x = x − f(x) / f ′(x)</div>
+      <ul class="ap-ex">
+        <li><strong>Example x² = 2, first guess 1:</strong> 1 → 1.5 → 1.4167 → 1.4142. Three steps give you √2 to four decimal places.</li>
+      </ul>
+      <p>In the plane of complex numbers, the equation z³ = 1 has <strong>three solutions</strong>, the white dots. Every pixel is one guess:</p>
+      <ul class="ap-ex">
+        <li><strong>Colour:</strong> which solution you end up at.</li>
+        <li><strong>Light and dark:</strong> how many steps it takes.</li>
+        <li><strong>Black:</strong> you never arrive, the numbers keep jumping in circles. Pick “Black holes” to see it.</li>
+      </ul>
+      <p>You would expect three neat slices of cake. But something crazy happens at the edge: <strong>two colours never touch on their own.</strong> Wherever two of them meet, every other colour is already in between. That only works with chains made of chains made of chains, infinitely deep. Shapes like this are called <strong>fractals</strong>.</p>
+      <p class="hint">Everything is calculated live on your device. f ′ is the derivative, which you can practise with the <a href="ableitungsregeln.html">differentiation rules</a>. Another fractal to fly into: the <a href="apfelmaennchen.html">Mandelbrot set</a>.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Quick break?</strong> In the 60‑second <strong>mental maths sprint</strong> you practise square numbers. How many can you get?</p><a class="btn btn-small" href="spiele.html#sprint-quadrate">Play now</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../newton-kern.js"></script>
+<script src="../newton-fraktal.js"></script>
+</body>
+</html>

@@ -2161,6 +2161,16 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 @media (min-width: 1060px) { .kz-teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; } .kz-teasers .kz-teaser { flex-wrap: wrap; gap: .7rem 1.1rem; padding: 1rem 1.2rem 1.1rem; } .kz-teasers .kz-teaser .btn { width: 100%; text-align: center; margin-top: auto; } }
 @media (max-width: 560px) { .kz-teaser > img { width: 84px; height: 78px; } }
 
+/* Newton-Fraktal (nutzt die Bühne von .apfel) */
+.newton #nf-over { position: absolute; inset: 0; pointer-events: none; }
+.newton canvas.grab { cursor: grab; } .newton canvas.path { cursor: crosshair; }
+.newton .ap-cmp { min-height: 1.7em; max-width: none; }
+.newton #nf-path[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.newton .nf-eq { margin-left: .4rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.newton .nf-bunt { background: linear-gradient(90deg, #e5304c 33%, #1f86e8 33% 66%, #f7a81b 66%); } .newton .nf-ozean { background: linear-gradient(90deg, #0f57b8 33%, #12a5a0 33% 66%, #5a6cf0 66%); }
+.newton .nf-feuer { background: linear-gradient(90deg, #c81e1e 33%, #f27a12 33% 66%, #a0186a 66%); } .newton .nf-neon { background: linear-gradient(90deg, #d01cf0 33%, #00b4f5 33% 66%, #ff2f8b 66%); }
+@media (max-width: 560px) { .newton .ap-cmp { min-height: 3.2em; } .newton .nf-eq { flex-basis: 100%; margin-left: 0; } }
+
 /* Stimme sichtbar machen (nutzt die Bühne von .kreise) */
 .stimme .kz-stage { height: clamp(320px, 46vh, 460px); background: #071220; }
 .stimme canvas { cursor: default; }
