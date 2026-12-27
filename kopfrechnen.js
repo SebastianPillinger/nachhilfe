@@ -151,7 +151,7 @@
     quadrate: [['gleichungen-quadratisch.html', EN ? 'Quadratic equations' : 'Quadratische Gleichungen'], ['binomische-formeln.html', EN ? 'Binomial formulas' : 'Binomische Formeln'], ['potenzregeln.html', EN ? 'Laws of exponents' : 'Potenzregeln'], ['pythagoras.html', EN ? 'Pythagorean theorem' : 'Satz des Pythagoras'], ['pythagoras-raum.html', EN ? 'Pythagoras in 3D' : 'Pythagoras im Raum'], ['binaersystem.html', EN ? 'Binary system' : 'Binärsystem'], ['ober-und-untersumme.html', EN ? 'Lower and upper sums' : 'Unter- und Obersumme']],
     plusminus: [['gleichungen.html', EN ? 'Equations' : 'Gleichungen'], ['dezimalsystem.html', EN ? 'Decimal system' : 'Dezimalsystem']],
     geteilt: [['gleichungen-mal-dividiert.html', EN ? 'Equations: times and divide' : 'Gleichungen: mal und dividiert'], ['geschwindigkeit.html', EN ? 'Speed' : 'Geschwindigkeit'], ['bewegungsaufgaben.html', EN ? 'Motion problems' : 'Bewegungsaufgaben']],
-    brueche: [['bruchrechnen.html', EN ? 'Fractions' : 'Bruchrechnen'], ['gleichungen-brueche.html', EN ? 'Equations with fractions' : 'Gleichungen mit Brüchen']],
+    brueche: [['brueche-dezimalzahlen.html', EN ? 'Fractions and decimals' : 'Brüche und Dezimalzahlen'], ['bruchrechnen.html', EN ? 'Number next to a fraction' : 'Zahl neben dem Bruch'], ['gleichungen-brueche.html', EN ? 'Equations with fractions' : 'Gleichungen mit Brüchen']],
     einmaleins: [['herausheben.html', EN ? 'Factoring out' : 'Herausheben'], ['ableitungsregeln.html', EN ? 'Differentiation rules' : 'Ableitungsregeln']]
   };
 

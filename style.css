@@ -2289,3 +2289,50 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 }
 /* Fünf Einladungen: die erste geht über die ganze Breite */
 @media (min-width: 1060px) { .kz-teasers .kz-teaser:first-child:nth-last-child(odd) { grid-column: 1 / -1; flex-wrap: nowrap; } .kz-teasers .kz-teaser:first-child:nth-last-child(odd) .btn { width: auto; margin: 0; } }
+
+/* Brüche und Dezimalzahlen (nutzt .bruch): Zehntel violett, Hundertstel pink wie im Dezimalsystem */
+.bd { --t1: #7048e8; --t2: #c2255c; }
+:root[data-theme="dark"] .bd { --t1: #b197fc; --t2: #f783ac; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bd { --t1: #b197fc; --t2: #f783ac; } }
+.bd .t1 { color: var(--t1); font-weight: 800; } .bd .t2 { color: var(--t2); font-weight: 800; }
+.bd .bd-plan { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; list-style: none; margin: 1.8rem 0 0; padding: 0; }
+.bd .bd-plan li { background: var(--bg-soft); border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: 12px; padding: .7rem .8rem; }
+.bd .bd-plan strong { display: block; color: var(--primary); line-height: 1.25; margin-bottom: .35rem; }
+.bd .bd-plan a { display: block; padding: .28rem 0; font-size: .92rem; line-height: 1.3; }
+.bd .bd-part { display: flex; align-items: center; gap: .7rem; margin: 3.2rem 0 -1rem; font-size: 1.25rem; font-weight: 800; }
+.bd .bd-part i { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-style: normal; }
+.bd .viz > div > .calc-out { max-width: 640px; margin: 1rem auto 0; } .bd .viz > div > .calc-out:first-child { margin-top: 0; }
+.bd .viz + .task { margin-top: 1.4rem; }
+.bd .seg3 { grid-template-columns: repeat(3, 1fr); } .bd .seg4 { grid-template-columns: repeat(4, 1fr); } .bd .panel .seg4 button { font-size: .84rem; padding: 0 .1rem; }
+.bd .fig { user-select: none; -webkit-user-select: none; }
+.bd .fig .tap { cursor: pointer; } .bd .fig .tap:hover { opacity: .8; }
+.bd .fig .ax { stroke: var(--text); stroke-width: 2; fill: none; } .bd .fig .hop { stroke: var(--pa); stroke-width: 2.5; fill: none; }
+.bd .fig .hopr { stroke: var(--red); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bd .fig .sf { font-size: 16px; font-weight: 700; } .bd .fig .sfl { stroke: currentColor; stroke-width: 1.6; }
+.bd .fig .sf.mut { font-size: 13px; fill: var(--muted); font-weight: 500; } .bd .fig .sf.cz { fill: var(--pa); font-weight: 800; }
+.bd .fig .knife { stroke: var(--pv); stroke-width: 2.4; } .bd .fig .eq { font-size: 30px; font-weight: 800; }
+.bd .fig .meet { stroke: var(--pv); stroke-width: 4; } .bd .fig .meett { fill: var(--pv); font-size: 20px; font-weight: 800; }
+.bd .fig .cntd { font-size: 16px; font-weight: 700; fill: var(--muted); }
+.bd .fig .brk { stroke: var(--text); stroke-width: 2; fill: none; } .bd .fig .brk.b1 { stroke: var(--pa); }
+.bd .fig .d1 { fill: var(--t1); } .bd .fig .d2 { fill: var(--t2); } .bd .fig .strip { stroke: var(--text); stroke-width: 1.4; opacity: .5; }
+.bd .fig .dig { fill: var(--surface-2); stroke: var(--border); stroke-width: 2; } .bd .fig .dig.pad { stroke: var(--pb); stroke-dasharray: 5 4; }
+.bd .fig .digt { font-size: 32px; font-weight: 800; } .bd .fig .digt.pad { fill: var(--pb); }
+.bd .fig .com { font-size: 44px; font-weight: 900; fill: var(--red); } .bd .fig .com.old { fill: var(--muted); opacity: .55; } .bd .fig .newl { fill: var(--red); font-weight: 800; }
+.bd .cut { color: var(--pv); font-weight: 800; white-space: nowrap; margin: 0 .25em; } .bd .cut::after { content: " →"; }
+.bd .per { border-top: .1em solid currentColor; padding-top: .02em; }
+.bd .bigr { font-size: 1.25rem; } .bd .bd-steps { border-left: 2px solid var(--border); padding-left: .8rem; margin: .3rem 0; } .bd .bd-steps .vrow { line-height: 1.7; margin: .1rem 0; } .bd .op0 { color: var(--muted); }
+.bd .bd-btns { display: flex; flex-wrap: wrap; gap: .45rem; } .bd .bd-btns .chip:disabled { opacity: .4; cursor: default; background: transparent; color: var(--primary); }
+.bd .bd-btns .chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.bd .bd-aim { margin: 0; font-weight: 700; line-height: 2.2; } .bd .knob-head output { font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bd table.col { border-collapse: collapse; margin: .3rem 0 .6rem; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bd table.col td { width: 1.35em; height: 1.35em; text-align: center; padding: 0; line-height: 1.35; } .bd table.col td.cm { width: .5em; color: var(--red); font-weight: 900; }
+.bd table.col .car td { font-size: .95rem; height: 1.2em; color: var(--pv); } .bd table.col .sum td { border-top: 3px solid var(--text); font-weight: 800; }
+.bd .nb { white-space: nowrap; }
+.bd .bd-know { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .8rem 0 1rem; } .bd .bd-know li { border: 1px solid var(--border); border-radius: 10px; padding: .3rem .8rem; font-weight: 700; background: var(--surface); }
+.bd .bd-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; } .bd .bd-tasks .task { margin: 0; max-width: none; }
+.bd .ub-top { grid-template-columns: repeat(7, auto); max-width: 900px; border-radius: 14px; }
+.bd .ub-form { display: flex; gap: .6rem; max-width: 420px; } .bd .ub-form input { font-size: 1.2rem; } .bd .ub-form .btn { flex: none; } .bd .ub-form .btn:disabled { opacity: .45; }
+@media (max-width: 1000px) { .bd .bd-plan { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } .bd .ub-top { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .bd .bd-tasks { grid-template-columns: minmax(0, 1fr); } .bd .bd-part { margin: 2.2rem .2rem -.7rem; } .bd .bd-plan a { padding: .45rem 0; }
+  .bd .viz > div > .calc-out, .bd .viz > div > .calc-out:first-child { max-width: none; margin: 0 .8rem .8rem; } }
+@media (max-width: 520px) { .bd .bd-plan { grid-template-columns: minmax(0, 1fr); gap: .6rem; } .bd .bd-plan li { display: grid; grid-template-columns: 1fr 1fr; column-gap: .8rem; } .bd .bd-plan strong { grid-column: 1 / -1; margin-bottom: 0; } }

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brüche und Dezimalzahlen einfach erklärt: erweitern, kürzen, umwandeln, rechnen – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="Brüche und Dezimalzahlen Schritt für Schritt: Zahlenstrahl, erweitern, kürzen, gemeinsamer Nenner, plus, minus, mal, dividieren und umwandeln. Mit Bildern zum Ausprobieren, Übungen und Rechner.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/brueche-dezimalzahlen.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/brueche-dezimalzahlen.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="bilder/favicon-192.png">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+  <style>@media print { .topbar, .footer, .legal-back { display: none !important; } }</style>
+</head>
+<body class="tool-page">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Mathe &amp; Physik Nachhilfe</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="en/brueche-dezimalzahlen.html" hreflang="en" lang="en" data-set-lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Dunkles Design einschalten" data-label-light="Helles Design einschalten" aria-label="Dunkles Design einschalten" title="Dunkles Design einschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">Alle Lern-Tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek lin zins proz bruch bd">
+  <div class="wrap">
+    <a class="legal-back" href="lern-tools.html#terme">&larr; Lern-Tools: Terme umformen</a>
+    <nav class="series" aria-label="Brüche: alle Teile">
+      <span class="series-title">Brüche</span>
+      <a aria-current="page" href="brueche-dezimalzahlen.html">Teil 1: Brüche und Dezimalzahlen</a><a href="bruchrechnen.html">Teil 2: Zahl neben dem Bruch</a>
+    </nav>
+    <h1>Brüche und Dezimalzahlen: einfach erklärt</h1>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Ein Bruch und eine Dezimalzahl können <strong>dieselbe Zahl</strong> sein, nur anders geschrieben.</p>
+        <p>Hier lernst du beides von Anfang an. Geh die Schritte der Reihe nach durch oder spring direkt zu dem, was du gerade brauchst.</p>
+      </div>
+      <svg viewBox="0 0 340 150" role="img" aria-label="Drei Viertel ist gleich 0,75">
+        <g stroke="var(--surface)" stroke-width="3"><path d="M66 75V15A60 60 0 0 1 126 75Z" fill="var(--pa)"/><path d="M66 75H126A60 60 0 0 1 66 135Z" fill="var(--pa)"/><path d="M66 75V135A60 60 0 0 1 6 75Z" fill="var(--pa)"/><path d="M66 75H6A60 60 0 0 1 66 15Z" fill="color-mix(in srgb, var(--muted) 16%, var(--surface))"/></g>
+        <text x="168" y="66" font-size="40" font-weight="800" text-anchor="middle" style="fill:var(--pa)">3</text><path d="M148 77H188" stroke="currentColor" stroke-width="4"/><text x="168" y="116" font-size="40" font-weight="800" text-anchor="middle" style="fill:var(--pb)">4</text>
+        <text x="212" y="90" font-size="36" font-weight="800" text-anchor="middle">=</text><text x="282" y="91" font-size="42" font-weight="800" text-anchor="middle">0,75</text>
+      </svg>
+    </div>
+
+    <ol class="bd-plan"><li><strong>A Brüche darstellen</strong><a href="#s1">1. Flächen und Strecken</a><a href="#s2">2. Zahlenstrahl</a></li><li><strong>B Rechnen mit Brüchen</strong><a href="#s3">3. Erweitern</a><a href="#s4">4. Kürzen</a><a href="#s5">5. Gemeinsamer Nenner</a><a href="#s6">6. Plus und minus</a><a href="#s7">7. Mal</a><a href="#s8">8. Dividieren</a></li><li><strong>C Umwandeln</strong><a href="#s9">9. Dezimalzahl → Bruch</a><a href="#s10">10. Bruch → Dezimalzahl</a></li><li><strong>D Rechnen mit Dezimalzahlen</strong><a href="#s11">11. Mal und durch 10, 100</a><a href="#s12">12. Plus und minus</a><a href="#s13">13. Mal</a><a href="#s14">14. Dividieren</a></li><li><strong>E Anwenden und üben</strong><a href="#s15">15. Sachbeispiele</a><a href="#uebung">Übung</a><a href="#rechner">Rechner</a><a href="#blick">Alles auf einen Blick</a></li></ol>
+
+    <div class="bd-part"><i aria-hidden="true">A</i>Brüche darstellen</div>
+
+    <section id="s1">
+      <h2>Schritt 1: Bruchteile von Flächen und Strecken</h2>
+      <p>Teile ein Ganzes in <span class="nn">8</span> <strong>gleich große</strong> Teile und färbe <span class="zz">3</span> davon. Das sind <span class="fr"><span><span class="zz">3</span></span><span><span class="nn">8</span></span></span>, also drei Achtel.</p>
+      <p>Das Ganze kann ein Kreis, ein Rechteck, ein Quadrat oder eine Strecke sein. Der Bruch ist immer derselbe.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg seg4" id="z1-form" role="group" aria-label="Auswahl"><button type="button" data-v="c" aria-pressed="true">Kreis</button><button type="button" data-v="r" aria-pressed="false">Rechteck</button><button type="button" data-v="q" aria-pressed="false">Quadrat</button><button type="button" data-v="l" aria-pressed="false">Strecke</button></div><div>
+            <div class="knob-head"><label for="z1-a" class="zz">Zähler</label><input type="number" id="z1-a" value="3" min="1" max="12" step="1"></div>
+            <input type="range" id="z1-a-r" min="1" max="12" step="1" value="3" aria-label="Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z1-b" class="nn">Nenner</label><input type="number" id="z1-b" value="8" min="2" max="12" step="1"></div>
+            <input type="range" id="z1-b-r" min="2" max="12" step="1" value="8" aria-label="Nenner">
+          </div>
+          <p class="hint">Tipp die Teile im Bild an, um sie zu färben. Es ist egal, welche du nimmst.</p>
+        </div>
+        <div><svg class="fig" id="z1-fig" role="img" aria-label="Form in gleich große Teile geteilt"></svg><div class="calc-out" id="z1-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> Ein Rechteck hat 2 Reihen mit je 5 Kästchen. 7 Kästchen sind blau. Welcher Bruchteil ist blau, welcher nicht?</p>
+        <div class="calc-out" data-reveal><div class="vrow">Insgesamt: 2 · 5 = 10 Kästchen</div><div class="vrow">Blau: <b><span class="fr"><span>7</span><span>10</span></span></b>, nicht blau: <b><span class="fr"><span>3</span><span>10</span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2>Schritt 2: Brüche auf dem Zahlenstrahl</h2>
+      <p>Teile die Strecke von 0 bis 1 in <span class="nn">5</span> gleiche Schritte. Dann geh von 0 aus <span class="zz">3</span> Schritte. Dort liegt <span class="fr"><span><span class="zz">3</span></span><span><span class="nn">5</span></span></span>.</p>
+      <p>Ist der Zähler größer als der Nenner, landest du hinter der 1: <span class="fr"><span>5</span><span>4</span></span> = <span class="mix">1<span class="fr"><span>1</span><span>4</span></span></span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <p class="bd-aim" id="z2-aim" aria-live="polite"></p>
+          <div>
+            <div class="knob-head"><label for="z2-b" class="nn">Nenner (Schritte bis 1)</label><input type="number" id="z2-b" value="4" min="2" max="10" step="1"></div>
+            <input type="range" id="z2-b-r" min="2" max="10" step="1" value="4" aria-label="Nenner (Schritte bis 1)">
+          </div>
+          <div class="bd-btns"><button type="button" class="chip" id="z2-new">Neues Ziel</button></div>
+          <p class="hint">Stell zuerst den Nenner ein, dann zieh den Punkt.</p>
+        </div>
+        <div><svg class="fig" id="z2-fig" role="img" aria-label="Zahlenstrahl von 0 bis 2 mit ziehbarem Punkt"></svg><div class="calc-out" id="z2-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> Zwischen welchen ganzen Zahlen liegt <span class="fr"><span>11</span><span>4</span></span>?</p>
+        <div class="calc-out" data-reveal><div class="vrow"><span class="fr"><span>11</span><span>4</span></span> = 11 : 4 = 2, Rest 3</div><div class="vrow"><span class="fr"><span>11</span><span>4</span></span> = <b><span class="mix">2<span class="fr"><span>3</span><span>4</span></span></span></b>, also zwischen <b>2 und 3</b></div></div>
+      </div>
+    </section>
+
+    <div class="bd-part"><i aria-hidden="true">B</i>Rechnen mit Brüchen</div>
+
+    <section id="s3">
+      <h2>Schritt 3: Erweitern</h2>
+      <p>Schneide jeden Teil in <span class="kk">2</span> Stücke. Dann gibt es doppelt so viele Teile, und doppelt so viele sind blau. Die blaue Fläche bleibt <strong>gleich groß</strong>.</p>
+      <p><strong>Erweitern</strong> heißt: oben und unten mal dieselbe Zahl.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> · <span class="kk">k</span></span><span><span class="nn">b</span> · <span class="kk">k</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z3-a" class="zz">Zähler</label><input type="number" id="z3-a" value="2" min="1" max="6" step="1"></div>
+            <input type="range" id="z3-a-r" min="1" max="6" step="1" value="2" aria-label="Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z3-b" class="nn">Nenner</label><input type="number" id="z3-b" value="3" min="2" max="6" step="1"></div>
+            <input type="range" id="z3-b-r" min="2" max="6" step="1" value="3" aria-label="Nenner">
+          </div><div>
+            <div class="knob-head"><label for="z3-k" class="kk">Schnitte: mal</label><input type="number" id="z3-k" value="2" min="1" max="5" step="1"></div>
+            <input type="range" id="z3-k-r" min="1" max="5" step="1" value="2" aria-label="Schnitte: mal">
+          </div>
+        </div>
+        <div><svg class="fig" id="z3-fig" role="img" aria-label="Zwei gleich große Rechtecke, rechts feiner geteilt"></svg><div class="calc-out" id="z3-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> Erweitere <span class="fr"><span>3</span><span>7</span></span> mit 4. Und: <span class="fr"><span>2</span><span>5</span></span> = <span class="fr"><span>?</span><span>20</span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow"><span class="fr"><span>3 · 4</span><span>7 · 4</span></span> = <b><span class="fr"><span>12</span><span>28</span></span></b></div><div class="vrow">Aus 5 wird 20 mit mal 4, also oben auch: <span class="fr"><span>2 · 4</span><span>5 · 4</span></span> = <b><span class="fr"><span>8</span><span>20</span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>Schritt 4: Kürzen</h2>
+      <p><strong>Kürzen</strong> ist der Weg zurück: oben und unten <strong>durch</strong> dieselbe Zahl. Der Wert bleibt gleich, die Zahlen werden kleiner.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> : <span class="kk">k</span></span><span><span class="nn">b</span> : <span class="kk">k</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <strong>Oben und unten durch:</strong>
+          <div class="bd-btns" id="z4-btns"><button type="button" class="chip" data-k="2">: 2</button><button type="button" class="chip" data-k="3">: 3</button><button type="button" class="chip" data-k="5">: 5</button><button type="button" class="chip" data-k="7">: 7</button></div>
+          <div class="bd-btns"><button type="button" class="chip" id="z4-back">Von vorne</button><button type="button" class="chip" id="z4-new">Neuer Bruch</button></div>
+        </div>
+        <div><svg class="fig" id="z4-fig" role="img" aria-label="Zwei gleich lange blaue Balken, unten mit weniger Teilen"></svg><div class="calc-out" id="z4-out" aria-live="polite"></div></div>
+      </div><table class="cmp"><tr><th>Teilbar durch</th><th>Daran erkennst du es</th></tr><tr><td>2</td><td>Die letzte Ziffer ist gerade.</td></tr><tr><td>3</td><td>Die Ziffernsumme ist durch 3 teilbar: 72 → 7 + 2 = 9.</td></tr><tr><td>5</td><td>Die letzte Ziffer ist 0 oder 5.</td></tr><tr><td>10</td><td>Die letzte Ziffer ist 0.</td></tr></table><div class="task">
+        <p><strong>Aufgabe:</strong> Kürze so weit wie möglich: <span class="nb">a) <span class="fr"><span>15</span><span>25</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>48</span><span>72</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>15 : 5</span><span>25 : 5</span></span> = <b><span class="fr"><span>3</span><span>5</span></span></b></div><div class="vrow">b) <span class="fr"><span>48 : 24</span><span>72 : 24</span></span> = <b><span class="fr"><span>2</span><span>3</span></span></b></div><div class="vrow hint">Du siehst die 24 nicht? Kürze durch 2, noch einmal durch 2, noch einmal durch 2 und dann durch 3.</div></div>
+      </div>
+    </section>
+
+    <section id="s5">
+      <h2>Schritt 5: Gemeinsamen Nenner finden</h2>
+      <p>Zwei Brüche mit verschiedenen Nennern kannst du auf <strong>denselben Nenner</strong> erweitern. Such dafür eine Zahl, die in beiden Reihen vorkommt.</p>
+      <p>Die kleinste solche Zahl heißt <strong>kleinster gemeinsamer Nenner</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z5-b" class="zz">1. Nenner</label><input type="number" id="z5-b" value="4" min="2" max="10" step="1"></div>
+            <input type="range" id="z5-b-r" min="2" max="10" step="1" value="4" aria-label="1. Nenner">
+          </div><div>
+            <div class="knob-head"><label for="z5-d" class="ss">2. Nenner</label><input type="number" id="z5-d" value="6" min="2" max="10" step="1"></div>
+            <input type="range" id="z5-d-r" min="2" max="10" step="1" value="6" aria-label="2. Nenner">
+          </div>
+          <p class="hint">Wo beide Reihen zum ersten Mal gleich lang sind, ist der gemeinsame Nenner.</p>
+        </div>
+        <div><svg class="fig" id="z5-fig" role="img" aria-label="Zwei Reihen gleich langer Stücke, die sich bei der gemeinsamen Zahl treffen"></svg><div class="calc-out" id="z5-out" aria-live="polite"></div></div>
+      </div><p><strong>Schneller Trick:</strong> Nimm den größeren Nenner und geh seine Reihe durch, bis der kleinere hineinpasst. Findest du nichts, nimm Nenner mal Nenner. Das geht immer, du musst am Ende nur öfter kürzen.</p>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> Was ist größer, <span class="fr"><span>3</span><span>4</span></span> oder <span class="fr"><span>5</span><span>7</span></span>?</p>
+        <div class="calc-out" data-reveal><div class="vrow">Gemeinsamer Nenner: 28</div><div class="vrow"><span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>21</span><span>28</span></span> und <span class="fr"><span>5</span><span>7</span></span> = <span class="fr"><span>20</span><span>28</span></span></div><div class="vrow">Also ist <b><span class="fr"><span>3</span><span>4</span></span></b> größer.</div></div>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>Schritt 6: Plus und minus</h2>
+      <p>Zusammenzählen geht nur mit <strong>gleich großen</strong> Teilen. Darum: zuerst gemeinsamer Nenner, dann nur die <strong>Zähler</strong> rechnen. Der Nenner bleibt.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> + <span class="fr"><span><span class="ss">c</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> + <span class="ss">c</span></span><span><span class="nn">b</span></span></span></span><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> − <span class="fr"><span><span class="ss">c</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="zz">a</span> − <span class="ss">c</span></span><span><span class="nn">b</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div class="seg seg3" id="z6-st" role="group" aria-label="Auswahl"><button type="button" data-v="1" aria-pressed="true">1 Angabe</button><button type="button" data-v="2" aria-pressed="false">2 gleicher Nenner</button><button type="button" data-v="3" aria-pressed="false">3 rechnen</button></div><div class="seg" id="z6-op" role="group" aria-label="Auswahl"><button type="button" data-v="p" aria-pressed="true">plus</button><button type="button" data-v="m" aria-pressed="false">minus</button></div><div class="two-k"><div>
+            <div class="knob-head"><label for="z6-a" class="zz">1. Zähler</label><input type="number" id="z6-a" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="z6-a-r" min="1" max="8" step="1" value="1" aria-label="1. Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z6-c" class="ss">2. Zähler</label><input type="number" id="z6-c" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="z6-c-r" min="1" max="8" step="1" value="1" aria-label="2. Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z6-b" class="zz">1. Nenner</label><input type="number" id="z6-b" value="2" min="2" max="8" step="1"></div>
+            <input type="range" id="z6-b-r" min="2" max="8" step="1" value="2" aria-label="1. Nenner">
+          </div><div>
+            <div class="knob-head"><label for="z6-d" class="ss">2. Nenner</label><input type="number" id="z6-d" value="3" min="2" max="8" step="1"></div>
+            <input type="range" id="z6-d-r" min="2" max="8" step="1" value="3" aria-label="2. Nenner">
+          </div></div>
+          <p class="hint">Geh oben von 1 bis 3. Bei minus ist rosa, was wegkommt.</p>
+        </div>
+        <div><svg class="fig" id="z6-fig" role="img" aria-label="Balken für beide Brüche und das Ergebnis"></svg><div class="calc-out" id="z6-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) <span class="fr"><span>2</span><span>3</span></span> + <span class="fr"><span>1</span><span>4</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>5</span><span>6</span></span> − <span class="fr"><span>3</span><span>8</span></span></span> &nbsp; <span class="nb">c) 2 − <span class="fr"><span>3</span><span>5</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>8</span><span>12</span></span> + <span class="fr"><span>3</span><span>12</span></span> = <b><span class="fr"><span>11</span><span>12</span></span></b></div><div class="vrow">b) <span class="fr"><span>20</span><span>24</span></span> − <span class="fr"><span>9</span><span>24</span></span> = <b><span class="fr"><span>11</span><span>24</span></span></b></div><div class="vrow">c) 2 = <span class="fr"><span>10</span><span>5</span></span>, also <span class="fr"><span>10</span><span>5</span></span> − <span class="fr"><span>3</span><span>5</span></span> = <b><span class="fr"><span>7</span><span>5</span></span></b> = <b><span class="mix">1<span class="fr"><span>2</span><span>5</span></span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s7">
+      <h2>Schritt 7: Multiplizieren</h2>
+      <p>Hier brauchst du <strong>keinen</strong> gemeinsamen Nenner: <strong>oben mal oben, unten mal unten</strong>.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> · <span class="fr"><span><span class="ss">c</span></span><span><span class="ss">d</span></span></span> = <span class="fr"><span><span class="zz">a</span> · <span class="ss">c</span></span><span><span class="zz">b</span> · <span class="ss">d</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div class="two-k"><div>
+            <div class="knob-head"><label for="z7-a" class="zz">1. Zähler</label><input type="number" id="z7-a" value="2" min="1" max="8" step="1"></div>
+            <input type="range" id="z7-a-r" min="1" max="8" step="1" value="2" aria-label="1. Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z7-c" class="ss">2. Zähler</label><input type="number" id="z7-c" value="3" min="1" max="8" step="1"></div>
+            <input type="range" id="z7-c-r" min="1" max="8" step="1" value="3" aria-label="2. Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z7-b" class="zz">1. Nenner</label><input type="number" id="z7-b" value="3" min="2" max="8" step="1"></div>
+            <input type="range" id="z7-b-r" min="2" max="8" step="1" value="3" aria-label="1. Nenner">
+          </div><div>
+            <div class="knob-head"><label for="z7-d" class="ss">2. Nenner</label><input type="number" id="z7-d" value="4" min="2" max="8" step="1"></div>
+            <input type="range" id="z7-d-r" min="2" max="8" step="1" value="4" aria-label="2. Nenner">
+          </div></div>
+          <p class="hint">Der erste Bruch sind Spalten, der zweite Zeilen. Violett gehört zu beiden.</p>
+        </div>
+        <div><svg class="fig" id="z7-fig" role="img" aria-label="Rechteck mit blauen Spalten und grünen Zeilen, gemeinsam violett"></svg><div class="calc-out" id="z7-out" aria-live="polite"></div></div>
+      </div><p>Eine <strong>ganze Zahl</strong> kommt nur nach oben: <span class="kk">3</span> · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span><span class="kk">3</span> · 2</span><span>7</span></span> = <span class="fr"><span>6</span><span>7</span></span>. Warum das so ist, siehst du in <a href="bruchrechnen.html">Teil 2</a>.</p>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) <span class="fr"><span>3</span><span>5</span></span> · <span class="fr"><span>2</span><span>7</span></span></span> &nbsp; <span class="nb">b) 4 · <span class="fr"><span>2</span><span>9</span></span></span> &nbsp; <span class="nb">c) <span class="fr"><span>5</span><span>6</span></span> · <span class="fr"><span>3</span><span>10</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <b><span class="fr"><span>6</span><span>35</span></span></b></div><div class="vrow">b) <span class="fr"><span>4 · 2</span><span>9</span></span> = <b><span class="fr"><span>8</span><span>9</span></span></b></div><div class="vrow">c) 5 mit 10 kürzen, 3 mit 6 kürzen: <span class="fr"><span>1 · 1</span><span>2 · 2</span></span> = <b><span class="fr"><span>1</span><span>4</span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s8">
+      <h2>Schritt 8: Dividieren</h2>
+      <p><span class="fr"><span>3</span><span>4</span></span> : <span class="fr"><span>1</span><span>8</span></span> fragt: <strong>Wie oft passt</strong> <span class="fr"><span>1</span><span>8</span></span> in <span class="fr"><span>3</span><span>4</span></span>?</p>
+      <p>Zum Rechnen drehst du den <strong>zweiten</strong> Bruch um. Das ist der <strong>Kehrwert</strong>. Dann rechnest du mal.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> : <span class="fr"><span><span class="ss">c</span></span><span><span class="ss">d</span></span></span> = <span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> · <span class="fr"><span><span class="ss">d</span></span><span><span class="ss">c</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div class="two-k"><div>
+            <div class="knob-head"><label for="z8-a" class="zz">1. Zähler</label><input type="number" id="z8-a" value="3" min="1" max="8" step="1"></div>
+            <input type="range" id="z8-a-r" min="1" max="8" step="1" value="3" aria-label="1. Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z8-c" class="ss">2. Zähler</label><input type="number" id="z8-c" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="z8-c-r" min="1" max="8" step="1" value="1" aria-label="2. Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z8-b" class="zz">1. Nenner</label><input type="number" id="z8-b" value="4" min="2" max="8" step="1"></div>
+            <input type="range" id="z8-b-r" min="2" max="8" step="1" value="4" aria-label="1. Nenner">
+          </div><div>
+            <div class="knob-head"><label for="z8-d" class="ss">2. Nenner</label><input type="number" id="z8-d" value="8" min="2" max="8" step="1"></div>
+            <input type="range" id="z8-d-r" min="2" max="8" step="1" value="8" aria-label="2. Nenner">
+          </div></div>
+        </div>
+        <div><svg class="fig" id="z8-fig" role="img" aria-label="Oben der erste Bruch, darunter wie oft der zweite hineinpasst"></svg><div class="calc-out" id="z8-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) <span class="fr"><span>2</span><span>5</span></span> : <span class="fr"><span>3</span><span>4</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>4</span><span>5</span></span> : 2</span> &nbsp; <span class="nb">c) 6 : <span class="fr"><span>2</span><span>3</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>2</span><span>5</span></span> · <span class="fr"><span>4</span><span>3</span></span> = <b><span class="fr"><span>8</span><span>15</span></span></b></div><div class="vrow">b) <span class="fr"><span>4</span><span>5</span></span> · <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>4</span><span>10</span></span> = <b><span class="fr"><span>2</span><span>5</span></span></b></div><div class="vrow">c) 6 · <span class="fr"><span>3</span><span>2</span></span> = <span class="fr"><span>18</span><span>2</span></span> = <b>9</b></div></div>
+      </div>
+    </section>
+
+    <div class="bd-part"><i aria-hidden="true">C</i>Umwandeln</div>
+
+    <section id="s9">
+      <h2>Schritt 9: Dezimalzahl in Bruch umwandeln</h2>
+      <p>Hinter dem Komma kommen <strong class="t1">Zehntel</strong>, dann <strong class="t2">Hundertstel</strong>, dann Tausendstel. Eine Dezimalzahl ist also ein Bruch mit 10, 100 oder 1000 unten.</p>
+      <p><strong>So viele Stellen hinter dem Komma, so viele Nullen unten.</strong> Danach kürzen.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z9-v-r" class="kk">Dezimalzahl</label><output id="z9-v" for="z9-v-r"></output></div>
+            <input type="range" id="z9-v-r" min="1" max="99" step="1" value="35">
+          </div>
+          <p class="hint">Das ganze Quadrat ist 1. Eine Spalte ist ein Zehntel, ein Kästchen ist ein Hundertstel.</p>
+        </div>
+        <div><svg class="fig" id="z9-fig" role="img" aria-label="Quadrat aus 100 Kästchen, ein Teil gefärbt"></svg><div class="calc-out" id="z9-out" aria-live="polite"></div></div>
+      </div><table class="cmp"><tr><th>Dezimalzahl</th><th>Bruch</th><th>Gekürzt</th></tr><tr><td>0,7</td><td><span class="fr"><span>7</span><span>10</span></span></td><td class="f">geht nicht</td></tr><tr><td>0,37</td><td><span class="fr"><span>37</span><span>100</span></span></td><td class="f">geht nicht</td></tr><tr><td>0,375</td><td><span class="fr"><span>375</span><span>1000</span></span></td><td class="f"><span class="fr"><span>3</span><span>8</span></span></td></tr><tr><td>1,25</td><td><span class="fr"><span>125</span><span>100</span></span></td><td class="f"><span class="fr"><span>5</span><span>4</span></span> = <span class="mix">1<span class="fr"><span>1</span><span>4</span></span></span></td></tr></table><div class="task">
+        <p><strong>Aufgabe:</strong> Schreib als Bruch und kürze: <span class="nb">a) 0,6</span> &nbsp; <span class="nb">b) 0,45</span> &nbsp; <span class="nb">c) 2,125</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>6</span><span>10</span></span> = <b><span class="fr"><span>3</span><span>5</span></span></b></div><div class="vrow">b) <span class="fr"><span>45</span><span>100</span></span> = <b><span class="fr"><span>9</span><span>20</span></span></b></div><div class="vrow">c) <span class="fr"><span>2125</span><span>1000</span></span> = <b><span class="fr"><span>17</span><span>8</span></span></b> = <b><span class="mix">2<span class="fr"><span>1</span><span>8</span></span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s10">
+      <h2>Schritt 10: Bruch in Dezimalzahl umwandeln</h2>
+      <p><strong>Weg 1:</strong> Erweitere so, dass unten 10, 100 oder 1000 steht. Das geht schnell, aber nicht immer.</p>
+      <p><strong>Weg 2:</strong> Der Bruchstrich heißt dividiert. Rechne oben durch unten. Das geht immer.</p>
+      <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="zz">a</span> : <span class="nn">b</span></span></div><div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z10-a" class="zz">Zähler</label><input type="number" id="z10-a" value="3" min="1" max="12" step="1"></div>
+            <input type="range" id="z10-a-r" min="1" max="12" step="1" value="3" aria-label="Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z10-b" class="nn">Nenner</label><input type="number" id="z10-b" value="8" min="2" max="12" step="1"></div>
+            <input type="range" id="z10-b-r" min="2" max="12" step="1" value="8" aria-label="Nenner">
+          </div>
+          <div class="bd-btns"><button type="button" class="chip" id="z10-next">Nächste Ziffer</button><button type="button" class="chip" id="z10-all">Alle zeigen</button></div>
+          <p class="hint">Probier auch <span class="fr"><span>1</span><span>3</span></span> und <span class="fr"><span>5</span><span>6</span></span>: Dort hört die Zahl nie auf. Der Strich über den Ziffern heißt <strong>Periode</strong>. Manche schreiben dafür einen Punkt.</p>
+        </div>
+        <div><div class="calc-out" id="z10-out" aria-live="polite"></div></div>
+      </div><p><strong>Die solltest du auswendig kennen:</strong></p><ul class="bd-know"><li><span class="fr"><span>1</span><span>2</span></span> = 0,5</li><li><span class="fr"><span>1</span><span>4</span></span> = 0,25</li><li><span class="fr"><span>3</span><span>4</span></span> = 0,75</li><li><span class="fr"><span>1</span><span>5</span></span> = 0,2</li><li><span class="fr"><span>1</span><span>8</span></span> = 0,125</li><li><span class="fr"><span>1</span><span>10</span></span> = 0,1</li><li><span class="fr"><span>1</span><span>100</span></span> = 0,01</li><li><span class="fr"><span>1</span><span>3</span></span> = 0,<span class="per">3</span></li><li><span class="fr"><span>2</span><span>3</span></span> = 0,<span class="per">6</span></li></ul><div class="task">
+        <p><strong>Aufgabe:</strong> Als Dezimalzahl: <span class="nb">a) <span class="fr"><span>7</span><span>20</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>5</span><span>8</span></span></span> &nbsp; <span class="nb">c) <span class="fr"><span>4</span><span>9</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>7 · 5</span><span>20 · 5</span></span> = <span class="fr"><span>35</span><span>100</span></span> = <b>0,35</b></div><div class="vrow">b) 5 : 8 = <b>0,625</b></div><div class="vrow">c) 4 : 9 = 0,444… = <b>0,<span class="per">4</span></b></div></div>
+      </div>
+    </section>
+
+    <div class="bd-part"><i aria-hidden="true">D</i>Rechnen mit Dezimalzahlen</div>
+
+    <section id="s11">
+      <h2>Schritt 11: Mal und dividiert durch 10, 100, 1000</h2>
+      <p>Hier musst du nichts rechnen, nur das <strong>Komma verschieben</strong>. Die Nullen sagen, um wie viele Stellen.</p>
+      <p><strong>Mal</strong>: Die Zahl wird größer, das Komma wandert nach <strong>rechts</strong>. <strong>Dividiert</strong>: Die Zahl wird kleiner, das Komma wandert nach <strong>links</strong>.</p>
+      <div class="viz">
+        <div class="panel">
+          <strong>Zahl</strong>
+          <div class="bd-btns" id="z11-num"><button type="button" class="chip" data-n="375|2" aria-pressed="true">3,75</button><button type="button" class="chip" data-n="6|1" aria-pressed="false">0,6</button><button type="button" class="chip" data-n="12|0" aria-pressed="false">12</button><button type="button" class="chip" data-n="48|3" aria-pressed="false">0,048</button></div>
+          <div class="seg" id="z11-op" role="group" aria-label="Auswahl"><button type="button" data-v="t" aria-pressed="true">mal</button><button type="button" data-v="d" aria-pressed="false">dividiert durch</button></div><div class="seg seg3" id="z11-k" role="group" aria-label="Auswahl"><button type="button" data-v="1" aria-pressed="true">10</button><button type="button" data-v="2" aria-pressed="false">100</button><button type="button" data-v="3" aria-pressed="false">1000</button></div>
+        </div>
+        <div><svg class="fig" id="z11-fig" role="img" aria-label="Ziffern mit altem und neuem Komma"></svg><div class="calc-out" id="z11-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) 0,52 · 100</span> &nbsp; <span class="nb">b) 7,4 : 10</span> &nbsp; <span class="nb">c) 3,1 · 1000</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <b>52</b></div><div class="vrow">b) <b>0,74</b></div><div class="vrow">c) <b>3100</b></div></div>
+      </div>
+    </section>
+
+    <section id="s12">
+      <h2>Schritt 12: Dezimalzahlen plus und minus</h2>
+      <p>Schreib <strong>Komma unter Komma</strong>. Dann stehen Zehntel unter Zehnteln und Hundertstel unter Hundertsteln. Leere Stellen hinten füllst du mit <span class="nn">0</span> auf.</p>
+      <p>Das ist dieselbe Idee wie beim gemeinsamen Nenner: 0,5 = 0,50 heißt <span class="fr"><span>5</span><span>10</span></span> = <span class="fr"><span>50</span><span>100</span></span>.</p>
+      <div class="viz">
+        <div class="panel">
+          <div class="seg" id="z12-op" role="group" aria-label="Auswahl"><button type="button" data-v="p" aria-pressed="true">plus</button><button type="button" data-v="m" aria-pressed="false">minus</button></div><div><label for="z12-a">Erste Zahl</label><input type="text" id="z12-a" value="12,5" autocomplete="off" inputmode="decimal"></div><div><label for="z12-b">Zweite Zahl</label><input type="text" id="z12-b" value="3,78" autocomplete="off" inputmode="decimal"></div>
+        </div>
+        <div><div class="calc-out" id="z12-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) 4,08 + 0,9</span> &nbsp; <span class="nb">b) 10 − 2,35</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) 4,08 + 0,90 = <b>4,98</b></div><div class="vrow">b) 10,00 − 2,35 = <b>7,65</b></div></div>
+      </div>
+    </section>
+
+    <section id="s13">
+      <h2>Schritt 13: Dezimalzahlen multiplizieren</h2>
+      <p>Rechne zuerst <strong>ohne Komma</strong>. Zähl dann die Stellen hinter dem Komma bei <strong>beiden</strong> Zahlen zusammen. So viele hat das Ergebnis.</p>
+      <p>Warum? 0,3 · 0,4 ist <span class="fr"><span>3</span><span>10</span></span> · <span class="fr"><span>4</span><span>10</span></span> = <span class="fr"><span>12</span><span>100</span></span>, also 0,12.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z13-a-r" class="zz">Erste Zahl (Spalten)</label><output id="z13-a" for="z13-a-r"></output></div>
+            <input type="range" id="z13-a-r" min="1" max="10" step="1" value="3">
+          </div><div>
+            <div class="knob-head"><label for="z13-b-r" class="ss">Zweite Zahl (Zeilen)</label><output id="z13-b" for="z13-b-r"></output></div>
+            <input type="range" id="z13-b-r" min="1" max="10" step="1" value="4">
+          </div>
+          <p class="hint">Malnehmen mit einer Zahl unter 1 macht das Ergebnis <strong>kleiner</strong>.</p>
+        </div>
+        <div><svg class="fig" id="z13-fig" role="img" aria-label="Quadrat aus 100 Kästchen, gemeinsame Fläche violett"></svg><div class="calc-out" id="z13-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) 1,2 · 0,7</span> &nbsp; <span class="nb">b) 2,5 · 0,04</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) 12 · 7 = 84, zusammen 2 Stellen: <b>0,84</b></div><div class="vrow">b) 25 · 4 = 100, zusammen 3 Stellen: 0,100 = <b>0,1</b></div></div>
+      </div>
+    </section>
+
+    <section id="s14">
+      <h2>Schritt 14: Dezimalzahlen dividieren</h2>
+      <p>Die <strong>zweite</strong> Zahl darf kein Komma haben. Rechne darum <strong>beide</strong> Zahlen mal 10, 100 oder 1000. Das Ergebnis ändert sich dabei nicht.</p>
+      <p>Das ist nichts anderes als Erweitern: <span class="fr"><span>1,2</span><span>0,3</span></span> = <span class="fr"><span>1,2 · 10</span><span>0,3 · 10</span></span> = <span class="fr"><span>12</span><span>3</span></span> = 4.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z14-a-r" class="zz">Das hast du</label><output id="z14-a" for="z14-a-r"></output></div>
+            <input type="range" id="z14-a-r" min="1" max="30" step="1" value="12">
+          </div><div>
+            <div class="knob-head"><label for="z14-b-r" class="ss">dividiert durch</label><output id="z14-b" for="z14-b-r"></output></div>
+            <input type="range" id="z14-b-r" min="1" max="20" step="1" value="3">
+          </div>
+        </div>
+        <div><svg class="fig" id="z14-fig" role="img" aria-label="Balken und wie oft das zweite Stück hineinpasst"></svg><div class="calc-out" id="z14-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) 3,6 : 0,4</span> &nbsp; <span class="nb">b) 4,5 : 0,05</span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) beide mal 10: 36 : 4 = <b>9</b></div><div class="vrow">b) beide mal 100: 450 : 5 = <b>90</b></div></div>
+      </div>
+    </section>
+
+    <div class="bd-part"><i aria-hidden="true">E</i>Anwenden und üben</div>
+
+    <section id="s15">
+      <h2>Schritt 15: Sachbeispiele</h2>
+      <p>Das Wort <strong>„von“</strong> heißt bei Brüchen <strong>mal</strong>: <span class="fr"><span>3</span><span>8</span></span> von 24 Kindern sind <span class="fr"><span>3</span><span>8</span></span> · 24.</p>
+      <p>Am einfachsten in zwei Schritten: zuerst <strong>einen</strong> Teil ausrechnen, dann <strong>mal</strong> die Anzahl der Teile.</p>
+      <div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="z15-g" class="">Das Ganze</label><input type="number" id="z15-g" value="24" min="2" max="100" step="1"></div>
+            <input type="range" id="z15-g-r" min="2" max="100" step="1" value="24" aria-label="Das Ganze">
+          </div><div>
+            <div class="knob-head"><label for="z15-a" class="zz">Zähler</label><input type="number" id="z15-a" value="3" min="1" max="10" step="1"></div>
+            <input type="range" id="z15-a-r" min="1" max="10" step="1" value="3" aria-label="Zähler">
+          </div><div>
+            <div class="knob-head"><label for="z15-b" class="nn">Nenner</label><input type="number" id="z15-b" value="8" min="2" max="10" step="1"></div>
+            <input type="range" id="z15-b-r" min="2" max="10" step="1" value="8" aria-label="Nenner">
+          </div>
+        </div>
+        <div><svg class="fig" id="z15-fig" role="img" aria-label="Balken in gleiche Teile geteilt, jeder Teil mit seinem Wert"></svg><div class="calc-out" id="z15-out" aria-live="polite"></div></div>
+      </div><div class="bd-tasks"><div class="task">
+        <p><strong>Aufgabe:</strong> Lena isst <span class="fr"><span>1</span><span>4</span></span> der Pizza, Max <span class="fr"><span>3</span><span>8</span></span>. Wie viel bleibt übrig?</p>
+        <div class="calc-out" data-reveal><div class="vrow">Gegessen: <span class="fr"><span>2</span><span>8</span></span> + <span class="fr"><span>3</span><span>8</span></span> = <span class="fr"><span>5</span><span>8</span></span></div><div class="vrow">Übrig: <span class="fr"><span>8</span><span>8</span></span> − <span class="fr"><span>5</span><span>8</span></span> = <b><span class="fr"><span>3</span><span>8</span></span></b></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> In einer Flasche sind <span class="fr"><span>3</span><span>4</span></span> Liter Saft. Wie viele Gläser mit <span class="fr"><span>1</span><span>8</span></span> Liter kannst du füllen?</p>
+        <div class="calc-out" data-reveal><div class="vrow"><span class="fr"><span>3</span><span>4</span></span> : <span class="fr"><span>1</span><span>8</span></span> = <span class="fr"><span>3</span><span>4</span></span> · <span class="fr"><span>8</span><span>1</span></span> = <span class="fr"><span>24</span><span>4</span></span> = <b>6</b> Gläser</div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> Du kaufst 3 Hefte zu je 1,45 € und einen Stift um 0,90 €. Du zahlst mit 10 €. Wie viel bekommst du zurück?</p>
+        <div class="calc-out" data-reveal><div class="vrow">3 · 1,45 = 4,35</div><div class="vrow">4,35 + 0,90 = 5,25</div><div class="vrow">10,00 − 5,25 = <b>4,75 €</b></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> Ben läuft 0,6 km, Mia läuft <span class="fr"><span>5</span><span>8</span></span> km. Wer läuft weiter und um wie viele Meter?</p>
+        <div class="calc-out" data-reveal><div class="vrow"><span class="fr"><span>5</span><span>8</span></span> = 5 : 8 = 0,625</div><div class="vrow">0,625 − 0,600 = 0,025 km</div><div class="vrow"><b>Mia</b> läuft <b>25 m</b> weiter.</div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> Ein Seil ist 4,5 m lang. Du schneidest Stücke mit 0,75 m ab. Wie viele werden es?</p>
+        <div class="calc-out" data-reveal><div class="vrow">4,5 : 0,75 = 450 : 75 = <b>6</b> Stücke</div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> <span class="fr"><span>2</span><span>3</span></span> des Taschengelds sind 18 €. Wie viel ist das ganze Taschengeld?</p>
+        <div class="calc-out" data-reveal><div class="vrow">2 Teile sind 18 €, also ist 1 Teil 18 : 2 = 9 €.</div><div class="vrow">3 Teile: 3 · 9 = <b>27 €</b></div></div>
+      </div></div>
+    </section>
+
+    <section id="uebung">
+      <h2>Übung: Jetzt du!</h2>
+      <div class="seg ub-top" id="ub-top" role="group" aria-label="Thema"><button type="button" data-v="mix" aria-pressed="true">Gemischt</button><button type="button" data-v="kuerz" aria-pressed="false">Kürzen</button><button type="button" data-v="nenner" aria-pressed="false">Nenner</button><button type="button" data-v="pm" aria-pressed="false">Plus, minus</button><button type="button" data-v="md" aria-pressed="false">Mal, durch</button><button type="button" data-v="um" aria-pressed="false">Umwandeln</button><button type="button" data-v="dez" aria-pressed="false">Dezimalzahlen</button></div>
+      <p class="pq-q" id="ub-q" aria-live="polite"></p>
+      <form class="ub-form" id="ub-form"><input type="text" id="ub-in" aria-label="Deine Antwort" autocomplete="off" autocapitalize="off"><button type="submit" class="btn btn-small" id="ub-ok">Prüfen</button></form>
+      <p class="pq-fb" id="ub-fb" aria-live="polite"></p>
+      <div class="pq-foot"><button type="button" class="btn btn-small" id="ub-new">Nächste Aufgabe</button><span class="hint" id="ub-score"></span></div>
+      <p class="hint">Brüche mit / schreiben: 3/4. Gemischte Zahlen mit Leerzeichen: 1&nbsp;3/4. Nach dem ersten Fehler bekommst du einen Tipp.</p>
+    </section>
+
+    <section id="rechner">
+      <h2>Rechner: Bruch und Dezimalzahl umwandeln</h2>
+      <div class="calc"><div><label for="ur-in">Bruch oder Dezimalzahl</label><input type="text" id="ur-in" value="0,35" autocomplete="off"></div></div>
+      <div class="calc-steps calc-out" id="ur-out" aria-live="polite" data-reveal></div>
+    </section>
+
+    <section>
+      <h2>Rechner: Rechnen mit Dezimalzahlen</h2>
+      <div class="calc three">
+        <div><label for="dr-a">Erste Zahl</label><input type="text" id="dr-a" value="4,5" autocomplete="off" inputmode="decimal"></div>
+        <div><label for="dr-op">Rechnung</label><select id="dr-op"><option value="p">+</option><option value="m">−</option><option value="t">·</option><option value="d" selected>:</option></select></div>
+        <div><label for="dr-b">Zweite Zahl</label><input type="text" id="dr-b" value="0,75" autocomplete="off" inputmode="decimal"></div>
+      </div>
+      <div class="calc-steps calc-out" id="dr-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Einen Rechner für <strong>zwei Brüche</strong> mit Rechenweg findest du in <a href="bruchrechnen.html#rechner">Teil 2</a>.</p>
+    </section>
+
+    <section id="blick">
+      <h2>Alles auf einen Blick</h2>
+      <table class="cmp"><tr><th>Beispiel</th><th>So geht es</th></tr><tr><td><span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>2</span><span>8</span></span></td><td>Erweitern: oben und unten mal dieselbe Zahl</td></tr><tr><td><span class="fr"><span>6</span><span>8</span></span> = <span class="fr"><span>3</span><span>4</span></span></td><td>Kürzen: oben und unten durch dieselbe Zahl</td></tr><tr><td><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>5</span><span>6</span></span></td><td>Plus und minus: gemeinsamer Nenner, dann nur die Zähler</td></tr><tr><td><span class="fr"><span>2</span><span>3</span></span> · <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>8</span><span>15</span></span></td><td>Mal: oben mal oben, unten mal unten</td></tr><tr><td><span class="fr"><span>2</span><span>3</span></span> : <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>10</span><span>12</span></span> = <span class="fr"><span>5</span><span>6</span></span></td><td>Dividiert: zweiten Bruch umdrehen, dann mal</td></tr><tr><td>0,35 = <span class="fr"><span>35</span><span>100</span></span></td><td>So viele Stellen hinter dem Komma, so viele Nullen unten</td></tr><tr><td><span class="fr"><span>3</span><span>8</span></span> = 3 : 8 = 0,375</td><td>Oben dividiert durch unten</td></tr><tr><td>1,5 + 0,25 = 1,75</td><td>Komma unter Komma</td></tr><tr><td>0,3 · 0,4 = 0,12</td><td>Ohne Komma rechnen, dann Stellen zusammenzählen</td></tr><tr><td>1,2 : 0,3 = 12 : 3</td><td>Beide Zahlen mal 10, bis hinten kein Komma mehr steht</td></tr></table>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <ul class="mistakes">
+        <li><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>2</span><span>5</span></span> rechnen. Nenner werden <strong>nie</strong> zusammengezählt, richtig ist <span class="fr"><span>5</span><span>6</span></span>.</li>
+        <li>Beim Malnehmen einen gemeinsamen Nenner suchen. Den brauchst du nur bei plus und minus.</li>
+        <li><span class="fr"><span>1</span><span>4</span></span> = 1,4 schreiben. Der Bruchstrich ist kein Komma, richtig ist 1 : 4 = 0,25.</li>
+        <li>0,35 größer finden als 0,4, weil 35 größer ist als 4. Füll auf: 0,35 und 0,<strong>40</strong>.</li>
+        <li>2,5 + 0,13 rechts bündig untereinander schreiben. Immer <strong>Komma unter Komma</strong>.</li>
+        <li>0,3 · 0,4 = 1,2 rechnen. Es sind zusammen 2 Stellen, also 0,12.</li>
+        <li>Beim Dividieren nur bei <strong>einer</strong> Zahl das Komma verschieben. Es müssen beide sein.</li>
+      </ul>
+      <p class="hint">Weiter geht es mit <a href="bruchrechnen.html">Teil 2: Zahl neben dem Bruch, gemischte Zahlen und Klammern</a> oder mit <a href="prozentrechnen.html">Prozentrechnen</a>.</p>
+    </section>
+
+    <aside class="game-teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg><p><strong>Kurze Pause?</strong> Im 60‑Sekunden‑<strong>Kopfrechen‑Sprint</strong> trainierst du Bruchrechnen. Wie viele schaffst du?</p><a class="btn btn-small" href="spiele.html#sprint-brueche">Jetzt spielen</a></aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    <p class="footer-ki">Inhalte und Rechner wurden mit KI-Unterstützung erstellt und von mir geprüft. Fehler kann ich nicht ganz ausschließen, für <a href="mailto:nachhilfe@sebastian-pillinger.at">Hinweise</a> bin ich dankbar.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="handy.js"></script>
+<script src="reveal.js"></script>
+<script src="brueche-dezimalzahlen.js"></script>
+</body>
+</html>
