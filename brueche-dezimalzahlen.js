@@ -474,58 +474,253 @@
     v = dknob('z9-v', 2, d); run(d);
   })();
 
-  // ---------- Schritt 13: Bruch → Dezimalzahl ----------
+  // Knöpfe mit Beispielen: setzen einen Wert und rechnen neu
+  function presets(id, cb) {
+    $(id).querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { cb(b.getAttribute('data-n')); }); });
+  }
+  var PLACE = EN ? ['tenths', 'hundredths', 'thousandths', 'ten-thousandths'] : ['Zehnteln', 'Hundertsteln', 'Tausendsteln', 'Zehntausendsteln'];
+
+  // ---------- Schritt 13: Dezimalzahl mit Ganzen, Stellenwert ----------
+  (function () {
+    var i = $('zs-in');
+    function d() {
+      var x = parse(i.value), o = $('zs-out');
+      if (!x || x === 'zero' || x.v == null || x.v < 0 || x.s > 4) { o.innerHTML = '<p class="warn">' + L('Bitte eine Dezimalzahl mit höchstens 4 Stellen hinter dem Komma eingeben, zum Beispiel 4,07.', 'Please enter a decimal with at most 4 digits after the point, for example 4.07.') + '</p>'; return; }
+      if (x.s === 0) { o.innerHTML = row(L('Das ist schon eine ganze Zahl: ', 'This is already a whole number: ') + '<b>' + x.v + '</b>'); return; }
+      var P = Math.pow(10, x.s), w = Math.floor(x.v / P), f = x.v % P, dg = ds(x.v, x.s).split('.')[1], k, t = '<table class="stt"><tr><th>' + L('Ganze', 'Wholes') + '</th>';
+      for (k = 1; k <= x.s; k++) t += '<th' + (k === x.s ? ' class="last"' : '') + '>' + fr(1, Math.pow(10, k)) + '</th>';
+      t += '</tr><tr><td class="w">' + w + '</td>' + dg.split('').map(function (c, k) { return '<td' + (k === x.s - 1 ? ' class="last"' : '') + '>' + c + '</td>'; }).join('') + '</tr></table>';
+      var m = function (a, b) { return w ? '<span class="mix">' + sp('kk', w) + fr(a, b) + '</span>' : fr(a, b); };
+      t += row('1. ' + (w ? L('Vor dem Komma: ', 'Before the point: ') + sp('kk', w) + L(w === 1 ? ' Ganzes. Es bleibt stehen.' : ' Ganze. Sie bleiben stehen.', w === 1 ? ' whole. It stays.' : ' wholes. They stay.') : L('Vor dem Komma steht 0, also gibt es keine Ganzen.', 'There is a 0 before the point, so there are no wholes.')), 'txt') +
+        row('2. ' + L('Die letzte Ziffer steht bei den ' + PLACE[x.s - 1] + '. Also kommt unten ', 'The last digit is in the ' + PLACE[x.s - 1] + ' place. So the bottom is ') + sp('nn', P) + L(' hin.', '.'), 'txt') +
+        row('3. ' + n(ds(x.v, x.s)) + ' = ' + (f ? '<b>' + m(f, P) + '</b>' : '<b>' + w + '</b>') + (f && gcd(f, P) > 1 ? ' = <b>' + m(f / gcd(f, P), P / gcd(f, P)) + '</b>' + sp('op', L('gekürzt durch ', 'simplified by ') + gcd(f, P)) : ''), 'res');
+      if (w && f) t += row(L('Oder alles in einen Bruch: ', 'Or all in one fraction: ') + fr(x.v, P) + (gcd(x.v, P) > 1 ? ' = ' + red(x.v, P) : ''), 'hint');
+      o.innerHTML = t;
+    }
+    i.addEventListener('input', d);
+    presets('zs-num', function (v) { i.value = v; d(); });
+    d();
+  })();
+
+  // ---------- Bild: Ziffern in Kästchen, das Komma springt k Stellen (k < 0: nach links) ----------
+  // gibt true zurück, wenn Nullen aufgefüllt wurden
+  function hops(svg, v, e, k) {
+    var W = start(svg), s = ds(v, e).split('.'), dg = (s[0] + (s[1] || '')).split(''), p = s[0].length, np, pad = dg.map(function () { return false; });
+    while (Math.min(p, p + k) < 1) { dg.unshift('0'); pad.unshift(true); p++; }
+    while (dg.length < Math.max(p, p + k)) { dg.push('0'); pad.push(true); }
+    np = p + k;
+    var gap = 14, bw = Math.min(56, (W - 16 - gap * (dg.length - 1)) / dg.length), x0 = (W - dg.length * bw - gap * (dg.length - 1)) / 2, y = 62, h = 66, i;
+    function cx(pos) { return x0 + pos * (bw + gap) - gap / 2; }
+    box(svg, W, 176);
+    dg.forEach(function (c, i) {
+      rect(svg, x0 + i * (bw + gap), y, bw, h, 'dig' + (pad[i] ? ' pad' : ''), { rx: 9 });
+      txt(svg, x0 + i * (bw + gap) + bw / 2, y + 45, c, 'digt' + (pad[i] ? ' pad' : ''));
+    });
+    var dir = k > 0 ? 1 : -1;
+    for (i = p; i !== np; i += dir) el('path', { d: 'M' + cx(i) + ' ' + (y - 6) + 'Q' + (cx(i) + cx(i + dir)) / 2 + ' ' + (y - 50) + ' ' + cx(i + dir) + ' ' + (y - 6), 'class': 'hopr' }, svg);
+    el('path', { d: 'M' + (cx(np) - 6) + ' ' + (y - 15) + 'L' + cx(np) + ' ' + (y - 5) + 'L' + (cx(np) + 6) + ' ' + (y - 15), 'class': 'hopr' }, svg);
+    txt(svg, cx(p), y + h - 2, DEC, 'com old'); txt(svg, cx(np), y + h - 2, DEC, 'com');
+    txt(svg, cx(p), y + h + 30, L('alt', 'old'), 'flab'); txt(svg, cx(np), y + h + 30, L('neu', 'new'), 'flab newl');
+    return pad.some(Boolean);
+  }
+
+  // ---------- Schritt 14: Nenner 10, 100, 1000 ablesen ----------
+  (function () {
+    var a, seg0;
+    function d() {
+      var z = a.get(), k = +seg0(), P = Math.pow(10, k), pad = hops($('zh-fig'), z, 0, -k);
+      $('zh-out').innerHTML = row(fr(sp('zz', z), sp('nn', P)) + ' = ' + z + ' ' + DIV + ' ' + P + ' = <b class="rr">' + n(ds(z, k)) + '</b>', 'bigr') +
+        row(L(P + ' hat ' + k + (k === 1 ? ' Null' : ' Nullen') + ', also springt das Komma ' + k + (k === 1 ? ' Stelle' : ' Stellen') + ' nach links.', P + ' has ' + k + (k === 1 ? ' zero' : ' zeros') + ', so the point jumps ' + k + (k === 1 ? ' place' : ' places') + ' to the left.') + (pad ? L(' Leere Plätze bekommen eine 0 (orange).', ' Empty places get a 0 (orange).') : ''), 'hint txt') +
+        (z % 10 === 0 ? row(L('Nullen ganz hinten kannst du weglassen: ', 'You can drop zeros at the very end: ') + n(ds(z, k)) + ' = <b>' + D(z, k) + '</b>', 'txt') : '');
+    }
+    a = knob('zh-a', d); seg0 = seg('zh-k', d);
+    run(d);
+  })();
+
+  // ---------- Schritt 15: Bruch → Dezimalzahl durch Erweitern ----------
+  (function () {
+    var i = $('zw-in'), svg = $('zw-fig');
+    function big(x, y, z, q, c1, c2) {
+      txt(svg, x, y - 12, z, 'bf ' + (c1 || '')); txt(svg, x, y + 34, q, 'bf ' + (c2 || ''));
+      var w = Math.max(String(z).length, String(q).length) * 17 + 8;
+      el('line', { x1: x - w / 2, x2: x + w / 2, y1: y, y2: y, 'class': 'bfl' }, svg);
+    }
+    function arc(x1, x2, y, up, s) {
+      var h = up ? -30 : 30;
+      el('path', { d: 'M' + x1 + ' ' + y + 'Q' + (x1 + x2) / 2 + ' ' + (y + h * 1.5) + ' ' + x2 + ' ' + y, 'class': 'arcv' }, svg);
+      el('path', { d: 'M' + (x2 - 11) + ' ' + (y + h * 0.18) + 'L' + x2 + ' ' + y + 'L' + (x2 - 1) + ' ' + (y + h * 0.45), 'class': 'arcv' }, svg);
+      txt(svg, (x1 + x2) / 2, y + (up ? -30 : 42), s, 'arct');
+    }
+    function d() {
+      var x = parse(i.value), o = $('zw-out'), W = start(svg);
+      box(svg, W, 176);
+      if (!x || x === 'zero' || x.z <= 0 || x.k === 'dec' || x.k === 'int') { o.innerHTML = '<p class="warn">' + L('Bitte einen Bruch wie 7/20 eingeben.', 'Please enter a fraction like 7/20.') + '</p>'; return; }
+      var T = [10, 100, 1000, 10000], g = gcd(x.z, x.d), z = x.z, q = x.d, fits = function (q) { return T.filter(function (p) { return p % q === 0; })[0]; };
+      var p = fits(q), t = '', short = false;
+      if (!p && g > 1) { short = true; z /= g; q /= g; p = q === 1 ? 10 : fits(q); }
+      if (short) t += row(L('Zuerst kürzen: ', 'Simplify first: ') + fr(x.z, x.d) + ' = ' + fr(z, q), 'txt');
+      if (!p) {
+        big(W / 2 - 40, 88, z, q, 'zc', 'nc'); txt(svg, W / 2 + 40, 98, '✗', 'bf rc');
+        o.innerHTML = t + row(L('Der Nenner ' + q + ' passt in keine der Zahlen 10, 100, 1000, … Dieser Weg geht hier nicht.', 'The bottom ' + q + ' does not fit into any of 10, 100, 1000, … This way does not work here.'), 'txt') + row(L('Nimm den nächsten Schritt: Dividieren.', 'Use the next step: dividing.'), 'hint');
+        return;
+      }
+      T.forEach(function (c) {
+        if (c > p) return;
+        t += row(L('Passt ' + q + ' in ' + c + '? ', 'Does ' + q + ' fit into ' + c + '? ') + (c % q === 0 ? '<b class="gg">' + L('Ja, ', 'Yes, ') + c / q + L('-mal.', c / q === 1 ? ' time.' : ' times.') + '</b>' : L('Nein.', 'No.')), c % q ? 'hint' : 'txt');
+      });
+      var k = p / q, s = String(p).length - 1, r = n(ds(z * k, s));
+      if (k === 1) t += row(L('Unten steht schon ', 'The bottom is already ') + p + '.', 'txt');
+      if (k > 1) t += row(L('Unten: ', 'Bottom: ') + sp('nn', q) + ' · ' + sp('kk', k) + ' = ' + p) + row(L('Oben genauso: ', 'Same at the top: ') + sp('zz', z) + ' · ' + sp('kk', k) + ' = ' + z * k);
+      t += row(fr(sp('zz', z), sp('nn', q)) + ' = ' + (k === 1 ? '' : fr(z + ' · ' + sp('kk', k), q + ' · ' + sp('kk', k)) + ' = ') + (k === 1 ? '' : fr(z * k, p) + ' = ') + '<b>' + r + '</b>' + (z * k % 10 === 0 ? ' = <b>' + D(z * k, s) + '</b>' : ''), 'res') +
+        row(L(s + (s === 1 ? ' Null' : ' Nullen') + ' unten: Das Komma wandert ' + s + (s === 1 ? ' Stelle' : ' Stellen') + ' nach links.', s + (s === 1 ? ' zero' : ' zeros') + ' at the bottom: the point moves ' + s + (s === 1 ? ' place' : ' places') + ' to the left.'), 'hint txt');
+      var x1 = W * 0.14, x2 = W * 0.47, x3 = W * 0.8;
+      big(x1, 88, z, q, 'zc', 'nc'); txt(svg, (x1 + x2) / 2, 98, '=', 'bf'); big(x2, 88, z * k, p); txt(svg, (x2 + x3) / 2 - (W < 400 ? 4 : 0), 98, '=', 'bf'); txt(svg, x3 + 6, 98, r, 'bf');
+      if (k > 1) { arc(x1 + 6, x2 - 8, 46, true, '· ' + k); arc(x1 + 6, x2 - 8, 132, false, '· ' + k); }
+      o.innerHTML = t;
+    }
+    i.addEventListener('input', d);
+    presets('zw-num', function (v) { i.value = v; d(); });
+    run(d);
+  })();
+
+  // ---------- Schritt 16: Schriftlich dividieren, Handgriff für Handgriff ----------
+  // ops: {t: 'ask'|'rest'|'down'|'zero'|'end'|'stop', …}, i = Zeile, c = Spalte der letzten Ziffer
+  function moves(z, q, limit) {
+    var s = String(z), ops = [], p = 1, cur, dec = 0, line = 0, d, r, seen = {};
+    while (p < s.length && +s.slice(0, p) < q) p++;
+    cur = +s.slice(0, p);
+    ops.push({ t: 'start', v: cur, p: p });
+    for (;;) {
+      d = Math.floor(cur / q); r = cur - d * q; line++;
+      ops.push({ t: 'ask', v: cur, d: d, line: line - 1 });
+      ops.push({ t: 'rest', v: cur, d: d, r: r, line: line, c: p - 1 });
+      if (p < s.length) { cur = r * 10 + +s[p]; ops.push({ t: 'down', x: s[p], v: cur, r: r, line: line, c: p }); p++; continue; }
+      if (r === 0) { ops.push({ t: 'end', line: line, c: p }); return ops; }
+      if (seen[r] || dec === limit) { ops.push({ t: 'stop', rep: !!seen[r], r: r }); return ops; }
+      seen[r] = true; dec++; cur = r * 10;
+      ops.push({ t: 'zero', first: dec === 1, v: cur, r: r, line: line, c: p }); p++;
+    }
+  }
+  (function () {
+    var a, b, k = 0, key = '', svg = $('zd-fig');
+    function d() {
+      var z = a.get(), q = b.get(), M = moves(z, q, 4), i, o, s = String(z), res = '', done, last;
+      if (key !== z + '/' + q) { key = z + '/' + q; k = 0; }
+      k = Math.min(k, M.length - 1); done = M.slice(0, k + 1); last = done[k];
+      var rl = M.filter(function (o) { return o.t === 'ask'; }).length, lines = rl + 1, cols = s.length + String(q).length + rl + 6;
+      var W = start(svg), cw = Math.min(26, (W - 16) / cols), rh = 34, fs = Math.min(28, cw * 1.25), x0 = Math.max(8, (W - cols * cw) / 2);
+      box(svg, W, lines * rh + 14);
+      function put(col, line, c, cls) { el('text', { x: x0 + (col + 0.5) * cw, y: line * rh + 30, 'text-anchor': 'middle', 'class': 'hn ' + (cls || ''), style: 'font-size:' + fs + 'px' }, svg, c); }
+      function word(col, line, w, cls) { String(w).split('').forEach(function (c, i) { put(col + i, line, c, cls); }); return col + String(w).length; }
+      // Kopfzeile
+      s.split('').forEach(function (c, i) { put(i, 0, c, last.t === 'start' && i < last.p || last.t === 'ask' && last.line === 0 && i < M[0].p || last.t === 'down' && i === last.c ? 'on' : 'zc'); });
+      el('path', { d: 'M' + (x0 + 2) + ' 7Q' + (x0 + M[0].p * cw / 2) + ' -2 ' + (x0 + M[0].p * cw - 2) + ' 7', 'class': 'arcv' }, svg);
+      var c = word(s.length + 0.5, 0, DIV) + 0.5; c = word(c, 0, q, 'nc') + 0.5; c = word(c, 0, '=') + 0.5;
+      done.forEach(function (o, i) {
+        var now = i === done.length - 1;
+        if (o.t === 'ask') { put(c++, 0, o.d, now ? 'on' : ''); res += o.d; }
+        if (o.t === 'rest') { var w = String(o.r); word(o.c - w.length + 1, o.line, w, now ? 'on' : ''); }
+        if (o.t === 'down') put(o.c, o.line, o.x, now ? 'on' : '');
+        if (o.t === 'zero') { put(o.c, o.line, '0', now ? 'on' : ''); if (o.first) { put(c - 0.2, 0, DEC, now ? 'on' : ''); c += 0.6; res += DEC; } }
+        if (o.t === 'end') put(o.c, o.line, 'R', 'on');
+        if (o.t === 'stop') put(c + 0.2, 0, '…', 'mutt');
+      });
+      // Erklärung zum aktuellen Handgriff
+      var t = '';
+      o = last;
+      if (o.t === 'start') t = row(L('Schau von links: Passt die ' + q + ' in die erste Ziffer?', 'Look from the left: does ' + q + ' fit into the first digit?') + (o.p > 1 ? L(' Nein, zu klein. Nimm mehr Ziffern dazu.', ' No, too small. Take more digits.') : ''), 'txt') + row(o.v < q ? L('Die ganze Zahl ' + z + ' ist kleiner als ' + q + '. Das macht nichts, vorne kommt dann eine 0.', 'The whole number ' + z + ' is smaller than ' + q + '. That is fine, the answer starts with 0.') : L('Wir fangen mit ', 'We start with ') + '<b>' + o.v + '</b>' + L(' an (Bogen oben).', ' (arc on top).'), 'txt');
+      if (o.t === 'ask') t = row(L('Wie oft passt ', 'How often does ') + sp('nn', q) + L(' in ', ' fit into ') + '<b>' + o.v + '</b>? <b class="rr">' + o.d + (EN ? (o.d === 1 ? ' time' : ' times') : '-mal') + '</b>', 'bigr') + row(o.d ? o.d + ' · ' + q + ' = ' + o.d * q + L(' passt. ', ' fits. ') + (o.d + 1) + ' · ' + q + ' = ' + (o.d + 1) * q + L(' wäre zu viel.', ' would be too much.') : L(o.v + ' ist kleiner als ' + q + ', also kommt eine 0 ins Ergebnis.', o.v + ' is smaller than ' + q + ', so a 0 goes into the answer.'), 'txt');
+      if (o.t === 'rest') t = row(L('Rest: ', 'Remainder: ') + o.v + ' − ' + o.d * q + ' = <b class="rr">' + o.r + '</b>', 'bigr') + row(L('Schreib den Rest darunter. Er muss kleiner als ' + q + ' sein.', 'Write the remainder below. It must be smaller than ' + q + '.'), 'txt');
+      if (o.t === 'down') t = row(L('Hol die nächste Ziffer herunter: ', 'Bring down the next digit: ') + '<b class="rr">' + o.x + '</b>', 'bigr') + row(L('Neben dem Rest ' + o.r + ' steht jetzt die ' + o.x + '. Weiter geht es mit ', 'The ' + o.x + ' now stands beside the remainder ' + o.r + '. Go on with ') + '<b>' + o.v + '</b>.', 'txt');
+      if (o.t === 'zero') t = row(o.first ? L('Keine Ziffer mehr da, aber Rest ' + o.r + '. Setz ein ', 'No digit left, but remainder ' + o.r + '. Put a ') + '<b class="rr">' + L('Komma', 'point') + '</b>.' : L('Noch immer Rest ' + o.r + '.', 'Still remainder ' + o.r + '.'), 'bigr txt') + row(L('Häng an den Rest eine 0 an. Aus ' + o.r + ' wird ', 'Add a 0 to the remainder. ' + o.r + ' becomes ') + '<b>' + o.v + '</b>.', 'txt');
+      if (o.t === 'end') t = row(z + ' ' + DIV + ' ' + q + ' = <b class="rr">' + res + '</b>', 'bigr') + row(L('Rest 0, fertig. Probe: ', 'Remainder 0, done. Check: ') + res + ' · ' + q + ' = ' + z, 'txt');
+      if (o.t === 'stop') t = row(z + ' ' + DIV + ' ' + q + ' = <b>' + res + '…</b>', 'bigr') + row(o.rep ? L('Der Rest ' + o.r + ' war schon einmal da. Ab jetzt wiederholt sich alles. Das heißt Periode und kommt gleich als eigener Schritt.', 'We already had remainder ' + o.r + '. From now on everything repeats. This is a recurring decimal and has its own step soon.') : L('Hier geht es noch weiter. Wir hören nach 4 Stellen auf.', 'It goes on from here. We stop after 4 digits.'), 'txt');
+      // Einmaleins als Hilfe
+      var hit = o.t === 'ask' || o.t === 'rest' ? o.d : -1;
+      for (i = 1, s = ''; i <= 9; i++) s += '<span' + (i === hit ? ' class="on"' : '') + '>' + i + ' · ' + q + ' = ' + i * q + '</span>';
+      $('zd-out').innerHTML = t + '<div class="mal"><strong>' + L('Hilfe: das Einmaleins mit ' + q, 'Help: the ' + q + ' times table') + '</strong>' + s + '</div>';
+      $('zd-back').disabled = k === 0; $('zd-next').disabled = $('zd-all').disabled = k === M.length - 1;
+    }
+    a = knob('zd-a', d); b = knob('zd-b', d);
+    presets('zd-num', function (v) { v = v.split('/'); a.set(+v[0]); b.set(+v[1]); key = ''; d(); });
+    $('zd-back').addEventListener('click', function () { k--; d(); });
+    $('zd-next').addEventListener('click', function () { k++; d(); });
+    $('zd-all').addEventListener('click', function () { k = 999; d(); });
+    run(d);
+  })();
+
+  // ---------- Schritt 17: Bruch → Dezimalzahl durch Dividieren, Schreibweise wie im Heft ----------
   function divLine(s, q) { return s.r * 10 + ' ' + DIV + ' ' + q + ' = ' + '<b>' + s.d + '</b>' + sp('op', L('Rest ', 'remainder ') + s.nr); }
   (function () {
-    var a, b, k = 0, key = '';
+    var a, b, k = 0, key = '', MAX = 8, svg = $('z10-fig');
     function d() {
-      var z = a.get(), q = b.get(), x = ldiv(z, q, 20), t = '', p = [10, 100, 1000].filter(function (t) { return t % q === 0; })[0];
+      var z = a.get(), q = b.get(), x = ldiv(z, q, 60), t = '';
       if (key !== z + '/' + q) { key = z + '/' + q; k = 0; }
-      var all = x.st.length, fin = k >= all;
-      t += row('<b>' + L('Weg 1: Erweitern', 'Way 1: Expand') + '</b>');
-      if (p === q) t += row(L('Unten steht schon ', 'The bottom is already ') + q + '. ' + fr(z, q) + ' = <b>' + D(z, String(p).length - 1) + '</b>');
-      else t += p ? row(fr(z, q) + ' = ' + fr(z + ' · ' + sp('kk', p / q), q + ' · ' + sp('kk', p / q)) + ' = ' + fr(z * p / q, p) + ' = <b>' + n(ds(z * p / q, String(p).length - 1)) + '</b>')
-        : row(L('Mit ' + q + ' kommst du nicht auf 10, 100 oder 1000. Nimm Weg 2.', 'You cannot get from ' + q + ' to 10, 100 or 1000. Use way 2.'), 'hint txt');
+      var all = Math.min(x.st.length, MAX), cut = x.st.length > MAX, fin = k >= all, done = fin && !cut, i;
+      k = Math.min(k, all);
+      // Bild: Rechnung oben, darunter die Reste mit angehängter 0, je eine Stelle weiter rechts
+      var W = start(svg), sz = String(z), cols = sz.length + String(q).length + String(x.int).length + all + 8, cw = Math.min(24, (W - 16) / cols), rh = 34, fs = Math.min(26, cw * 1.25), x0 = Math.max(8, (W - cols * cw) / 2);
+      box(svg, W, (all + 2) * rh + 8);
+      function put(col, line, s, cls) { return el('text', { x: x0 + (col + 0.5) * cw, y: line * rh + 26, 'text-anchor': 'middle', 'class': 'hn ' + (cls || ''), style: 'font-size:' + fs + 'px' }, svg, s); }
+      function word(col, line, s, cls) { String(s).split('').forEach(function (c, i) { put(col + i, line, c, cls); }); return col + String(s).length; }
+      var c = word(0, 0, z, 'zc'); c = word(c + 1, 0, DIV) + 1; c = word(c, 0, q, 'nc') + 1; c = word(c, 0, '=') + 1; c = word(c, 0, x.int);
+      if (k || !all) { if (k) { put(c - 0.1, 0, DEC); c += 0.8; } }
+      for (i = 0; i < k; i++) put(c + i, 0, x.st[i].d, i === k - 1 && !done ? 'on' : '');
+      if (!fin || cut) put(c + k + 0.2, 0, '…', 'mutt');
+      if (done && x.rep >= 0) el('line', { x1: x0 + (c + x.rep) * cw + 2, x2: x0 + (c + k) * cw - 2, y1: 4, y2: 4, 'class': 'perl' }, svg);
+      function rest(line, v, cls) { var s = String(v), end = sz.length + line - 1; word(end - s.length + 1, line, s, cls); }
+      for (i = 0; i < k; i++) rest(i + 1, x.st[i].r * 10, i === k - 1 && !done ? 'on' : done && i === x.rep ? 'rc' : '');
+      if (fin && !cut) {
+        if (x.rep >= 0) { rest(k + 1, x.st[x.rep].r * 10, 'rc'); el('text', { x: x0 + (sz.length + k + 1.2) * cw, y: (k + 1) * rh + 25, 'class': 'again' }, svg, L('war schon da!', 'seen before!')); }
+        else { put(sz.length + k - 1, k + 1, '0'); put(sz.length + k, k + 1, 'R'); }
+      }
       var dig = x.st.slice(0, k).map(function (s) { return s.d; }).join('');
-      var res = x.int + (k ? DEC + (fin && x.rep >= 0 ? dig.slice(0, x.rep) + sp('per', dig.slice(x.rep)) : dig) : '') + (fin ? '' : ' …');
-      t += '<div class="res">' + row('<b>' + L('Weg 2: Dividieren', 'Way 2: Divide') + '</b>') + row(z + ' ' + DIV + ' ' + q + ' = <b class="kk">' + res + '</b>', 'bigr') +
-        '<div class="bd-steps">' + row(z + ' ' + DIV + ' ' + q + ' = <b>' + x.int + '</b>' + sp('op', L('Rest ', 'remainder ') + x.r0)) +
-        x.st.slice(0, k).map(function (s, i) { return row((i === 0 ? sp('op0', L('Komma setzen. ', 'Put the point. ')) : '') + divLine(s, q)); }).join('') + '</div>' +
-        (fin ? row(x.end ? L('Rest 0: fertig.', 'Remainder 0: done.') : L('Den Rest ' + x.st[x.rep].r + ' hatten wir schon. Ab da wiederholt sich alles: Das ist eine Periode.', 'We already had remainder ' + x.st[x.rep].r + '. From there everything repeats: a recurring decimal.'), 'hint txt') : row(L('Häng an den Rest eine 0 an und dividiere weiter.', 'Add a 0 to the remainder and keep dividing.'), 'hint txt')) + '</div>';
+      t += '<div class="bd-steps">' + row(z + ' ' + DIV + ' ' + q + ' = <b>' + x.int + '</b>' + sp('op', L('Rest ', 'remainder ') + x.r0)) +
+        x.st.slice(0, k).map(function (s, i) { return row((i === 0 ? sp('op0', L('Komma setzen, 0 anhängen: ', 'Put the point, add a 0: ')) : '') + divLine(s, q)); }).join('') + '</div>';
+      if (!fin) t += row(L('Häng an den Rest eine 0 an und dividiere weiter.', 'Add a 0 to the remainder and keep dividing.'), 'hint txt');
+      else if (cut) t += row(L('Hier geht es noch lange weiter: Die Periode hat ' + (x.st.length - x.rep) + ' Ziffern. Gerundet: ', 'This goes on for a long time: ' + (x.st.length - x.rep) + ' digits repeat. Rounded: ') + '<b>≈ ' + n(String(Math.round(z / q * 1e4) / 1e4)) + '</b>', 'txt');
+      else t += row(fr(z, q) + ' = <b>' + x.int + (k ? DEC : '') + (x.rep >= 0 ? dig.slice(0, x.rep) + sp('per', dig.slice(x.rep)) : dig) + '</b>', 'res bigr') +
+        row(x.end ? L('Rest 0: fertig.', 'Remainder 0: done.') : L('Den Rest ' + x.st[x.rep].r + ' hatten wir schon. Ab dort wiederholt sich alles: Das ist die Periode.', 'We already had remainder ' + x.st[x.rep].r + '. From there everything repeats: a recurring decimal.'), 'hint txt');
       $('z10-out').innerHTML = t;
       $('z10-next').disabled = $('z10-all').disabled = fin;
     }
     a = knob('z10-a', d); b = knob('z10-b', d);
+    presets('z10-num', function (v) { v = v.split('/'); a.set(+v[0]); b.set(+v[1]); key = ''; d(); });
     $('z10-next').addEventListener('click', function () { k++; d(); });
     $('z10-all').addEventListener('click', function () { k = 99; d(); });
-    d();
+    run(d);
   })();
 
-  // ---------- Schritt 14: Komma verschieben ----------
+  // ---------- Schritt 18: Periode vorhersagen ----------
+  (function () {
+    var a, b;
+    function d() {
+      var z = a.get(), q = b.get(), g = gcd(z, q), r = q / g, f = [], m = r, p, good, bad, t = '';
+      for (p = 2; m > 1; p++) while (m % p === 0) { f.push(p); m /= p; }
+      good = f.filter(function (p) { return p === 2 || p === 5; }); bad = f.filter(function (p) { return p !== 2 && p !== 5; });
+      t += row(g > 1 ? L('1. Kürzen: ', '1. Simplify: ') + fr(z, q) + ' = ' + red(z, q) : L('1. Kürzen: geht nicht, ', '1. Simplify: not possible, ') + fr(z, q) + L(' bleibt.', ' stays.'));
+      if (r === 1) t += row(L('Das ist eine ganze Zahl.', 'That is a whole number.'), 'res');
+      else {
+        t += row(L('2. Nenner zerlegen: ', '2. Split the bottom: ') + r + ' = ' + f.map(function (p) { return '<b class="' + (p === 2 || p === 5 ? 'gg' : 'rr') + '">' + p + '</b>'; }).join(' · '));
+        t += row('3. ' + (!bad.length ? L('Nur 2er und 5er: Die Dezimalzahl <b>hört auf</b>.', 'Only 2s and 5s: the decimal <b>ends</b>.') : !good.length ? L('Kein 2er und kein 5er: Die <b>Periode beginnt gleich</b> nach dem Komma.', 'No 2s and no 5s: it <b>repeats right after</b> the point.') : L('Gemischt: Zuerst kommen <b>andere Ziffern, dann die Periode</b>.', 'A mix: first come <b>other digits, then the repeating part</b>.')), 'txt');
+        var e = dtext(z, q);
+        t += row(fr(z, q) + (e.exact ? ' = ' : ' ≈ ') + '<b>' + e.h + '</b>' + (e.exact ? '' : sp('op', L('lange Periode, gerundet', 'long recurring part, rounded'))), 'res');
+      }
+      $('zp-out').innerHTML = t;
+    }
+    a = knob('zp-a', d); b = knob('zp-b', d); d();
+  })();
+
+  // ---------- Schritt 19: Komma verschieben ----------
   (function () {
     var num = [375, 2], op, how;
     function d() {
-      var svg = $('z11-fig'), W = start(svg), k = +how() * (op() === 't' ? 1 : -1), s = ds(num[0], num[1]).split('.'), dg = (s[0] + (s[1] || '')).split(''), p = s[0].length, np, pad = dg.map(function () { return false; });
-      while (Math.min(p, p + k) < 1) { dg.unshift('0'); pad.unshift(true); p++; }
-      while (dg.length < Math.max(p, p + k)) { dg.push('0'); pad.push(true); }
-      np = p + k;
-      var gap = 14, bw = Math.min(56, (W - 16 - gap * (dg.length - 1)) / dg.length), x0 = (W - dg.length * bw - gap * (dg.length - 1)) / 2, y = 62, h = 66, i;
-      function cx(pos) { return x0 + pos * (bw + gap) - gap / 2; }
-      box(svg, W, 176);
-      dg.forEach(function (c, i) {
-        rect(svg, x0 + i * (bw + gap), y, bw, h, 'dig' + (pad[i] ? ' pad' : ''), { rx: 9 });
-        txt(svg, x0 + i * (bw + gap) + bw / 2, y + 45, c, 'digt' + (pad[i] ? ' pad' : ''));
-      });
-      var dir = k > 0 ? 1 : -1;
-      for (i = p; i !== np; i += dir) el('path', { d: 'M' + cx(i) + ' ' + (y - 6) + 'Q' + (cx(i) + cx(i + dir)) / 2 + ' ' + (y - 50) + ' ' + cx(i + dir) + ' ' + (y - 6), 'class': 'hopr' }, svg);
-      el('path', { d: 'M' + (cx(np) - 6) + ' ' + (y - 15) + 'L' + cx(np) + ' ' + (y - 5) + 'L' + (cx(np) + 6) + ' ' + (y - 15), 'class': 'hopr' }, svg);
-      txt(svg, cx(p), y + h - 2, DEC, 'com old'); txt(svg, cx(np), y + h - 2, DEC, 'com');
-      txt(svg, cx(p), y + h + 30, L('alt', 'old'), 'flab'); txt(svg, cx(np), y + h + 30, L('neu', 'new'), 'flab newl');
+      var k = +how() * (op() === 't' ? 1 : -1), pad = hops($('z11-fig'), num[0], num[1], k);
       var f = Math.pow(10, Math.abs(k)), v = k > 0 ? D(num[0] * f, num[1]) : D(num[0], num[1] - k);
       $('z11-out').innerHTML = row(D(num[0], num[1]) + ' ' + (k > 0 ? '·' : DIV) + ' ' + f + ' = <b class="rr">' + v + '</b>', 'bigr') +
         row(L(f + ' hat ' + Math.abs(k) + (Math.abs(k) === 1 ? ' Null' : ' Nullen') + ': Das Komma wandert ' + Math.abs(k) + (Math.abs(k) === 1 ? ' Stelle' : ' Stellen') + ' nach ' + (k > 0 ? 'rechts' : 'links') + '.',
           f + ' has ' + Math.abs(k) + (Math.abs(k) === 1 ? ' zero' : ' zeros') + ': the point moves ' + Math.abs(k) + (Math.abs(k) === 1 ? ' place' : ' places') + ' to the ' + (k > 0 ? 'right' : 'left') + '.') +
-          (pad.some(Boolean) ? L(' Leere Plätze werden mit Nullen aufgefüllt (orange).', ' Empty places are filled with zeros (orange).') : ''), 'hint txt');
+          (pad ? L(' Leere Plätze werden mit Nullen aufgefüllt (orange).', ' Empty places are filled with zeros (orange).') : ''), 'hint txt');
     }
     op = seg('z11-op', d); how = seg('z11-k', d);
     var chips = $('z11-num').querySelectorAll('button');
@@ -595,7 +790,7 @@
       (c.carry ? row(L('Kleine 1: Übertrag in die nächste Stelle.', plus ? 'Small 1: carried to the next column.' : 'Small 1: borrowed, so subtract one more in that column.'), 'hint') : '');
   }
 
-  // ---------- Schritt 15: Dezimalzahlen plus und minus ----------
+  // ---------- Schritt 20: Dezimalzahlen plus und minus ----------
   (function () {
     var op, ia = $('z12-a'), ib = $('z12-b');
     function d() {
@@ -607,7 +802,7 @@
     d();
   })();
 
-  // ---------- Schritt 16: Dezimalzahlen mal ----------
+  // ---------- Schritt 21: Dezimalzahlen mal ----------
   (function () {
     var a, b;
     function d() {
@@ -621,7 +816,7 @@
     a = dknob('z13-a', 1, d); b = dknob('z13-b', 1, d); run(d);
   })();
 
-  // ---------- Schritt 17: Dezimalzahlen dividieren ----------
+  // ---------- Schritt 22: Dezimalzahlen dividieren ----------
   (function () {
     var a, b;
     function d() {
@@ -633,7 +828,7 @@
     a = dknob('z14-a', 1, d); b = dknob('z14-b', 1, d); run(d);
   })();
 
-  // ---------- Schritt 18: Bruchteil von einer Zahl ----------
+  // ---------- Schritt 23: Bruchteil von einer Zahl ----------
   (function () {
     var g, a, b;
     function d() {
@@ -694,15 +889,30 @@
         if (t === 2) return { t: fr(f[0], f[1]) + ' ' + DIV + ' ' + fr(g[0], g[1]), z: f[0] * g[1], d: f[1] * g[0], h: L('Den zweiten Bruch umdrehen, dann mal.', 'Flip the second fraction, then multiply.'), s: fr(f[0], f[1]) + ' · ' + fr(g[1], g[0]) + ' = ' + fr(f[0] * g[1], f[1] * g[0]) + tail(f[0] * g[1], f[1] * g[0]) };
         return { t: fr(f[0], f[1]) + ' ' + DIV + ' ' + k, z: f[0], d: f[1] * k, h: L('Durch eine Zahl: Sie kommt nach unten.', 'Divided by a number: it goes to the bottom.'), s: fr(f[0], f[1] + ' · ' + k) + ' = ' + fr(f[0], f[1] * k) + tail(f[0], f[1] * k) };
       },
-      um: function () {
-        if (Math.random() < 0.5) {
-          var b = pick([2, 4, 5, 8, 10, 20, 25]), a; do { a = ri(1, b - 1); } while (gcd(a, b) > 1);
-          var p = [10, 100, 1000].filter(function (t) { return t % b === 0; })[0];
-          return { t: L('Als Dezimalzahl: ', 'As a decimal: ') + fr(a, b), z: a, d: b, form: 'dec', h: L('Erweitere auf ', 'Expand to ') + p + L(' oder rechne ', ' or work out ') + a + ' ' + DIV + ' ' + b + '.', s: fr(a, b) + (p === b ? '' : ' = ' + fr(a * p / b, p)) + ' = ' + D(a * p / b, String(p).length - 1) };
-        }
-        var s = pick([1, 2, 2, 3]), v = s === 3 ? pick([125, 375, 625, 875, 5, 24, 250 + 6]) : ri(1, Math.pow(10, s) - 1); if (v % 10 === 0) v++;
-        var P = Math.pow(10, s);
-        return { t: L('Als Bruch: ', 'As a fraction: ') + n(ds(v, s)), z: v, d: P, form: 'frac', h: L(s + (s === 1 ? ' Stelle' : ' Stellen') + ' hinter dem Komma, also ' + s + (s === 1 ? ' Null' : ' Nullen') + ' unten.', s + (s === 1 ? ' digit' : ' digits') + ' after the point, so ' + s + (s === 1 ? ' zero' : ' zeros') + ' at the bottom.'), s: fr(v, P) + tail(v, P) };
+      zd: function () { // Bruch → Dezimalzahl, endlich
+        var b = pick([2, 4, 5, 5, 8, 10, 20, 20, 25, 25, 40, 50, 125, 200, 250, 500]), a, p = [10, 100, 1000].filter(function (t) { return t % b === 0; })[0], k = p / b, s = String(p).length - 1;
+        do { a = ri(1, Math.random() < 0.3 && b < 10 ? 3 * b : Math.min(b - 1, 30)); } while (gcd(a, b) > 1);
+        var div = b === 8 || b === 4;
+        return { t: L('Als Dezimalzahl: ', 'As a decimal: ') + fr(a, b), z: a, d: b, form: 'dec', h: div ? L('Rechne ', 'Work out ') + a + ' ' + DIV + ' ' + b + L(' oder erweitere auf ', ' or expand to ') + p + '.' : L('Erweitere auf ' + p + ': ' + b + ' passt ' + k + '-mal hinein.', 'Expand to ' + p + ': ' + b + ' fits ' + k + (k === 1 ? ' time.' : ' times.')),
+          s: fr(a, b) + (k === 1 ? '' : ' = ' + fr(a + ' · ' + k, b + ' · ' + k) + ' = ' + fr(a * k, p)) + ' = ' + D(a * k, s) };
+      },
+      sd: function () { // schriftlich dividieren, höchstens zwei Stellen hinter dem Komma
+        var q = ri(3, 12), s = pick([0, 0, 1, 2]), P = Math.pow(10, s), z, i = 0;
+        do { z = ri(q + 1, 60 * q); } while ((z * P % q || s && z * P / 10 % q === 0) && ++i < 5000);
+        if (z * P % q) { z = q * ri(12, 90); P = 1; s = 0; }
+        var v = z * P / q;
+        return { t: z + ' ' + DIV + ' ' + q + ' = ?', z: z, d: q, form: 'dec', h: L('Von links: Wie oft passt ' + q + ' hinein? Rest darunter, nächste Ziffer herunterholen.', 'From the left: how often does ' + q + ' fit? Remainder below, bring down the next digit.'), s: z + ' ' + DIV + ' ' + q + ' = ' + D(v, s) + L('. Probe: ', '. Check: ') + D(v, s) + ' · ' + q + ' = ' + z, noeq: true };
+      },
+      zb: function () { // Dezimalzahl → Bruch, auch mit Ganzen und Nullen
+        var s = pick([1, 2, 2, 2, 3]), P = Math.pow(10, s), f = s === 3 ? pick([125, 375, 625, 875, 5, 24, 256, 408, 52, 604]) : Math.random() < 0.3 && s === 2 ? ri(1, 9) : ri(1, P - 1);
+        if (f % 10 === 0) f++;
+        var w = Math.random() < 0.5 ? ri(1, 15) : 0, v = w * P + f, g = gcd(f, P), m = function (a, b) { return w ? mix(w, a, b) : fr(a, b); };
+        return { t: L('Als Bruch: ', 'As a fraction: ') + n(ds(v, s)), z: v, d: P, form: 'frac', h: L((w ? 'Die ' + w + ' bleibt stehen. ' : '') + s + (s === 1 ? ' Stelle' : ' Stellen') + ' hinter dem Komma, also ' + s + (s === 1 ? ' Null' : ' Nullen') + ' unten.', (w ? 'The ' + w + ' stays. ' : '') + s + (s === 1 ? ' digit' : ' digits') + ' after the point, so ' + s + (s === 1 ? ' zero' : ' zeros') + ' at the bottom.'), s: n(ds(v, s)) + ' = ' + m(f, P) + (g > 1 ? ' = ' + m(f / g, P / g) : '') };
+      },
+      per: function () { // Welche Ziffern wiederholen sich?
+        var f, x, dg;
+        do { f = redFr(3, 22); x = ldiv(f[0], f[1], 30); dg = x.rep < 0 ? '0' : x.st.slice(x.rep).map(function (s) { return s.d; }).join(''); } while (dg[0] === '0' || dg.length > 2);
+        return { t: fr(f[0], f[1]) + L(' als Dezimalzahl: Welche Ziffern stehen unter dem Strich (Periode)?', ' as a decimal: which digits are under the bar (recurring part)?'), z: +dg, d: 1, form: 'per', h: L('Dividiere ' + f[0] + ' : ' + f[1] + '. Sobald ein Rest zum zweiten Mal kommt, beginnt alles von vorne.', 'Divide ' + f[0] + ' ÷ ' + f[1] + '. As soon as a remainder appears again, everything repeats.'), s: f[0] + ' ' + DIV + ' ' + f[1] + ' = ' + dtext(f[0], f[1]).h };
       },
       dez: function () {
         var t = ri(0, 4), a, b, x, y;
@@ -719,7 +929,7 @@
         return { t: D(a, 2) + ' ' + (mul ? '·' : DIV) + ' ' + b, z: mul ? a * b : a, d: mul ? 100 : 100 * b, form: 'num', h: L('Das Komma wandert ' + k + (k === 1 ? ' Stelle' : ' Stellen') + ' nach ' + (mul ? 'rechts.' : 'links.'), 'The point moves ' + k + (k === 1 ? ' place' : ' places') + ' to the ' + (mul ? 'right.' : 'left.')), s: '= ' + (mul ? D(a * b, 2) : D(a, 2 + k)) };
       }
     };
-    var PH = { red: L('z. B. 3/4', 'e.g. 3/4'), frac: L('z. B. 3/4', 'e.g. 3/4'), int: L('ganze Zahl', 'whole number'), dec: L('z. B. 0,75', 'e.g. 0.75'), num: L('z. B. 0,75', 'e.g. 0.75') };
+    var PH = { red: L('z. B. 3/4', 'e.g. 3/4'), frac: L('z. B. 3/4', 'e.g. 3/4'), int: L('ganze Zahl', 'whole number'), dec: L('z. B. 0,75', 'e.g. 0.75'), num: L('z. B. 0,75', 'e.g. 0.75'), per: L('z. B. 6 oder 18', 'e.g. 6 or 18') };
     function next() {
       var t = topic(), k;
       do { k = t === 'mix' ? pick(Object.keys(G)) : t; q = G[k](); } while (q.t === last);
@@ -746,7 +956,7 @@
       if (same && q.nomix && x.k !== 'frac') return say('', L('Der Wert stimmt. Schreib ihn noch als einen Bruch.', 'The value is right. Now write it as one fraction.'));
       if (same && q.form === 'red' && gcd(x.z, x.d) > 1) return say('', L('Stimmt, aber es geht noch weiter zu kürzen.', 'Right, but you can simplify further.'));
       if (same) {
-        var more = x.k === 'frac' && gcd(x.z, x.d) > 1 ? L(' Gekürzt: ', ' Simplified: ') + red(x.z, x.d) : '';
+        var more = (x.k === 'frac' || x.k === 'mix') && gcd(x.z, x.d) > 1 ? L(' Gekürzt: ', ' Simplified: ') + (x.k === 'mix' ? mixed(x.z, x.d) : red(x.z, x.d)) : '';
         say('ok', '<b>' + L('Richtig!', 'Correct!') + '</b> ' + q.s + more);
         return finish(tries === 0);
       }
@@ -772,6 +982,7 @@
       var g = gcd(x.z, x.d), d = dtext(x.z, x.d), m = x.z < 0 ? '−' : '', abs = Math.abs(x.z);
       if (x.k === 'dec') {
         t += row(L(x.s + (x.s === 1 ? ' Stelle' : ' Stellen') + ' hinter dem Komma, also unten ', x.s + (x.s === 1 ? ' digit' : ' digits') + ' after the point, so the bottom is ') + x.d + ':') + row(n(ds(x.v, x.s)) + ' = <b>' + F(x.z, x.d) + '</b>');
+        if (abs > x.d && abs % x.d) t += row(L('Oder Ganze stehen lassen: ', 'Or keep the wholes: ') + n(ds(x.v, x.s)) + ' = ' + m + mix(Math.floor(abs / x.d), abs % x.d, x.d));
       } else if (x.k === 'mix') t += row(m + '<span class="mix">' + x.w + fr(x.a, x.d) + '</span> = ' + m + fr(x.w + ' · ' + x.d + ' + ' + x.a, x.d) + ' = ' + F(x.z, x.d));
       if (x.z && g > 1 && x.d > 1) t += row(L('Kürzen durch ', 'Simplify by ') + g + ': ' + F(x.z, x.d) + ' = <b>' + red(x.z, x.d) + '</b>');
       if (x.d / g > 1 && abs > x.d && x.k !== 'mix') t += row(L('Gemischte Zahl: ', 'Mixed number: ') + '<b>' + mixed(x.z, x.d) + '</b>');
