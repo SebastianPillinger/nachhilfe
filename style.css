@@ -2312,6 +2312,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .bd .fig .sf.mut { font-size: 13px; fill: var(--muted); font-weight: 500; } .bd .fig .sf.cz { fill: var(--pa); font-weight: 800; }
 .bd .fig .knife { stroke: var(--pv); stroke-width: 2.4; } .bd .fig .eq { font-size: 30px; font-weight: 800; }
 .bd .fig .meet { stroke: var(--pv); stroke-width: 4; } .bd .fig .meett { fill: var(--pv); font-size: 20px; font-weight: 800; }
+.bd .fig .slice { stroke: var(--surface); stroke-width: 2.5; } .bd .fig .fld { stroke: var(--surface); stroke-width: 3; } .bd .fig .miss { fill: color-mix(in srgb, var(--red) 14%, var(--surface)); stroke: var(--red); stroke-dasharray: 6 5; stroke-width: 2; } .bd .fig .missq { fill: var(--red); font-size: 22px; font-weight: 800; }
 .bd .fig .cntd { font-size: 16px; font-weight: 700; fill: var(--muted); }
 .bd .fig .brk { stroke: var(--text); stroke-width: 2; fill: none; } .bd .fig .brk.b1 { stroke: var(--pa); }
 .bd .fig .d1 { fill: var(--t1); } .bd .fig .d2 { fill: var(--t2); } .bd .fig .strip { stroke: var(--text); stroke-width: 1.4; opacity: .5; }
@@ -2330,7 +2331,7 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .bd .nb { white-space: nowrap; }
 .bd .bd-know { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .8rem 0 1rem; } .bd .bd-know li { border: 1px solid var(--border); border-radius: 10px; padding: .3rem .8rem; font-weight: 700; background: var(--surface); }
 .bd .bd-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; } .bd .bd-tasks .task { margin: 0; max-width: none; }
-.bd .ub-top { grid-template-columns: repeat(4, 1fr); max-width: 760px; border-radius: 14px; }
+.bd .ub-top { grid-template-columns: repeat(3, 1fr); max-width: 760px; border-radius: 14px; }
 .bd .ub-form { display: flex; gap: .6rem; max-width: 420px; } .bd .ub-form input { font-size: 1.2rem; } .bd .ub-form .btn { flex: none; } .bd .ub-form .btn:disabled { opacity: .45; }
 @media (max-width: 1000px) { .bd .bd-plan { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } .bd .ub-top { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 860px) { .bd .bd-tasks { grid-template-columns: minmax(0, 1fr); } .bd .bd-part { margin: 2.2rem .2rem -.7rem; } .bd .bd-plan a { padding: .45rem 0; }

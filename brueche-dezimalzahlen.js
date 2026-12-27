@@ -340,7 +340,26 @@
     txt(svg, x0 - 8, y0 + c * h / rws / 2 + 5, lc, 'glab s', 'end');
   }
 
-  // ---------- Schritt 7: Zahl mal Bruch, die Zahl gehört nach oben ----------
+  // ---------- Schritt 7: Ganze Zahl als Bruch, 2 = 2/1 ----------
+  (function () {
+    var k, b;
+    function d() {
+      var svg = $('ze-fig'), W = start(svg), m = k.get(), q = b.get(), step = Math.min(150, (W - 8) / 4), R = step / 2 - 6, cy = R + 6, x0 = (W - step * m) / 2;
+      box(svg, W, 2 * R + 12);
+      for (var w = 0; w < m; w++) {
+        var cx = x0 + (w + 0.5) * step;
+        el('circle', { cx: cx, cy: cy, r: R, 'class': 'pc q1' }, svg);
+        for (var i = 0; q > 1 && i < q; i++) el('line', { x1: cx, y1: cy, x2: cx + R * Math.sin(i / q * 2 * Math.PI), y2: cy - R * Math.cos(i / q * 2 * Math.PI), 'class': 'slice' }, svg);
+        el('circle', { cx: cx, cy: cy, r: R, 'class': 'whole' }, svg);
+      }
+      $('ze-out').innerHTML = row(sp('kk', m) + ' = ' + (q === 1 ? '<b>' + fr(sp('kk', m), sp('nn', 1)) + '</b>' : fr(sp('kk', m), 1) + ' = ' + fr(sp('kk', m) + ' · ' + sp('nn', q), '1 · ' + sp('nn', q)) + ' = <b>' + fr(m * q, sp('nn', q)) + '</b>')) +
+        row(q === 1 ? L('Nicht geschnitten: ' + m + (m === 1 ? ' Stück, und das' : ' Stücke, und jedes') + ' ist eine ganze Pizza.', 'Not cut: ' + m + (m === 1 ? ' piece, and it' : ' pieces, and each one') + ' is a whole pizza.')
+          : L(m * q + ' Stücke, je ' + q + ' ergeben eine ganze Pizza. Zusammen sind es noch immer ' + m + '.', m * q + ' pieces, ' + q + ' of them make a whole pizza. Together it is still ' + m + '.'), 'hint txt');
+    }
+    k = knob('ze-k', d); b = knob('ze-b', d); run(d);
+  })();
+
+  // ---------- Schritt 8: Zahl mal Bruch, die Zahl gehört nach oben ----------
   (function () {
     var k, a, b;
     function d() {
@@ -360,7 +379,7 @@
     k = knob('zk-k', d); a = knob('zk-a', d); b = knob('zk-b', d); run(d);
   })();
 
-  // ---------- Schritt 8: Bruch mal Bruch ----------
+  // ---------- Schritt 9: Bruch mal Bruch ----------
   (function () {
     var a, b, c, e;
     function d() {
@@ -374,6 +393,35 @@
       $('z7-out').innerHTML = t;
     }
     a = knob('z7-a', d); b = knob('z7-b', d); c = knob('z7-c', d); e = knob('z7-d', d); run(d);
+  })();
+
+  // ---------- Schritt 10: gemischte Zahl mal gemischte Zahl ----------
+  function mix(w, a, b) { return '<span class="mix">' + w + fr(a, b) + '</span>'; }
+  (function () {
+    var w, a, b, x, c, e, mode;
+    function d() {
+      var q = b.get(), s = e.get(); a.max(q - 1); c.max(s - 1);
+      var W1 = w.get(), z = a.get(), W2 = x.get(), y = c.get(), A = W1 + z / q, B = W2 + y / s, ok = mode() === 'ok';
+      var svg = $('zm-fig'), W = start(svg), f = Math.min((W - 90) / A, 250 / B), x0 = (W - A * f) / 2 + 18, y0 = 28;
+      box(svg, W, 290);
+      // vier Felder: [x, y, Breite, Höhe, Zähler, Nenner, beim Fehler dabei?]
+      [[0, 0, W1, W2, W1 * W2, 1, true], [W1, 0, z / q, W2, z * W2, q, false], [0, W2, W1, y / s, W1 * y, s, false], [W1, W2, z / q, y / s, z * y, q * s, true]].forEach(function (r) {
+        var on = ok || r[6], g = gcd(r[4], r[5]), t = r[4] / g + (r[5] / g > 1 ? '/' + r[5] / g : '');
+        rect(svg, x0 + r[0] * f, y0 + r[1] * f, r[2] * f, r[3] * f, 'fld ' + (on ? 'qx' : 'miss'));
+        if (r[2] * f > t.length * 9 + 4 && r[3] * f > 18) txt(svg, x0 + (r[0] + r[2] / 2) * f, y0 + (r[1] + r[3] / 2) * f + 6, on ? t : '?', on ? 'cnt' : 'missq');
+      });
+      txt(svg, x0 + W1 * f / 2, y0 - 9, W1, 'glab z'); txt(svg, x0 + (W1 + z / q / 2) * f, y0 - 9, z + '/' + q, 'glab z');
+      txt(svg, x0 - 8, y0 + W2 * f / 2 + 6, W2, 'glab s', 'end'); txt(svg, x0 - 8, y0 + (W2 + y / s / 2) * f + 6, y + '/' + s, 'glab s', 'end');
+      var p1 = W1 * q + z, p2 = W2 * s + y, bad = W1 * W2 * q * s + z * y;
+      $('zm-out').innerHTML = ok ?
+        row('1. ' + mix(W1, sp('zz', z), sp('zz', q)) + ' = ' + W1 + ' + ' + fr(z, q) + ' = ' + fr(W1 + ' · ' + q + ' + ' + z, q) + ' = <b>' + fr(p1, q) + '</b>') +
+        row('2. ' + mix(W2, sp('ss', y), sp('ss', s)) + ' = ' + W2 + ' + ' + fr(y, s) + ' = ' + fr(W2 + ' · ' + s + ' + ' + y, s) + ' = <b>' + fr(p2, s) + '</b>') +
+        row('3. ' + fr(p1, q) + ' · ' + fr(p2, s) + ' = ' + fr(p1 * p2, q * s) + tail(p1 * p2, q * s), 'res') :
+        row(W1 + ' · ' + W2 + ' + ' + fr(z, q) + ' · ' + fr(y, s) + ' = ' + mixed(bad, q * s) + ' <b class="rr">✗</b>') +
+        row(L('Ganze mal Ganze und Bruch mal Bruch: Zwei Felder fehlen, nämlich ', 'Whole times whole and fraction times fraction: two areas are missing, ') + W1 + ' · ' + fr(y, s) + L(' und ', ' and ') + fr(z, q) + ' · ' + W2 + '.') +
+        row(L('Richtig ist ', 'The right answer is ') + '<b>' + mixed(p1 * p2, q * s) + '</b>.', 'res');
+    }
+    w = knob('zm-w', d); a = knob('zm-a', d); b = knob('zm-b', d); x = knob('zm-x', d); c = knob('zm-c', d); e = knob('zm-d', d); mode = seg('zm-m', d); run(d);
   })();
 
   // ---------- Wie oft passt b in a? a und b als Längen, max = Länge des Balkens ----------
@@ -396,7 +444,7 @@
     el('line', { x1: 4 + a * f, x2: 4 + a * f, y1: 24, y2: 162, 'class': 'line100' }, svg);
   }
 
-  // ---------- Schritt 9: dividieren ----------
+  // ---------- Schritt 11: dividieren ----------
   (function () {
     var a, b, c, e;
     function d() {
@@ -409,7 +457,7 @@
     a = knob('z8-a', d); b = knob('z8-b', d); c = knob('z8-c', d); e = knob('z8-d', d); run(d);
   })();
 
-  // ---------- Schritt 10: Dezimalzahl → Bruch, Hunderterfeld ----------
+  // ---------- Schritt 12: Dezimalzahl → Bruch, Hunderterfeld ----------
   (function () {
     var v;
     function d() {
@@ -426,7 +474,7 @@
     v = dknob('z9-v', 2, d); run(d);
   })();
 
-  // ---------- Schritt 11: Bruch → Dezimalzahl ----------
+  // ---------- Schritt 13: Bruch → Dezimalzahl ----------
   function divLine(s, q) { return s.r * 10 + ' ' + DIV + ' ' + q + ' = ' + '<b>' + s.d + '</b>' + sp('op', L('Rest ', 'remainder ') + s.nr); }
   (function () {
     var a, b, k = 0, key = '';
@@ -453,7 +501,7 @@
     d();
   })();
 
-  // ---------- Schritt 12: Komma verschieben ----------
+  // ---------- Schritt 14: Komma verschieben ----------
   (function () {
     var num = [375, 2], op, how;
     function d() {
@@ -547,7 +595,7 @@
       (c.carry ? row(L('Kleine 1: Übertrag in die nächste Stelle.', plus ? 'Small 1: carried to the next column.' : 'Small 1: borrowed, so subtract one more in that column.'), 'hint') : '');
   }
 
-  // ---------- Schritt 13: Dezimalzahlen plus und minus ----------
+  // ---------- Schritt 15: Dezimalzahlen plus und minus ----------
   (function () {
     var op, ia = $('z12-a'), ib = $('z12-b');
     function d() {
@@ -559,7 +607,7 @@
     d();
   })();
 
-  // ---------- Schritt 14: Dezimalzahlen mal ----------
+  // ---------- Schritt 16: Dezimalzahlen mal ----------
   (function () {
     var a, b;
     function d() {
@@ -573,7 +621,7 @@
     a = dknob('z13-a', 1, d); b = dknob('z13-b', 1, d); run(d);
   })();
 
-  // ---------- Schritt 15: Dezimalzahlen dividieren ----------
+  // ---------- Schritt 17: Dezimalzahlen dividieren ----------
   (function () {
     var a, b;
     function d() {
@@ -585,7 +633,7 @@
     a = dknob('z14-a', 1, d); b = dknob('z14-b', 1, d); run(d);
   })();
 
-  // ---------- Schritt 16: Bruchteil von einer Zahl ----------
+  // ---------- Schritt 18: Bruchteil von einer Zahl ----------
   (function () {
     var g, a, b;
     function d() {
@@ -634,6 +682,12 @@
         if (t === 1) return { t: fr(a, b) + ' · ' + k, z: a * k, d: b, h: up, s: fr(a + ' · ' + k, b) + ' = ' + fr(a * k, b) + tail(a * k, b) };
         return { t: k + ' · ' + fr(a, b), z: k * a, d: b, h: up, s: fr(k + ' · ' + a, b) + ' = ' + fr(k * a, b) + tail(k * a, b) };
       },
+      gem: function () {
+        var f = redFr(2, 5), g = redFr(2, 5), u = ri(1, 3), v = ri(1, 3), p = u * f[1] + f[0], r = v * g[1] + g[0], t = ri(0, 3), F1 = mix(u, f[0], f[1]);
+        if (t === 0) { u = ri(1, 6); p = u * f[1] + f[0]; return { t: L('Als ein Bruch: ', 'As one fraction: ') + mix(u, f[0], f[1]), z: p, d: f[1], form: 'frac', noeq: true, nomix: true, trap: [u * f[0], f[1], L('Du hast mal gerechnet. In der gemischten Zahl steckt aber ein Plus.', 'You multiplied. But there is a plus inside the mixed number.')], h: L('In der gemischten Zahl steckt ein Plus: ', 'There is a plus inside the mixed number: ') + u + ' + ' + fr(f[0], f[1]), s: fr(u + ' · ' + f[1] + ' + ' + f[0], f[1]) + ' = ' + fr(p, f[1]) }; }
+        if (t === 1) { var k = ri(2, 5); return { t: F1 + ' · ' + k, z: p * k, d: f[1], h: L('Zuerst umwandeln: ', 'Convert first: ') + F1 + ' = ' + fr(p, f[1]), s: fr(p, f[1]) + ' · ' + fr(k, 1) + ' = ' + fr(p * k, f[1]) + tail(p * k, f[1]) }; }
+        return { t: F1 + ' · ' + mix(v, g[0], g[1]), z: p * r, d: f[1] * g[1], trap: [u * v * f[1] * g[1] + f[0] * g[0], f[1] * g[1], L('Du hast Ganze mal Ganze und Bruch mal Bruch gerechnet. Wandle zuerst beide in Brüche um.', 'You did whole times whole and fraction times fraction. Turn both into fractions first.')], h: L('Zuerst beide umwandeln: ', 'Convert both first: ') + fr(p, f[1]) + L(' und ', ' and ') + fr(r, g[1]), s: fr(p, f[1]) + ' · ' + fr(r, g[1]) + ' = ' + fr(p * r, f[1] * g[1]) + tail(p * r, f[1] * g[1]) };
+      },
       md: function () {
         var f = redFr(2, 7), g = redFr(2, 7), k = ri(2, 6), t = ri(1, 3);
         if (t === 1) return { t: fr(f[0], f[1]) + ' · ' + fr(g[0], g[1]), z: f[0] * g[0], d: f[1] * g[1], h: L('Oben mal oben, unten mal unten.', 'Top times top, bottom times bottom.'), s: fr(f[0] + ' · ' + g[0], f[1] + ' · ' + g[1]) + ' = ' + fr(f[0] * g[0], f[1] * g[1]) + tail(f[0] * g[0], f[1] * g[1]) };
@@ -670,7 +724,7 @@
       var t = topic(), k;
       do { k = t === 'mix' ? pick(Object.keys(G)) : t; q = G[k](); } while (q.t === last);
       last = q.t; tries = 0; done = false;
-      $('ub-q').innerHTML = q.t + (!q.noeq && (k === 'pm' || k === 'zahl' || k === 'md' || k === 'dez') ? ' = ?' : '');
+      $('ub-q').innerHTML = q.t + (!q.noeq && (k === 'pm' || k === 'zahl' || k === 'gem' || k === 'md' || k === 'dez') ? ' = ?' : '');
       inp.value = ''; inp.disabled = false; inp.placeholder = PH[q.form] || L('z. B. 5/6 oder 1 1/6', 'e.g. 5/6 or 1 1/6');
       fb.className = 'pq-fb'; fb.innerHTML = '&nbsp;';
       $('ub-ok').disabled = false;
@@ -689,6 +743,7 @@
       var same = x.z * q.d === q.z * x.d;
       if (same && q.form === 'dec' && x.k !== 'dec' && x.k !== 'int') return say('', L('Der Wert stimmt. Schreib ihn noch als Dezimalzahl.', 'The value is right. Now write it as a decimal.'));
       if (same && (q.form === 'frac' || q.form === 'red') && x.k === 'dec') return say('', L('Der Wert stimmt. Schreib ihn noch als Bruch.', 'The value is right. Now write it as a fraction.'));
+      if (same && q.nomix && x.k !== 'frac') return say('', L('Der Wert stimmt. Schreib ihn noch als einen Bruch.', 'The value is right. Now write it as one fraction.'));
       if (same && q.form === 'red' && gcd(x.z, x.d) > 1) return say('', L('Stimmt, aber es geht noch weiter zu kürzen.', 'Right, but you can simplify further.'));
       if (same) {
         var more = x.k === 'frac' && gcd(x.z, x.d) > 1 ? L(' Gekürzt: ', ' Simplified: ') + red(x.z, x.d) : '';
@@ -696,7 +751,8 @@
         return finish(tries === 0);
       }
       tries++;
-      if (tries === 1) { say('no', '<b>' + L('Noch nicht.', 'Not yet.') + '</b> ' + L('Tipp: ', 'Hint: ') + q.h); inp.select(); return; }
+      var trap = q.trap && x.z * q.trap[1] === q.trap[0] * x.d;
+      if (tries === 1) { say('no', '<b>' + L('Noch nicht.', 'Not yet.') + '</b> ' + (trap ? q.trap[2] : L('Tipp: ', 'Hint: ') + q.h)); inp.select(); return; }
       say('no', '<b>' + L('Leider nein.', 'Not quite.') + '</b> ' + L('So geht es: ', 'Here is how: ') + q.s);
       finish(false);
     }
@@ -719,7 +775,8 @@
       } else if (x.k === 'mix') t += row(m + '<span class="mix">' + x.w + fr(x.a, x.d) + '</span> = ' + m + fr(x.w + ' · ' + x.d + ' + ' + x.a, x.d) + ' = ' + F(x.z, x.d));
       if (x.z && g > 1 && x.d > 1) t += row(L('Kürzen durch ', 'Simplify by ') + g + ': ' + F(x.z, x.d) + ' = <b>' + red(x.z, x.d) + '</b>');
       if (x.d / g > 1 && abs > x.d && x.k !== 'mix') t += row(L('Gemischte Zahl: ', 'Mixed number: ') + '<b>' + mixed(x.z, x.d) + '</b>');
-      if (x.k !== 'dec') {
+      if (x.k === 'int') t += row(m + abs + ' = <b>' + F(x.z, 1) + '</b>' + sp('op', L('unsichtbarer Einser', 'invisible one')));
+      else if (x.k !== 'dec') {
         t += row(L('Dividieren: ', 'Divide: ') + m + abs + ' ' + DIV + ' ' + x.d + (d.exact ? ' = ' : ' ≈ ') + '<b>' + d.h + '</b>');
         var l = ldiv(abs, x.d, 14);
         if (l.st.length && l.st.length <= 7) t += '<div class="bd-steps">' + row(abs + ' ' + DIV + ' ' + x.d + ' = <b>' + l.int + '</b>' + sp('op', L('Rest ', 'remainder ') + l.r0)) + l.st.map(function (s) { return row(divLine(s, x.d)); }).join('') + '</div>';

@@ -54,7 +54,7 @@
       </svg>
     </div>
 
-    <ol class="bd-plan"><li><strong>A Brüche darstellen</strong><a href="#s1">1. Flächen und Strecken</a><a href="#s2">2. Zahlenstrahl</a></li><li><strong>B Rechnen mit Brüchen</strong><a href="#s3">3. Erweitern</a><a href="#s4">4. Kürzen</a><a href="#s5">5. Gemeinsamer Nenner</a><a href="#s6">6. Plus und minus</a><a href="#s7">7. Zahl mal Bruch</a><a href="#s8">8. Bruch mal Bruch</a><a href="#s9">9. Dividieren</a></li><li><strong>C Umwandeln</strong><a href="#s10">10. Dezimalzahl → Bruch</a><a href="#s11">11. Bruch → Dezimalzahl</a></li><li><strong>D Rechnen mit Dezimalzahlen</strong><a href="#s12">12. Mal und durch 10, 100</a><a href="#s13">13. Plus und minus</a><a href="#s14">14. Mal</a><a href="#s15">15. Dividieren</a></li><li><strong>E Anwenden und üben</strong><a href="#s16">16. Sachbeispiele</a><a href="#uebung">Übung</a><a href="#rechner">Rechner</a><a href="#blick">Alles auf einen Blick</a></li></ol>
+    <ol class="bd-plan"><li><strong>A Brüche darstellen</strong><a href="#s1">1. Flächen und Strecken</a><a href="#s2">2. Zahlenstrahl</a></li><li><strong>B Rechnen mit Brüchen</strong><a href="#s3">3. Erweitern</a><a href="#s4">4. Kürzen</a><a href="#s5">5. Gemeinsamer Nenner</a><a href="#s6">6. Plus und minus</a><a href="#s7">7. Ganze Zahl als Bruch</a><a href="#s8">8. Zahl mal Bruch</a><a href="#s9">9. Bruch mal Bruch</a><a href="#s10">10. Gemischte Zahlen mal</a><a href="#s11">11. Dividieren</a></li><li><strong>C Umwandeln</strong><a href="#s12">12. Dezimalzahl → Bruch</a><a href="#s13">13. Bruch → Dezimalzahl</a></li><li><strong>D Rechnen mit Dezimalzahlen</strong><a href="#s14">14. Mal und durch 10, 100</a><a href="#s15">15. Plus und minus</a><a href="#s16">16. Mal</a><a href="#s17">17. Dividieren</a></li><li><strong>E Anwenden und üben</strong><a href="#s18">18. Sachbeispiele</a><a href="#uebung">Übung</a><a href="#rechner">Rechner</a><a href="#blick">Alles auf einen Blick</a></li></ol>
 
     <div class="bd-part"><i aria-hidden="true">A</i>Brüche darstellen</div>
 
@@ -194,7 +194,30 @@
     </section>
 
     <section id="s7">
-      <h2>Schritt 7: Zahl mal Bruch</h2>
+      <h2>Schritt 7: Ganze Zahl als Bruch</h2>
+      <p>Manchmal steht statt <span class="kk">2</span> plötzlich <span class="fr"><span><span class="kk">2</span></span><span><span class="nn">1</span></span></span> da. Das ist <strong>dieselbe Zahl</strong>, denn <span class="fr"><span><span class="kk">2</span></span><span><span class="nn">1</span></span></span> heißt 2 : 1, und das ist 2.</p>
+      <p>Denk an Pizza: Schneide jede in <span class="nn">1</span> Stück, also gar nicht. Nimm <span class="kk">2</span> solche Stücke. Dann hast du 2 ganze Pizzen.</p>
+      <div class="formel-row"><span class="formel"><span class="kk">k</span> = <span class="fr"><span><span class="kk">k</span></span><span><span class="nn">1</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div>
+            <div class="knob-head"><label for="ze-k" class="kk">Ganze</label><input type="number" id="ze-k" value="2" min="1" max="4" step="1"></div>
+            <input type="range" id="ze-k-r" min="1" max="4" step="1" value="2" aria-label="Ganze">
+          </div><div>
+            <div class="knob-head"><label for="ze-b" class="nn">Jedes Ganze in … Teile</label><input type="number" id="ze-b" value="1" min="1" max="8" step="1"></div>
+            <input type="range" id="ze-b-r" min="1" max="8" step="1" value="1" aria-label="Jedes Ganze in … Teile">
+          </div>
+          <p class="hint">Schneide in mehr Teile. Es bleiben immer gleich viele Pizzen, nur anders aufgeschrieben.</p>
+        </div>
+        <div><svg class="fig" id="ze-fig" role="img" aria-label="Ganze Kreise, in gleiche Teile geschnitten"></svg><div class="calc-out" id="ze-out" aria-live="polite"></div></div>
+      </div><p><strong>Merksatz:</strong> Unter jeder ganzen Zahl steht ein <strong>unsichtbarer Einser</strong>. Hinschreiben musst du ihn nur, wenn er dir beim Rechnen hilft. Das wird er gleich in den nächsten Schritten.</p>
+      <div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) Schreib 5 als Bruch.</span> &nbsp; <span class="nb">b) Wie viele Viertel sind 3 Ganze?</span> &nbsp; <span class="nb">c) 2 + <span class="fr"><span>3</span><span>5</span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <b><span class="fr"><span>5</span><span>1</span></span></b></div><div class="vrow">b) <span class="fr"><span>3</span><span>1</span></span> = <span class="fr"><span>3 · 4</span><span>1 · 4</span></span> = <b><span class="fr"><span>12</span><span>4</span></span></b></div><div class="vrow">c) <span class="fr"><span>2</span><span>1</span></span> + <span class="fr"><span>3</span><span>5</span></span> = <span class="fr"><span>10</span><span>5</span></span> + <span class="fr"><span>3</span><span>5</span></span> = <b><span class="fr"><span>13</span><span>5</span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s8">
+      <h2>Schritt 8: Zahl mal Bruch</h2>
       <p><span class="kk">3</span> · <span class="fr"><span><span class="zz">2</span></span><span><span class="nn">7</span></span></span> heißt: dreimal zwei Siebtel. Das sind 2 + 2 + 2 = 6 Stücke, und jedes ist noch immer ein Siebtel.</p>
       <p>Oben steht, <strong>wie viele</strong> Stücke es sind. Darum steht die Zahl neben dem Bruch <strong>eigentlich oben</strong>. Der Nenner bleibt gleich.</p>
       <div class="formel-row"><span class="formel"><span class="kk">k</span> · <span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="fr"><span><span class="kk">k</span> · <span class="zz">a</span></span><span><span class="nn">b</span></span></span></span></div><div class="viz">
@@ -212,7 +235,7 @@
           <p class="hint">Zähl die blauen Stücke: Oben und unten sind es gleich viele.</p>
         </div>
         <div><svg class="fig" id="zk-fig" role="img" aria-label="Oben der Bruch mehrmals, unten alle Stücke zusammengeschoben"></svg><div class="calc-out" id="zk-out" aria-live="polite"></div></div>
-      </div><p><strong>Drei Beispiele</strong></p><table class="cmp"><tr><th>Da steht</th><th>Zahl nach oben</th><th>Ergebnis</th></tr><tr><td><span class="kk">4</span> · <span class="fr"><span>2</span><span>9</span></span></td><td><span class="fr"><span><span class="kk">4</span> · 2</span><span>9</span></span></td><td class="f"><span class="fr"><span>8</span><span>9</span></span></td></tr><tr><td><span class="fr"><span>3</span><span>5</span></span> · <span class="kk">2</span></td><td><span class="fr"><span>3 · <span class="kk">2</span></span><span>5</span></span></td><td class="f"><span class="fr"><span>6</span><span>5</span></span> = <span class="mix">1<span class="fr"><span>1</span><span>5</span></span></span></td></tr><tr><td><span class="kk">6</span> · <span class="fr"><span>2</span><span>3</span></span></td><td><span class="fr"><span><span class="kk">6</span> · 2</span><span>3</span></span> = <span class="fr"><span>12</span><span>3</span></span></td><td class="f">4</td></tr></table><p><strong>Trick:</strong> Schreib die Zahl selbst als Bruch: 3 = <span class="fr"><span>3</span><span>1</span></span>. Dann siehst du, dass die 3 oben steht: <span class="fr"><span>3</span><span>1</span></span> · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span>6</span><span>7</span></span>.</p>
+      </div><p><strong>Drei Beispiele</strong></p><table class="cmp"><tr><th>Da steht</th><th>Zahl nach oben</th><th>Ergebnis</th></tr><tr><td><span class="kk">4</span> · <span class="fr"><span>2</span><span>9</span></span></td><td><span class="fr"><span><span class="kk">4</span> · 2</span><span>9</span></span></td><td class="f"><span class="fr"><span>8</span><span>9</span></span></td></tr><tr><td><span class="fr"><span>3</span><span>5</span></span> · <span class="kk">2</span></td><td><span class="fr"><span>3 · <span class="kk">2</span></span><span>5</span></span></td><td class="f"><span class="fr"><span>6</span><span>5</span></span> = <span class="mix">1<span class="fr"><span>1</span><span>5</span></span></span></td></tr><tr><td><span class="kk">6</span> · <span class="fr"><span>2</span><span>3</span></span></td><td><span class="fr"><span><span class="kk">6</span> · 2</span><span>3</span></span> = <span class="fr"><span>12</span><span>3</span></span></td><td class="f">4</td></tr></table><p><strong>Trick:</strong> Schreib den unsichtbaren Einser dazu: 3 = <span class="fr"><span>3</span><span>1</span></span>. Dann siehst du, dass die 3 oben steht: <span class="fr"><span>3</span><span>1</span></span> · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span>6</span><span>7</span></span>.</p>
       <p><strong>Achtung:</strong> Ohne Malpunkt ist es eine gemischte Zahl, und die bedeutet <strong>plus</strong>: <span class="mix">2<span class="fr"><span>1</span><span>3</span></span></span> = 2 + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>7</span><span>3</span></span>, aber 2 · <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>2</span><span>3</span></span>.</p>
       <div class="task">
         <p><strong>Aufgabe:</strong> <span class="nb">a) 5 · <span class="fr"><span>2</span><span>11</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>3</span><span>8</span></span> · 4</span> &nbsp; <span class="nb">c) 10 · <span class="fr"><span>3</span><span>5</span></span></span></p>
@@ -221,8 +244,8 @@
       
     </section>
 
-    <section id="s8">
-      <h2>Schritt 8: Bruch mal Bruch</h2>
+    <section id="s9">
+      <h2>Schritt 9: Bruch mal Bruch</h2>
       <p>Hier brauchst du <strong>keinen</strong> gemeinsamen Nenner: <strong>oben mal oben, unten mal unten</strong>.</p>
       <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> · <span class="fr"><span><span class="ss">c</span></span><span><span class="ss">d</span></span></span> = <span class="fr"><span><span class="zz">a</span> · <span class="ss">c</span></span><span><span class="zz">b</span> · <span class="ss">d</span></span></span></span></div><div class="viz">
         <div class="panel">
@@ -248,8 +271,42 @@
       </div>
     </section>
 
-    <section id="s9">
-      <h2>Schritt 9: Dividieren</h2>
+    <section id="s10">
+      <h2>Schritt 10: Gemischte Zahl mal gemischte Zahl</h2>
+      <p>Bei <span class="mix">1<span class="fr"><span>3</span><span>4</span></span></span> · <span class="mix">2<span class="fr"><span>2</span><span>3</span></span></span> stecken <strong>zwei Rechenzeichen</strong>, und nur eines sieht man:</p>
+      <table class="cmp"><tr><th>Wo?</th><th>Was steht da?</th><th>Bedeutung</th></tr><tr><td>in der gemischten Zahl</td><td><span class="mix">1<span class="fr"><span>3</span><span>4</span></span></span></td><td>unsichtbares <strong>Plus</strong>: 1 + <span class="fr"><span>3</span><span>4</span></span></td></tr><tr><td>zwischen den zwei Zahlen</td><td>·</td><td><strong>Mal</strong>: (1 + <span class="fr"><span>3</span><span>4</span></span>) · (2 + <span class="fr"><span>2</span><span>3</span></span>)</td></tr></table><p>Darum: <strong>zuerst</strong> beide Zahlen in Brüche umwandeln, <strong>dann</strong> oben mal oben, unten mal unten.</p>
+      <div class="formel-row"><span class="formel"><span class="mix"><span class="kk">k</span><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span></span> = <span class="fr"><span><span class="kk">k</span> · <span class="nn">b</span> + <span class="zz">a</span></span><span><span class="nn">b</span></span></span></span></div><div class="viz">
+        <div class="panel">
+          <div class="seg" id="zm-m" role="group" aria-label="Auswahl"><button type="button" data-v="ok" aria-pressed="true">richtig</button><button type="button" data-v="no" aria-pressed="false">typischer Fehler</button></div><div class="two-k"><div>
+            <div class="knob-head"><label for="zm-w" class="zz">1. Ganze</label><input type="number" id="zm-w" value="1" min="1" max="3" step="1"></div>
+            <input type="range" id="zm-w-r" min="1" max="3" step="1" value="1" aria-label="1. Ganze">
+          </div><div>
+            <div class="knob-head"><label for="zm-x" class="ss">2. Ganze</label><input type="number" id="zm-x" value="2" min="1" max="3" step="1"></div>
+            <input type="range" id="zm-x-r" min="1" max="3" step="1" value="2" aria-label="2. Ganze">
+          </div><div>
+            <div class="knob-head"><label for="zm-a" class="zz">1. Zähler</label><input type="number" id="zm-a" value="3" min="1" max="5" step="1"></div>
+            <input type="range" id="zm-a-r" min="1" max="5" step="1" value="3" aria-label="1. Zähler">
+          </div><div>
+            <div class="knob-head"><label for="zm-c" class="ss">2. Zähler</label><input type="number" id="zm-c" value="2" min="1" max="5" step="1"></div>
+            <input type="range" id="zm-c-r" min="1" max="5" step="1" value="2" aria-label="2. Zähler">
+          </div><div>
+            <div class="knob-head"><label for="zm-b" class="zz">1. Nenner</label><input type="number" id="zm-b" value="4" min="2" max="6" step="1"></div>
+            <input type="range" id="zm-b-r" min="2" max="6" step="1" value="4" aria-label="1. Nenner">
+          </div><div>
+            <div class="knob-head"><label for="zm-d" class="ss">2. Nenner</label><input type="number" id="zm-d" value="3" min="2" max="6" step="1"></div>
+            <input type="range" id="zm-d-r" min="2" max="6" step="1" value="3" aria-label="2. Nenner">
+          </div></div>
+          <p class="hint">Die ganze Fläche ist das Ergebnis. Schau dir beim typischen Fehler an, welche Felder vergessen werden.</p>
+        </div>
+        <div><svg class="fig" id="zm-fig" role="img" aria-label="Rechteck aus vier Feldern: Ganze und Brüche beider Zahlen"></svg><div class="calc-out" id="zm-out" aria-live="polite"></div></div>
+      </div><div class="task">
+        <p><strong>Aufgabe:</strong> <span class="nb">a) <span class="mix">2<span class="fr"><span>1</span><span>2</span></span></span> · <span class="mix">1<span class="fr"><span>3</span><span>5</span></span></span></span> &nbsp; <span class="nb">b) <span class="mix">1<span class="fr"><span>1</span><span>6</span></span></span> · 3</span> &nbsp; <span class="nb">c) <span class="mix">3<span class="fr"><span>1</span><span>3</span></span></span> · <span class="mix">2<span class="fr"><span>1</span><span>4</span></span></span></span></p>
+        <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>5</span><span>2</span></span> · <span class="fr"><span>8</span><span>5</span></span> = <span class="fr"><span>40</span><span>10</span></span> = <b>4</b></div><div class="vrow">b) <span class="fr"><span>7</span><span>6</span></span> · <span class="fr"><span>3</span><span>1</span></span> = <span class="fr"><span>21</span><span>6</span></span> = <span class="fr"><span>7</span><span>2</span></span> = <b><span class="mix">3<span class="fr"><span>1</span><span>2</span></span></span></b></div><div class="vrow">c) <span class="fr"><span>10</span><span>3</span></span> · <span class="fr"><span>9</span><span>4</span></span> = <span class="fr"><span>90</span><span>12</span></span> = <span class="fr"><span>15</span><span>2</span></span> = <b><span class="mix">7<span class="fr"><span>1</span><span>2</span></span></span></b></div></div>
+      </div>
+    </section>
+
+    <section id="s11">
+      <h2>Schritt 11: Dividieren</h2>
       <p><span class="fr"><span>3</span><span>4</span></span> : <span class="fr"><span>1</span><span>8</span></span> fragt: <strong>Wie oft passt</strong> <span class="fr"><span>1</span><span>8</span></span> in <span class="fr"><span>3</span><span>4</span></span>?</p>
       <p>Zum Rechnen drehst du den <strong>zweiten</strong> Bruch um. Das ist der <strong>Kehrwert</strong>. Dann rechnest du mal.</p>
       <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> : <span class="fr"><span><span class="ss">c</span></span><span><span class="ss">d</span></span></span> = <span class="fr"><span><span class="zz">a</span></span><span><span class="zz">b</span></span></span> · <span class="fr"><span><span class="ss">d</span></span><span><span class="ss">c</span></span></span></span></div><div class="viz">
@@ -269,7 +326,8 @@
           </div></div>
         </div>
         <div><svg class="fig" id="z8-fig" role="img" aria-label="Oben der erste Bruch, darunter wie oft der zweite hineinpasst"></svg><div class="calc-out" id="z8-out" aria-live="polite"></div></div>
-      </div><div class="task">
+      </div><p><strong>Durch eine ganze Zahl:</strong> Schreib den unsichtbaren Einser dazu, dann siehst du den Kehrwert sofort: <span class="fr"><span>3</span><span>5</span></span> : 2 = <span class="fr"><span>3</span><span>5</span></span> : <span class="fr"><span>2</span><span>1</span></span> = <span class="fr"><span>3</span><span>5</span></span> · <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>3</span><span>10</span></span>.</p>
+      <div class="task">
         <p><strong>Aufgabe:</strong> <span class="nb">a) <span class="fr"><span>2</span><span>5</span></span> : <span class="fr"><span>3</span><span>4</span></span></span> &nbsp; <span class="nb">b) <span class="fr"><span>4</span><span>5</span></span> : 2</span> &nbsp; <span class="nb">c) 6 : <span class="fr"><span>2</span><span>3</span></span></span></p>
         <div class="calc-out" data-reveal><div class="vrow">a) <span class="fr"><span>2</span><span>5</span></span> · <span class="fr"><span>4</span><span>3</span></span> = <b><span class="fr"><span>8</span><span>15</span></span></b></div><div class="vrow">b) <span class="fr"><span>4</span><span>5</span></span> · <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>4</span><span>10</span></span> = <b><span class="fr"><span>2</span><span>5</span></span></b></div><div class="vrow">c) 6 · <span class="fr"><span>3</span><span>2</span></span> = <span class="fr"><span>18</span><span>2</span></span> = <b>9</b></div></div>
       </div>
@@ -277,8 +335,8 @@
 
     <div class="bd-part"><i aria-hidden="true">C</i>Umwandeln</div>
 
-    <section id="s10">
-      <h2>Schritt 10: Dezimalzahl in Bruch umwandeln</h2>
+    <section id="s12">
+      <h2>Schritt 12: Dezimalzahl in Bruch umwandeln</h2>
       <p>Hinter dem Komma kommen <strong class="t1">Zehntel</strong>, dann <strong class="t2">Hundertstel</strong>, dann Tausendstel. Eine Dezimalzahl ist also ein Bruch mit 10, 100 oder 1000 unten.</p>
       <p><strong>So viele Stellen hinter dem Komma, so viele Nullen unten.</strong> Danach kürzen.</p>
       <div class="viz">
@@ -296,8 +354,8 @@
       </div>
     </section>
 
-    <section id="s11">
-      <h2>Schritt 11: Bruch in Dezimalzahl umwandeln</h2>
+    <section id="s13">
+      <h2>Schritt 13: Bruch in Dezimalzahl umwandeln</h2>
       <p><strong>Weg 1:</strong> Erweitere so, dass unten 10, 100 oder 1000 steht. Das geht schnell, aber nicht immer.</p>
       <p><strong>Weg 2:</strong> Der Bruchstrich heißt dividiert. Rechne oben durch unten. Das geht immer.</p>
       <div class="formel-row"><span class="formel"><span class="fr"><span><span class="zz">a</span></span><span><span class="nn">b</span></span></span> = <span class="zz">a</span> : <span class="nn">b</span></span></div><div class="viz">
@@ -321,8 +379,8 @@
 
     <div class="bd-part"><i aria-hidden="true">D</i>Rechnen mit Dezimalzahlen</div>
 
-    <section id="s12">
-      <h2>Schritt 12: Mal und dividiert durch 10, 100, 1000</h2>
+    <section id="s14">
+      <h2>Schritt 14: Mal und dividiert durch 10, 100, 1000</h2>
       <p>Hier musst du nichts rechnen, nur das <strong>Komma verschieben</strong>. Die Nullen sagen, um wie viele Stellen.</p>
       <p><strong>Mal</strong>: Die Zahl wird größer, das Komma wandert nach <strong>rechts</strong>. <strong>Dividiert</strong>: Die Zahl wird kleiner, das Komma wandert nach <strong>links</strong>.</p>
       <div class="viz">
@@ -338,8 +396,8 @@
       </div>
     </section>
 
-    <section id="s13">
-      <h2>Schritt 13: Dezimalzahlen plus und minus</h2>
+    <section id="s15">
+      <h2>Schritt 15: Dezimalzahlen plus und minus</h2>
       <p>Schreib <strong>Komma unter Komma</strong>. Dann stehen Zehntel unter Zehnteln und Hundertstel unter Hundertsteln. Leere Stellen hinten füllst du mit <span class="nn">0</span> auf.</p>
       <p>Das ist dieselbe Idee wie beim gemeinsamen Nenner: 0,5 = 0,50 heißt <span class="fr"><span>5</span><span>10</span></span> = <span class="fr"><span>50</span><span>100</span></span>.</p>
       <div class="viz">
@@ -353,8 +411,8 @@
       </div>
     </section>
 
-    <section id="s14">
-      <h2>Schritt 14: Dezimalzahlen multiplizieren</h2>
+    <section id="s16">
+      <h2>Schritt 16: Dezimalzahlen multiplizieren</h2>
       <p>Rechne zuerst <strong>ohne Komma</strong>. Zähl dann die Stellen hinter dem Komma bei <strong>beiden</strong> Zahlen zusammen. So viele hat das Ergebnis.</p>
       <p>Warum? 0,3 · 0,4 ist <span class="fr"><span>3</span><span>10</span></span> · <span class="fr"><span>4</span><span>10</span></span> = <span class="fr"><span>12</span><span>100</span></span>, also 0,12.</p>
       <div class="viz">
@@ -375,8 +433,8 @@
       </div>
     </section>
 
-    <section id="s15">
-      <h2>Schritt 15: Dezimalzahlen dividieren</h2>
+    <section id="s17">
+      <h2>Schritt 17: Dezimalzahlen dividieren</h2>
       <p>Die <strong>zweite</strong> Zahl darf kein Komma haben. Rechne darum <strong>beide</strong> Zahlen mal 10, 100 oder 1000. Das Ergebnis ändert sich dabei nicht.</p>
       <p>Das ist nichts anderes als Erweitern: <span class="fr"><span>1,2</span><span>0,3</span></span> = <span class="fr"><span>1,2 · 10</span><span>0,3 · 10</span></span> = <span class="fr"><span>12</span><span>3</span></span> = 4.</p>
       <div class="viz">
@@ -398,8 +456,8 @@
 
     <div class="bd-part"><i aria-hidden="true">E</i>Anwenden und üben</div>
 
-    <section id="s16">
-      <h2>Schritt 16: Sachbeispiele</h2>
+    <section id="s18">
+      <h2>Schritt 18: Sachbeispiele</h2>
       <p>Das Wort <strong>„von“</strong> heißt bei Brüchen <strong>mal</strong>: <span class="fr"><span>3</span><span>8</span></span> von 24 Kindern sind <span class="fr"><span>3</span><span>8</span></span> · 24.</p>
       <p>Am einfachsten in zwei Schritten: zuerst <strong>einen</strong> Teil ausrechnen, dann <strong>mal</strong> die Anzahl der Teile.</p>
       <div class="viz">
@@ -439,7 +497,7 @@
 
     <section id="uebung">
       <h2>Übung: Jetzt du!</h2>
-      <div class="seg ub-top" id="ub-top" role="group" aria-label="Thema"><button type="button" data-v="mix" aria-pressed="true">Gemischt</button><button type="button" data-v="kuerz" aria-pressed="false">Kürzen</button><button type="button" data-v="nenner" aria-pressed="false">Nenner</button><button type="button" data-v="pm" aria-pressed="false">Plus, minus</button><button type="button" data-v="zahl" aria-pressed="false">Zahl mal Bruch</button><button type="button" data-v="md" aria-pressed="false">Mal, durch</button><button type="button" data-v="um" aria-pressed="false">Umwandeln</button><button type="button" data-v="dez" aria-pressed="false">Dezimalzahlen</button></div>
+      <div class="seg ub-top" id="ub-top" role="group" aria-label="Thema"><button type="button" data-v="mix" aria-pressed="true">Gemischt</button><button type="button" data-v="kuerz" aria-pressed="false">Kürzen</button><button type="button" data-v="nenner" aria-pressed="false">Nenner</button><button type="button" data-v="pm" aria-pressed="false">Plus, minus</button><button type="button" data-v="zahl" aria-pressed="false">Zahl mal Bruch</button><button type="button" data-v="gem" aria-pressed="false">Gemischte Zahlen</button><button type="button" data-v="md" aria-pressed="false">Mal, durch</button><button type="button" data-v="um" aria-pressed="false">Umwandeln</button><button type="button" data-v="dez" aria-pressed="false">Dezimalzahlen</button></div>
       <p class="pq-q" id="ub-q" aria-live="polite"></p>
       <form class="ub-form" id="ub-form"><input type="text" id="ub-in" aria-label="Deine Antwort" autocomplete="off" autocapitalize="off"><button type="submit" class="btn btn-small" id="ub-ok">Prüfen</button></form>
       <p class="pq-fb" id="ub-fb" aria-live="polite"></p>
@@ -448,6 +506,17 @@
     </section>
 
     <section id="rechner">
+      <h2>Bruchrechner mit Rechenweg</h2>
+      <div class="calc three">
+        <div><label for="bc-a">Erste Zahl</label><input type="text" id="bc-a" value="1 3/4" autocomplete="off"></div>
+        <div><label for="bc-op">Rechnung</label><select id="bc-op"><option value="p">+</option><option value="m">−</option><option value="t" selected>·</option><option value="d">:</option></select></div>
+        <div><label for="bc-b">Zweite Zahl</label><input type="text" id="bc-b" value="2 2/3" autocomplete="off"></div>
+      </div>
+      <div class="calc-steps calc-out" id="bc-out" aria-live="polite" data-reveal></div>
+      <p class="hint">Brüche mit / schreiben: 3/4. Gemischte Zahlen mit Leerzeichen: 1&nbsp;3/4. Ganze Zahlen gehen auch, der Rechner schreibt dann den unsichtbaren Einser dazu.</p>
+    </section>
+
+    <section>
       <h2>Rechner: Bruch und Dezimalzahl umwandeln</h2>
       <div class="calc"><div><label for="ur-in">Bruch oder Dezimalzahl</label><input type="text" id="ur-in" value="0,35" autocomplete="off"></div></div>
       <div class="calc-steps calc-out" id="ur-out" aria-live="polite" data-reveal></div>
@@ -461,12 +530,11 @@
         <div><label for="dr-b">Zweite Zahl</label><input type="text" id="dr-b" value="0,75" autocomplete="off" inputmode="decimal"></div>
       </div>
       <div class="calc-steps calc-out" id="dr-out" aria-live="polite" data-reveal></div>
-      <p class="hint">Einen Rechner für <strong>zwei Brüche</strong> mit Rechenweg findest du in <a href="bruchrechnen.html#rechner">Teil 2</a>.</p>
     </section>
 
     <section id="blick">
       <h2>Alles auf einen Blick</h2>
-      <table class="cmp"><tr><th>Beispiel</th><th>So geht es</th></tr><tr><td><span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>2</span><span>8</span></span></td><td>Erweitern: oben und unten mal dieselbe Zahl</td></tr><tr><td><span class="fr"><span>6</span><span>8</span></span> = <span class="fr"><span>3</span><span>4</span></span></td><td>Kürzen: oben und unten durch dieselbe Zahl</td></tr><tr><td><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>5</span><span>6</span></span></td><td>Plus und minus: gemeinsamer Nenner, dann nur die Zähler</td></tr><tr><td>3 · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span>6</span><span>7</span></span></td><td>Zahl mal Bruch: Die Zahl gehört nach oben</td></tr><tr><td><span class="fr"><span>2</span><span>3</span></span> · <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>8</span><span>15</span></span></td><td>Bruch mal Bruch: oben mal oben, unten mal unten</td></tr><tr><td><span class="fr"><span>2</span><span>3</span></span> : <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>10</span><span>12</span></span> = <span class="fr"><span>5</span><span>6</span></span></td><td>Dividiert: zweiten Bruch umdrehen, dann mal</td></tr><tr><td>0,35 = <span class="fr"><span>35</span><span>100</span></span></td><td>So viele Stellen hinter dem Komma, so viele Nullen unten</td></tr><tr><td><span class="fr"><span>3</span><span>8</span></span> = 3 : 8 = 0,375</td><td>Oben dividiert durch unten</td></tr><tr><td>1,5 + 0,25 = 1,75</td><td>Komma unter Komma</td></tr><tr><td>0,3 · 0,4 = 0,12</td><td>Ohne Komma rechnen, dann Stellen zusammenzählen</td></tr><tr><td>1,2 : 0,3 = 12 : 3</td><td>Beide Zahlen mal 10, bis hinten kein Komma mehr steht</td></tr></table>
+      <table class="cmp"><tr><th>Beispiel</th><th>So geht es</th></tr><tr><td><span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>2</span><span>8</span></span></td><td>Erweitern: oben und unten mal dieselbe Zahl</td></tr><tr><td><span class="fr"><span>6</span><span>8</span></span> = <span class="fr"><span>3</span><span>4</span></span></td><td>Kürzen: oben und unten durch dieselbe Zahl</td></tr><tr><td><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>5</span><span>6</span></span></td><td>Plus und minus: gemeinsamer Nenner, dann nur die Zähler</td></tr><tr><td>2 = <span class="fr"><span>2</span><span>1</span></span></td><td>Unter jeder ganzen Zahl steht ein unsichtbarer Einser</td></tr><tr><td>3 · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span>6</span><span>7</span></span></td><td>Zahl mal Bruch: Die Zahl gehört nach oben</td></tr><tr><td><span class="fr"><span>2</span><span>3</span></span> · <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>8</span><span>15</span></span></td><td>Bruch mal Bruch: oben mal oben, unten mal unten</td></tr><tr><td><span class="mix">1<span class="fr"><span>1</span><span>2</span></span></span> · <span class="mix">1<span class="fr"><span>1</span><span>3</span></span></span> = <span class="fr"><span>3</span><span>2</span></span> · <span class="fr"><span>4</span><span>3</span></span> = 2</td><td>Gemischte Zahlen: zuerst in Brüche umwandeln, dann mal</td></tr><tr><td><span class="fr"><span>2</span><span>3</span></span> : <span class="fr"><span>4</span><span>5</span></span> = <span class="fr"><span>10</span><span>12</span></span> = <span class="fr"><span>5</span><span>6</span></span></td><td>Dividiert: zweiten Bruch umdrehen, dann mal</td></tr><tr><td>0,35 = <span class="fr"><span>35</span><span>100</span></span></td><td>So viele Stellen hinter dem Komma, so viele Nullen unten</td></tr><tr><td><span class="fr"><span>3</span><span>8</span></span> = 3 : 8 = 0,375</td><td>Oben dividiert durch unten</td></tr><tr><td>1,5 + 0,25 = 1,75</td><td>Komma unter Komma</td></tr><tr><td>0,3 · 0,4 = 0,12</td><td>Ohne Komma rechnen, dann Stellen zusammenzählen</td></tr><tr><td>1,2 : 0,3 = 12 : 3</td><td>Beide Zahlen mal 10, bis hinten kein Komma mehr steht</td></tr></table>
     </section>
 
     <section>
@@ -474,6 +542,7 @@
       <ul class="mistakes">
         <li><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>2</span><span>5</span></span> rechnen. Nenner werden <strong>nie</strong> zusammengezählt, richtig ist <span class="fr"><span>5</span><span>6</span></span>.</li>
         <li>3 · <span class="fr"><span>2</span><span>7</span></span> = <span class="fr"><span>6</span><span>21</span></span> rechnen. Die Zahl kommt <strong>nur nach oben</strong>, richtig ist <span class="fr"><span>6</span><span>7</span></span>.</li>
+        <li><span class="mix">1<span class="fr"><span>1</span><span>2</span></span></span> · <span class="mix">2<span class="fr"><span>1</span><span>3</span></span></span> = <span class="mix">2<span class="fr"><span>1</span><span>6</span></span></span> rechnen, also Ganze mal Ganze und Bruch mal Bruch. Richtig: <span class="fr"><span>3</span><span>2</span></span> · <span class="fr"><span>7</span><span>3</span></span> = <span class="fr"><span>7</span><span>2</span></span> = <span class="mix">3<span class="fr"><span>1</span><span>2</span></span></span>.</li>
         <li>Beim Malnehmen einen gemeinsamen Nenner suchen. Den brauchst du nur bei plus und minus.</li>
         <li><span class="fr"><span>1</span><span>4</span></span> = 1,4 schreiben. Der Bruchstrich ist kein Komma, richtig ist 1 : 4 = 0,25.</li>
         <li>0,35 größer finden als 0,4, weil 35 größer ist als 4. Füll auf: 0,35 und 0,<strong>40</strong>.</li>
@@ -499,5 +568,6 @@
 <script src="handy.js"></script>
 <script src="reveal.js"></script>
 <script src="brueche-dezimalzahlen.js"></script>
+<script src="bruch-rechner.js"></script>
 </body>
 </html>
