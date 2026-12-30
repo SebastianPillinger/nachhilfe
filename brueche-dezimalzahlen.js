@@ -99,6 +99,50 @@
     return { h: n(String(Math.round(z / q * 1e4) / 1e4)), exact: false };
   }
 
+  // ---------- Umschalten: ein Schritt, mehrere Teile, sichtbar ist einer ----------
+  // Adressen wie #s7 öffnen den richtigen Teil. Grafiken messen ihre Breite, darum nach dem Umschalten 'resize'.
+  (function () {
+    function show(p, focus) {
+      if (!p.hidden) return;
+      var list = p.parentNode.querySelector('.bd-tabs');
+      list.querySelectorAll('button').forEach(function (b) {
+        var on = b.getAttribute('aria-controls') === p.id;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        $(b.getAttribute('aria-controls')).hidden = !on;
+        if (on && focus) b.focus();
+      });
+      window.dispatchEvent(new Event('resize'));
+    }
+    document.querySelectorAll('.bd-tabs').forEach(function (list) {
+      var bs = Array.prototype.slice.call(list.querySelectorAll('button'));
+      function go(b, focus) {
+        show($(b.getAttribute('aria-controls')), focus);
+        if (history.replaceState) history.replaceState(null, '', '#' + b.getAttribute('aria-controls'));
+      }
+      bs.forEach(function (b, i) {
+        b.addEventListener('click', function () { go(b); });
+        b.addEventListener('keydown', function (ev) {
+          var k = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+          if (k) { ev.preventDefault(); go(bs[(i + k + bs.length) % bs.length], true); }
+        });
+      });
+    });
+    function jump(id) {
+      var t = id && $(id), p = t && t.closest('.bd-tab');
+      if (!p) return;
+      show(p);
+      p.closest('section').scrollIntoView({ block: 'start' });
+    }
+    function hash() { jump(location.hash.slice(1)); }
+    window.addEventListener('hashchange', hash);
+    window.addEventListener('load', hash);
+    document.addEventListener('click', function (ev) { // gleicher Link noch einmal: kein hashchange
+      var a = ev.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href') === location.hash) setTimeout(hash, 0);
+    });
+  })();
+
   // ---------- Bilder ----------
   function width(svg) { return Math.round(Math.max(290, Math.min(640, svg.parentNode.clientWidth || 640))); }
   function start(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); return width(svg); }
@@ -117,7 +161,7 @@
     rect(svg, x, y, w, h, 'whole');
   }
 
-  // ---------- Schritt 1: Flächen und Strecken ----------
+  // ---------- Flächen und Strecken ----------
   (function () {
     var svg = $('z1-fig'), a, b, form, on = [], last = 0;
     // Teiler für ein möglichst quadratisches Muster
@@ -162,7 +206,7 @@
     fromKnobs(); window.addEventListener('resize', draw);
   })();
 
-  // ---------- Schritt 2: Zahlenstrahl ----------
+  // ---------- Zahlenstrahl ----------
   (function () {
     var svg = $('z2-fig'), b, z = 5, aim = [3, 5], won, W, x0 = 20, u;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -220,7 +264,7 @@
     run(draw);
   })();
 
-  // ---------- Schritt 3: Erweitern ----------
+  // ---------- Erweitern ----------
   (function () {
     var a, b, k;
     function d() {
@@ -242,7 +286,7 @@
     a = knob('z3-a', d); b = knob('z3-b', d); k = knob('z3-k', d); run(d);
   })();
 
-  // ---------- Schritt 4: Kürzen ----------
+  // ---------- Kürzen ----------
   (function () {
     var list = [[18, 24], [12, 30], [24, 36], [30, 45], [28, 42], [40, 60], [36, 48], [27, 45], [35, 50], [42, 63], [20, 32], [54, 72]], ix = 0, st, msg;
     function reset() { st = [[list[ix][0], list[ix][1], 0]]; msg = ''; draw(); }
@@ -272,7 +316,7 @@
     reset(); window.addEventListener('resize', draw);
   })();
 
-  // ---------- Schritt 5: gemeinsamer Nenner ----------
+  // ---------- gemeinsamer Nenner ----------
   (function () {
     var b, e;
     function mult(q, h, cls) { var a = []; for (var i = q; i <= h; i += q) a.push(i === h ? '<b class="kk">' + i + '</b>' : i); return sp(cls, q) + ': ' + a.join(', '); }
@@ -298,7 +342,7 @@
     b = knob('z5-b', d); e = knob('z5-d', d); run(d);
   })();
 
-  // ---------- Schritt 6: plus und minus ----------
+  // ---------- plus und minus ----------
   (function () {
     var a, b, c, e, op, st;
     function d() {
@@ -340,7 +384,7 @@
     txt(svg, x0 - 8, y0 + c * h / rws / 2 + 5, lc, 'glab s', 'end');
   }
 
-  // ---------- Schritt 7: Ganze Zahl als Bruch, 2 = 2/1 ----------
+  // ---------- Ganze Zahl als Bruch, 2 = 2/1 ----------
   (function () {
     var k, b;
     function d() {
@@ -359,7 +403,7 @@
     k = knob('ze-k', d); b = knob('ze-b', d); run(d);
   })();
 
-  // ---------- Schritt 8: Zahl mal Bruch, die Zahl gehört nach oben ----------
+  // ---------- Zahl mal Bruch, die Zahl gehört nach oben ----------
   (function () {
     var k, a, b;
     function d() {
@@ -379,7 +423,7 @@
     k = knob('zk-k', d); a = knob('zk-a', d); b = knob('zk-b', d); run(d);
   })();
 
-  // ---------- Schritt 9: Bruch mal Bruch ----------
+  // ---------- Bruch mal Bruch ----------
   (function () {
     var a, b, c, e;
     function d() {
@@ -395,7 +439,7 @@
     a = knob('z7-a', d); b = knob('z7-b', d); c = knob('z7-c', d); e = knob('z7-d', d); run(d);
   })();
 
-  // ---------- Schritt 10: gemischte Zahl mal gemischte Zahl ----------
+  // ---------- gemischte Zahl mal gemischte Zahl ----------
   function mix(w, a, b) { return '<span class="mix">' + w + fr(a, b) + '</span>'; }
   (function () {
     var w, a, b, x, c, e, mode;
@@ -444,7 +488,7 @@
     el('line', { x1: 4 + a * f, x2: 4 + a * f, y1: 24, y2: 162, 'class': 'line100' }, svg);
   }
 
-  // ---------- Schritt 11: dividieren ----------
+  // ---------- dividieren ----------
   (function () {
     var a, b, c, e;
     function d() {
@@ -457,7 +501,7 @@
     a = knob('z8-a', d); b = knob('z8-b', d); c = knob('z8-c', d); e = knob('z8-d', d); run(d);
   })();
 
-  // ---------- Schritt 12: Dezimalzahl → Bruch, Hunderterfeld ----------
+  // ---------- Dezimalzahl → Bruch, Hunderterfeld ----------
   (function () {
     var v;
     function d() {
@@ -480,7 +524,7 @@
   }
   var PLACE = EN ? ['tenths', 'hundredths', 'thousandths', 'ten-thousandths'] : ['Zehnteln', 'Hundertsteln', 'Tausendsteln', 'Zehntausendsteln'];
 
-  // ---------- Schritt 13: Dezimalzahl mit Ganzen, Stellenwert ----------
+  // ---------- Dezimalzahl mit Ganzen, Stellenwert ----------
   (function () {
     var i = $('zs-in');
     function d() {
@@ -524,7 +568,7 @@
     return pad.some(Boolean);
   }
 
-  // ---------- Schritt 14: Nenner 10, 100, 1000 ablesen ----------
+  // ---------- Nenner 10, 100, 1000 ablesen ----------
   (function () {
     var a, seg0;
     function d() {
@@ -537,7 +581,7 @@
     run(d);
   })();
 
-  // ---------- Schritt 15: Bruch → Dezimalzahl durch Erweitern ----------
+  // ---------- Bruch → Dezimalzahl durch Erweitern ----------
   (function () {
     var i = $('zw-in'), svg = $('zw-fig');
     function big(x, y, z, q, c1, c2) {
@@ -583,7 +627,7 @@
     run(d);
   })();
 
-  // ---------- Schritt 16: Schriftlich dividieren, Handgriff für Handgriff ----------
+  // ---------- Schriftlich dividieren, Handgriff für Handgriff ----------
   // ops: {t: 'ask'|'rest'|'down'|'zero'|'end'|'stop', …}, i = Zeile, c = Spalte der letzten Ziffer
   function moves(z, q, limit) {
     var s = String(z), ops = [], p = 1, cur, dec = 0, line = 0, d, r, seen = {};
@@ -649,7 +693,7 @@
     run(d);
   })();
 
-  // ---------- Schritt 17: Bruch → Dezimalzahl durch Dividieren, Schreibweise wie im Heft ----------
+  // ---------- Bruch → Dezimalzahl durch Dividieren, Schreibweise wie im Heft ----------
   function divLine(s, q) { return s.r * 10 + ' ' + DIV + ' ' + q + ' = ' + '<b>' + s.d + '</b>' + sp('op', L('Rest ', 'remainder ') + s.nr); }
   (function () {
     var a, b, k = 0, key = '', MAX = 8, svg = $('z10-fig');
@@ -691,7 +735,7 @@
     run(d);
   })();
 
-  // ---------- Schritt 18: Periode vorhersagen ----------
+  // ---------- Periode vorhersagen ----------
   (function () {
     var a, b;
     function d() {
@@ -711,7 +755,7 @@
     a = knob('zp-a', d); b = knob('zp-b', d); d();
   })();
 
-  // ---------- Schritt 19: Komma verschieben ----------
+  // ---------- Komma verschieben ----------
   (function () {
     var num = [375, 2], op, how;
     function d() {
@@ -790,7 +834,7 @@
       (c.carry ? row(L('Kleine 1: Übertrag in die nächste Stelle.', plus ? 'Small 1: carried to the next column.' : 'Small 1: borrowed, so subtract one more in that column.'), 'hint') : '');
   }
 
-  // ---------- Schritt 20: Dezimalzahlen plus und minus ----------
+  // ---------- Dezimalzahlen plus und minus ----------
   (function () {
     var op, ia = $('z12-a'), ib = $('z12-b');
     function d() {
@@ -802,7 +846,7 @@
     d();
   })();
 
-  // ---------- Schritt 21: Dezimalzahlen mal ----------
+  // ---------- Dezimalzahlen mal ----------
   (function () {
     var a, b;
     function d() {
@@ -816,7 +860,7 @@
     a = dknob('z13-a', 1, d); b = dknob('z13-b', 1, d); run(d);
   })();
 
-  // ---------- Schritt 22: Dezimalzahlen dividieren ----------
+  // ---------- Dezimalzahlen dividieren ----------
   (function () {
     var a, b;
     function d() {
@@ -828,7 +872,7 @@
     a = dknob('z14-a', 1, d); b = dknob('z14-b', 1, d); run(d);
   })();
 
-  // ---------- Schritt 23: Bruchteil von einer Zahl ----------
+  // ---------- Bruchteil von einer Zahl ----------
   (function () {
     var g, a, b;
     function d() {
