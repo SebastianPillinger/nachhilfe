@@ -2352,3 +2352,26 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 @media (max-width: 860px) { .bd .bd-lv { grid-template-columns: minmax(0, 1fr); } .bd table.way, .bd table.way tbody, .bd table.way tr, .bd table.way td { display: block; } .bd table.way th { display: none; } .bd table.way tr { padding: .5rem 0; border-bottom: 1px solid var(--border); } .bd table.way td { border: 0; padding: .15rem .8rem; } .bd table.way td:nth-child(2) { font-weight: 700; } .bd .bd-part { margin: 2.2rem .2rem -.7rem; } .bd .bd-plan a { padding: .45rem 0; }
   .bd .viz > div > .calc-out, .bd .viz > div > .calc-out:first-child { max-width: none; margin: 0 .8rem .8rem; } }
 @media (max-width: 520px) { .bd .bd-folds { grid-template-columns: minmax(0, 1fr); } .bd .bd-more { padding: 0 .3rem; } .bd .bd-in { padding: 0 .8rem .8rem; } .bd .bd-in table.cmp { font-size: .9rem; } .bd .bd-in table.cmp th, .bd .bd-in table.cmp td { padding-left: .3rem; padding-right: .3rem; } .bd .bd-tabs button { flex: 1 1 auto; padding: .35rem .7rem; font-size: .93rem; } .bd .bd-plan { display: none; }  }
+
+/* Einheiten umrechnen (nutzt .term und .misch): Ausgangseinheit blau, neue Reihe/Schicht und Zieleinheit orange */
+.einh #eu1-fig, .einh #eu2-fig { max-width: 400px; margin: 0 auto; }
+.einh .hfig .q { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+.einh .hfig .q.on { fill: color-mix(in srgb, var(--pa) 34%, var(--surface)); stroke: var(--pa); } .einh .hfig .q.new { fill: color-mix(in srgb, var(--pb) 50%, var(--surface)); stroke: var(--pb); }
+.einh .hfig .lab { font-size: 17px; }
+.einh .hfig .floor { fill: var(--bg-soft); stroke: var(--muted); stroke-width: 1.5; } .einh .hfig .ghost { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.einh .hfig .side { stroke: var(--text); stroke-width: 1; stroke-opacity: .5; fill: color-mix(in srgb, var(--sc, var(--pa)) var(--mx, 40%), var(--surface)); }
+.einh .hfig .side.l { --mx: 55%; } .einh .hfig .side.new { --sc: var(--pb); } .einh .hfig .side.t { --mx: 30%; } .einh .hfig .gr { stroke: var(--text); stroke-opacity: .28; stroke-width: 1; }
+.einh .eu-tab { border-collapse: collapse; margin: 1rem 0; font-variant-numeric: tabular-nums; } .einh .eu-tab th, .einh .eu-tab td { padding: .5rem .9rem; text-align: left; border-bottom: 1px solid var(--border); }
+.einh .eu-tab thead th { font-size: .85rem; color: var(--muted); } .einh .eu-tab td:last-child { font-weight: 800; white-space: nowrap; }
+.einh .seg5 { grid-template-columns: repeat(5, 1fr); max-width: 640px; } .einh #eu-ex-seg button { min-height: 44px; }
+.einh .eu-chain { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .15rem; margin: 1.1rem 0; padding: 0; }
+.einh .eu-chain .unit { display: grid; place-content: center; text-align: center; min-width: 3.2rem; min-height: 3rem; padding: .2rem .4rem; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); font-weight: 800; font-size: 1.1rem; line-height: 1.2; }
+.einh .eu-chain small { font-size: .75rem; color: var(--muted); } .einh .eu-chain .a { border-color: var(--pa); background: color-mix(in srgb, var(--pa) 18%, var(--surface)); } .einh .eu-chain .b { border-color: var(--pb); background: color-mix(in srgb, var(--pb) 22%, var(--surface)); }
+.einh .eu-chain .jump { display: grid; justify-items: center; min-width: 3.3rem; color: var(--muted); font-size: .85rem; line-height: 1.1; } .einh .eu-chain .jump i { font-style: normal; font-size: 1.2rem; } .einh .eu-chain .jump.on { color: var(--red); font-weight: 800; }
+.einh .vc-in { align-items: center; } .einh .vc-in #eu-in { width: 130px; } .einh .eu-to { font-weight: 800; }
+.einh .ex-q { font-size: 1.35rem; font-weight: 800; }
+@media (max-width: 520px) {
+  .einh .seg5 { grid-template-columns: repeat(3, 1fr); border-radius: 16px; } .einh #eu-ex-seg { grid-template-columns: 1fr 1fr; width: 100%; border-radius: 16px; }
+  .einh .eu-tab th, .einh .eu-tab td { padding: .45rem .4rem; font-size: .92rem; }
+  .einh .eu-chain .unit { min-width: 2.7rem; min-height: 2.6rem; font-size: 1rem; } .einh .eu-chain .jump { min-width: 2.7rem; font-size: .78rem; }
+}

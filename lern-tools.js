@@ -10,7 +10,7 @@
 
   // Groß/klein, Umlaute (ö = oe = o), Akzente und Bindestriche spielen keine Rolle
   function norm(s) {
-    return s.toLowerCase().replace(/ß/g, 'ss').replace(/²/g, '2')
+    return s.toLowerCase().replace(/ß/g, 'ss').replace(/²/g, '2').replace(/³/g, '3')
       .replace(/([aou])\u0308/g, '$1').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u')
       .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
