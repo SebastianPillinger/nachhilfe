@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star hunt: a maths game with straight lines – Sebastian Pillinger, MSc</title>
+  <meta name="description" content="A maths game about linear functions: choose k and d so that the laser hits every star. Eight levels from easy to tricky, with full working. Free, no sign-up.">
+  <link rel="alternate" hreflang="de" href="https://nachhilfe.sebastian-pillinger.at/sternenjagd.html">
+  <link rel="alternate" hreflang="en" href="https://nachhilfe.sebastian-pillinger.at/en/sternenjagd.html">
+  <meta name="theme-color" content="#00528f">
+  <link rel="icon" type="image/png" href="../bilder/favicon-192.png">
+  <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../bilder/favicon-192.png" alt="" width="40" height="40">
+      <span>Sebastian Pillinger, MSc<small>Maths &amp; Physics Tutoring</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="../sternenjagd.html" hreflang="de" lang="de" data-set-lang="de" title="Auf Deutsch wechseln" aria-label="Auf Deutsch wechseln">DE</a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-small legal-home" href="lern-tools.html">All learning tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="pyth vek spiel jagd">
+  <div class="wrap">
+    <a class="legal-back" href="spiele.html">&larr; Maths games</a>
+    <nav class="series" aria-label="Maths games">
+      <span class="series-title">Maths games</span>
+      <a href="spiele.html">Mental maths sprint</a><a aria-current="page" href="sternenjagd.html">Star hunt</a>
+    </nav>
+    <h1>Star hunt</h1>
+    <p class="lead">Your spaceship fires along a straight line. Choose the slope k and the height d so that the laser hits every star.</p>
+
+    <section class="sprint" id="jagd" aria-label="Star hunt">
+      <div class="sj-start">
+        <div class="sp-head"><h2>Choose a level</h2><p>Five skies per level, from easy to tricky.</p></div>
+        <div class="sp-levels" role="group" aria-label="Choose a level"></div>
+        <button class="btn sp-go" type="button">Start <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+
+      <div class="sj-play" hidden>
+        <div class="sp-hud">
+          <span class="sp-level-name"></span>
+          <span><span class="sp-lbl">Sky</span> <b class="sj-n">1/5</b></span>
+          <span><span class="sp-lbl">Points</span> <b class="sj-points">0</b></span>
+          <span class="sj-shots" role="img"></span>
+        </div>
+        <p class="sj-task"></p>
+        <svg class="sj-sky" viewBox="0 0 680 520" role="img"></svg>
+        <p class="sj-msg" role="status"></p>
+        <div class="sj-ctrl">
+          <div class="sj-vals">
+            <div class="sj-val sj-k jk"><b>k =</b><div class="sj-frac">
+              <div class="sj-step" data-v="p"><button type="button" data-dir="-" aria-label="Decrease k">−</button><input type="text" autocomplete="off" aria-label="Slope k (for fractions the numerator Δy)"><button type="button" data-dir="+" aria-label="Increase k">+</button></div>
+              <div class="sj-step sj-den" data-v="q"><button type="button" data-dir="-" aria-label="Decrease denominator">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Denominator Δx of k"><button type="button" data-dir="+" aria-label="Increase denominator">+</button></div>
+            </div></div>
+            <div class="sj-val sj-d jd"><b>d =</b><div class="sj-step" data-v="d"><button type="button" data-dir="-" aria-label="Decrease d">−</button><input type="text" autocomplete="off" aria-label="Height d"><button type="button" data-dir="+" aria-label="Increase d">+</button></div></div>
+          </div>
+          <div class="sj-f"></div>
+          <div class="sj-buttons"><button class="btn sj-fire" type="button">Fire</button><button class="btn btn-secondary sj-tip" type="button">Hint (−1 point)</button></div>
+        </div>
+        <div class="sj-after" hidden>
+          <button class="btn sj-next" type="button"></button>
+          <details class="sj-way"></details>
+        </div>
+        <button class="sj-quit" type="button">Choose another level</button>
+      </div>
+
+      <div class="sj-end sp-end" hidden>
+        <p class="sp-over"><span class="sp-final-level"></span></p>
+        <p class="sp-final"></p>
+        <p class="sp-final-lbl">Points</p>
+        <p class="sp-record"></p>
+        <p class="sp-stats"></p>
+        <div class="sp-buttons"><button class="btn sj-up" type="button">Next level</button><button class="btn btn-secondary sp-again" type="button">Play again</button><button class="btn btn-secondary sp-other" type="button">Choose another level</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <div class="formel">f(x) = k · x + d</div>
+      <ul class="mistakes">
+        <li><strong>d is the height:</strong> the spaceship hovers on the y-axis, exactly at (0 | d).</li>
+        <li><strong>k is the direction:</strong> 1 to the right, k up. If k is negative, you go down. The laser fires both ways.</li>
+        <li>You only see the line after you fire. So think or calculate first, then fire.</li>
+        <li>After a miss you can read how far off you were. You have two spare shots per sky.</li>
+        <li>No miss earns you 3 points. Each miss and the hint cost 1 point. If you hit in the end, you always get at least 1 point.</li>
+        <li>Your high score per level is only stored in your browser.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Matching learning tools</h2>
+      <ul class="sp-links"><li><span>Slope and height</span><a href="lineare-funktionen.html">Linear functions: k and d</a></li><li><span>Next step</span><a href="lineare-funktionen-nullstelle.html">Zeros and intersections</a></li><li><span>For level 4</span><a href="bruchrechnen.html">Fractions</a></li><li><span>Lines with vectors</span><a href="vektoren-gerade.html">Lines in parametric form</a></li></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sebastian Pillinger, MSc &middot; <a href="../impressum.html">Impressum</a> &middot; <a href="../datenschutz.html">Privacy</a></p>
+    <p class="footer-ki">Content and calculators were created with the help of AI and checked by me. I can't completely rule out mistakes, so I'm grateful for any <a href="mailto:nachhilfe@sebastian-pillinger.at">feedback</a>.</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="../sternenjagd.js"></script>
+</body>
+</html>
