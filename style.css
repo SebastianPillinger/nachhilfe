@@ -1213,6 +1213,14 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
 .game-teaser svg { width: 2.2rem; height: 2.2rem; color: var(--primary); flex: none; }
 .game-teaser p { margin: 0; flex: 1 1 260px; }
 .game-teaser .btn { flex: none; }
+/* Hinweis auf die gratis Probeeinheit am Ende jeder Tool- und Spiele-Seite */
+.trial-box { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin-top: 2.4rem; padding: 1.2rem 1.3rem; border-radius: var(--radius); border: 1px solid var(--border); border-left: 5px solid var(--primary); background: var(--surface); box-shadow: var(--shadow); }
+.trial-box p { margin: 0; flex: 1 1 300px; }
+.trial-box p strong { display: block; font-size: 1.1rem; }
+.trial-box div { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; }
+.trial-box div > a:not(.btn) { font-size: .9rem; }
+.trial-box + .game-teaser { margin-top: 1rem; }
+@media print { .trial-box { display: none; } }
 .spiel .sprint.playing .sp-head { display: none; }
 @media (max-width: 560px) {
   .spiel .sp-hud { flex-wrap: nowrap; gap: .8rem; white-space: nowrap; }
