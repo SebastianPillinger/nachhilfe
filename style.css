@@ -2375,3 +2375,51 @@ details p { margin: 0 0 1.1rem; color: var(--muted); }
   .einh .eu-tab th, .einh .eu-tab td { padding: .45rem .4rem; font-size: .92rem; }
   .einh .eu-chain .unit { min-width: 2.7rem; min-height: 2.6rem; font-size: 1rem; } .einh .eu-chain .jump { min-width: 2.7rem; font-size: .78rem; }
 }
+
+/* Mathe-Spiel Sternenjagd (sternenjagd.js) */
+.jagd .sprint { --jk: #1e7d43; --jd: #b45309; scroll-margin-top: .5rem; }
+:root[data-theme="dark"] .jagd .sprint { --jk: #6fd39a; --jd: #f2b25c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .jagd .sprint { --jk: #6fd39a; --jd: #f2b25c; } }
+.jagd [hidden] { display: none !important; }
+.jagd i.jk, .jagd i.jd { font-style: normal; font-weight: 800; } .jagd .jk { color: var(--jk); } .jagd .jd { color: var(--jd); }
+.jagd .sj-shots { display: inline-flex; gap: .25rem; } .jagd .sj-shots i { width: .55rem; height: 1.15rem; border-radius: 4px; background: var(--primary); } .jagd .sj-shots i.off { background: none; box-shadow: inset 0 0 0 1.5px var(--border); }
+.jagd .sj-shots { align-self: center; }
+.jagd .sj-task { margin: .5rem 0 .6rem; font-weight: 600; }
+.jagd .sj-sky { display: block; width: 100%; height: auto; border-radius: 12px; background: radial-gradient(circle at 70% 20%, #1c2b5c 0%, #0c1433 60%, #080d22 100%); font-family: var(--font); }
+.jagd .sj-sky .dust { fill: #fff; opacity: .35; } .jagd .sj-sky .fog { fill: #8fa3cf; opacity: .13; }
+.jagd .sj-sky .grid { stroke: #a9bdf0; stroke-opacity: .2; } .jagd .sj-sky .axis { stroke: #dfe7ff; stroke-opacity: .75; stroke-width: 2; }
+.jagd .sj-sky .num { fill: #c3d0f2; font-size: 17px; } .jagd .sj-sky .name { fill: #fff; font-size: 20px; font-weight: 800; paint-order: stroke; stroke: #0c1433; stroke-width: 4px; }
+.jagd .sj-sky .coord { fill: #fff; font-size: 42px; font-weight: 800; }
+.jagd .sj-sky .star { fill: #ffd75e; stroke: #fff3c4; stroke-width: 1.5; } .jagd .sj-sky .hit .star { fill: #6fe3a1; stroke: #dbffe9; }
+.jagd .sj-sky .mark { fill: none; stroke: #ffd75e; stroke-width: 3; stroke-dasharray: 6 5; }
+.jagd .sj-sky .pop .star { transform-box: fill-box; transform-origin: center; animation: sj-pop .5s; }
+@keyframes sj-pop { 40% { transform: scale(2) rotate(36deg); } }
+.jagd .sj-sky .hole { fill: #000; stroke: #ff8a5c; stroke-width: 2.5; } .jagd .sj-sky .halo { fill: #ff7a45; opacity: .28; }
+.jagd .sj-sky .hull { fill: #dfe7ff; stroke: #0c1433; stroke-width: 1.5; } .jagd .sj-sky .dome { fill: #f2b25c; stroke: #0c1433; stroke-width: 1.5; }
+.jagd .sj-sky line.beam { stroke: #e6d6ff; stroke-width: 4; stroke-linecap: round; } .jagd .sj-sky line.glow { stroke: #a070ff; stroke-width: 13; opacity: .45; }
+.jagd .sj-sky .old { stroke: #b79bff; stroke-width: 2; stroke-dasharray: 7 7; opacity: .75; } .jagd .sj-sky .old.good { stroke-dasharray: none; stroke-width: 4; opacity: 1; }
+.jagd .sj-sky .sol { stroke: #6fe3a1; stroke-width: 4; }
+.jagd .sj-sky .dx, .jagd .sj-sky .dy { fill: none; stroke-width: 4; } .jagd .sj-sky .dx { stroke: #5fb0f5; } .jagd .sj-sky .dy { stroke: #5ad18a; }
+.jagd .sj-msg { min-height: 3.1em; margin: .7rem 0; font-weight: 600; } .jagd .sj-msg.win { color: var(--ok); font-size: 1.15rem; } .jagd .sj-msg.miss { color: var(--bad); }
+.jagd .sj-ctrl { display: grid; gap: .8rem; justify-items: center; }
+.jagd .sj-f { font-size: 1.5rem; font-weight: 700; min-height: 2.4em; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25em; font-variant-numeric: tabular-nums; }
+.jagd .sj-vals { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .8rem 2.4rem; }
+.jagd .sj-val { display: flex; align-items: center; gap: .6rem; } .jagd .sj-val > b { font-size: 1.35rem; min-width: 2.1em; }
+.jagd .sj-frac { display: grid; gap: .3rem; } .jagd .sj-den { border-top: 3px solid var(--jk); padding-top: .3rem; }
+.jagd .sj-step { display: flex; gap: .35rem; justify-content: center; }
+.jagd .sj-step button { width: 2.75rem; height: 2.75rem; font: inherit; font-size: 1.4rem; font-weight: 700; line-height: 1; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.jagd .sj-step button:hover { border-color: var(--accent); }
+.jagd .sj-step input { width: 3.4rem; height: 2.75rem; font: inherit; font-size: 1.25rem; font-weight: 800; text-align: center; border-radius: 12px; border: 2px solid currentColor; background: var(--surface); color: inherit; }
+.jagd .sj-step input:disabled { border-style: dashed; opacity: 1; -webkit-text-fill-color: currentColor; background: var(--bg-soft); }
+.jagd .sj-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; } .jagd .sj-fire { font-size: 1.1rem; padding: .75rem 2rem; }
+.jagd .sj-buttons .btn:disabled { cursor: default; opacity: .5; } .jagd .sj-buttons .btn-secondary:disabled { background: transparent; color: var(--primary); }
+.jagd .sj-after { display: grid; gap: 1rem; justify-items: center; } .jagd .sj-way { width: 100%; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: .7rem 1rem; } .jagd .sj-way summary { cursor: pointer; font-weight: 700; } .jagd .sj-way p { margin: .6rem 0 0; line-height: 2; }
+.jagd .sj-quit { display: block; margin: 1.2rem auto 0; font: inherit; font-size: .9rem; color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: .4rem; }
+@media (max-width: 560px) {
+  .jagd .sj-sky { width: calc(100% + 1rem); margin: 0 -.5rem; } .jagd .sj-sky .num { font-size: 25px; } .jagd .sj-sky .name { font-size: 29px; } .jagd .sj-sky .coord { font-size: 50px; }
+  .jagd .sj-task { margin: .3rem 0 .5rem; font-size: .95rem; line-height: 1.35; } .jagd .sj-msg { font-size: .92rem; line-height: 1.35; min-height: 2.8em; margin: .5rem 0; }
+  .jagd .sj-ctrl { gap: .5rem; } .jagd .sj-f { font-size: 1.25rem; min-height: 2.1em; }
+  .jagd .sj-vals { gap: .7rem .6rem; } .jagd .sj-val { gap: .2rem; } .jagd .sj-val > b { font-size: 1.05rem; min-width: 1.7em; }
+  .jagd .sj-step { gap: .2rem; } .jagd .sj-step button { width: 2.3rem; height: 2.6rem; } .jagd .sj-step input { width: 2.5rem; height: 2.6rem; font-size: 1.1rem; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .jagd .sj-sky .pop .star { animation: none; } }
