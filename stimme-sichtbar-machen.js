@@ -15,6 +15,17 @@
     noAudio: 'This browser can’t analyse sound.',
     offKeys: 'The microphone is off while you play the keys.', past: 'last few seconds', sum: 'together', empty: 'Press a key, sing or whistle', more: 'Press several keys and you will see what they add up to.', period: '1 vibration of the lowest tone = {t} ms', at: 'At the line: ', wavesAlt: 'The tones in the sound as sine waves in one diagram, with their sum in white.', full: 'Up to 8 keys at once. Click a glowing key to release it.', keyOn: 'Key ',
     alt: 'Piano keyboard. A sine wave rises from every sounding key.',
+    octaves: 'octaves',
+    steps: ['Same note', 'Minor second', 'Major second', 'Minor third', 'Major third', 'Fourth', 'Tritone', 'Fifth', 'Minor sixth', 'Major sixth', 'Minor seventh', 'Major seventh', 'Octave'],
+    dur: '{t} major', moll: '{t} minor', dim: '{t} diminished', aug: '{t} augmented',
+    repeat1: 'The pattern repeats after every single vibration of {t}. It doesn’t get simpler than that.',
+    repeat: 'The pattern almost exactly repeats after just {n} vibrations of {t}. It looks regular.',
+    repeatLong: 'The pattern only repeats after about {n} vibrations of {t}. It looks restless.',
+    noRepeat: 'Nothing repeats within the 16 vibrations shown. The pattern is very long.',
+    hits: 'Meeting (green): {g} · Close but not equal, so they rub (red): {b}',
+    rub0: 'Hardly any friction ({p} % of C4 and C♯4 together).', rub1: 'Some friction ({p} % of C4 and C♯4 together).', rub2: 'Strong friction ({p} % of C4 and C♯4 together).', rubAvg: 'This is the average of all pairs.',
+    moodDur: 'Major sounds bright to many people. Now press “Minor” and compare: the friction stays almost the same, but the pattern gets longer.',
+    moodMoll: 'Minor sounds gloomy to many people. The friction hardly differs from major, only the pattern is longer (10 instead of 4 vibrations). The picture alone doesn’t explain the sadness. A large part of it is habit.',
     names: ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
   } : {
     on: 'Mikrofon einschalten', off: 'Mikrofon ausschalten', wait: 'Bitte das Mikrofon erlauben …', pause: 'Bild anhalten', play: 'Weiter',
@@ -28,6 +39,17 @@
     noAudio: 'Dieser Browser kann Klänge nicht auswerten.',
     offKeys: 'Während du auf den Tasten spielst, ist das Mikrofon aus.', past: 'Verlauf der letzten Sekunden', sum: 'zusammen', empty: 'Drück eine Taste, sing oder pfeif', more: 'Drück mehrere Tasten, dann siehst du in Weiß, was zusammen herauskommt.', period: '1 Schwingung vom Grundton = {t} ms', at: 'An der Linie: ', wavesAlt: 'Die Töne im Klang als Sinusschwingungen in einem Diagramm, ihre Summe in Weiß.', full: 'Höchstens 8 Tasten gleichzeitig. Klick auf eine leuchtende Taste, dann lässt du sie wieder los.', keyOn: 'Taste ',
     alt: 'Klaviertastatur. Aus jeder klingenden Taste steigt eine Sinuswelle auf.',
+    octaves: 'Oktaven',
+    steps: ['Derselbe Ton', 'Kleine Sekunde', 'Große Sekunde', 'Kleine Terz', 'Große Terz', 'Quarte', 'Tritonus', 'Quinte', 'Kleine Sext', 'Große Sext', 'Kleine Septime', 'Große Septime', 'Oktave'],
+    dur: '{t}-Dur', moll: '{t}-Moll', dim: '{t} vermindert', aug: '{t} übermäßig',
+    repeat1: 'Das Muster wiederholt sich nach jeder einzelnen Schwingung von {t}. Einfacher geht es nicht.',
+    repeat: 'Das Muster wiederholt sich fast genau schon nach {n} Schwingungen von {t}. Es sieht regelmäßig aus.',
+    repeatLong: 'Das Muster wiederholt sich erst nach rund {n} Schwingungen von {t}. Es sieht unruhig aus.',
+    noRepeat: 'In den 16 gezeigten Schwingungen wiederholt sich nichts. Das Muster ist sehr lang.',
+    hits: 'Treffen sich (grün): {g} · Knapp daneben, reiben sich (rot): {b}',
+    rub0: 'Kaum Reibung ({p} % von C4 und Cis4 zusammen).', rub1: 'Etwas Reibung ({p} % von C4 und Cis4 zusammen).', rub2: 'Starke Reibung ({p} % von C4 und Cis4 zusammen).', rubAvg: 'Das ist der Durchschnitt aller Paare.',
+    moodDur: 'Dur klingt für viele hell. Drück jetzt „Moll“ und vergleich: Die Reibung bleibt fast gleich, aber das Muster wird länger.',
+    moodMoll: 'Moll klingt für viele düster. Die Reibung ist kaum anders als bei Dur, nur das Muster ist länger (10 statt 4 Schwingungen). Das Traurige erklärt das Bild allein nicht. Ein großer Teil davon ist Gewohnheit.',
     names: ['C', 'Cis', 'D', 'Dis', 'E', 'F', 'Fis', 'G', 'Gis', 'A', 'Ais', 'H']
   };
 
@@ -39,7 +61,7 @@
   var ROWS = 8;                      // Zeilen in der Liste
   var MAX_KEYS = 8;                  // so viele Tasten gleichzeitig
   var DEMO = 5;                      // Dauer eines Beispielklangs in Sekunden
-  var KEY_TONE = [0, 1, 0.3, 0.14, 0.07, 0.03]; // Klang der Tasten: Stärke von Ton 1×, 2×, 3×, …
+  var KEY_TONE = [0, 1, 0.5, 0.3, 0.2, 0.12, 0.08]; // Klang der Tasten: Stärke von Ton 1×, 2×, 3×, …
   var BLACK = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -539,6 +561,7 @@
   }
 
   function sizeWaves() {
+    updateFit();
     var b = wc.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(b.width), h = Math.round(b.height);
     if (!w || (w === VW && h === VH)) return;
     VW = w; VH = h;
@@ -593,6 +616,7 @@
     goText.textContent = mode === 'wait' ? T.wait : T.on;
     bMic.textContent = mode === 'mic' ? T.off : mode === 'wait' ? T.wait : T.on;
     bOff.hidden = mode !== 'mic';
+    updateFit();
     bMic.disabled = bGo.disabled = mode === 'wait';
     bPause.disabled = mode === 'idle' || mode === 'wait';
     bFree.hidden = !heldKeys().length;
@@ -727,7 +751,7 @@
     if (paused) resume();
     if (!bus) { bus = audio.createGain(); bus.gain.value = 0.15; bus.connect(analyser); bus.connect(audio.destination); }
     var osc = audio.createOscillator(), gain = audio.createGain(), now = audio.currentTime;
-    osc.setPeriodicWave(audio.createPeriodicWave(new Float32Array(6), new Float32Array(KEY_TONE)));
+    osc.setPeriodicWave(audio.createPeriodicWave(new Float32Array(KEY_TONE.length), new Float32Array(KEY_TONE)));
     osc.frequency.value = hertz(m);
     gain.gain.setValueAtTime(0, now);
     gain.gain.linearRampToValueAtTime(1, now + 0.02);
@@ -760,6 +784,162 @@
     demo.timer = setTimeout(function () { show(); stopDemo(); }, sec * 1000);
   }
   function stopDemo() { stop(); ui(); }
+
+  // ---------- Passen die Töne zusammen? ----------
+  var fit = $('st-fit'), chordChips = document.querySelectorAll('[data-chord]');
+  var GREEN = '#5fd38d', RED = '#ff6b6b';
+  // Einfache Verhältnisse für 0 bis 11 Halbtöne. Ein Klavier trifft sie fast, aber nicht ganz genau.
+  var RATIOS = [[1, 1], [16, 15], [9, 8], [6, 5], [5, 4], [4, 3], [7, 5], [3, 2], [8, 5], [5, 3], [9, 5], [15, 8]];
+  var SHOWN = 16;       // so viele Schwingungen vom tiefsten Ton zeigt das Muster
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+  // Verhältnis aller Tasten in ganzen Zahlen, z. B. [4, 5, 6]
+  function ratio(keys) {
+    var parts = keys.map(function (m) { var d = m - keys[0], q = RATIOS[d % 12]; return [q[0] * Math.pow(2, Math.floor(d / 12)), q[1]]; });
+    var base = parts.reduce(function (a, q) { return a * q[1] / gcd(a, q[1]); }, 1);
+    var whole = parts.map(function (q) { return q[0] * base / q[1]; }), g = whole.reduce(gcd);
+    return whole.map(function (v) { return v / g; });
+  }
+
+  // Reibung zweier Sinustöne nach Plomp, Levelt und Sethares: 0 = gar keine, 1 = am stärksten.
+  // Ganz nah beieinander schweben sie nur langsam, weit auseinander hört das Ohr sie getrennt.
+  function rub(f, g) {
+    var d = 0.24 / (0.0207 * Math.min(f, g) + 18.96) * Math.abs(f - g);
+    return (Math.exp(-3.5 * d) - Math.exp(-5.75 * d)) / 0.18;
+  }
+  // Reibung zweier Klänge samt Obertönen
+  function friction(f, g) {
+    var sum = 0;
+    for (var i = 1; i < KEY_TONE.length; i++) for (var k = 1; k < KEY_TONE.length; k++) sum += KEY_TONE[i] * KEY_TONE[k] * rub(i * f, k * g);
+    return sum;
+  }
+  var FULL = friction(hertz(60), hertz(61)); // 100 % = C4 und Cis4 zusammen
+
+  // Zeichenfläche passend zur Breite vorbereiten
+  function board(id, h) {
+    var c = $(id), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(c.parentNode.clientWidth), g = c.getContext('2d');
+    if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.fillStyle = '#0a1c30'; g.fillRect(0, 0, w, h);
+    g.lineJoin = 'round'; g.textBaseline = 'middle';
+    return { g: g, w: w, h: h };
+  }
+  function font(g, size, weight) { g.font = (weight || 700) + ' ' + size + 'px Inter, sans-serif'; }
+
+  // 1. Summe über 16 Schwingungen des tiefsten Tons, jede Wiederholung bekommt einen Streifen
+  function drawPattern(keys, low) {
+    var b = board('st-pattern', 150), g = b.g, x0 = 8, width = b.w - 16, mid = 75, x, i;
+    if (low < SHOWN) for (i = 0; i * low < SHOWN; i++) {
+      var a = x0 + width * i * low / SHOWN, e = Math.min(x0 + width, a + width * low / SHOWN);
+      g.fillStyle = i % 2 ? 'rgba(95,211,141,.07)' : 'rgba(95,211,141,.2)'; g.fillRect(a, 0, e - a, b.h);
+      g.fillStyle = GREEN; g.fillRect(a, 0, 1.5, b.h);
+      font(g, 12); g.textAlign = 'left';
+      if (e - a > 18) g.fillText(i + 1, a + 6, 11);
+    }
+    g.strokeStyle = 'rgba(200,222,243,.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, mid); g.lineTo(x0 + width, mid); g.stroke();
+    var f0 = hertz(keys[0]), fs = keys.map(function (m) { return hertz(m) / f0; });
+    g.beginPath();
+    for (x = 0; x <= width; x += 0.5) {
+      var s = 0;
+      for (i = 0; i < fs.length; i++) s += Math.sin(2 * Math.PI * fs[i] * SHOWN * x / width);
+      var y = mid - s / fs.length * 54;
+      if (x) g.lineTo(x0 + x, y); else g.moveTo(x0, y);
+    }
+    g.strokeStyle = '#fff'; g.lineWidth = 1.8; g.stroke();
+  }
+
+  // 2. Obertöne jeder Taste auf einer Linie: grün = treffen sich, rot = knapp daneben
+  function drawOvertones(keys) {
+    var rowH = keys.length > 4 ? 26 : 38, b = board('st-over', 16 + rowH * keys.length), g = b.g, f0 = hertz(keys[0]), top = hertz(keys[keys.length - 1]) * 6.4;
+    var left = 46, good = 0, bad = 0;
+    function px(f) { return left + 10 + (b.w - left - 26) * Math.log(f / f0) / Math.log(top / f0); }
+    function py(r) { return b.h - 8 - rowH * (r + 0.5); }
+    keys.forEach(function (m, r) { g.fillStyle = 'rgba(200,222,243,.2)'; g.fillRect(left, py(r), b.w - left - 8, 1); });
+    for (var r = 0; r < keys.length; r++) for (var q = r + 1; q < keys.length; q++) for (var i = 1; i <= 6; i++) for (var k = 1; k <= 6; k++) {
+      var f = i * hertz(keys[r]), h = k * hertz(keys[q]), cents = Math.abs(1200 * Math.log(f / h) / Math.LN2), match = cents < 20;
+      if (!match && (cents > 320 || rub(f, h) < 0.6)) continue;
+      if (match) good++; else bad++;
+      g.strokeStyle = match ? GREEN : RED; g.lineWidth = match ? 4 : 2;
+      g.beginPath(); g.moveTo(px(f), py(r)); g.lineTo(px(h), py(q)); g.stroke();
+    }
+    keys.forEach(function (m, r) {
+      font(g, 13); g.textAlign = 'left'; g.fillStyle = tint(held[m].color, 1); g.fillText(name(hertz(m)), 8, py(r));
+      for (var i = 1; i <= 6; i++) {
+        g.beginPath(); g.arc(px(i * hertz(m)), py(r), keys.length > 4 || b.w < 420 ? 7.5 : 9, 0, 2 * Math.PI); g.fillStyle = tint(held[m].color, 1); g.fill();
+        g.fillStyle = '#071220'; font(g, 11, 800); g.textAlign = 'center'; g.fillText(i, px(i * hertz(m)), py(r) + 0.5);
+      }
+    });
+    return [good, bad];
+  }
+
+  // 3. Reibung des tiefsten Tons mit jedem möglichen zweiten Ton
+  function drawFriction(keys) {
+    var b = board('st-rub', 190), g = b.g, f0 = hertz(keys[0]), far = keys[keys.length - 1] - keys[0] > 12 ? 24 : 12, x0 = 12, width = b.w - 24, base = b.h - 26, max = 0, ys = [], x;
+    for (x = 0; x <= width; x++) { var v = friction(f0, f0 * Math.pow(2, (x / width * (far + 0.5)) / 12)); ys.push(v); max = Math.max(max, v); }
+    function y(v) { return base - v / max * (base - 34); }
+    g.beginPath(); g.moveTo(x0, base); ys.forEach(function (v, i) { g.lineTo(x0 + i, y(v)); }); g.lineTo(x0 + width, base); g.closePath();
+    var fill = g.createLinearGradient(0, 30, 0, base); fill.addColorStop(0, 'rgba(255,107,107,.6)'); fill.addColorStop(1, 'rgba(95,211,141,.15)'); g.fillStyle = fill; g.fill();
+    g.beginPath(); ys.forEach(function (v, i) { if (i) g.lineTo(x0 + i, y(v)); else g.moveTo(x0, y(v)); }); g.strokeStyle = '#ffb3b3'; g.lineWidth = 2; g.stroke();
+    for (var s = 0; s <= far; s++) {
+      var m = keys[0] + s, px = x0 + width * s / (far + 0.5), on = held[m], black = BLACK[m % 12];
+      if (on || !black || (width / far > 40)) {
+        g.fillStyle = on ? tint(on.color, 1) : '#9fb4c8'; font(g, on ? 13 : 11, on ? 800 : 600); g.textAlign = s ? 'center' : 'left'; g.fillText(name(hertz(m)).replace(/\d/, ''), s ? px : px - 6, base + 14);
+      }
+      if (on && s) {
+        var top = y(ys[Math.round(width * s / (far + 0.5))]);
+        g.strokeStyle = tint(on.color, 1); g.lineWidth = 2; g.beginPath(); g.moveTo(px, base); g.lineTo(px, top); g.stroke();
+        g.fillStyle = tint(on.color, 1); g.beginPath(); g.arc(px, top, 6, 0, 2 * Math.PI); g.fill();
+        font(g, 13); g.strokeStyle = '#0a1c30'; g.lineWidth = 5;
+        var label = ratio([keys[0], m]).join(':'), lx = Math.min(px, b.w - 24), ly = top - 20;
+        g.strokeText(label, lx, ly); g.fillText(label, lx, ly);
+      }
+    }
+  }
+
+  // Name des Dreiklangs oder Abstands
+  function chordName(keys) {
+    var set = {}, tone, kinds = { '0,4,7': 'dur', '0,3,7': 'moll', '0,3,6': 'dim', '0,4,8': 'aug' }, res = null;
+    if (keys.length === 2) {
+      var gap = keys[1] - keys[0], oct = Math.floor((gap - 1) / 12);
+      return { text: T.steps[gap - 12 * oct] + (oct ? ' + ' + (oct > 1 ? oct + ' ' + T.octaves : T.steps[12]) : '') };
+    }
+    keys.forEach(function (m) { set[m % 12] = 1; });
+    for (tone in set) {
+      var kind = kinds[Object.keys(set).map(function (c) { return (c - tone + 12) % 12; }).sort(function (a, b) { return a - b; }).join()];
+      if (kind && (!res || +tone === keys[0] % 12)) res = { kind: kind, text: T[kind].replace('{t}', T.names[tone]) };
+    }
+    return res || { text: '' };
+  }
+
+  function updateFit() {
+    var keys = heldKeys();
+    chordChips.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-chord') === keys.join() ? 'true' : 'false'); });
+    fit.hidden = keys.length < 2;
+    if (fit.hidden) return;
+    var q = ratio(keys), low = q[0], what = chordName(keys), sum = 0, pairs = 0;
+    for (var i = 0; i < keys.length; i++) for (var k = i + 1; k < keys.length; k++) { sum += friction(hertz(keys[i]), hertz(keys[k])); pairs++; }
+    var part = Math.round(100 * sum / pairs / FULL), names = keys.map(function (m) { return name(hertz(m)); });
+    $('st-verdict').textContent = (what.text ? what.text + ': ' : '') + names.join(' : ') + (q[q.length - 1] < 100 ? ' ≈ ' + q.join(' : ') : '');
+    drawPattern(keys, low);
+    $('st-pattern-t').textContent = low >= SHOWN ? T.noRepeat : (low === 1 ? T.repeat1 : low < 8 ? T.repeat : T.repeatLong).replace('{n}', low).replace('{t}', names[0]);
+    var hits = drawOvertones(keys);
+    $('st-over-t').textContent = T.hits.replace('{g}', hits[0]).replace('{b}', hits[1]);
+    drawFriction(keys);
+    $('st-rub-t').textContent = (part < 20 ? T.rub0 : part < 65 ? T.rub1 : T.rub2).replace('{p}', part) + (keys.length > 2 ? ' ' + T.rubAvg : '');
+    $('st-bar').style.width = Math.min(100, part) + '%';
+    var mood = what.kind === 'dur' ? T.moodDur : what.kind === 'moll' ? T.moodMoll : '';
+    $('st-mood').textContent = mood; $('st-mood').hidden = !mood;
+  }
+
+  // Knöpfe zum Vergleichen: genau diese Tasten drücken
+  function press(keys) {
+    var now = heldKeys();
+    if (keys.join() === now.join()) keys = [];
+    now.forEach(function (m) { if (keys.indexOf(m) < 0) release(m); });
+    keys.forEach(function (m) { if (!held[m]) toggle(m); });
+    if (bus) after();
+  }
+  chordChips.forEach(function (b) { b.addEventListener('click', function () { if (paused) resume(); press(b.getAttribute('data-chord').split(',').map(Number)); }); });
 
   // ---------- Startbild ----------
   // Bis zum ersten Start stehen vier erfundene Töne im Bild, damit man sieht, was kommt
